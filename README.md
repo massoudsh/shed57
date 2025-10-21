@@ -1,128 +1,76 @@
-# Astro Theme Pure
+# Shed57 — Personal Weblog
 
-[English](./README.md) | [简体中文](./README-zh-CN.md)
+Welcome to my personal weblog. This repository hosts the source for my site, built with Astro and tailored to my writing workflow.
 
-A simple, fast and powerful blog theme built by Astro.
+[Repository](https://github.com/massoudsh/shed57)
 
-[![GitHub deployments](https://img.shields.io/github/deployments/cworld1/astro-theme-pure/production?style=flat&logo=vercel&label=vercel)](https://astro-pure.js.org/)
-[![NPM Version](https://img.shields.io/npm/v/astro-pure?logo=npm&style=flat)](https://www.npmjs.com/package/astro-pure)
-[![GitHub Release](https://img.shields.io/github/v/release/cworld1/astro-theme-pure?include_prereleases&style=flat&label=template)](https://github.com/cworld1/astro-theme-pure/releases)
-[![GitHub License](https://img.shields.io/github/license/cworld1/astro-theme-pure?style=flat)](https://github.com/cworld1/astro-theme-pure/blob/main/LICENSE)
+## Demo
 
-![image](./.github/assets/header.webp)
-![image](./.github/assets/body.webp)
+- Local preview during development: `http://127.0.0.1:4321/`
 
-> [!WARNING]
-> Theme template v4.0.2^ CSS engine changed to UnoCSS. Stabler version is [v4.0.1-beta](https://github.com/cworld1/astro-theme-pure/tree/v4.0.1-beta). Known issues:
->
-> 1. Header & customize options is still under development (template exposed still)
+## Features
 
-## Introduction
+- Fast, minimal, and responsive blog
+- Full‑site search
+- RSS feed and sitemap
+- SEO‑friendly pages and dynamic Open Graph images
+- Table of Contents and image lightbox
 
-Checkout [Demo Site →](https://astro-pure.js.org/)
-
-### :fire: Features
-
-- [x] :rocket: Fast & high performance
-- [x] :star: Simple & clean design
-- [x] :iphone: Responsive design
-- [x] :mag: Full-site search built with [pagefind](https://pagefind.app/)
-- [x] :world_map: Sitemap & RSS feed
-- [x] :spider_web: SEO-friendly
-- [x] :book: TOC (table of contents)
-- [x] :framed_picture: Dynamic open graph generation for posts
-- [x] :framed_picture: Mediumzoom lightbox for images
-
-### :package: Components
-
-Theme includes a lot of components, which can not only be used in the theme, but also in other astro projects.
-
-> For other astro projects, UnoCSS is required.
-
-- Basic components: `Aside`, `Tabs`, `Timeline`, `Steps`, `Spoiler`...
-- Advanced components: `GithubCard`, `LinkPreview`, `Quote`, `QRCode`...
-
-### :white_check_mark: Lighthouse score
-
-[![lighthouse-score](./.github/assets/lighthouse-score.png)](https://pagespeed.web.dev/analysis/https-cworld-top/o229zrt5o4?form_factor=mobile&hl=en)
-
-## Documentation
-
-[Docs](https://astro-pure.js.org/docs) | [Showcase](https://github.com/cworld1/astro-theme-pure/issues/10)
-
-## Package
-
-See [astro-theme-pure](https://www.npmjs.com/package/astro-pure) on npm.
-
-## Local development
+## Getting Started
 
 Environment requirements:
 
-- [Nodejs](https://nodejs.org/): 18.0.0+
-- [PostgreSQL](https://www.postgresql.org/): For database functionality
+- Node.js 18+
 
-### Quick Setup
+### Quick start
 
 ```shell
-# Clone the repository
-git clone https://github.com/cworld1/astro-theme-pure.git
-cd astro-theme-pure
-
 # Install dependencies
 npm install
 
-# Set up environment
+# (Optional) set up environment variables
 npm run setup:env
 
-# Set up database
+# (Optional) set up database features
 npm run db:generate
 npm run db:push
-npm run db:seed
 
-# Start development server
+# Start the dev server
 npm run dev
+# Site runs at http://127.0.0.1:4321/
 ```
 
-### Development Commands
+### Useful commands
 
 ```shell
 # Development
-npm run dev          # Start development server
-npm run dev:check    # Start with type checking
+npm run dev
+npm run dev:check
 
-# Building
-npm run build        # Build for production
-npm run preview      # Preview production build
-
-# Database
-npm run db:generate  # Generate Prisma client
-npm run db:push      # Push schema to database
-npm run db:studio    # Open Prisma Studio
-npm run db:seed      # Seed database
-
-# Code Quality
-npm run lint         # Fix linting issues
-npm run format       # Format code
-npm run check        # Type checking
+# Build & preview
+npm run build
+npm run preview
 
 # Content
-npm run new          # Create a new post
+npm run new      # create a new post
+
+# Database (optional)
+npm run db:generate
+npm run db:push
+npm run db:studio
+npm run db:seed
+
+# Code quality
+npm run lint
+npm run format
+npm run check
 ```
 
-For detailed setup instructions, see [SETUP.md](./SETUP.md) and [DEPLOYMENT.md](./DEPLOYMENT.md).
+## Writing
 
-## Contributions
-
-To spend more time coding and less time fiddling with whitespace, this project uses code conventions and styles to encourage consistency. Code with a consistent style is easier (and less error-prone!) to review, maintain, and understand.
-
-## Thanks
-
-- [Astro Cactus](https://github.com/chrismwilliams/astro-theme-cactus)
-- [Astro Resume](https://github.com/srleom/astro-theme-resume)
-- [Starlight](https://github.com/withastro/starlight)
+- New post scaffold: `npm run new` and follow the prompts.
+- Add images under `public/` and reference them in posts.
 
 ## License
 
-This project is licensed under the Apache 2.0 License.
-
-[![Star History Chart](https://api.star-history.com/svg?repos=cworld1/astro-theme-pure&type=Date)](https://star-history.com/#cworld1/astro-theme-pure&Date)
+Apache 2.0. See [`LICENSE`](./LICENSE).

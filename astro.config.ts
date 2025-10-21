@@ -25,7 +25,7 @@ import config from './src/site.config.ts'
 // https://astro.build/config
 export default defineConfig({
   // Top-Level Options
-  site: 'https://astro-pure.js.org',
+  site: 'https://massoud.dev',
   // base: '/docs',
   trailingSlash: 'never',
 
@@ -61,7 +61,7 @@ export default defineConfig({
   
   // Server Options - Production Ready
   server: {
-    host: true,
+    host: '127.0.0.1',
     port: parseInt(process.env.PORT || '4321'),
     // Security headers
     headers: {

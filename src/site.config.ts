@@ -3,19 +3,20 @@ import type { CardListData, Config, IntegrationUserConfig, ThemeUserConfig } fro
 export const theme: ThemeUserConfig = {
   // === Basic configuration ===
   /** Title for your website. Will be used in metadata and as browser tab title. */
-  title: 'Astro Theme Pure',
+  title: 'سوله ۵۷',
   /** Will be used in index page & copyright declaration */
-  author: 'Astro Theme Pure',
+  author: 'سوله ۵۷',
   /** Description metadata for your website. Can be used in page metadata. */
-  description: 'A simple, fast and powerful blog theme built by Astro',
+  description:
+    'سوله ۵۷؛ یادداشت‌هایی درباره ذهن، آگاهی، سفرهای درونی و تجربه‌های زیسته.',
   /** The default favicon for your site which should be a path to an image in the `public/` directory. */
   favicon: '/favicon/favicon.ico',
   /** Specify the default language for this site. */
   locale: {
-    lang: 'en-US',
-    attrs: 'en_US',
+    lang: 'fa-IR',
+    attrs: 'fa_IR',
     // Date locale
-    dateLocale: 'en-US',
+    dateLocale: 'fa-IR',
     dateOptions: {
       day: 'numeric',
       month: 'short',
@@ -47,11 +48,9 @@ export const theme: ThemeUserConfig = {
   /** Configure the header of your site. */
   header: {
     menu: [
-      { title: 'Blog', link: '/blog' },
-      { title: 'Docs', link: '/docs' },
-      { title: 'Projects', link: '/projects' },
-      { title: 'Links', link: '/links' },
-      { title: 'About', link: '/about' }
+      { title: 'خانه', link: '/' },
+      { title: 'وبلاگ', link: '/blog' },
+      { title: 'درباره', link: '/about' }
     ]
   },
 
@@ -60,23 +59,13 @@ export const theme: ThemeUserConfig = {
     // Year format
     year: `© ${new Date().getFullYear()}`,
     // year: `© 2019 - ${new Date().getFullYear()}`,
-    links: [
-      // Privacy Policy link
-      {
-        title: 'Privacy Policy',
-        link: '/terms/privacy-policy',
-        pos: 2 // position set to 2 will be appended to copyright line
-      },
-      {
-        title: 'Terms of Service',
-        link: '/terms/terms-and-conditions',
-        pos: 2
-      }
-    ],
+    links: [],
     /** Enable displaying a “Astro & Pure theme powered” link in your site’s footer. */
     credits: true,
     /** Optional details about the social media accounts for this site. */
-    social: { github: 'https://github.com/cworld1/astro-theme-pure' }
+    social: {
+      github: 'https://github.com/massoudsh'
+    }
   },
 
   content: {
@@ -85,7 +74,7 @@ export const theme: ThemeUserConfig = {
     blogPageSize: 8,
     externalLinkArrow: true, // show external link arrow
     // Currently support weibo, x, bluesky
-    share: ['weibo', 'x', 'bluesky']
+    share: []
   }
 }
 
@@ -93,18 +82,15 @@ export const integ: IntegrationUserConfig = {
   // Links management
   // See: https://astro-pure.js.org/docs/integrations/links
   links: {
-    // Friend logbook
     logbook: [
-      { date: '2024-07-01', content: 'Lorem ipsum dolor sit amet.' },
-      { date: '2024-07-01', content: 'vidit suscipit at mei.' },
-      { date: '2024-07-01', content: 'Quem denique mea id.' }
+      { date: '2025-01-15', content: 'انتشار نسخه نخست «سوله ۵۷».' },
+      { date: '2025-01-16', content: 'بازنویسی ساختار وبلاگ و آماده‌سازی نسخه فارسی.' }
     ],
-    // Yourself link info
     applyTip: [
-      { name: 'Name', val: theme.title },
-      { name: 'Desc', val: theme.description || 'Null' },
-      { name: 'Link', val: 'https://astro-pure.js.org/' },
-      { name: 'Avatar', val: 'https://astro-pure.js.org/favicon/favicon.ico' }
+      { name: 'نام', val: theme.title },
+      { name: 'توضیح', val: theme.description || 'وبلاگ شخصی' },
+      { name: 'پیوند', val: 'https://massoud.dev' },
+      { name: 'آواتار', val: '/favicon/favicon.ico' }
     ]
   },
   // Enable page search function
@@ -112,12 +98,9 @@ export const integ: IntegrationUserConfig = {
   // Add a random quote to the footer (default on homepage footer)
   // See: https://astro-pure.js.org/docs/integrations/advanced#web-content-render
   quote: {
-    // https://developer.hitokoto.cn/sentence/#%E8%AF%B7%E6%B1%82%E5%9C%B0%E5%9D%80
-    // server: 'https://v1.hitokoto.cn/?c=i',
-    // target: (data) => (data as { hitokoto: string }).hitokoto || 'Error'
-    // https://github.com/lukePeavey/quotable
-    server: 'https://api.quotable.io/quotes/random?maxLength=60',
-    target: `(data) => data[0].content || 'Error'`
+    // Local quote endpoint to avoid external network requirements.
+    server: '/api/quote.json',
+    target: `(data) => (data && data.quote) || 'Stay curious and keep shipping.'`
   },
   // UnoCSS typography
   // See: https://unocss.dev/presets/typography
@@ -139,22 +122,13 @@ export const integ: IntegrationUserConfig = {
   },
   // Comment system
   waline: {
-    enable: true,
+    enable: false,
     // Server service link
-    server: 'https://astro-theme-pure-waline.arthals.ink/',
+    server: '',
     // Refer https://waline.js.org/en/guide/features/emoji.html
-    emoji: ['bmoji', 'weibo'],
+    emoji: [],
     // Refer https://waline.js.org/en/reference/client/props.html
-    additionalConfigs: {
-      // search: false,
-      pageview: true,
-      comment: true,
-      locale: {
-        reaction0: 'Like',
-        placeholder: 'Welcome to comment. (Email to receive replies. Login is unnecessary)'
-      },
-      imageUploader: false
-    }
+    additionalConfigs: {}
   }
 }
 
@@ -182,4 +156,3 @@ export const terms: CardListData = {
 
 const config = { ...theme, integ } as Config
 export default config
-

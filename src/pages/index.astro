@@ -1,188 +1,133 @@
 ---
 import { Image } from 'astro:assets'
 
-import { Quote } from 'astro-pure/advanced'
 import { PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
-import { Button, Card, Icon, Label } from 'astro-pure/user'
+import { Button, Icon, Label } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
-import ProjectCard from '@/components/home/ProjectCard.astro'
 import Section from '@/components/home/Section.astro'
-import SkillLayout from '@/components/home/SkillLayout.astro'
 import avatar from '@/assets/avatar.png'
 import config from '@/site-config'
 
-const languages = ['Html', 'JavaScript', 'CSS', 'Shell']
-const frontend = ['TypeScript', 'Vite', 'Webpack', 'Astro']
-const backend = ['Vercel', 'Waline']
-
-const MAX_POSTS = 10
+const MAX_POSTS = 8
 const allPosts = await getBlogCollection()
-const allPostsByDate = sortMDByDate(allPosts).slice(0, MAX_POSTS)
+const latestPosts = sortMDByDate(allPosts).slice(0, MAX_POSTS)
+
+const isRTL = config.locale.lang?.startsWith('fa')
+
+const focusAreas = [
+  {
+    title: 'سوله ۵۷',
+    description: 'یادداشت‌های ذهنی، سوره‌های شخصی و روایت‌های یک ذهن بی‌قرار.'
+  },
+  {
+    title: 'هوش و بدن',
+    description: 'کاوش در پیوند آگاهی، علوم اعصاب، هوش مصنوعی و بدن انسان.'
+  },
+  {
+    title: 'سفر و مشاهده',
+    description: 'خاطرات سفر، مواجهه با شهرها و تماشای جهان از قاب ذهن.'
+  }
+]
+
+const callsToAction = [
+  { title: 'مطالعه وبلاگ', href: '/blog' },
+  { title: 'مشاهده پروژه‌ها', href: '/projects' }
+]
 ---
 
-<PageLayout meta={{ title: 'Home' }} highlightColor='#659EB9'>
-  <main class='flex w-full flex-col items-center'>
-    <section class='animate mb-10 flex flex-col items-center gap-y-7' id='content-header'>
+<PageLayout meta={{ title: 'خانه' }} highlightColor='#047857'>
+  <main class='flex w-full flex-col items-center' dir={isRTL ? 'rtl' : 'ltr'}>
+    <section
+      class={`animate mb-12 flex flex-col items-center gap-y-6 ${isRTL ? 'text-center' : 'text-center'}`}
+      id='content-header'
+    >
       <Image
         src={avatar}
         alt='profile'
         class='h-28 w-auto rounded-full border p-1'
         loading='eager'
       />
-
-      <div class='flex flex-col items-center gap-y-4'>
-        <h1 class='text-3xl font-bold'>{config.author}</h1>
-        <div class='flex flex-wrap justify-center gap-x-7 gap-y-3'>
-          <Label title='China'>
-            <Icon name='location' class='size-5' slot='icon' />
-          </Label>
+      <div class='flex flex-col items-center gap-y-3'>
+        <h1 class='text-3xl font-bold md:text-4xl'>{config.title}</h1>
+        <p class={`max-w-2xl text-balance text-muted-foreground md:text-lg ${isRTL ? 'leading-9' : ''}`}>
+          {config.description}
+        </p>
+        <div class='flex flex-wrap items-center justify-center gap-3'>
           <Label
-            title='Source code'
             as='a'
-            href='https://github.com/cworld1/astro-theme-pure'
+            href='https://github.com/massoudsh'
             target='_blank'
+            rel='noopener noreferrer'
+            title='گیت‌هاب'
           >
             <Icon name='github' class='size-5' slot='icon' />
           </Label>
         </div>
       </div>
-
-      {/* Get template */}
-      <a
-        href='https://github.com/cworld1/astro-theme-pure'
-        target='_blank'
-        class='flex flex-row items-center gap-x-3 rounded-full border bg-background px-4 py-2 text-sm shadow-sm transition-shadow hover:shadow-md'
-      >
-        <span class='relative flex items-center justify-center'>
-          <span
-            class='absolute size-2 animate-ping rounded-full border border-green-400 bg-green-400 opacity-75'
-          ></span>
-          <span class='size-2 rounded-full bg-green-400'></span>
-        </span>
-        <p class='font-medium text-muted-foreground'>Get Template</p>
-      </a>
+      <div class='flex flex-wrap justify-center gap-3'>
+        {callsToAction.map((item) => (
+          <Button
+            key={item.title}
+            href={item.href}
+            title={item.title}
+            style='ahead'
+            class='min-w-40 justify-center'
+          />
+        ))}
+      </div>
     </section>
 
-    <div id='content' class={`animate flex flex-col gap-y-10 md:w-4/5 lg:w-5/6 ${config.locale.lang?.startsWith('fa') ? 'persian-content' : ''}`}>
-      <Section title='About' class={config.locale.lang?.startsWith('fa') ? 'persian-section' : ''}>
-        <p class='text-muted-foreground'>Developer / Designer</p>
-        <p class='text-muted-foreground'>
-          Lorem ipsum dolor sit amet, vidit suscipit at mei. Quem denique mea id. Usu ei regione
-          indoctum dissentiunt, cu meliore fuisset mei, vel quod voluptua ne. Ex dicat impedit mel,
-          at eum oratio possit voluptatum.
-        </p>
-        <Button title='More about me' class='w-fit self-end' href='/about' style='ahead' />
-      </Section>
-      {
-        allPostsByDate.length > 0 && (
-          <Section title='Posts' class={config.locale.lang?.startsWith('fa') ? 'persian-section' : ''}>
-            <ul class='flex flex-col gap-y-1.5 sm:gap-y-2'>
-              {allPostsByDate.map((p) => (
-                <li class='flex flex-col gap-x-2 sm:flex-row'>
-                  <PostPreview post={p} />
-                </li>
-              ))}
-            </ul>
-            <Button title='More posts' class='w-fit self-end' href='/blog' style='ahead' />
-          </Section>
-        )
-      }
-
-      {
-        /* <Section title='Experience'>
-      <Card
-        heading='Lorem Ipsum'
-        subheading='Sit amet consectetur'
-        date='Dec 2022 - Nov 2023'
-        imagePath='/src/assets/about-astro.png'
-        altText='Lorem, ipsum dolor sit'
-        imageClass='h-12 w-auto md:-start-16'
-      >
-        <ul class='ms-4 list-disc text-muted-foreground'>
-          <li>
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolore debitis recusandae, ut
-            molestiae laboriosam pariatur!
-
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, pariatur!</li>
-          </li>
-        </ul>
-      </Card>
-      <Card
-        heading='Lorem Ipsum'
-        subheading='Sit amet consectetur'
-        date='Dec 2022 - Nov 2023'
-        imagePath='/src/assets/about-astro.png'
-        altText='Lorem, ipsum dolor sit'
-        imageClass='h-12 w-auto md:-start-16'
-      />
-    </Section> */
-      }
-      <Section title='Education' class={config.locale.lang?.startsWith('fa') ? 'persian-section' : ''}>
-        <Card
-          as='a'
-          heading='Lorem ipsum'
-          subheading='Lorem ipsum dolor sit amet, vidit suscipit at mei.'
-          date='August 2021 - July 2025'
-          href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-        >
-          {
-            /* <ul class='ms-4 list-disc text-muted-foreground'>
-          <li>
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolore debitis recusandae, ut
-            molestiae laboriosam pariatur!
-          </li>
-          <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, pariatur!</li>
-        </ul> */
-          }
-        </Card>
+    <div
+      id='content'
+      class={`animate flex w-full flex-col gap-y-10 md:w-4/5 lg:w-2/3 ${isRTL ? 'items-start text-right' : ''}`}
+    >
+      <Section title='درباره سوله'>
+        <div class='space-y-3 text-muted-foreground'>
+          <p>
+            اینجا کارگاه شخصی من است؛ جایی برای ثبت مواجهه‌ها، روایت‌های ذهنی و جست‌وجوی آگاهی. سوله ۵۷ یادداشت‌هایی
+            درباره زندگی، علم، سفر و صداهایی است که در میان سکوت می‌پیچند.
+          </p>
+          <p>
+            هر نسخه ادامه‌ای است بر نسخه‌های قبل؛ بازنویسی مداوم جهان‌های درونی. اگر این مسیر برای شما هم آشناست،
+            در وبلاگ همراهم بمانید.
+          </p>
+        </div>
+        <Button title='درباره من' class={`${isRTL ? 'self-start' : 'self-end'} w-fit`} href='/about' style='ghost' />
       </Section>
 
-      <Section title='Website List' class={config.locale.lang?.startsWith('fa') ? 'persian-section' : ''}>
-        <div class='grid grid-cols-1 gap-3 sm:grid-cols-2'>
-          <ProjectCard
-            href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-            heading='Lorem ipsum'
-            subheading='dolor sit amet, oratio ornatus explicari pro ex'
-            imagePath='/src/assets/projects/alex-tyson-2BAXJ7ha74s-unsplash.jpg'
+      {latestPosts.length > 0 && (
+        <Section title='آخرین نوشته‌ها'>
+          <ul class={`flex flex-col gap-y-2 ${isRTL ? 'text-right' : ''}`}>
+            {latestPosts.map((post) => (
+              <li class='flex flex-col'>
+                <PostPreview post={post} />
+              </li>
+            ))}
+          </ul>
+          <Button
+            title='ورود به آرشیو'
+            class={`${isRTL ? 'self-start' : 'self-end'} w-fit`}
+            href='/blog'
+            style='ahead'
           />
-          <ProjectCard
-            href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-            heading='Lorem ipsum'
-            subheading='dolor sit amet, oratio ornatus explicari pro ex'
-            imagePath='/src/assets/projects/angelica-teran-Bk9hpaXHK4o-unsplash.jpg'
-          />
-          <ProjectCard
-            href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-            heading='Lorem ipsum'
-            subheading='dolor sit amet, oratio ornatus explicari pro ex'
-            imagePath='/src/assets/projects/kseniia-zapiatkina-yATU3rg8tNI-unsplash.jpg'
-          />
-          <ProjectCard
-            href='/projects'
-            heading='More projects'
-            subheading='Check out more projects'
-            imagePath='/src/assets/projects/wen-qiao-g_w8I64FiO0-unsplash.jpg'
-          />
+        </Section>
+      )}
+
+      <Section title='تمرکز این روزها'>
+        <div class={`grid grid-cols-1 gap-4 md:grid-cols-3 ${isRTL ? 'text-right' : ''}`}>
+          {focusAreas.map((item) => (
+            <div
+              class={`rounded-xl border border-border/60 bg-card/40 p-4 shadow-sm ${
+                isRTL ? 'text-right' : 'text-left'
+              }`}
+            >
+              <h3 class='text-base font-semibold text-foreground'>{item.title}</h3>
+              <p class='mt-2 text-sm text-muted-foreground'>{item.description}</p>
+            </div>
+          ))}
         </div>
       </Section>
-
-      <Section title='Certifications' class={config.locale.lang?.startsWith('fa') ? 'persian-section' : ''}>
-        <Card
-          as='a'
-          heading='Lorem ipsum'
-          subheading='Lorem ipsum dolor sit amet, vidit suscipit at mei. Quem denique mea id. Usu ei regione indoctum dissentiunt, cu meliore fuisset mei, vel quod voluptua ne. Ex dicat impedit mel, at eum oratio possit voluptatum. Dicat ceteros cu vim. Impetus fuisset ullamcorper pri cu, his posse iisque ad, aliquam honestatis usu id.'
-          date='July 2024'
-          href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-        />
-      </Section>
-
-      <Section title='Skills' class={config.locale.lang?.startsWith('fa') ? 'persian-section' : ''}>
-        <SkillLayout title='Languages' skills={languages} />
-        <SkillLayout title='Frontend' skills={frontend} />
-        <SkillLayout title='Backend' skills={backend} />
-      </Section>
     </div>
-    <Quote class='mt-12' />
   </main>
 </PageLayout>

@@ -3,8 +3,9 @@
 /* Vazir Font Family */
 @font-face {
   font-family: 'Vazir';
-  src: url('/fonts/persian/Vazir.ttf') format('truetype');
-  font-weight: normal;
+  src: url('/fonts/persian/Vazir.woff2') format('woff2'),
+       url('/fonts/persian/Vazir.ttf') format('truetype');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -12,7 +13,7 @@
 @font-face {
   font-family: 'Vazir';
   src: url('/fonts/persian/Vazir-Bold.ttf') format('truetype');
-  font-weight: bold;
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -21,6 +22,11 @@
 :root {
   --font-persian: 'Vazir', 'Tahoma', 'Arial', sans-serif;
   --font-persian-fallback: 'Tahoma', 'Arial', sans-serif;
+}
+
+html,
+body {
+  font-family: var(--font-persian);
 }
 
 /* Apply Persian fonts to Persian text */

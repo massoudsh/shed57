@@ -2,6 +2,8 @@
 import { Footer, Header, ThemeProvider } from 'astro-pure/components/basic'
 import type { SiteMeta } from 'astro-pure/types'
 import BaseHead from '@/components/BaseHead.astro'
+import ReadingProgress from '@/components/ReadingProgress.astro'
+import BackToTop from '@/components/BackToTop.astro'
 import config from '@/site-config'
 
 // Import the global.css file here so that it is included on
@@ -27,6 +29,8 @@ const {
   </head>
 
   <body class={`flex justify-center bg-background text-foreground ${config.locale.lang?.startsWith('fa') ? 'persian-main' : ''}`} {...props}>
+    <ReadingProgress />
+    <BackToTop />
     {
       highlightColor && (
         <div

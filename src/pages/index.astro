@@ -18,15 +18,24 @@ const isRTL = config.locale.lang?.startsWith('fa')
 const focusAreas = [
   {
     title: 'سوله ۵۷',
-    description: 'یادداشت‌های ذهنی، سوره‌های شخصی و روایت‌های یک ذهن بی‌قرار.'
+    description: 'یادداشت‌های ذهنی، سوره‌های شخصی و روایت‌های یک ذهن بی‌قرار.',
+    icon: '📝',
+    gradient: 'from-emerald-500/10 to-teal-500/10',
+    borderColor: 'border-emerald-500/20'
   },
   {
     title: 'هوش و بدن',
-    description: 'کاوش در پیوند آگاهی، علوم اعصاب، هوش مصنوعی و بدن انسان.'
+    description: 'کاوش در پیوند آگاهی، علوم اعصاب، هوش مصنوعی و بدن انسان.',
+    icon: '🧠',
+    gradient: 'from-blue-500/10 to-indigo-500/10',
+    borderColor: 'border-blue-500/20'
   },
   {
     title: 'سفر و مشاهده',
-    description: 'خاطرات سفر، مواجهه با شهرها و تماشای جهان از قاب ذهن.'
+    description: 'خاطرات سفر، مواجهه با شهرها و تماشای جهان از قاب ذهن.',
+    icon: '✈️',
+    gradient: 'from-purple-500/10 to-pink-500/10',
+    borderColor: 'border-purple-500/20'
   }
 ]
 
@@ -39,17 +48,25 @@ const callsToAction = [
 <PageLayout meta={{ title: 'خانه' }} highlightColor='#047857'>
   <main class='flex w-full flex-col items-center' dir={isRTL ? 'rtl' : 'ltr'}>
     <section
-      class={`animate mb-12 flex flex-col items-center gap-y-6 ${isRTL ? 'text-center' : 'text-center'}`}
+      class={`animate mb-12 flex flex-col items-center gap-y-6 relative ${isRTL ? 'text-center' : 'text-center'}`}
       id='content-header'
     >
-      <Image
-        src={avatar}
-        alt='profile'
-        class='h-28 w-auto rounded-full border p-1'
-        loading='eager'
-      />
-      <div class='flex flex-col items-center gap-y-3'>
-        <h1 class='text-3xl font-bold md:text-4xl'>{config.title}</h1>
+      <!-- Gradient background -->
+      <div class="absolute inset-0 -z-10 bg-gradient-to-br from-emerald-500/5 via-teal-500/5 to-blue-500/5 rounded-3xl blur-3xl"></div>
+      
+      <div class="relative">
+        <Image
+          src={avatar}
+          alt='profile'
+          class='h-28 w-auto rounded-full border-2 border-primary/20 p-1 shadow-lg transition-transform duration-300 hover:scale-110'
+          loading='eager'
+        />
+        <div class="absolute -inset-1 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 rounded-full blur opacity-75 animate-pulse"></div>
+      </div>
+      <div class='flex flex-col items-center gap-y-3 relative z-10'>
+        <h1 class='text-3xl font-bold md:text-4xl bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent'>
+          {config.title}
+        </h1>
         <p class={`max-w-2xl text-balance text-muted-foreground md:text-lg ${isRTL ? 'leading-9' : ''}`}>
           {config.description}
         </p>
@@ -98,16 +115,18 @@ const callsToAction = [
 
       {latestPosts.length > 0 && (
         <Section title='آخرین نوشته‌ها'>
-          <ul class={`flex flex-col gap-y-2 ${isRTL ? 'text-right' : ''}`}>
+          <ul class={`flex flex-col gap-y-3 ${isRTL ? 'text-right' : ''}`}>
             {latestPosts.map((post) => (
-              <li class='flex flex-col'>
-                <PostPreview post={post} />
+              <li class='flex flex-col group'>
+                <div class="rounded-lg border border-border/60 bg-card/40 p-4 transition-all duration-300 hover:border-primary/40 hover:shadow-md card-hover">
+                  <PostPreview post={post} />
+                </div>
               </li>
             ))}
           </ul>
           <Button
             title='ورود به آرشیو'
-            class={`${isRTL ? 'self-start' : 'self-end'} w-fit`}
+            class={`${isRTL ? 'self-start' : 'self-end'} w-fit mt-4`}
             href='/blog'
             style='ahead'
           />
@@ -118,12 +137,14 @@ const callsToAction = [
         <div class={`grid grid-cols-1 gap-4 md:grid-cols-3 ${isRTL ? 'text-right' : ''}`}>
           {focusAreas.map((item) => (
             <div
-              class={`rounded-xl border border-border/60 bg-card/40 p-4 shadow-sm ${
+              class={`group relative overflow-hidden rounded-xl border transition-all duration-300 hover:scale-[1.02] hover:shadow-lg ${item.borderColor} bg-gradient-to-br ${item.gradient} p-6 ${
                 isRTL ? 'text-right' : 'text-left'
               }`}
             >
-              <h3 class='text-base font-semibold text-foreground'>{item.title}</h3>
-              <p class='mt-2 text-sm text-muted-foreground'>{item.description}</p>
+              <div class="mb-3 text-3xl">{item.icon}</div>
+              <h3 class='text-lg font-semibold text-foreground mb-2'>{item.title}</h3>
+              <p class='text-sm text-muted-foreground leading-relaxed'>{item.description}</p>
+              <div class="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             </div>
           ))}
         </div>

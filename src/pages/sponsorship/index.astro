@@ -1,0 +1,82 @@
+---
+import PageLayout from '@/layouts/CommonPage.astro'
+import Sponsorship from '@/components/projects/Sponsorship.astro'
+import Sponsors from '@/components/projects/Sponsors.astro'
+
+// Sponsorship methods
+const sponsorshipMethods = [
+  {
+    name: 'PayPal',
+    icon: 'paypal',
+    image: null
+  },
+  {
+    name: 'Bitcoin',
+    icon: 'bitcoin',
+    image: null
+  },
+  {
+    name: 'Ethereum',
+    icon: 'ethereum',
+    image: null
+  }
+]
+
+// Sample sponsors data
+const sponsors = [
+  {
+    name: 'حامی ناشناس',
+    amount: '۵۰,۰۰۰ تومان',
+    date: '۱۴۰۳/۰۱/۱۵'
+  },
+  {
+    name: 'دوستدار محتوا',
+    amount: '۱۰۰,۰۰۰ تومان',
+    date: '۱۴۰۳/۰۱/۲۰'
+  }
+]
+---
+
+<PageLayout
+  title='حمایت مالی'
+  info={{
+    slug: '/sponsorship',
+    hideComment: true
+  }}
+>
+  <div class='space-y-8'>
+    <section>
+      <h2 class='mb-4 text-xl font-semibold'>چرا حمایت مالی؟</h2>
+      <p class='text-muted-foreground'>
+        «سوله ۵۷» پروژه‌ای شخصی است که با هدف به‌اشتراک‌گذاری تجربه‌ها، یادداشت‌ها و پروژه‌هایم ایجاد شده. 
+        حمایت شما به من کمک می‌کند تا زمان بیشتری برای تولید محتوای باکیفیت و توسعه پروژه‌های جدید اختصاص دهم.
+      </p>
+    </section>
+
+    <section>
+      <h2 class='mb-4 text-xl font-semibold'>روش‌های حمایت</h2>
+      <p class='mb-6 text-muted-foreground'>
+        می‌توانید از طریق روش‌های زیر از این پروژه حمایت کنید:
+      </p>
+      <Sponsorship methods={sponsorshipMethods} />
+    </section>
+
+    <section>
+      <h2 class='mb-4 text-xl font-semibold'>حامیان</h2>
+      <p class='mb-6 text-muted-foreground'>
+        از تمام حامیان عزیز که این پروژه را همراهی می‌کنند، صمیمانه تشکر می‌کنم:
+      </p>
+      <Sponsors sponsors={sponsors} />
+    </section>
+
+    <section class='rounded-xl border border-border/60 bg-card/40 p-6'>
+      <h3 class='mb-3 text-lg font-semibold'>نکات مهم</h3>
+      <ul class='space-y-2 text-sm text-muted-foreground'>
+        <li>• تمام حمایت‌ها اختیاری و داوطلبانه است</li>
+        <li>• نام حامیان (در صورت تمایل) در این صفحه نمایش داده می‌شود</li>
+        <li>• حمایت‌ها صرف بهبود محتوا و توسعه پروژه‌ها می‌شود</li>
+        <li>• از تمام حامیان صمیمانه تشکر می‌کنم</li>
+      </ul>
+    </section>
+  </div>
+</PageLayout>

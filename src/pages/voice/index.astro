@@ -1,0 +1,382 @@
+---
+import PageLayout from '@/layouts/CommonPage.astro'
+import { Icon } from 'astro-pure/user'
+
+type PodcastCategory = 'all' | 'thoughts' | 'stories' | 'interviews' | 'music' | 'ambient'
+
+const categories: { id: PodcastCategory; label: string; icon: string }[] = [
+  { id: 'all', label: 'همه', icon: 'list' },
+  { id: 'thoughts', label: 'اندیشه‌ها', icon: 'bulb' },
+  { id: 'stories', label: 'داستان‌ها', icon: 'document' },
+  { id: 'interviews', label: 'مصاحبه‌ها', icon: 'info' },
+  { id: 'music', label: 'موسیقی', icon: 'sun' },
+  { id: 'ambient', label: 'فضاسازی', icon: 'location' }
+]
+
+const audioEpisodes = [
+  {
+    id: 1,
+    title: 'سفر درونی',
+    description: 'گفت‌وگویی درباره سفرهای ذهنی و تجربه‌های درونی',
+    audioUrl: '/audio/journey.mp3',
+    duration: '15:30',
+    date: '۱۴۰۳/۰۱/۲۰',
+    category: 'thoughts' as PodcastCategory,
+    tags: ['ذهن', 'سفر', 'تأمل'],
+    thumbnail: '/images/voice/journey.jpg',
+    transcript: 'در این قسمت درباره...'
+  },
+  {
+    id: 2,
+    title: 'روایت یک شهر',
+    description: 'داستان مواجهه با شهر و خاطرات شهری',
+    audioUrl: '/audio/city-story.mp3',
+    duration: '22:15',
+    date: '۱۴۰۳/۰۱/۱۸',
+    category: 'stories' as PodcastCategory,
+    tags: ['داستان', 'شهر', 'خاطره'],
+    thumbnail: '/images/voice/city.jpg',
+    transcript: 'روایت از جایی شروع می‌شود...'
+  },
+  {
+    id: 3,
+    title: 'گفت‌وگو با هنرمند',
+    description: 'مصاحبه با یک هنرمند درباره فرآیند خلاقیت',
+    audioUrl: '/audio/artist-interview.mp3',
+    duration: '45:20',
+    date: '۱۴۰۳/۰۱/۱۵',
+    category: 'interviews' as PodcastCategory,
+    tags: ['مصاحبه', 'هنر', 'خلاقیت'],
+    thumbnail: '/images/voice/interview.jpg',
+    transcript: 'در این مصاحبه...'
+  },
+  {
+    id: 4,
+    title: 'آهنگ‌های سوله',
+    description: 'مجموعه‌ای از آهنگ‌های انتخابی',
+    audioUrl: '/audio/music-selection.mp3',
+    duration: '30:00',
+    date: '۱۴۰۳/۰۱/۱۲',
+    category: 'music' as PodcastCategory,
+    tags: ['موسیقی', 'انتخابی'],
+    thumbnail: '/images/voice/music.jpg',
+    transcript: ''
+  },
+  {
+    id: 5,
+    title: 'صداهای طبیعت',
+    description: 'ضبط‌های محیطی از طبیعت',
+    audioUrl: '/audio/nature-ambient.mp3',
+    duration: '60:00',
+    date: '۱۴۰۳/۰۱/۱۰',
+    category: 'ambient' as PodcastCategory,
+    tags: ['طبیعت', 'فضاسازی'],
+    thumbnail: '/images/voice/nature.jpg',
+    transcript: ''
+  },
+  {
+    id: 6,
+    title: 'اندیشه‌های شبانه',
+    description: 'تأملاتی درباره زندگی و آگاهی',
+    audioUrl: '/audio/night-thoughts.mp3',
+    duration: '18:45',
+    date: '۱۴۰۳/۰۱/۰۸',
+    category: 'thoughts' as PodcastCategory,
+    tags: ['تأمل', 'شب', 'آگاهی'],
+    thumbnail: '/images/voice/thoughts.jpg',
+    transcript: 'در این شب...'
+  }
+]
+---
+
+<PageLayout
+  title='صدای'
+  info={{
+    slug: '/voice',
+    hideComment: true
+  }}
+>
+  <div class='space-y-8'>
+    <section>
+      <h2 class='mb-4 text-xl font-semibold'>گالری صوتی</h2>
+      <p class='text-muted-foreground leading-relaxed'>
+        مجموعه‌ای از پادکست‌ها، گفت‌وگوها، داستان‌ها و ضبط‌های صوتی. 
+        از تأملات شخصی تا مصاحبه‌ها و موسیقی، هر صوت روایتی است که با گوش شنیده می‌شود.
+      </p>
+    </section>
+
+    <!-- Category Filter -->
+    <section>
+      <h2 class='mb-4 text-xl font-semibold'>دسته‌بندی</h2>
+      <div class='flex flex-wrap gap-3 mb-6'>
+        {categories.map((cat) => (
+          <button
+            data-category={cat.id}
+            class='voice-filter-btn group flex items-center gap-2 rounded-full border border-border/60 bg-card/40 px-4 py-2 text-sm transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
+            data-active={cat.id === 'all' ? 'true' : 'false'}
+          >
+            <Icon name={cat.icon} class='size-4' />
+            <span>{cat.label}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- Audio Episodes -->
+    <section>
+      <div id='voice-grid' class='space-y-6'>
+        {audioEpisodes.map((episode) => (
+          <article
+            data-category={episode.category}
+            class='voice-item group rounded-xl border border-border/60 bg-card/40 p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md'
+          >
+            <div class='flex flex-col gap-4 md:flex-row'>
+              <!-- Thumbnail -->
+              <div class='relative h-32 w-full flex-shrink-0 overflow-hidden rounded-lg bg-muted md:h-32 md:w-32'>
+                <div class='absolute inset-0 flex items-center justify-center bg-gradient-to-br from-muted to-muted/50'>
+                  <Icon name='music' class='size-12 text-muted-foreground/30' />
+                </div>
+              </div>
+
+              <!-- Content -->
+              <div class='flex-1'>
+                <div class='mb-2 flex flex-wrap gap-2'>
+                  {episode.tags.map((tag) => (
+                    <span class='rounded-full bg-primary/10 px-2 py-1 text-xs text-primary'>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h3 class='mb-2 text-lg font-semibold'>{episode.title}</h3>
+                <p class='mb-4 text-sm text-muted-foreground leading-relaxed'>{episode.description}</p>
+
+                <!-- Audio Player -->
+                <div class='audio-player-container mb-3 rounded-lg bg-muted/50 p-3'>
+                  <audio
+                    id={`audio-${episode.id}`}
+                    src={episode.audioUrl}
+                    preload='metadata'
+                    class='hidden'
+                  ></audio>
+                  <div class='flex items-center gap-3'>
+                    <button
+                      data-episode-id={episode.id}
+                      class='play-pause-btn flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground transition-all hover:bg-primary/90'
+                    >
+                      <Icon name='sun' class='size-5' />
+                    </button>
+                    <div class='flex-1'>
+                      <div class='relative mb-1 h-1 w-full overflow-hidden rounded-full bg-muted'>
+                        <div
+                          data-progress-id={episode.id}
+                          class='progress-bar h-full bg-primary transition-all'
+                          style='width: 0%'
+                        ></div>
+                      </div>
+                      <div class='flex items-center justify-between text-xs text-muted-foreground'>
+                        <span data-time-current-id={episode.id}>0:00</span>
+                        <span>{episode.duration}</span>
+                      </div>
+                    </div>
+                    <button
+                      data-download-id={episode.id}
+                      class='download-btn rounded-full p-2 transition-colors hover:bg-muted'
+                      title='دانلود'
+                    >
+                      <Icon name='link' class='size-4' />
+                    </button>
+                  </div>
+                </div>
+
+                <div class='flex items-center justify-between text-xs text-muted-foreground'>
+                  <span>{episode.date}</span>
+                  {episode.transcript && (
+                    <button
+                      data-transcript-id={episode.id}
+                      class='transcript-btn text-primary hover:underline'
+                    >
+                      متن گفتار
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <!-- Transcript (hidden by default) -->
+            {episode.transcript && (
+              <div
+                data-transcript-content-id={episode.id}
+                class='mt-4 hidden rounded-lg border border-border/60 bg-muted/30 p-4 text-sm text-muted-foreground'
+              >
+                {episode.transcript}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</PageLayout>
+
+<script>
+  // Category filtering
+  const filterButtons = document.querySelectorAll('.voice-filter-btn')
+  const voiceItems = document.querySelectorAll('.voice-item')
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selectedCategory = btn.dataset.category
+
+      // Update active state
+      filterButtons.forEach((b) => {
+        b.dataset.active = 'false'
+        b.classList.remove('border-primary', 'bg-primary/10', 'text-primary')
+        b.classList.add('border-border/60')
+      })
+      btn.dataset.active = 'true'
+      btn.classList.add('border-primary', 'bg-primary/10', 'text-primary')
+      btn.classList.remove('border-border/60')
+
+      // Filter items
+      voiceItems.forEach((item) => {
+        const itemCategory = (item as HTMLElement).dataset.category
+        if (selectedCategory === 'all' || itemCategory === selectedCategory) {
+          ;(item as HTMLElement).style.display = 'block'
+          setTimeout(() => {
+            ;(item as HTMLElement).style.opacity = '1'
+            ;(item as HTMLElement).style.transform = 'scale(1)'
+          }, 10)
+        } else {
+          ;(item as HTMLElement).style.opacity = '0'
+          ;(item as HTMLElement).style.transform = 'scale(0.95)'
+          setTimeout(() => {
+            ;(item as HTMLElement).style.display = 'none'
+          }, 200)
+        }
+      })
+    })
+  })
+
+  // Initialize items
+  voiceItems.forEach((item) => {
+    ;(item as HTMLElement).style.transition = 'opacity 0.2s ease, transform 0.2s ease'
+    ;(item as HTMLElement).style.opacity = '1'
+    ;(item as HTMLElement).style.transform = 'scale(1)'
+  })
+
+  // Audio player functionality
+  let currentAudio: HTMLAudioElement | null = null
+  let currentEpisodeId: number | null = null
+
+  const formatTime = (seconds: number): string => {
+    const mins = Math.floor(seconds / 60)
+    const secs = Math.floor(seconds % 60)
+    return `${mins}:${secs.toString().padStart(2, '0')}`
+  }
+
+  const playPauseButtons = document.querySelectorAll('.play-pause-btn')
+  playPauseButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const episodeId = parseInt(btn.dataset.episodeId || '0')
+      const audio = document.getElementById(`audio-${episodeId}`) as HTMLAudioElement
+      const progressBar = document.querySelector(
+        `[data-progress-id="${episodeId}"]`
+      ) as HTMLElement
+      const timeCurrent = document.querySelector(
+        `[data-time-current-id="${episodeId}"]`
+      ) as HTMLElement
+      const icon = btn.querySelector('svg')
+
+      if (!audio) return
+
+      // Stop current audio if playing different episode
+      if (currentAudio && currentAudio !== audio) {
+        currentAudio.pause()
+        const prevBtn = document.querySelector(
+          `[data-episode-id="${currentEpisodeId}"]`
+        ) as HTMLElement
+        const prevIcon = prevBtn?.querySelector('svg')
+        if (prevIcon) {
+          prevIcon.setAttribute('data-icon', 'play')
+        }
+      }
+
+      if (audio.paused) {
+        audio.play()
+        if (icon) icon.setAttribute('data-icon', 'moon')
+        currentAudio = audio
+        currentEpisodeId = episodeId
+      } else {
+        audio.pause()
+        if (icon) icon.setAttribute('data-icon', 'sun')
+        if (currentAudio === audio) {
+          currentAudio = null
+          currentEpisodeId = null
+        }
+      }
+
+      // Update progress
+      audio.addEventListener('timeupdate', () => {
+        if (progressBar && timeCurrent) {
+          const percent = (audio.currentTime / audio.duration) * 100
+          progressBar.style.width = `${percent}%`
+          timeCurrent.textContent = formatTime(audio.currentTime)
+        }
+      })
+
+      // Reset on end
+      audio.addEventListener('ended', () => {
+        if (icon) icon.setAttribute('data-icon', 'sun')
+        if (progressBar) progressBar.style.width = '0%'
+        if (timeCurrent) timeCurrent.textContent = '0:00'
+        currentAudio = null
+        currentEpisodeId = null
+      })
+    })
+  })
+
+  // Download buttons
+  const downloadButtons = document.querySelectorAll('.download-btn')
+  downloadButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const episodeId = parseInt(btn.dataset.downloadId || '0')
+      const audio = document.getElementById(`audio-${episodeId}`) as HTMLAudioElement
+      if (audio && audio.src) {
+        const a = document.createElement('a')
+        a.href = audio.src
+        a.download = ''
+        a.click()
+      }
+    })
+  })
+
+  // Transcript toggle
+  const transcriptButtons = document.querySelectorAll('.transcript-btn')
+  transcriptButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const episodeId = parseInt(btn.dataset.transcriptId || '0')
+      const transcriptContent = document.querySelector(
+        `[data-transcript-content-id="${episodeId}"]`
+      ) as HTMLElement
+      if (transcriptContent) {
+        transcriptContent.classList.toggle('hidden')
+        btn.textContent = transcriptContent.classList.contains('hidden')
+          ? 'متن گفتار'
+          : 'بستن متن'
+      }
+    })
+  })
+</script>
+
+<style>
+  .voice-filter-btn[data-active='true'] {
+    border-color: hsl(var(--primary));
+    background-color: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+  }
+
+  .progress-bar {
+    transition: width 0.1s linear;
+  }
+</style>
+

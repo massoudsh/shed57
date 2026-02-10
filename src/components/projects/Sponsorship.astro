@@ -20,16 +20,22 @@ const { class: className, methods, ...props } = Astro.props
 <div class={cn('flex flex-col justify-center gap-4 sm:flex-row', className)} {...props}>
   {
     methods.map((item) => (
-      <div class='sponsorship-card relative justify-center overflow-hidden rounded-xl border bg-white'>
-        <div class='sponsorship-card-icon absolute bottom-0 end-0 start-0 top-0 flex items-center justify-center transition-opacity'>
+      <div class='sponsorship-card relative justify-center overflow-hidden rounded-xl border bg-white p-6'>
+        <div class='sponsorship-card-icon flex items-center justify-center transition-opacity'>
           <Icon class='size-20' name={item.icon as iconsType} />
         </div>
-        <Image
-          class='sponsorship-card-img mx-auto my-0 max-w-60 blur-sm transition-opacity'
-          src={item.image}
-          alt={item.name}
-          loading='lazy'
-        />
+        {item.image && (
+          <Image
+            class='sponsorship-card-img mx-auto my-0 max-w-60 blur-sm transition-opacity'
+            src={item.image}
+            alt={item.name}
+            loading='lazy'
+          />
+        )}
+        <div class='mt-4 text-center'>
+          <h3 class='text-lg font-semibold'>{item.name}</h3>
+          <p class='text-sm text-muted-foreground'>QR Code coming soon</p>
+        </div>
       </div>
     ))
   }
@@ -37,6 +43,18 @@ const { class: className, methods, ...props } = Astro.props
 
 <style>
   .sponsorship-card {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
     & .sponsorship-card-img {
       opacity: 0.3;
       --un-blur: blur(4px);
@@ -45,7 +63,7 @@ const { class: className, methods, ...props } = Astro.props
 
     &:hover {
       & .sponsorship-card-icon {
-        opacity: 0;
+        opacity: 0.7;
       }
       & .sponsorship-card-img {
         opacity: 1;

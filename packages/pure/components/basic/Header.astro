@@ -7,15 +7,16 @@ import { Icon } from '../user'
 <header-component
   class={`group sticky top-4 z-30 md:z-50 mb-12 flex items-center justify-between rounded-xl border border-transparent max-sm:py-1 sm:rounded-2xl ${config.locale.lang.startsWith('fa') ? 'persian-header' : ''}`}
 >
-  <a
-    class='z-30 text-xl font-semibold group-[.not-top]:ms-2 sm:group-[.not-top]:ms-3'
-    style='transition:margin-inline 0.3s'
-    href='/'
-    aria-label='Brand'>{config.title}</a
-  >
+  {/* Left side - Search only */}
+  <div class='z-30 flex gap-x-4 group-[.not-top]:gap-x-2' style='transition:gap 0.3s'>
+    <a class='px-1 py-2 transition-none sm:px-2' href='/search' title='Search'>
+      <span class='sr-only'>Search</span>
+      <Icon name='search' class='size-5' />
+    </a>
+  </div>
 
+  {/* Center - Menu links */}
   <div class='flex items-center gap-x-2'>
-    {/* Menu links */}
     <div
       id='headerExpandContent'
       class={`end-0 start-0 top-12 grid border border-transparent group-[.not-top]:rounded-xl group-[.expanded]:opacity-100 dark:group-[.expanded.not-top]:bg-muted max-sm:absolute max-sm:opacity-0 max-sm:group-[.not-top]:border-border max-sm:group-[.expanded.not-top]:bg-background max-sm:group-[.not-top]:px-4 max-sm:group-[.not-top]:py-2 sm:grid-rows-1 ${config.locale.lang.startsWith('fa') ? 'persian-nav-menu' : ''}`}
@@ -32,34 +33,34 @@ import { Icon } from '../user'
             </a>
           ))
         }
-        <div class='flex w-full grow flex-row justify-end gap-x-3 sm:w-fit sm:gap-x-5'>
-          <a class='px-1 py-2 transition-none sm:px-2' href='/search' title='Search'>
-            <span class='sr-only'>Search</span>
-            <Icon name='search' class='size-5' />
-          </a>
-        </div>
       </div>
     </div>
+  </div>
 
-    {/* buttons */}
-    <div class='z-30 flex gap-x-4 group-[.not-top]:gap-x-2' style='transition:gap 0.3s'>
-      <button
-        id='toggleDarkMode'
-        class='group/dark box-content size-5 rounded-md border p-1.5 transition-colors hover:bg-border sm:group-[.not-top]:rounded-xl'
-      >
-        <span class='sr-only'>Dark Theme</span>
-        <Icon class='system size-5 group-hover/dark:text-primary' name='computer' />
-        <Icon class='light hidden size-5 group-hover/dark:text-primary' name='sun' />
-        <Icon class='dark hidden size-5 group-hover/dark:text-primary' name='moon' />
-      </button>
-      <button
-        id='toggleMenu'
-        class='rounded-md border p-1.5 transition-colors hover:bg-border sm:hidden sm:group-[.not-top]:rounded-xl'
-      >
-        <span class='sr-only'>Menu</span>
-        <Icon class='size-5' name='menu' />
-      </button>
-    </div>
+  {/* Right side - Shed57 icon, dark mode toggle, and mobile menu */}
+  <div class='z-30 flex gap-x-4 group-[.not-top]:gap-x-2' style='transition:gap 0.3s'>
+    <a
+      class='z-30 text-xl font-semibold group-[.not-top]:ms-2 sm:group-[.not-top]:ms-3'
+      style='transition:margin-inline 0.3s'
+      href='/'
+      aria-label='Brand'>{config.title}</a
+    >
+    <button
+      id='toggleDarkMode'
+      class='group/dark box-content size-5 rounded-md border p-1.5 transition-colors hover:bg-border sm:group-[.not-top]:rounded-xl'
+    >
+      <span class='sr-only'>Dark Theme</span>
+      <Icon class='system size-5 group-hover/dark:text-primary' name='computer' />
+      <Icon class='light hidden size-5 group-hover/dark:text-primary' name='sun' />
+      <Icon class='dark hidden size-5 group-hover/dark:text-primary' name='moon' />
+    </button>
+    <button
+      id='toggleMenu'
+      class='rounded-md border p-1.5 transition-colors hover:bg-border sm:hidden sm:group-[.not-top]:rounded-xl'
+    >
+      <span class='sr-only'>Menu</span>
+      <Icon class='size-5' name='menu' />
+    </button>
   </div>
 </header-component>
 

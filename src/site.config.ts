@@ -48,8 +48,13 @@ export const theme: ThemeUserConfig = {
   /** Configure the header of your site. */
   header: {
     menu: [
-      { title: 'خانه', link: '/' },
       { title: 'وبلاگ', link: '/blog' },
+      { title: 'پروژه‌ها', link: '/projects' },
+      { title: 'دفترچه شرکا', link: '/partners-handbook' },
+      { title: 'صدای', link: '/voice' },
+      { title: 'نقاشی‌ها', link: '/drawings' },
+      { title: 'مد و فشن', link: '/fashion' },
+      { title: 'حمایت مالی', link: '/sponsorship' },
       { title: 'درباره', link: '/about' }
     ]
   },

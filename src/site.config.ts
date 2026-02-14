@@ -51,6 +51,7 @@ export const theme: ThemeUserConfig = {
       { title: 'وبلاگ', link: '/blog' },
       { title: 'پروژه‌ها', link: '/projects' },
       { title: 'چارچوب 18 ساعته', link: '/framework' },
+      { title: 'مرام نامه شرکا', link: '/partners-handbook' },
       { title: 'صدای', link: '/voice' },
       { title: 'نقاشی‌ها', link: '/drawings' },
       { title: 'مد و فشن', link: '/fashion' },

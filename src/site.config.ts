@@ -50,7 +50,7 @@ export const theme: ThemeUserConfig = {
     menu: [
       { title: 'وبلاگ', link: '/blog' },
       { title: 'پروژه‌ها', link: '/projects' },
-      { title: 'دفترچه شرکا', link: '/partners-handbook' },
+      { title: 'چارچوب 18 ساعته', link: '/framework' },
       { title: 'صدای', link: '/voice' },
       { title: 'نقاشی‌ها', link: '/drawings' },
       { title: 'مد و فشن', link: '/fashion' },

@@ -1,0 +1,372 @@
+---
+import PageLayout from '@/layouts/CommonPage.astro'
+import { Icon } from 'astro-pure/user'
+
+type FrameworkSection = 'all' | 'morning' | 'afternoon' | 'evening' | 'principles' | 'tools'
+
+const sections: { id: FrameworkSection; label: string; icon: string }[] = [
+  { id: 'all', label: 'همه', icon: 'list' },
+  { id: 'morning', label: 'صبح', icon: 'sun' },
+  { id: 'afternoon', label: 'ظهر', icon: 'time' },
+  { id: 'evening', label: 'عصر', icon: 'moon' },
+  { id: 'principles', label: 'اصول', icon: 'bulb' },
+  { id: 'tools', label: 'ابزارها', icon: 'package' }
+]
+
+const frameworkItems = [
+  {
+    id: 1,
+    title: 'بیداری و آماده‌سازی صبحگاهی',
+    description: 'روال صبحگاهی برای شروع روز با انرژی و تمرکز',
+    section: 'morning' as FrameworkSection,
+    timeBlock: '05:00 - 08:00',
+    tags: ['صبح', 'روال', 'انرژی'],
+    content: `
+      <h3>بیداری زودهنگام</h3>
+      <p>بیدار شدن در ساعت 5 صبح برای داشتن زمان کافی قبل از شروع کارهای روزانه.</p>
+      
+      <h3>روال صبحگاهی</h3>
+      <ul>
+        <li>مدیتیشن و تمرکز (15 دقیقه)</li>
+        <li>ورزش سبک یا یوگا (30 دقیقه)</li>
+        <li>بررسی برنامه روزانه (15 دقیقه)</li>
+        <li>صبحانه سالم (30 دقیقه)</li>
+      </ul>
+      
+      <h3>اهداف صبحگاهی</h3>
+      <p>تعیین 3 هدف اصلی برای روز و اولویت‌بندی کارها.</p>
+    `
+  },
+  {
+    id: 2,
+    title: 'بلوک کاری عمیق',
+    description: 'ساعات طلایی برای کارهای مهم و چالش‌برانگیز',
+    section: 'morning' as FrameworkSection,
+    timeBlock: '08:00 - 12:00',
+    tags: ['کار عمیق', 'تمرکز', 'بهره‌وری'],
+    content: `
+      <h3>کارهای مهم</h3>
+      <p>تمرکز بر روی مهم‌ترین و چالش‌برانگیزترین کارهای روز.</p>
+      
+      <h3>تکنیک پومودورو</h3>
+      <ul>
+        <li>25 دقیقه کار متمرکز</li>
+        <li>5 دقیقه استراحت</li>
+        <li>تکرار 4 بار</li>
+        <li>استراحت طولانی‌تر (15-30 دقیقه)</li>
+      </ul>
+      
+      <h3>قوانین</h3>
+      <p>بدون چک کردن ایمیل، شبکه‌های اجتماعی یا پیام‌ها در این بازه زمانی.</p>
+    `
+  },
+  {
+    id: 3,
+    title: 'بازبینی و ارتباطات',
+    description: 'ساعات بعدازظهر برای ارتباطات و کارهای اداری',
+    section: 'afternoon' as FrameworkSection,
+    timeBlock: '12:00 - 16:00',
+    tags: ['ارتباطات', 'اداری', 'بازبینی'],
+    content: `
+      <h3>ناهار و استراحت</h3>
+      <p>زمان برای استراحت، تغذیه و شارژ مجدد انرژی.</p>
+      
+      <h3>ارتباطات</h3>
+      <ul>
+        <li>بررسی و پاسخ به ایمیل‌ها</li>
+        <li>جلسات و تماس‌ها</li>
+        <li>کارهای اداری و هماهنگی‌ها</li>
+      </ul>
+      
+      <h3>بازبینی پیشرفت</h3>
+      <p>بررسی پیشرفت کارهای صبحگاهی و تنظیم برنامه بعدازظهر.</p>
+    `
+  },
+  {
+    id: 4,
+    title: 'کارهای خلاقانه و یادگیری',
+    description: 'زمان برای پروژه‌های شخصی و توسعه مهارت‌ها',
+    section: 'afternoon' as FrameworkSection,
+    timeBlock: '16:00 - 19:00',
+    tags: ['خلاقیت', 'یادگیری', 'توسعه'],
+    content: `
+      <h3>پروژه‌های شخصی</h3>
+      <p>زمان برای کار روی پروژه‌های خلاقانه و علایق شخصی.</p>
+      
+      <h3>یادگیری</h3>
+      <ul>
+        <li>خواندن کتاب یا مقالات</li>
+        <li>دوره‌های آنلاین</li>
+        <li>تمرین مهارت‌های جدید</li>
+      </ul>
+      
+      <h3>خلاقیت</h3>
+      <p>زمان برای ایده‌پردازی و کارهای خلاقانه بدون محدودیت زمانی.</p>
+    `
+  },
+  {
+    id: 5,
+    title: 'شب و استراحت',
+    description: 'زمان برای استراحت، خانواده و آماده‌سازی برای روز بعد',
+    section: 'evening' as FrameworkSection,
+    timeBlock: '19:00 - 23:00',
+    tags: ['استراحت', 'خانواده', 'آماده‌سازی'],
+    content: `
+      <h3>زمان خانواده و دوستان</h3>
+      <p>ارتباط با عزیزان و گذراندن زمان با کیفیت.</p>
+      
+      <h3>شام و استراحت</h3>
+      <ul>
+        <li>شام سالم و متعادل</li>
+        <li>فعالیت‌های آرامش‌بخش</li>
+        <li>خواندن یا تماشای محتوای آموزشی</li>
+      </ul>
+      
+      <h3>آماده‌سازی برای فردا</h3>
+      <p>بررسی روز، یادداشت نکات مهم و برنامه‌ریزی برای روز بعد.</p>
+      
+      <h3>خواب</h3>
+      <p>خوابیدن قبل از ساعت 11 شب برای داشتن 6 ساعت خواب با کیفیت.</p>
+    `
+  },
+  {
+    id: 6,
+    title: 'اصول کلی چارچوب',
+    description: 'قوانین و اصول اساسی برای اجرای موفق این چارچوب',
+    section: 'principles' as FrameworkSection,
+    timeBlock: 'همیشه',
+    tags: ['اصول', 'قوانین', 'بنیادی'],
+    content: `
+      <h3>تمرکز بر اولویت‌ها</h3>
+      <p>همیشه مهم‌ترین کارها را در ساعات اوج انرژی انجام دهید.</p>
+      
+      <h3>مدیریت انرژی</h3>
+      <ul>
+        <li>شناسایی ساعات اوج انرژی شخصی</li>
+        <li>برنامه‌ریزی بر اساس سطح انرژی</li>
+        <li>استراحت منظم برای حفظ انرژی</li>
+      </ul>
+      
+      <h3>انعطاف‌پذیری</h3>
+      <p>چارچوب باید قابل تنظیم باشد و با شرایط مختلف سازگار شود.</p>
+      
+      <h3>ثبات و تداوم</h3>
+      <p>اجرای مداوم و منظم برای دستیابی به نتایج مطلوب.</p>
+      
+      <h3>بازبینی و بهبود</h3>
+      <p>بررسی منظم عملکرد و تنظیم چارچوب بر اساس تجربیات.</p>
+    `
+  },
+  {
+    id: 7,
+    title: 'ابزارها و منابع',
+    description: 'ابزارها و تکنیک‌های مفید برای اجرای چارچوب',
+    section: 'tools' as FrameworkSection,
+    timeBlock: 'همیشه',
+    tags: ['ابزار', 'تکنیک', 'منابع'],
+    content: `
+      <h3>ابزارهای برنامه‌ریزی</h3>
+      <ul>
+        <li>تقویم دیجیتال برای برنامه‌ریزی روزانه</li>
+        <li>لیست کارها (Todo List) برای پیگیری وظایف</li>
+        <li>تایمر پومودورو برای مدیریت زمان</li>
+      </ul>
+      
+      <h3>ابزارهای تمرکز</h3>
+      <ul>
+        <li>اپلیکیشن‌های مسدودکننده حواس‌پرتی</li>
+        <li>موسیقی یا صداهای پس‌زمینه برای تمرکز</li>
+        <li>فضای کاری اختصاصی و منظم</li>
+      </ul>
+      
+      <h3>ابزارهای پیگیری</h3>
+      <ul>
+        <li>ژورنال روزانه برای ثبت پیشرفت</li>
+        <li>اپلیکیشن‌های پیگیری عادت</li>
+        <li>گزارش‌های هفتگی برای بازبینی</li>
+      </ul>
+      
+      <h3>منابع یادگیری</h3>
+      <p>کتاب‌ها، پادکست‌ها و دوره‌های مرتبط با بهره‌وری و مدیریت زمان.</p>
+    `
+  }
+]
+---
+
+<PageLayout
+  title='چارچوب عملیاتی 18 ساعته روزانه'
+  info={{
+    slug: '/framework',
+    hideComment: true
+  }}
+>
+  <div class='space-y-8'>
+    <!-- Hero Section with Title -->
+    <section class='relative overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-slate-900 via-slate-800 to-black p-8 md:p-12'>
+      <div class='relative z-10'>
+        <h1 class='mb-4 text-3xl font-bold text-blue-400 md:text-4xl lg:text-5xl'>
+          18-Hour Daily Operating Framework
+        </h1>
+        <p class='mb-6 text-lg text-slate-300 leading-relaxed max-w-3xl'>
+          چارچوب عملیاتی برای بهینه‌سازی استفاده از 18 ساعت بیداری روزانه
+        </p>
+        <p class='text-slate-400 leading-relaxed max-w-3xl'>
+          این چارچوب برای ایجاد تعادل بین کار، یادگیری، خلاقیت و استراحت طراحی شده است تا بتوانید 
+          بهره‌وری و رضایت شخصی را همزمان افزایش دهید.
+        </p>
+      </div>
+      <div class='absolute inset-0 bg-gradient-to-r from-blue-500/10 via-transparent to-transparent'></div>
+    </section>
+
+    <section>
+      <div class='rounded-xl border border-border/60 bg-card/40 p-4'>
+        <p class='text-sm text-muted-foreground'>
+          <strong class='text-foreground'>نکته:</strong> این چارچوب یک راهنما است و باید بر اساس 
+          شرایط و نیازهای شخصی شما تنظیم شود. انعطاف‌پذیری و سازگاری با تغییرات مهم است.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section Filter -->
+    <section>
+      <h2 class='mb-4 text-xl font-semibold'>دسته‌بندی</h2>
+      <div class='flex flex-wrap gap-3 mb-6'>
+        {sections.map((section) => (
+          <button
+            data-section={section.id}
+            class='framework-filter-btn group flex items-center gap-2 rounded-full border border-border/60 bg-card/40 px-4 py-2 text-sm transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
+            data-active={section.id === 'all' ? 'true' : 'false'}
+          >
+            <Icon name={section.icon as any} class='size-4' />
+            <span>{section.label}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- Framework Items -->
+    <section>
+      <div id='framework-grid' class='space-y-6'>
+        {frameworkItems.map((item) => (
+          <article
+            data-section={item.section}
+            class='framework-item group rounded-xl border border-border/60 bg-card/40 p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md'
+          >
+            <div class='mb-4 flex items-start justify-between gap-4'>
+              <div class='flex-1'>
+                <div class='mb-2 flex flex-wrap gap-2'>
+                  {item.tags.map((tag) => (
+                    <span class='rounded-full bg-primary/10 px-2 py-1 text-xs text-primary'>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h3 class='mb-2 text-lg font-semibold'>{item.title}</h3>
+                <p class='mb-3 text-sm text-muted-foreground leading-relaxed'>{item.description}</p>
+                <div class='flex items-center gap-2 text-xs text-muted-foreground'>
+                  <Icon name='time' class='size-3' />
+                  <span>{item.timeBlock}</span>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class='framework-content prose prose-sm max-w-none text-muted-foreground'
+              set:html={item.content}
+            ></div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Summary Section -->
+    <section class='rounded-xl border border-border/60 bg-card/40 p-6'>
+      <h3 class='mb-4 text-lg font-semibold'>خلاصه چارچوب</h3>
+      <div class='grid gap-4 md:grid-cols-3'>
+        <div class='rounded-lg border border-border/40 bg-muted/30 p-4'>
+          <h4 class='mb-2 font-semibold text-foreground'>صبح (5-12)</h4>
+          <p class='text-sm text-muted-foreground'>بیداری، آماده‌سازی و کار عمیق</p>
+        </div>
+        <div class='rounded-lg border border-border/40 bg-muted/30 p-4'>
+          <h4 class='mb-2 font-semibold text-foreground'>ظهر (12-19)</h4>
+          <p class='text-sm text-muted-foreground'>ارتباطات، یادگیری و خلاقیت</p>
+        </div>
+        <div class='rounded-lg border border-border/40 bg-muted/30 p-4'>
+          <h4 class='mb-2 font-semibold text-foreground'>شب (19-23)</h4>
+          <p class='text-sm text-muted-foreground'>استراحت، خانواده و آماده‌سازی</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</PageLayout>
+
+<script>
+  // Section filtering
+  const filterButtons = document.querySelectorAll('.framework-filter-btn')
+  const frameworkItems = document.querySelectorAll('.framework-item')
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selectedSection = (btn as HTMLElement).dataset.section
+
+      // Update active state
+      filterButtons.forEach((b) => {
+        ;(b as HTMLElement).dataset.active = 'false'
+        b.classList.remove('border-primary', 'bg-primary/10', 'text-primary')
+        b.classList.add('border-border/60')
+      })
+      ;(btn as HTMLElement).dataset.active = 'true'
+      btn.classList.add('border-primary', 'bg-primary/10', 'text-primary')
+      btn.classList.remove('border-border/60')
+
+      // Filter items
+      frameworkItems.forEach((item) => {
+        const itemSection = (item as HTMLElement).dataset.section
+        if (selectedSection === 'all' || itemSection === selectedSection) {
+          ;(item as HTMLElement).style.display = 'block'
+          setTimeout(() => {
+            ;(item as HTMLElement).style.opacity = '1'
+            ;(item as HTMLElement).style.transform = 'scale(1)'
+          }, 10)
+        } else {
+          ;(item as HTMLElement).style.opacity = '0'
+          ;(item as HTMLElement).style.transform = 'scale(0.95)'
+          setTimeout(() => {
+            ;(item as HTMLElement).style.display = 'none'
+          }, 200)
+        }
+      })
+    })
+  })
+
+  // Initialize items
+  frameworkItems.forEach((item) => {
+    ;(item as HTMLElement).style.transition = 'opacity 0.2s ease, transform 0.2s ease'
+    ;(item as HTMLElement).style.opacity = '1'
+    ;(item as HTMLElement).style.transform = 'scale(1)'
+  })
+</script>
+
+<style>
+  .framework-filter-btn[data-active='true'] {
+    border-color: hsl(var(--primary));
+    background-color: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+  }
+
+  .framework-content h3 {
+    @apply mt-4 mb-2 text-base font-semibold text-foreground;
+  }
+
+  .framework-content h3:first-child {
+    @apply mt-0;
+  }
+
+  .framework-content ul {
+    @apply list-disc space-y-1 ps-6 mt-2;
+  }
+
+  .framework-content p {
+    @apply mb-2 leading-relaxed;
+  }
+</style>

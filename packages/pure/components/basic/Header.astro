@@ -2,10 +2,37 @@
 import config from 'virtual:config'
 
 import { Icon } from '../user'
+
+const currentLang = Astro.url.pathname.startsWith('/en') ? 'en' : 'fa'
+
+// Language-aware menu translations
+const menuTranslations: Record<string, { en: string; fa: string }> = {
+  'وبلاگ': { en: 'Blog', fa: 'وبلاگ' },
+  'پروژه‌ها': { en: 'Projects', fa: 'پروژه‌ها' },
+  'چارچوب 18 ساعته': { en: '18-Hour Framework', fa: 'چارچوب 18 ساعته' },
+  'مرام نامه شرکا': { en: 'Partners Handbook', fa: 'مرام نامه شرکا' },
+  'صدای': { en: 'Voice', fa: 'صدای' },
+  'نقاشی‌ها': { en: 'Drawings', fa: 'نقاشی‌ها' },
+  'مد و فشن': { en: 'Fashion', fa: 'مد و فشن' },
+  'حمایت مالی': { en: 'Sponsorship', fa: 'حمایت مالی' },
+  'درباره': { en: 'About', fa: 'درباره' }
+}
+
+// Language-aware menu
+const menu = config.header.menu.map(item => {
+  const translation = menuTranslations[item.title] || { en: item.title, fa: item.title }
+  return {
+    ...item,
+    title: currentLang === 'en' ? translation.en : translation.fa,
+    link: currentLang === 'en' && !item.link.startsWith('/en') 
+      ? `/en${item.link}` 
+      : item.link.replace(/^\/en/, '')
+  }
+})
 ---
 
 <header-component
-  class={`group sticky top-4 z-30 md:z-50 mb-12 flex items-center justify-between rounded-xl border border-transparent max-sm:py-1 sm:rounded-2xl ${config.locale.lang.startsWith('fa') ? 'persian-header' : ''}`}
+  class={`group sticky top-4 z-30 md:z-50 mb-12 flex items-center justify-between rounded-xl border border-transparent max-sm:py-1 sm:rounded-2xl ${currentLang === 'fa' ? 'persian-header' : ''}`}
 >
   {/* Left side - Search only */}
   <div class='z-30 flex gap-x-4 group-[.not-top]:gap-x-2' style='transition:gap 0.3s'>
@@ -19,11 +46,11 @@ import { Icon } from '../user'
   <div class='flex items-center gap-x-2'>
     <div
       id='headerExpandContent'
-      class={`end-0 start-0 top-12 grid border border-transparent group-[.not-top]:rounded-xl group-[.expanded]:opacity-100 dark:group-[.expanded.not-top]:bg-muted max-sm:absolute max-sm:opacity-0 max-sm:group-[.not-top]:border-border max-sm:group-[.expanded.not-top]:bg-background max-sm:group-[.not-top]:px-4 max-sm:group-[.not-top]:py-2 sm:grid-rows-1 ${config.locale.lang.startsWith('fa') ? 'persian-nav-menu' : ''}`}
+      class={`end-0 start-0 top-12 grid border border-transparent group-[.not-top]:rounded-xl group-[.expanded]:opacity-100 dark:group-[.expanded.not-top]:bg-muted max-sm:absolute max-sm:opacity-0 max-sm:group-[.not-top]:border-border max-sm:group-[.expanded.not-top]:bg-background max-sm:group-[.not-top]:px-4 max-sm:group-[.not-top]:py-2 sm:grid-rows-1 ${currentLang === 'fa' ? 'persian-nav-menu' : ''}`}
     >
-      <div class={`flex flex-col items-center justify-center overflow-hidden sm:flex-row ${config.locale.lang.startsWith('fa') ? 'persian-nav' : ''}`}>
+      <div class={`flex flex-col items-center justify-center overflow-hidden sm:flex-row ${currentLang === 'fa' ? 'persian-nav' : ''}`}>
         {
-          config.header.menu.map((item) => (
+          menu.map((item) => (
             <a
               href={item.link}
               class='w-full flex-none grow py-2 text-right font-medium transition-none hover:text-primary sm:w-fit sm:px-3'
@@ -37,13 +64,14 @@ import { Icon } from '../user'
     </div>
   </div>
 
-  {/* Right side - Shed57 icon, dark mode toggle, and mobile menu */}
-  <div class='z-30 flex gap-x-4 group-[.not-top]:gap-x-2' style='transition:gap 0.3s'>
+  {/* Right side - Language switcher, Shed57 icon, dark mode toggle, and mobile menu */}
+  <div class='z-30 flex gap-x-2 group-[.not-top]:gap-x-2' style='transition:gap 0.3s'>
+    <slot name='language-switcher' />
     <a
       class='z-30 text-xl font-semibold group-[.not-top]:ms-2 sm:group-[.not-top]:ms-3'
       style='transition:margin-inline 0.3s'
-      href='/'
-      aria-label='Brand'>{config.title}</a
+      href={currentLang === 'en' ? '/en' : '/'}
+      aria-label='Brand'>{currentLang === 'en' ? 'Shed 57' : config.title}</a
     >
     <button
       id='toggleDarkMode'

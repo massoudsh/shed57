@@ -4,7 +4,9 @@ import type { SiteMeta } from 'astro-pure/types'
 import BaseHead from '@/components/BaseHead.astro'
 import ReadingProgress from '@/components/ReadingProgress.astro'
 import BackToTop from '@/components/BackToTop.astro'
+import LanguageSwitcher from '@/components/LanguageSwitcher.astro'
 import config from '@/site-config'
+import { getLanguageFromPath } from '@/utils/translations'
 
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseLayout /> component.
@@ -20,15 +22,18 @@ const {
   highlightColor,
   ...props
 } = Astro.props
+
+const currentLang = getLanguageFromPath(Astro.url.pathname)
+const isRTL = currentLang === 'fa'
 ---
 
-<html lang={config.locale.lang} class={config.locale.lang?.startsWith('fa') ? 'rtl' : ''}>
+<html lang={currentLang === 'fa' ? 'fa-IR' : 'en'} class={isRTL ? 'rtl' : ''}>
   <head>
     <BaseHead {articleDate} {description} {ogImage} {title} />
     <ThemeProvider />
   </head>
 
-  <body class={`flex justify-center bg-background text-foreground ${config.locale.lang?.startsWith('fa') ? 'persian-main' : ''}`} {...props}>
+  <body class={`flex justify-center bg-background text-foreground ${isRTL ? 'persian-main' : ''}`} {...props}>
     <ReadingProgress />
     <BackToTop />
     {
@@ -40,8 +45,10 @@ const {
         />
       )
     }
-    <div class={`w-full max-w-[70rem] px-4 sm:px-7 lg:px-10 ${config.locale.lang?.startsWith('fa') ? 'persian-content' : ''}`}>
-      <Header />
+    <div class={`w-full max-w-[70rem] px-4 sm:px-7 lg:px-10 ${isRTL ? 'persian-content' : ''}`}>
+      <Header>
+        <LanguageSwitcher slot='language-switcher' currentLang={currentLang} currentPath={Astro.url.pathname} />
+      </Header>
       <slot />
       <Footer />
     </div>

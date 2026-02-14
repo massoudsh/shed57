@@ -8,14 +8,17 @@ import PageLayout from '@/layouts/BaseLayout.astro'
 import Section from '@/components/home/Section.astro'
 import avatar from '@/assets/avatar.png'
 import config from '@/site-config'
+import { getLanguageFromPath, getTranslations } from '@/utils/translations'
 
 const MAX_POSTS = 8
 const allPosts = await getBlogCollection()
 const latestPosts = sortMDByDate(allPosts).slice(0, MAX_POSTS)
 
-const isRTL = config.locale.lang?.startsWith('fa')
+const currentLang = getLanguageFromPath(Astro.url.pathname)
+const t = getTranslations(currentLang)
+const isRTL = currentLang === 'fa'
 
-const focusAreas = [
+const focusAreas = currentLang === 'fa' ? [
   {
     title: 'سوله ۵۷',
     description: 'یادداشت‌های ذهنی، سوره‌های شخصی و روایت‌های یک ذهن بی‌قرار.',
@@ -37,11 +40,41 @@ const focusAreas = [
     gradient: 'from-purple-500/10 to-pink-500/10',
     borderColor: 'border-purple-500/20'
   }
+] : [
+  {
+    title: 'Shed 57',
+    description: 'Mental notes, personal narratives, and stories of a restless mind.',
+    icon: '📝',
+    gradient: 'from-emerald-500/10 to-teal-500/10',
+    borderColor: 'border-emerald-500/20'
+  },
+  {
+    title: 'Mind & Body',
+    description: 'Exploring the connection between consciousness, neuroscience, AI, and the human body.',
+    icon: '🧠',
+    gradient: 'from-blue-500/10 to-indigo-500/10',
+    borderColor: 'border-blue-500/20'
+  },
+  {
+    title: 'Travel & Observation',
+    description: 'Travel memories, encounters with cities, and viewing the world through the lens of the mind.',
+    icon: '✈️',
+    gradient: 'from-purple-500/10 to-pink-500/10',
+    borderColor: 'border-purple-500/20'
+  }
 ]
 
 const callsToAction = [
-  { title: 'مطالعه وبلاگ', href: '/blog' },
-  { title: 'مشاهده پروژه‌ها', href: '/projects' }
+  { title: t.home.readBlog, href: currentLang === 'en' ? '/en/blog' : '/blog' },
+  { title: t.home.viewProjects, href: currentLang === 'en' ? '/en/projects' : '/projects' }
+]
+
+const aboutText = currentLang === 'fa' ? [
+  'اینجا کارگاه شخصی من است؛ جایی برای ثبت مواجهه‌ها، روایت‌های ذهنی و جست‌وجوی آگاهی. سوله ۵۷ یادداشت‌هایی درباره زندگی، علم، سفر و صداهایی است که در میان سکوت می‌پیچند.',
+  'هر نسخه ادامه‌ای است بر نسخه‌های قبل؛ بازنویسی مداوم جهان‌های درونی. اگر این مسیر برای شما هم آشناست، در وبلاگ همراهم بمانید.'
+] : [
+  'This is my personal workshop; a place to record encounters, mental narratives, and the search for awareness. Shed 57 contains notes about life, science, travel, and voices that echo in silence.',
+  'Each version is a continuation of the previous ones; a constant rewriting of inner worlds. If this path resonates with you, stay with me in the blog.'
 ]
 ---
 
@@ -65,10 +98,10 @@ const callsToAction = [
       </div>
       <div class='flex flex-col items-center gap-y-3 relative z-10'>
         <h1 class='text-3xl font-bold md:text-4xl bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent'>
-          {config.title}
+          {t.home.title}
         </h1>
         <p class={`max-w-2xl text-balance text-muted-foreground md:text-lg ${isRTL ? 'leading-9' : ''}`}>
-          {config.description}
+          {t.home.description}
         </p>
         <div class='flex flex-wrap items-center justify-center gap-3'>
           <Label
@@ -99,22 +132,22 @@ const callsToAction = [
       id='content'
       class={`animate flex w-full flex-col gap-y-10 md:w-4/5 lg:w-2/3 ${isRTL ? 'items-start text-right' : ''}`}
     >
-      <Section title='درباره سوله'>
+      <Section title={t.home.aboutShed}>
         <div class='space-y-3 text-muted-foreground'>
-          <p>
-            اینجا کارگاه شخصی من است؛ جایی برای ثبت مواجهه‌ها، روایت‌های ذهنی و جست‌وجوی آگاهی. سوله ۵۷ یادداشت‌هایی
-            درباره زندگی، علم، سفر و صداهایی است که در میان سکوت می‌پیچند.
-          </p>
-          <p>
-            هر نسخه ادامه‌ای است بر نسخه‌های قبل؛ بازنویسی مداوم جهان‌های درونی. اگر این مسیر برای شما هم آشناست،
-            در وبلاگ همراهم بمانید.
-          </p>
+          {aboutText.map((text) => (
+            <p>{text}</p>
+          ))}
         </div>
-        <Button title='درباره من' class={`${isRTL ? 'self-start' : 'self-end'} w-fit`} href='/about' style='ghost' />
+        <Button 
+          title={currentLang === 'fa' ? 'درباره من' : 'About Me'} 
+          class={`${isRTL ? 'self-start' : 'self-end'} w-fit`} 
+          href={currentLang === 'en' ? '/en/about' : '/about'} 
+          style='ghost' 
+        />
       </Section>
 
       {latestPosts.length > 0 && (
-        <Section title='آخرین نوشته‌ها'>
+        <Section title={t.home.latestPosts}>
           <ul class={`flex flex-col gap-y-3 ${isRTL ? 'text-right' : ''}`}>
             {latestPosts.map((post) => (
               <li class='flex flex-col group'>
@@ -125,15 +158,15 @@ const callsToAction = [
             ))}
           </ul>
           <Button
-            title='ورود به آرشیو'
+            title={t.home.viewArchive}
             class={`${isRTL ? 'self-start' : 'self-end'} w-fit mt-4`}
-            href='/blog'
+            href={currentLang === 'en' ? '/en/blog' : '/blog'}
             style='ahead'
           />
         </Section>
       )}
 
-      <Section title='تمرکز این روزها'>
+      <Section title={t.home.focusAreas}>
         <div class={`grid grid-cols-1 gap-4 md:grid-cols-3 ${isRTL ? 'text-right' : ''}`}>
           {focusAreas.map((item) => (
             <div

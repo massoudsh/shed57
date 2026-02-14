@@ -115,7 +115,7 @@ const audioEpisodes = [
             class='voice-filter-btn group flex items-center gap-2 rounded-full border border-border/60 bg-card/40 px-4 py-2 text-sm transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
             data-active={cat.id === 'all' ? 'true' : 'false'}
           >
-            <Icon name={cat.icon} class='size-4' />
+            <Icon name={cat.icon as any} class='size-4' />
             <span>{cat.label}</span>
           </button>
         ))}
@@ -134,7 +134,7 @@ const audioEpisodes = [
               <!-- Thumbnail -->
               <div class='relative h-32 w-full flex-shrink-0 overflow-hidden rounded-lg bg-muted md:h-32 md:w-32'>
                 <div class='absolute inset-0 flex items-center justify-center bg-gradient-to-br from-muted to-muted/50'>
-                  <Icon name='music' class='size-12 text-muted-foreground/30' />
+                  <Icon name='sun' class='size-12 text-muted-foreground/30' />
                 </div>
               </div>
 
@@ -225,15 +225,15 @@ const audioEpisodes = [
 
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const selectedCategory = btn.dataset.category
+      const selectedCategory = (btn as HTMLElement).dataset.category
 
       // Update active state
       filterButtons.forEach((b) => {
-        b.dataset.active = 'false'
+        ;(b as HTMLElement).dataset.active = 'false'
         b.classList.remove('border-primary', 'bg-primary/10', 'text-primary')
         b.classList.add('border-border/60')
       })
-      btn.dataset.active = 'true'
+      ;(btn as HTMLElement).dataset.active = 'true'
       btn.classList.add('border-primary', 'bg-primary/10', 'text-primary')
       btn.classList.remove('border-border/60')
 
@@ -277,7 +277,7 @@ const audioEpisodes = [
   const playPauseButtons = document.querySelectorAll('.play-pause-btn')
   playPauseButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const episodeId = parseInt(btn.dataset.episodeId || '0')
+      const episodeId = parseInt((btn as HTMLElement).dataset.episodeId || '0')
       const audio = document.getElementById(`audio-${episodeId}`) as HTMLAudioElement
       const progressBar = document.querySelector(
         `[data-progress-id="${episodeId}"]`
@@ -339,7 +339,7 @@ const audioEpisodes = [
   const downloadButtons = document.querySelectorAll('.download-btn')
   downloadButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const episodeId = parseInt(btn.dataset.downloadId || '0')
+      const episodeId = parseInt((btn as HTMLElement).dataset.downloadId || '0')
       const audio = document.getElementById(`audio-${episodeId}`) as HTMLAudioElement
       if (audio && audio.src) {
         const a = document.createElement('a')
@@ -354,7 +354,7 @@ const audioEpisodes = [
   const transcriptButtons = document.querySelectorAll('.transcript-btn')
   transcriptButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const episodeId = parseInt(btn.dataset.transcriptId || '0')
+      const episodeId = parseInt((btn as HTMLElement).dataset.transcriptId || '0')
       const transcriptContent = document.querySelector(
         `[data-transcript-content-id="${episodeId}"]`
       ) as HTMLElement

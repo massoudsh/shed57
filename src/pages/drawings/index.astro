@@ -109,7 +109,7 @@ const drawings = [
             class='drawing-filter-btn group flex items-center gap-2 rounded-full border border-border/60 bg-card/40 px-4 py-2 text-sm transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
             data-active={cat.id === 'all' ? 'true' : 'false'}
           >
-            <Icon name={cat.icon} class='size-4' />
+            <Icon name={cat.icon as any} class='size-4' />
             <span>{cat.label}</span>
           </button>
         ))}
@@ -193,15 +193,15 @@ const drawings = [
 
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const selectedCategory = btn.dataset.category
+      const selectedCategory = (btn as HTMLElement).dataset.category
 
       // Update active state
       filterButtons.forEach((b) => {
-        b.dataset.active = 'false'
+        ;(b as HTMLElement).dataset.active = 'false'
         b.classList.remove('border-primary', 'bg-primary/10', 'text-primary')
         b.classList.add('border-border/60')
       })
-      btn.dataset.active = 'true'
+      ;(btn as HTMLElement).dataset.active = 'true'
       btn.classList.add('border-primary', 'bg-primary/10', 'text-primary')
       btn.classList.remove('border-border/60')
 
@@ -274,11 +274,11 @@ const drawings = [
 
   drawingItems.forEach((item) => {
     item.addEventListener('click', () => {
-      const drawingId = parseInt(item.dataset.drawingId || '0')
+      const drawingId = parseInt((item as HTMLElement).dataset.drawingId || '0')
       const drawing = drawingsData[drawingId as keyof typeof drawingsData]
       if (drawing && lightbox && lightboxImage && lightboxTitle && lightboxDescription) {
-        lightboxImage.src = drawing.image
-        lightboxImage.alt = drawing.title
+        ;(lightboxImage as HTMLImageElement).src = drawing.image
+        ;(lightboxImage as HTMLImageElement).alt = drawing.title
         lightboxTitle.textContent = drawing.title
         lightboxDescription.textContent = drawing.description
         lightbox.classList.remove('hidden')

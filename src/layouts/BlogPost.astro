@@ -7,6 +7,7 @@ import 'katex/dist/katex.min.css'
 
 import { Comment, MediumZoom } from 'astro-pure/advanced'
 import { ArticleBottom, Copyright, Hero, TOC } from 'astro-pure/components/pages'
+import RelatedPosts from '@/components/blog/RelatedPosts.astro'
 import PageLayout from '@/layouts/ContentLayout.astro'
 import { integ } from '@/site-config'
 
@@ -55,6 +56,8 @@ const primaryColor = data.heroImage?.color ?? 'hsl(var(--primary) / var(--un-tex
   <slot />
 
   <Fragment slot='bottom'>
+    {/* Related posts */}
+    <RelatedPosts currentId={id} currentTags={data.tags || []} posts={posts} limit={3} />
     {/* Copyright */}
     <Copyright {data} />
     {/* Article recommend */}

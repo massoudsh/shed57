@@ -1,6 +1,6 @@
 import type { CardListData, Config, IntegrationUserConfig, ThemeUserConfig } from 'astro-pure/types'
 
-export const theme: ThemeUserConfig = {
+export const theme = {
   // === Basic configuration ===
   /** Title for your website. Will be used in metadata and as browser tab title. */
   title: 'سوله ۵۷',
@@ -34,15 +34,7 @@ export const theme: ThemeUserConfig = {
   prerender: true,
   npmCDN: 'https://cdn.jsdelivr.net/npm',
 
-  // Still in test
-  head: [
-    /* Telegram channel */
-    // {
-    //   tag: 'meta',
-    //   attrs: { name: 'telegram:channel', content: '@cworld0_cn' },
-    //   content: ''
-    // }
-  ],
+  head: [],
   customCss: ['/styles/persian-fonts.css'],
 
   /** Configure the header of your site. */
@@ -68,7 +60,12 @@ export const theme: ThemeUserConfig = {
     links: [],
     /** Enable displaying a “Astro & Pure theme powered” link in your site’s footer. */
     credits: true,
-    /** Optional details about the social media accounts for this site. */
+    newsletter: {
+      title: 'دریافت به‌روزرسانی‌ها',
+      placeholder: 'ایمیل شما',
+      action: '',
+      buttonLabel: 'ثبت'
+    },
     social: {
       github: 'https://github.com/massoudsh'
     }
@@ -82,7 +79,7 @@ export const theme: ThemeUserConfig = {
     // Currently support weibo, x, bluesky
     share: []
   }
-}
+} as ThemeUserConfig
 
 export const integ: IntegrationUserConfig = {
   // Links management
@@ -106,7 +103,7 @@ export const integ: IntegrationUserConfig = {
   quote: {
     // Local quote endpoint to avoid external network requirements.
     server: '/api/quote.json',
-    target: `(data) => (data && data.quote) || 'Stay curious and keep shipping.'`
+    target: `(data) => (data && data.quote) || 'کنجکاو بمان و ادامه بده.'`
   },
   // UnoCSS typography
   // See: https://unocss.dev/presets/typography

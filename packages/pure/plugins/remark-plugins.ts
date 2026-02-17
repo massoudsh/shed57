@@ -24,6 +24,7 @@ export const remarkReadingTime: Plugin<[], Root> = function () {
     // i.e. "3 min read"
     if (data.astro && data.astro.frontmatter) {
       data.astro.frontmatter.minutesRead = readingTime.text
+      data.astro.frontmatter.minutesReadNumber = Math.ceil(readingTime.minutes) || 1
       data.astro.frontmatter.words = readingTime.words
     }
   }

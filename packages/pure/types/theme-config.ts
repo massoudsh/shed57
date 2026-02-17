@@ -158,6 +158,16 @@ export const ThemeConfigSchema = () =>
        *   youtube: 'https://youtube.com/@astrodotbuild',
        * }
        */
+      /** Optional newsletter signup (title, placeholder, action URL, button label). */
+      newsletter: z
+        .object({
+          title: z.string().optional().default('Newsletter'),
+          placeholder: z.string().optional().default('your@email.com'),
+          action: z.string().optional(),
+          buttonLabel: z.string().optional().default('Subscribe')
+        })
+        .optional(),
+
       social: SocialLinksSchema()
     }),
 

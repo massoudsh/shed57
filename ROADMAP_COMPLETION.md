@@ -303,4 +303,4 @@ The application is ready for **immediate deployment** and can serve as a **solid
 
 ---
 
-**Next Steps**: Deploy to production, set up monitoring, and start building additional features based on user feedback and requirements.
+**Next Steps**: See **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)** for the phased development plan, GitHub milestones, and issues. Start with **Phase 1: Content & UX** and track work in [GitHub Issues](https://github.com/massoudsh/shed57/issues).

@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro'
 
 const quote = {
-  quote: 'Build something small every day and healthy habits will follow.'
+  quote: 'هر روز چیزی کوچک بساز؛ عادت‌های سالم به دنبالش می‌آیند.'
 }
 
 export const GET: APIRoute = () => {

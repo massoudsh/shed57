@@ -1,5 +1,6 @@
 ---
 import PageLayout from '@/layouts/CommonPage.astro'
+import type { iconsType } from 'astro-pure/types'
 import { Icon } from 'astro-pure/user'
 
 type FrameworkSection = 'all' | 'morning' | 'afternoon' | 'evening' | 'principles' | 'tools'
@@ -237,7 +238,7 @@ const frameworkItems = [
             class='framework-filter-btn group flex items-center gap-2 rounded-full border border-border/60 bg-card/40 px-4 py-2 text-sm transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
             data-active={section.id === 'all' ? 'true' : 'false'}
           >
-            <Icon name={section.icon as any} class='size-4' />
+            <Icon name={section.icon as iconsType} class='size-4' />
             <span>{section.label}</span>
           </button>
         ))}

@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
 
 import { Svg } from 'astro-pure/user'
 import { cn } from 'astro-pure/utils'
@@ -11,15 +12,14 @@ interface Props {
     name: string
     description: string
     href: string
-    icon: Promise<typeof import('*.svg?raw')> | any // 支持SVG或图像资源
-    darkIcon?: Promise<typeof import('*.svg?raw')> | any
+    icon: Promise<typeof import('*.svg?raw')> | ImageMetadata
+    darkIcon?: Promise<typeof import('*.svg?raw')> | ImageMetadata
   }[]
 }
 
 const { class: className, title, tools, ...props } = Astro.props
 
-// 判断是否为ImageMetadata类型
-function isImageMetadata(obj: unknown): obj is any {
+function isImageMetadata(obj: unknown): obj is ImageMetadata {
   return Boolean(obj && typeof obj === 'object' && 'src' in obj)
 }
 ---

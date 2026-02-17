@@ -1,5 +1,6 @@
 ---
 import PageLayout from '@/layouts/CommonPage.astro'
+import type { iconsType } from 'astro-pure/types'
 import { Icon } from 'astro-pure/user'
 
 type Mood = 'all' | 'casual' | 'formal' | 'creative' | 'minimal' | 'vintage' | 'street'
@@ -105,7 +106,7 @@ const fashionItems = [
             class='fashion-filter-btn group flex items-center gap-2 rounded-full border border-border/60 bg-card/40 px-4 py-2 text-sm transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
             data-active={mood.id === 'all' ? 'true' : 'false'}
           >
-            <Icon name={mood.icon as any} class='size-4' />
+            <Icon name={mood.icon as iconsType} class='size-4' />
             <span>{mood.label}</span>
           </button>
         ))}

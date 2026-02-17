@@ -2,63 +2,62 @@
 import links from 'public/links.json'
 import config from 'virtual:config'
 
-import { Comment } from 'astro-pure/advanced'
 import { Collapse, Timeline } from 'astro-pure/user'
 import PageLayout from '@/layouts/CommonPage.astro'
 import FriendList from '@/components/links/FriendList.astro'
 
 const headings = [
-  { depth: 2, slug: 'common-links', text: 'Common Links' },
-  { depth: 2, slug: 'special-links', text: 'Special Links' },
-  { depth: 2, slug: 'apply-links', text: 'Apply Links' }
+  { depth: 2, slug: 'friends-links', text: 'لینک‌های دوستان' },
+  { depth: 2, slug: 'site-info', text: 'اطلاعات سایت' },
+  { depth: 2, slug: 'history', text: 'تاریخچه' }
 ]
 
 const { friends } = links
 const linksConf = config.integ.links
 ---
 
-<PageLayout title='Links' {headings} info='/links'>
-  <p>怎么可能有顺序呢，当然是随机的~ It's random</p>
-  <h2 id='common-links'>Common Links</h2>
-  <FriendList list={friends[0]} />
-  <Collapse title='Links with Bad Status'>
-    <FriendList list={friends[1]} />
-  </Collapse>
-  <Collapse title='Link History Book'>
-    <Timeline events={linksConf.logbook} />
-  </Collapse>
-  <h2 id='special-links'>Special Links</h2>
-  <FriendList list={friends[2]} />
+<PageLayout title='لینک‌ها' {headings} info={{ slug: '/links', hideComment: true }}>
+  <div class='space-y-8'>
+    <section>
+      <h2 id='friends-links' class='mb-4 text-xl font-semibold'>لینک‌های دوستان</h2>
+      <p class='mb-4 text-muted-foreground'>
+        مجموعه‌ای از وب‌سایت‌ها و وبلاگ‌هایی که با این سوله پیوند دارند.
+      </p>
+      <FriendList list={friends[0]} />
+      {friends[1]?.link_list?.length > 0 && (
+        <Collapse title='لینک‌های غیرفعال'>
+          <FriendList list={friends[1]} />
+        </Collapse>
+      )}
+      {friends[2]?.link_list?.length > 0 && (
+        <>
+          <h3 class='mt-6 text-lg font-medium'>سایر پیوندها</h3>
+          <FriendList list={friends[2]} />
+        </>
+      )}
+    </section>
 
-  <!-- apply-links -->
-  <h2 id='apply-links'>Apply Links</h2>
-  <p>本站信息如下 The site information（点击快速复制）：</p>
-  <blockquote class='not-prose grid grid-cols-[auto_1fr] gap-x-2 break-words border-s-4 ps-4'>
-    {
-      linksConf.applyTip.map(({ name, val }) => {
-        const script = `navigator.clipboard.writeText('${val}');document.dispatchEvent(new CustomEvent('toast',{detail:{message:'Copied "${val}" to clipboard!'}}))`
-        return (
-          <>
-            <span class='text-end'>{name}:</span>
-            <samp class='cursor-pointer' onclick={script}>
-              {val}
-            </samp>
-          </>
-        )
-      })
-    }
-  </blockquote>
+    <section>
+      <h2 id='site-info' class='mb-4 text-xl font-semibold'>اطلاعات سایت</h2>
+      <p class='mb-4 text-muted-foreground'>اطلاعات «سوله ۵۷» برای درج در لینک‌ها یا درخواست تبادل لینک (کلیک برای کپی):</p>
+      <blockquote class='not-prose grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 break-words border-s-4 border-primary/50 ps-4 text-sm'>
+        {
+          linksConf.applyTip.map(({ name, val }) => {
+            const script = `navigator.clipboard.writeText('${val.replace(/'/g, "\\'")}');document.dispatchEvent(new CustomEvent('toast',{detail:{message:'کپی شد!'}}))`
+            return (
+              <>
+                <span class='text-end font-medium'>{name}:</span>
+                <samp class='cursor-pointer hover:text-primary' onclick={script}>{val}</samp>
+              </>
+            )
+          })
+        }
+      </blockquote>
+    </section>
 
-  <p>
-    申请时还请按照这个模板留言（<a
-      href='https://github.com/cworld1/astro-theme-pure/blob/main/public/links.json'
-      target='_blank'>提交 PR</a
-    > 或许也是个更快的办法）。此外有关申请说明：
-  </p>
-  <ul>
-    <li>在你的友链上添加了本站；</li>
-    <li>请确保你的站点活着；</li>
-    <li>博客内容不违反国家法律。</li>
-  </ul>
-  <Comment slot='bottom' />
+    <section>
+      <h2 id='history' class='mb-4 text-xl font-semibold'>تاریخچه</h2>
+      <Timeline events={linksConf.logbook} />
+    </section>
+  </div>
 </PageLayout>

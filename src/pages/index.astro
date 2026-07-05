@@ -6,6 +6,7 @@ import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
 import { Button, Icon, Label } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import Section from '@/components/home/Section.astro'
+import SectionNav from '@/components/home/SectionNav.astro'
 import avatar from '@/assets/avatar.png'
 import { getLanguageFromPath, getTranslations } from '@/utils/translations'
 
@@ -78,7 +79,12 @@ const aboutText = currentLang === 'fa' ? [
 ---
 
 <PageLayout meta={{ title: 'خانه' }} highlightColor='#047857'>
-  <main class='flex w-full flex-col items-center' dir={isRTL ? 'rtl' : 'ltr'}>
+  <SectionNav items={[
+    { id: 'about', label: isRTL ? 'درباره' : 'About' },
+    { id: 'latest', label: isRTL ? 'آخرین نوشته‌ها' : 'Latest Posts' },
+    { id: 'focus', label: isRTL ? 'حوزه‌ها' : 'Focus Areas' },
+  ]} />
+  <main class='flex w-full flex-col items-center'>
     <section
       class={`animate mb-12 flex flex-col items-center gap-y-6 relative ${isRTL ? 'text-center' : 'text-center'}`}
       id='content-header'
@@ -129,9 +135,9 @@ const aboutText = currentLang === 'fa' ? [
 
     <div
       id='content'
-      class={`animate flex w-full flex-col gap-y-10 md:w-4/5 lg:w-2/3 ${isRTL ? 'items-start text-right' : ''}`}
+      class='animate flex w-full flex-col md:w-4/5 lg:w-2/3'
     >
-      <Section title={t.home.aboutShed}>
+      <Section title={t.home.aboutShed} id='about'>
         <div class='space-y-3 text-muted-foreground'>
           {aboutText.map((text) => (
             <p>{text}</p>
@@ -146,7 +152,7 @@ const aboutText = currentLang === 'fa' ? [
       </Section>
 
       {latestPosts.length > 0 && (
-        <Section title={t.home.latestPosts}>
+        <Section title={t.home.latestPosts} id='latest'>
           <ul class={`flex flex-col gap-y-3 ${isRTL ? 'text-right' : ''}`}>
             {latestPosts.map((post) => (
               <li class='flex flex-col group'>
@@ -165,7 +171,7 @@ const aboutText = currentLang === 'fa' ? [
         </Section>
       )}
 
-      <Section title={t.home.focusAreas}>
+      <Section title={t.home.focusAreas} id='focus'>
         <div class={`grid grid-cols-1 gap-4 md:grid-cols-3 ${isRTL ? 'text-right' : ''}`}>
           {focusAreas.map((item) => (
             <div

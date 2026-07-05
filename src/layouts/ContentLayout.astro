@@ -114,7 +114,26 @@ const { meta, highlightColor, back = '/', ...props } = Astro.props
 
     @keyframes fade-in-side {
       0% {
-        transform: translateX(50%);
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      100% {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    /* RTL: drawer slides from left */
+    :global([dir='rtl']) aside {
+      left: 0;
+      right: auto !important;
+      border-top-left-radius: 0 !important;
+      border-bottom-left-radius: 0 !important;
+      border-top-right-radius: var(--radius) !important;
+      border-bottom-right-radius: var(--radius) !important;
+    }
+    @keyframes fade-in-side-rtl {
+      0% {
+        transform: translateX(-100%);
         opacity: 0;
       }
       100% {
@@ -142,6 +161,9 @@ const { meta, highlightColor, back = '/', ...props } = Astro.props
       border-bottom-right-radius: 0 !important;
       padding-top: 1.5rem !important;
       padding-bottom: 1.5rem !important;
+    }
+    :global([dir='rtl']) aside {
+      animation-name: fade-in-side-rtl !important;
     }
     #sidebar-shade {
       animation: 300ms fade-in;

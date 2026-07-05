@@ -15,6 +15,13 @@ html {
   font-family: 'Satoshi', sans-serif;
 }
 
+/* Persian / RTL font override */
+html[dir='rtl'],
+html[lang='fa-IR'],
+html[lang='fa'] {
+  font-family: 'Vazir', 'Tahoma', 'Arial', sans-serif;
+}
+
 /* Theme */
 :root {
   --background: 210 33% 99%;
@@ -23,8 +30,16 @@ html {
   --card-foreground: 240 10% 3.9%;
   --popover: 0 0% 100%;
   --popover-foreground: 240 10% 3.9%;
-  --primary: 200 29% 45%;
-  --primary-foreground: 0 0% 92.5%;
+
+  /* ── Brand palette ── */
+  --primary: 226 71% 40%;           /* Deep Blue  #1E40AF — تیترها و عناصر اصلی */
+  --primary-foreground: 0 0% 98%;
+  --brand-link: 189 94% 43%;        /* Electric Cyan #06B6D4 — لینک‌ها و هایلایت */
+  --success: 160 84% 39%;           /* AI Green  #10B981 — پیام‌های موفقیت */
+  --success-foreground: 0 0% 98%;
+  --warning: 38 92% 50%;            /* Amber  #F59E0B — هشدار */
+  --warning-foreground: 0 0% 10%;
+
   --secondary: 240 4.8% 95.9%;
   --secondary-foreground: 240 5.9% 10%;
   --muted: 240 4.8% 95%;
@@ -35,7 +50,7 @@ html {
   --destructive-foreground: 0 0% 98%;
   --border: 240 5.9% 88%;
   --input: 240 5.9% 90%;
-  --ring: 240 5.9% 10%;
+  --ring: 226 71% 40%;              /* focus ring = Deep Blue */
   --radius: 0.5rem;
 }
 .dark {
@@ -45,8 +60,16 @@ html {
   --card-foreground: 0 0% 98%;
   --popover: 240 10% 3.9%;
   --popover-foreground: 0 0% 98%;
-  --primary: 195 95% 85%;
-  --primary-foreground: 240 3.7% 15.9%;
+
+  /* ── Brand palette (dark) ── */
+  --primary: 217 91% 68%;           /* روشن‌تر برای پس‌زمینه تاریک */
+  --primary-foreground: 226 50% 10%;
+  --brand-link: 189 85% 58%;
+  --success: 160 70% 52%;
+  --success-foreground: 160 50% 10%;
+  --warning: 38 85% 62%;
+  --warning-foreground: 38 50% 10%;
+
   --secondary: 240 3.7% 15.9%;
   --secondary-foreground: 0 0% 98%;
   --muted: 240 5.9% 12%;
@@ -57,7 +80,7 @@ html {
   --destructive-foreground: 0 0% 98%;
   --border: 240 3.7% 19.9%;
   --input: 240 3.7% 15.9%;
-  --ring: 240 4.9% 83.9%;
+  --ring: 217 91% 68%;
 }
 :root {
   --un-default-border-color: hsl(var(--border) / 1);
@@ -70,6 +93,71 @@ html.dark {
 a {
   transition: color 0.2s ease;
   &:hover {
-    color: hsl(var(--primary) / var(--un-text-opacity, 1));
+    color: hsl(var(--brand-link) / var(--un-text-opacity, 1)); /* Electric Cyan on hover */
   }
+}
+
+/* ── Brand utility classes ── */
+.text-success { color: hsl(var(--success)); }
+.bg-success    { background-color: hsl(var(--success)); color: hsl(var(--success-foreground)); }
+.text-warning  { color: hsl(var(--warning)); }
+.bg-warning    { background-color: hsl(var(--warning)); color: hsl(var(--warning-foreground)); }
+.text-brand-link { color: hsl(var(--brand-link)); }
+
+/* Alert / badge helpers */
+.alert-success {
+  background-color: hsl(var(--success) / 0.1);
+  border: 1px solid hsl(var(--success) / 0.35);
+  color: hsl(var(--success));
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+}
+.alert-warning {
+  background-color: hsl(var(--warning) / 0.1);
+  border: 1px solid hsl(var(--warning) / 0.35);
+  color: hsl(var(--warning));
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+}
+
+/* ===== RTL global fixes ===== */
+
+/* Logical margin/padding for icons and labels */
+[dir='rtl'] .prose blockquote {
+  border-inline-start: 4px solid hsl(var(--border));
+  border-inline-end: none;
+  padding-inline-start: 1rem;
+  padding-inline-end: 0;
+}
+
+/* Scroll-aware section highlight */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Section divider visibility */
+.section-divider {
+  border-color: hsl(var(--border) / 0.5);
+}
+
+/* Prose RTL */
+[dir='rtl'] .prose {
+  text-align: right;
+}
+
+[dir='rtl'] .prose ul,
+[dir='rtl'] .prose ol {
+  padding-inline-start: 1.5rem;
+  padding-inline-end: 0;
+}
+
+/* Nav active link RTL */
+[dir='rtl'] nav a[aria-current='page'] {
+  border-inline-start: 2px solid hsl(var(--primary));
+  border-inline-end: none;
+}
+
+/* Font class utility */
+.font-persian {
+  font-family: 'Vazir', 'Tahoma', 'Arial', sans-serif;
 }

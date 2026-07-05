@@ -141,8 +141,18 @@ const themeColors = {
   background: 'hsl(var(--background) / <alpha-value>)',
   foreground: 'hsl(var(--foreground) / <alpha-value>)',
   primary: {
-    DEFAULT: 'hsl(var(--primary) / <alpha-value>)',
+    DEFAULT: 'hsl(var(--primary) / <alpha-value>)',      /* Deep Blue #1E40AF */
     foreground: 'hsl(var(--primary-foreground) / <alpha-value>)'
+  },
+  /** Electric Cyan #06B6D4 — لینک‌ها و هایلایت‌ها */
+  link: 'hsl(var(--brand-link) / <alpha-value>)',
+  success: {
+    DEFAULT: 'hsl(var(--success) / <alpha-value>)',       /* AI Green #10B981 */
+    foreground: 'hsl(var(--success-foreground) / <alpha-value>)'
+  },
+  warning: {
+    DEFAULT: 'hsl(var(--warning) / <alpha-value>)',       /* Amber #F59E0B */
+    foreground: 'hsl(var(--warning-foreground) / <alpha-value>)'
   },
   secondary: {
     DEFAULT: 'hsl(var(--secondary) / <alpha-value>)',

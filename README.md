@@ -1,76 +1,236 @@
-# Shed57 — Personal Weblog
+# Shed57 — سوله ۵۷
 
-Welcome to my personal weblog. This repository hosts the source for my site, built with Astro and tailored to my writing workflow.
+وبلاگ شخصی [Massoud Shemirani](https://massoud.dev) — کارگاه ذهنی برای ثبت مواجهه‌ها، روایت‌های درونی و جست‌وجوی آگاهی.
 
-[Repository](https://github.com/massoudsh/shed57)
+> **Live site:** [massoud.dev](https://massoud.dev)
 
-## Demo
+---
 
-- Local preview during development: `http://127.0.0.1:4321/`
+## Stack
+
+| لایه | ابزار |
+|---|---|
+| Framework | [Astro 5](https://astro.build) + [astro-pure](https://astro-pure.js.org) 1.4.x |
+| Adapter | `@astrojs/vercel` (SSR) |
+| Styling | UnoCSS + custom CSS |
+| Fonts | Satoshi (en) / Vazir woff2 (fa) |
+| Database | Prisma 6.x + Supabase (PostgreSQL) |
+| Auth | JWT + bcryptjs (admin-only) |
+| Deploy | Vercel (site) + Raspberry Pi 400 (static assets, optional) |
+| Language | TypeScript + Astro |
+
+---
 
 ## Features
 
-- Fast, minimal, and responsive blog
-- Full‑site search
-- RSS feed and sitemap
-- SEO‑friendly pages and dynamic Open Graph images
-- Table of Contents and image lightbox
+- وبلاگ سریع، مینیمال و ریسپانسیو
+- پشتیبانی کامل از RTL و فارسی (`dir="rtl"`)
+- پشتیبانی از زبان انگلیسی با مسیر `/en/`
+- جستجوی full-text در کل سایت
+- RSS feed و sitemap خودکار
+- صفحات SEO-friendly و Open Graph image پویا
+- Table of Contents و lightbox برای تصاویر
+- رندر فرمول‌های ریاضی با KaTeX
+- سیستم کامنت با Waline
+- پنل ادمین محافظت‌شده با JWT
+- سرویس‌دهی دارایی از Raspberry Pi لوکال (اختیاری)
+- Smoke test و watermark script
 
-## Getting Started
+---
 
-Environment requirements:
+## ساختار صفحات
 
-- Node.js 18+
+```
+/             — صفحه اصلی (hero + sections)
+/blog         — لیست پست‌ها
+/about        — درباره من
+/projects     — پروژه‌ها
+/voice        — صدا
+/drawings     — نقاشی‌ها
+/fashion      — مد و فشن
+/framework    — چارچوب ۱۸ ساعته
+/partners-handbook — مرام‌نامه شرکا
+/sponsorship  — حمایت مالی
+/links        — لینک‌ها
+/admin        — پنل مدیریت (JWT-protected)
+/api/quote.json — endpoint نقل‌قول تصادفی
+```
 
-### Quick start
+---
 
-```shell
-# Install dependencies
+## پیش‌نیازها
+
+- **Node.js** 18.0.0 یا بالاتر
+- **PostgreSQL** (یا Supabase)
+- **Git**
+
+---
+
+## شروع سریع
+
+```bash
+# ۱. نصب وابستگی‌ها
 npm install
 
-# (Optional) set up environment variables
+# ۲. تنظیم متغیرهای محیطی
 npm run setup:env
+# یا دستی: cp env.example .env
 
-# (Optional) set up database features
+# ۳. راه‌اندازی دیتابیس (اختیاری)
 npm run db:generate
 npm run db:push
-
-# Start the dev server
-npm run dev
-# Site runs at http://127.0.0.1:4321/
-```
-
-### Useful commands
-
-```shell
-# Development
-npm run dev
-npm run dev:check
-
-# Build & preview
-npm run build
-npm run preview
-
-# Content
-npm run new      # create a new post
-
-# Database (optional)
-npm run db:generate
-npm run db:push
-npm run db:studio
 npm run db:seed
 
-# Code quality
-npm run lint
-npm run format
-npm run check
+# ۴. اجرای سرور توسعه
+npm run dev
+# سایت روی http://127.0.0.1:4321/ بالا می‌آید
 ```
 
-## Writing
+---
 
-- New post scaffold: `npm run new` and follow the prompts.
-- Add images under `public/` and reference them in posts.
+## متغیرهای محیطی
+
+فایل `env.example` را به `.env` کپی کنید و مقادیر را تنظیم کنید:
+
+```bash
+# دیتابیس (ضروری)
+DATABASE_URL="postgresql://username:password@localhost:5432/your_database"
+
+# احراز هویت (ضروری)
+JWT_SECRET="your-secure-jwt-secret"
+SESSION_SECRET="your-secure-session-secret"
+
+# ادمین (ضروری)
+ADMIN_EMAIL="admin@yourdomain.com"
+ADMIN_PASSWORD="your-secure-admin-password"
+
+# آدرس سایت (اختیاری)
+SITE_URL="https://yourdomain.com"
+
+# سرویس دارایی از Raspberry Pi (اختیاری)
+# PUBLIC_ASSET_BASE="http://192.168.1.x:8080"
+# برای Vercel خالی بگذار
+PUBLIC_ASSET_BASE=""
+```
+
+لیست کامل متغیرها در [`env.example`](./env.example) موجود است.
+
+---
+
+## مدیریت محتوا
+
+### نوشتن پست جدید
+
+```bash
+npm run new
+```
+
+این دستور یک scaffold تعاملی برای ساختن پست جدید اجرا می‌کند.
+
+### ساختار frontmatter
+
+```yaml
+---
+title: "عنوان پست"
+description: "توضیح کوتاه"
+pubDate: "2024-01-01"
+heroImage: "/path/to/image.jpg"
+tags: ["تگ۱", "تگ۲"]
+---
+
+محتوای پست...
+```
+
+پست‌ها در `src/content/blog/` به فرمت Markdown یا MDX ذخیره می‌شوند.
+
+---
+
+## پنل ادمین
+
+پنل مدیریت در مسیر `/admin` قرار دارد و با JWT محافظت می‌شود.
+برای دسترسی، `ADMIN_EMAIL` و `ADMIN_PASSWORD` را در `.env` تنظیم کنید.
+
+---
+
+## معماری دارایی‌ها
+
+| حالت | توضیح |
+|---|---|
+| **Vercel** | دارایی‌ها از همان سرور Vercel سرو می‌شوند (`PUBLIC_ASSET_BASE=""`) |
+| **Pi mode** | فونت‌ها و تصاویر از Raspberry Pi لوکال سرو می‌شوند (`PUBLIC_ASSET_BASE="http://<Pi-IP>:8080"`) |
+
+برای راه‌اندازی سرور Pi:
+
+```bash
+npm run pi:assets
+```
+
+---
+
+## دستورات مفید
+
+```bash
+# توسعه
+npm run dev            # اجرای سرور توسعه
+npm run dev:check      # اجرا با type checking
+
+# ساخت و پیش‌نمایش
+npm run build          # build برای production
+npm run preview        # پیش‌نمایش build
+
+# محتوا
+npm run new            # ساختن پست جدید
+
+# دیتابیس
+npm run db:generate    # generate کردن Prisma client
+npm run db:push        # push کردن schema به دیتابیس
+npm run db:migrate     # ساختن و اجرای migration
+npm run db:studio      # باز کردن Prisma Studio
+npm run db:seed        # seed کردن دیتابیس
+
+# کیفیت کد
+npm run lint           # رفع مشکلات linting
+npm run format         # فرمت‌بندی کد
+npm run check          # type checking
+
+# ابزارهای دیگر
+npm run clean          # پاک کردن فایل‌های build
+npm run watermark      # اجرای watermark script
+npm run smoke          # اجرای smoke test
+```
+
+---
+
+## استقرار
+
+### Vercel (توصیه‌شده)
+
+1. ریپو را به Vercel متصل کنید.
+2. متغیرهای محیطی را در داشبورد Vercel تنظیم کنید.
+3. push به branch اصلی باعث deploy خودکار می‌شود.
+
+برای راهنمای کامل استقرار، فایل [`DEPLOYMENT.md`](./DEPLOYMENT.md) را ببینید.
+
+---
+
+## ساختار پروژه
+
+```
+/
+├── src/
+│   ├── content/blog/   — پست‌های وبلاگ (Markdown/MDX)
+│   ├── pages/          — صفحات Astro
+│   ├── components/     — کامپوننت‌های قابل‌استفاده مجدد
+│   └── assets/         — فونت‌ها، CSS عمومی
+├── prisma/             — schema و seed دیتابیس
+├── scripts/            — ابزارهای utility (watermark، smoke-test، Pi server)
+├── public/             — دارایی‌های استاتیک
+├── env.example         — نمونه متغیرهای محیطی
+└── astro.config.ts     — تنظیمات Astro
+```
+
+---
 
 ## License
 
-Apache 2.0. See [`LICENSE`](./LICENSE).
+Apache 2.0. فایل [`LICENSE`](./LICENSE) را ببینید.

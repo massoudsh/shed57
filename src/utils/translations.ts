@@ -10,7 +10,6 @@ export interface Translations {
     voice: string
     drawings: string
     fashion: string
-    sponsorship: string
     about: string
   }
   // Homepage
@@ -45,11 +44,10 @@ export const translations: Record<Language, Translations> = {
       projects: 'پروژه‌ها',
       framework: 'چارچوب 18 ساعته',
       partnersHandbook: 'مرام نامه شرکا',
-      voice: 'صدای',
+      voice: 'آوا',
       drawings: 'نقاشی‌ها',
-      fashion: 'مد و فشن',
-      sponsorship: 'حمایت مالی',
-      about: 'درباره'
+      fashion: 'استایل',
+      about: 'من کیستم؟'
     },
     home: {
       title: 'سوله ۵۷',
@@ -79,11 +77,10 @@ export const translations: Record<Language, Translations> = {
       projects: 'Projects',
       framework: '18-Hour Framework',
       partnersHandbook: 'Partners Handbook',
-      voice: 'Voice',
+      voice: 'Ava',
       drawings: 'Drawings',
-      fashion: 'Fashion',
-      sponsorship: 'Sponsorship',
-      about: 'About'
+      fashion: 'Style',
+      about: 'Who Am I?'
     },
     home: {
       title: 'Shed 57',

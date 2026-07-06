@@ -44,11 +44,10 @@ export const theme = {
       { title: 'پروژه‌ها', link: '/projects' },
       { title: 'چارچوب 18 ساعته', link: '/framework' },
       { title: 'مرام نامه شرکا', link: '/partners-handbook' },
-      { title: 'صدای', link: '/voice' },
+      { title: 'آوا', link: '/voice' },
       { title: 'نقاشی‌ها', link: '/drawings' },
-      { title: 'مد و فشن', link: '/fashion' },
-      { title: 'حمایت مالی', link: '/sponsorship' },
-      { title: 'درباره', link: '/about' }
+      { title: 'استایل', link: '/fashion' },
+      { title: 'من کیستم؟', link: '/about' }
     ]
   },
 

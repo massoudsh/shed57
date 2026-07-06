@@ -80,7 +80,7 @@ const aboutText = currentLang === 'fa' ? [
 
 <PageLayout meta={{ title: 'خانه' }} highlightColor='#047857'>
   <SectionNav items={[
-    { id: 'about', label: isRTL ? 'درباره' : 'About' },
+    { id: 'about', label: isRTL ? 'من کیستم؟' : 'Who Am I?' },
     { id: 'latest', label: isRTL ? 'آخرین نوشته‌ها' : 'Latest Posts' },
     { id: 'focus', label: isRTL ? 'حوزه‌ها' : 'Focus Areas' },
   ]} />
@@ -144,7 +144,7 @@ const aboutText = currentLang === 'fa' ? [
           ))}
         </div>
         <Button 
-          title={currentLang === 'fa' ? 'درباره من' : 'About Me'} 
+          title={currentLang === 'fa' ? 'من کیستم؟' : 'Who Am I?'}
           class={`${isRTL ? 'self-start' : 'self-end'} w-fit`} 
           href={currentLang === 'en' ? '/en/about' : '/about'} 
           style='ghost' 

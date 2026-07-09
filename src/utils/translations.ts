@@ -40,7 +40,7 @@ export interface Translations {
 export const translations: Record<Language, Translations> = {
   fa: {
     nav: {
-      blog: 'وبلاگ',
+      blog: 'هذیان',
       projects: 'پروژه‌ها',
       framework: 'چارچوب 18 ساعته',
       partnersHandbook: 'مرام نامه شرکا',
@@ -52,7 +52,7 @@ export const translations: Record<Language, Translations> = {
     home: {
       title: 'سوله ۵۷',
       description: 'سوله ۵۷؛ یادداشت‌هایی درباره ذهن، آگاهی، سفرهای درونی و تجربه‌های زیسته.',
-      readBlog: 'مطالعه وبلاگ',
+      readBlog: 'خواندن هذیان',
       viewProjects: 'مشاهده پروژه‌ها',
       aboutShed: 'درباره سوله',
       aboutShedDesc:

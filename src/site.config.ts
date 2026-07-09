@@ -39,7 +39,7 @@ export const theme = {
   /** Configure the header of your site. */
   header: {
     menu: [
-      { title: 'وبلاگ', link: '/blog' },
+      { title: 'هذیان', link: '/blog' },
       { title: 'پروژه‌ها', link: '/projects' },
       { title: 'چارچوب 18 ساعته', link: '/framework' },
       { title: 'مرام نامه شرکا', link: '/partners-handbook' },

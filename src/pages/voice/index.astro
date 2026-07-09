@@ -220,36 +220,51 @@ const audioEpisodes = [
     return `${mins}:${secs.toString().padStart(2, '0')}`
   }
 
+  const showPlay = (b: Element) => {
+    const pi = b.querySelector('[data-play-icon]') as HTMLElement
+    const pa = b.querySelector('[data-pause-icon]') as HTMLElement
+    if (pi) pi.classList.remove('hidden')
+    if (pa) pa.classList.add('hidden')
+  }
+
+  const showPause = (b: Element) => {
+    const pi = b.querySelector('[data-play-icon]') as HTMLElement
+    const pa = b.querySelector('[data-pause-icon]') as HTMLElement
+    if (pi) pi.classList.add('hidden')
+    if (pa) pa.classList.remove('hidden')
+  }
+
+  // Bind timeupdate and ended listeners once per audio element
+  document.querySelectorAll('audio').forEach((audio) => {
+    const episodeId = audio.id.replace('audio-', '')
+    const progressBar = document.querySelector(`[data-progress-id="${episodeId}"]`) as HTMLElement
+    const timeCurrent = document.querySelector(`[data-time-current-id="${episodeId}"]`) as HTMLElement
+    const btn = document.querySelector(`[data-episode-id="${episodeId}"]`)
+
+    audio.addEventListener('timeupdate', () => {
+      if (!progressBar || !timeCurrent || isNaN(audio.duration)) return
+      const percent = (audio.currentTime / audio.duration) * 100
+      progressBar.style.width = `${percent}%`
+      timeCurrent.textContent = formatTime(audio.currentTime)
+    })
+
+    audio.addEventListener('ended', () => {
+      if (btn) showPlay(btn)
+      if (progressBar) progressBar.style.width = '0%'
+      if (timeCurrent) timeCurrent.textContent = '0:00'
+      currentAudio = null
+      currentEpisodeId = null
+    })
+  })
+
   const playPauseButtons = document.querySelectorAll('.play-pause-btn')
   playPauseButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const episodeId = parseInt((btn as HTMLElement).dataset.episodeId || '0')
       const audio = document.getElementById(`audio-${episodeId}`) as HTMLAudioElement
-      const progressBar = document.querySelector(
-        `[data-progress-id="${episodeId}"]`
-      ) as HTMLElement
-      const timeCurrent = document.querySelector(
-        `[data-time-current-id="${episodeId}"]`
-      ) as HTMLElement
-      const playIcon = btn.querySelector('[data-play-icon]') as HTMLElement
-      const pauseIcon = btn.querySelector('[data-pause-icon]') as HTMLElement
-
-      const showPlay = (b: Element) => {
-        const pi = b.querySelector('[data-play-icon]') as HTMLElement
-        const pa = b.querySelector('[data-pause-icon]') as HTMLElement
-        if (pi) pi.classList.remove('hidden')
-        if (pa) pa.classList.add('hidden')
-      }
-      const showPause = (b: Element) => {
-        const pi = b.querySelector('[data-play-icon]') as HTMLElement
-        const pa = b.querySelector('[data-pause-icon]') as HTMLElement
-        if (pi) pi.classList.add('hidden')
-        if (pa) pa.classList.remove('hidden')
-      }
-
       if (!audio) return
 
-      // Stop current audio if playing different episode
+      // Stop previous audio
       if (currentAudio && currentAudio !== audio) {
         currentAudio.pause()
         const prevBtn = document.querySelector(`[data-episode-id="${currentEpisodeId}"]`)
@@ -257,36 +272,16 @@ const audioEpisodes = [
       }
 
       if (audio.paused) {
-        audio.play()
+        audio.play().catch(() => {})
         showPause(btn)
         currentAudio = audio
         currentEpisodeId = episodeId
       } else {
         audio.pause()
         showPlay(btn)
-        if (currentAudio === audio) {
-          currentAudio = null
-          currentEpisodeId = null
-        }
-      }
-
-      // Update progress
-      audio.addEventListener('timeupdate', () => {
-        if (progressBar && timeCurrent) {
-          const percent = (audio.currentTime / audio.duration) * 100
-          progressBar.style.width = `${percent}%`
-          timeCurrent.textContent = formatTime(audio.currentTime)
-        }
-      })
-
-      // Reset on end
-      audio.addEventListener('ended', () => {
-        showPlay(btn)
-        if (progressBar) progressBar.style.width = '0%'
-        if (timeCurrent) timeCurrent.textContent = '0:00'
         currentAudio = null
         currentEpisodeId = null
-      })
+      }
     })
   })
 

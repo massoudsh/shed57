@@ -55,7 +55,8 @@ export const translations: Record<Language, Translations> = {
       readBlog: 'مطالعه وبلاگ',
       viewProjects: 'مشاهده پروژه‌ها',
       aboutShed: 'درباره سوله',
-      aboutShedDesc: 'اینجا کارگاه شخصی من است؛ جایی برای ثبت مواجهه‌ها، روایت‌های ذهنی و جست‌وجوی آگاهی.',
+      aboutShedDesc:
+        'اینجا کارگاه شخصی من است؛ جایی برای ثبت مواجهه‌ها، روایت‌های ذهنی و جست‌وجوی آگاهی.',
       latestPosts: 'آخرین نوشته‌ها',
       viewArchive: 'ورود به آرشیو',
       focusAreas: 'تمرکز این روزها'
@@ -88,7 +89,8 @@ export const translations: Record<Language, Translations> = {
       readBlog: 'Read Blog',
       viewProjects: 'View Projects',
       aboutShed: 'About Shed',
-      aboutShedDesc: 'This is my personal workshop; a place to record encounters, mental narratives and the search for awareness.',
+      aboutShedDesc:
+        'This is my personal workshop; a place to record encounters, mental narratives and the search for awareness.',
       latestPosts: 'Latest Posts',
       viewArchive: 'View Archive',
       focusAreas: 'Current Focus'

@@ -13,6 +13,7 @@ Your Astro Theme Pure project is now ready for deployment! This guide will help 
 1. **Go to [vercel.com](https://vercel.com)** and sign in with your GitHub account
 2. **Click "New Project"** and import your repository `massoudsh/kyleandkenny`
 3. **Configure Environment Variables**:
+
    ```bash
    # Required
    DATABASE_URL=postgresql://username:password@host:port/database
@@ -20,12 +21,13 @@ Your Astro Theme Pure project is now ready for deployment! This guide will help 
    SESSION_SECRET=your-secure-session-secret-key
    ADMIN_EMAIL=admin@yourdomain.com
    ADMIN_PASSWORD=your-secure-admin-password
-   
+
    # Optional
    SITE_URL=https://yourdomain.vercel.app
    SITE_NAME=Kyle & Kenny Blog
    SITE_DESCRIPTION=Meet your creators, Kyle & Kenny
    ```
+
 4. **Deploy** - Vercel will automatically build and deploy your site!
 
 ### Option 2: Netlify
@@ -66,6 +68,7 @@ Your Astro Theme Pure project is now ready for deployment! This guide will help 
 ### For Other Platforms
 
 Use any PostgreSQL database service:
+
 - **Supabase** (free tier available)
 - **Railway Postgres**
 - **AWS RDS**
@@ -119,7 +122,7 @@ Edit `src/site.config.ts` to customize:
 export const theme: ThemeUserConfig = {
   title: 'Kyle & Kenny Blog',
   author: 'Kyle & Kenny',
-  description: 'Meet your creators, Kyle & Kenny',
+  description: 'Meet your creators, Kyle & Kenny'
   // ... other configurations
 }
 ```
@@ -157,9 +160,11 @@ npm run dev
 ## 📱 Admin Panel
 
 Once deployed, access your admin panel at:
+
 - `https://yourdomain.com/admin`
 
 **Default Admin Credentials**:
+
 - Email: `admin@yourdomain.com` (or whatever you set in ADMIN_EMAIL)
 - Password: The password you set in ADMIN_PASSWORD
 
@@ -180,6 +185,7 @@ Your deployed blog will have:
 ## 🔄 Automatic Deployments
 
 Your GitHub repository is set up with:
+
 - **GitHub Actions CI/CD** pipeline
 - **Automatic deployments** on push to main branch
 - **Build testing** and validation
@@ -187,15 +193,17 @@ Your GitHub repository is set up with:
 ## 📞 Support
 
 If you need help:
+
 - Check the [SETUP.md](./SETUP.md) for detailed setup instructions
 - Review [DEPLOYMENT.md](./DEPLOYMENT.md) for advanced deployment options
 - Open an issue on your GitHub repository
 
 ## 🎉 You're All Set!
 
-Your Astro Theme Pure blog is now production-ready and deployed! 
+Your Astro Theme Pure blog is now production-ready and deployed!
 
 **Next Steps**:
+
 1. Deploy to your preferred platform
 2. Set up your database
 3. Configure environment variables
@@ -206,4 +214,4 @@ Your Astro Theme Pure blog is now production-ready and deployed!
 
 **Happy Blogging! 🚀**
 
-*Kyle & Kenny would be proud!*
+_Kyle & Kenny would be proud!_

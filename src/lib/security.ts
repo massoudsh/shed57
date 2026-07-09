@@ -3,7 +3,10 @@ import { z } from 'zod'
 // Input validation schemas
 export const UserSchema = z.object({
   email: z.string().email('Invalid email address'),
-  username: z.string().min(3, 'Username must be at least 3 characters').max(30, 'Username must be less than 30 characters'),
+  username: z
+    .string()
+    .min(3, 'Username must be at least 3 characters')
+    .max(30, 'Username must be less than 30 characters'),
   password: z.string().min(8, 'Password must be at least 8 characters'),
   name: z.string().optional(),
   bio: z.string().max(500, 'Bio must be less than 500 characters').optional()
@@ -24,7 +27,10 @@ export const PostSchema = z.object({
 })
 
 export const CommentSchema = z.object({
-  content: z.string().min(1, 'Comment content is required').max(1000, 'Comment must be less than 1000 characters'),
+  content: z
+    .string()
+    .min(1, 'Comment content is required')
+    .max(1000, 'Comment must be less than 1000 characters'),
   postId: z.string().min(1, 'Post ID is required'),
   parentId: z.string().optional()
 })
@@ -60,20 +66,20 @@ export class SecurityUtils {
   // Rate limiting helper
   static createRateLimiter(maxRequests: number, windowMs: number) {
     const requests = new Map<string, { count: number; resetTime: number }>()
-    
+
     return (identifier: string): boolean => {
       const now = Date.now()
       const userRequests = requests.get(identifier)
-      
+
       if (!userRequests || now > userRequests.resetTime) {
         requests.set(identifier, { count: 1, resetTime: now + windowMs })
         return true
       }
-      
+
       if (userRequests.count >= maxRequests) {
         return false
       }
-      
+
       userRequests.count++
       return true
     }
@@ -82,27 +88,27 @@ export class SecurityUtils {
   // Password strength validation
   static validatePasswordStrength(password: string): { isValid: boolean; errors: string[] } {
     const errors: string[] = []
-    
+
     if (password.length < 8) {
       errors.push('Password must be at least 8 characters long')
     }
-    
+
     if (!/[A-Z]/.test(password)) {
       errors.push('Password must contain at least one uppercase letter')
     }
-    
+
     if (!/[a-z]/.test(password)) {
       errors.push('Password must contain at least one lowercase letter')
     }
-    
+
     if (!/\d/.test(password)) {
       errors.push('Password must contain at least one number')
     }
-    
+
     if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
       errors.push('Password must contain at least one special character')
     }
-    
+
     return {
       isValid: errors.length === 0,
       errors
@@ -110,15 +116,19 @@ export class SecurityUtils {
   }
 
   // File upload validation
-  static validateFileUpload(file: File, allowedTypes: string[], maxSize: number): { isValid: boolean; error?: string } {
+  static validateFileUpload(
+    file: File,
+    allowedTypes: string[],
+    maxSize: number
+  ): { isValid: boolean; error?: string } {
     if (!allowedTypes.includes(file.type)) {
       return { isValid: false, error: 'File type not allowed' }
     }
-    
+
     if (file.size > maxSize) {
       return { isValid: false, error: 'File size too large' }
     }
-    
+
     return { isValid: true }
   }
 
@@ -141,7 +151,7 @@ export class SecurityUtils {
       "base-uri 'self'",
       "form-action 'self'",
       "frame-ancestors 'none'",
-      "upgrade-insecure-requests"
+      'upgrade-insecure-requests'
     ].join('; ')
   }
 
@@ -158,13 +168,16 @@ export class SecurityUtils {
   }
 
   // Input validation wrapper
-  static validateInput<T>(schema: z.ZodSchema<T>, data: unknown): { success: true; data: T } | { success: false; errors: string[] } {
+  static validateInput<T>(
+    schema: z.ZodSchema<T>,
+    data: unknown
+  ): { success: true; data: T } | { success: false; errors: string[] } {
     try {
       const validatedData = schema.parse(data)
       return { success: true, data: validatedData }
     } catch (error) {
       if (error instanceof z.ZodError) {
-        return { success: false, errors: error.errors.map(e => e.message) }
+        return { success: false, errors: error.errors.map((e) => e.message) }
       }
       return { success: false, errors: ['Validation failed'] }
     }
@@ -182,7 +195,8 @@ export class SecurityUtils {
 
   // IP address validation
   static isValidIP(ip: string): boolean {
-    const ipv4Regex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/
+    const ipv4Regex =
+      /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/
     const ipv6Regex = /^(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}$/
     return ipv4Regex.test(ip) || ipv6Regex.test(ip)
   }

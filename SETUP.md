@@ -86,20 +86,22 @@ Edit `src/site.config.ts` to customize:
 ### Local Development
 
 1. **Install PostgreSQL**
+
    ```bash
    # macOS with Homebrew
    brew install postgresql
    brew services start postgresql
-   
+
    # Ubuntu/Debian
    sudo apt-get install postgresql postgresql-contrib
    sudo systemctl start postgresql
-   
+
    # Windows
    # Download from https://www.postgresql.org/download/windows/
    ```
 
 2. **Create Database**
+
    ```bash
    createdb astro_theme_pure
    ```
@@ -112,6 +114,7 @@ Edit `src/site.config.ts` to customize:
 ### Production
 
 Use a managed database service:
+
 - **Vercel Postgres** (recommended for Vercel deployments)
 - **Railway Postgres**
 - **AWS RDS**
@@ -127,13 +130,12 @@ Use a managed database service:
 
 ```yaml
 ---
-title: "Your Post Title"
-description: "Post description"
-pubDate: "2024-01-01"
-heroImage: "/path/to/image.jpg"
-tags: ["tag1", "tag2"]
+title: 'Your Post Title'
+description: 'Post description'
+pubDate: '2024-01-01'
+heroImage: '/path/to/image.jpg'
+tags: ['tag1', 'tag2']
 ---
-
 # Your Post Content
 
 Write your content here...

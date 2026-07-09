@@ -1,7 +1,7 @@
 ---
-import PageLayout from '@/layouts/CommonPage.astro'
 import type { iconsType } from 'astro-pure/types'
 import { Icon } from 'astro-pure/user'
+import PageLayout from '@/layouts/CommonPage.astro'
 
 type Mood = 'all' | 'casual' | 'formal' | 'creative' | 'minimal' | 'vintage' | 'street'
 
@@ -80,7 +80,7 @@ const fashionItems = [
 ---
 
 <PageLayout
-  title='استایل من'
+  title='مد و فشن من'
   info={{
     slug: '/fashion',
     hideComment: true
@@ -90,9 +90,9 @@ const fashionItems = [
     <section>
       <h2 class='mb-4 text-xl font-semibold'>درباره استایل من</h2>
       <p class='text-muted-foreground leading-relaxed'>
-        این بخش شامل انتخاب‌های شخصی من در زمینه استایل است. از استایل روزمره تا انتخاب‌های خاص، 
-        سعی می‌کنم تجربه‌هایم را در این زمینه به اشتراک بگذارم. هر استایل با توجه به حال و هوای 
-        روز و موقعیت انتخاب می‌شود.
+        این بخش شامل انتخاب‌های شخصی من در زمینه مد و فشن است. از استایل روزمره تا انتخاب‌های خاص،
+        سعی می‌کنم تجربه‌هایم را در این زمینه به اشتراک بگذارم. هر استایل با توجه به حال و هوای روز
+        و موقعیت انتخاب می‌شود.
       </p>
     </section>
 
@@ -100,16 +100,18 @@ const fashionItems = [
     <section>
       <h2 class='mb-4 text-xl font-semibold'>فیلتر بر اساس حال و هوا</h2>
       <div class='flex flex-wrap gap-3 mb-6'>
-        {moods.map((mood) => (
-          <button
-            data-mood={mood.id}
-            class='fashion-filter-btn group flex items-center gap-2 rounded-full border border-border/60 bg-card/40 px-4 py-2 text-sm transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
-            data-active={mood.id === 'all' ? 'true' : 'false'}
-          >
-            <Icon name={mood.icon as iconsType} class='size-4' />
-            <span>{mood.label}</span>
-          </button>
-        ))}
+        {
+          moods.map((mood) => (
+            <button
+              data-mood={mood.id}
+              class='fashion-filter-btn group flex items-center gap-2 rounded-full border border-border/60 bg-card/40 px-4 py-2 text-sm transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
+              data-active={mood.id === 'all' ? 'true' : 'false'}
+            >
+              <Icon name={mood.icon as iconsType} class='size-4' />
+              <span>{mood.label}</span>
+            </button>
+          ))
+        }
       </div>
     </section>
 
@@ -117,50 +119,52 @@ const fashionItems = [
     <section>
       <h2 class='mb-6 text-xl font-semibold'>آخرین پست‌ها</h2>
       <div id='fashion-grid' class='grid gap-6 md:grid-cols-2 lg:grid-cols-3'>
-        {fashionItems.map((item) => (
-          <article
-            data-mood={item.mood}
-            class='fashion-item group relative overflow-hidden rounded-xl border border-border/60 bg-card/40 shadow-sm transition-all hover:border-primary/50 hover:shadow-md'
-          >
-            <div class='relative h-64 w-full overflow-hidden bg-muted'>
-              <div
-                class='h-full w-full bg-gradient-to-br opacity-60 transition-opacity group-hover:opacity-80'
-                style={`background: linear-gradient(135deg, ${item.colorPalette[0]} 0%, ${item.colorPalette[1]} 50%, ${item.colorPalette[2]} 100%);`}
-              ></div>
-              <div class='absolute inset-0 flex items-center justify-center'>
-                <Icon name='document' class='size-16 text-muted-foreground/30' />
+        {
+          fashionItems.map((item) => (
+            <article
+              data-mood={item.mood}
+              class='fashion-item group relative overflow-hidden rounded-xl border border-border/60 bg-card/40 shadow-sm transition-all hover:border-primary/50 hover:shadow-md'
+            >
+              <div class='relative h-64 w-full overflow-hidden bg-muted'>
+                <div
+                  class='h-full w-full bg-gradient-to-br opacity-60 transition-opacity group-hover:opacity-80'
+                  style={`background: linear-gradient(135deg, ${item.colorPalette[0]} 0%, ${item.colorPalette[1]} 50%, ${item.colorPalette[2]} 100%);`}
+                />
+                <div class='absolute inset-0 flex items-center justify-center'>
+                  <Icon name='document' class='size-16 text-muted-foreground/30' />
+                </div>
               </div>
-            </div>
-            <div class='p-6'>
-              <div class='mb-2 flex flex-wrap gap-2'>
-                {item.tags.map((tag) => (
-                  <span class='rounded-full bg-primary/10 px-2 py-1 text-xs text-primary'>
-                    {tag}
-                  </span>
-                ))}
+              <div class='p-6'>
+                <div class='mb-2 flex flex-wrap gap-2'>
+                  {item.tags.map((tag) => (
+                    <span class='rounded-full bg-primary/10 px-2 py-1 text-xs text-primary'>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h3 class='mb-2 text-lg font-semibold'>{item.title}</h3>
+                <p class='mb-4 text-sm text-muted-foreground leading-relaxed'>{item.description}</p>
+                <div class='flex items-center justify-between'>
+                  <span class='text-xs text-muted-foreground'>{item.date}</span>
+                  <a
+                    href={`/fashion/${item.id}`}
+                    class='text-sm font-medium text-primary transition-colors hover:underline'
+                  >
+                    ادامه مطلب →
+                  </a>
+                </div>
               </div>
-              <h3 class='mb-2 text-lg font-semibold'>{item.title}</h3>
-              <p class='mb-4 text-sm text-muted-foreground leading-relaxed'>{item.description}</p>
-              <div class='flex items-center justify-between'>
-                <span class='text-xs text-muted-foreground'>{item.date}</span>
-                <a
-                  href={`/fashion/${item.id}`}
-                  class='text-sm font-medium text-primary transition-colors hover:underline'
-                >
-                  ادامه مطلب →
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))
+        }
       </div>
     </section>
 
     <section class='rounded-xl border border-border/60 bg-card/40 p-6'>
       <h3 class='mb-3 text-lg font-semibold'>درباره این بخش</h3>
       <p class='text-sm text-muted-foreground leading-relaxed'>
-        این بخش در حال توسعه است و به زودی با محتوای بیشتری تکمیل خواهد شد. 
-        شامل عکس‌ها، توضیحات و تجربه‌های شخصی در زمینه استایل خواهد بود.
+        این بخش در حال توسعه است و به زودی با محتوای بیشتری تکمیل خواهد شد. شامل عکس‌ها، توضیحات و
+        تجربه‌های شخصی در زمینه مد و فشن خواهد بود.
       </p>
     </section>
   </div>
@@ -177,7 +181,7 @@ const fashionItems = [
 
       // Update active state
       filterButtons.forEach((b) => {
-        (b as HTMLElement).dataset.active = 'false'
+        ;(b as HTMLElement).dataset.active = 'false'
         b.classList.remove('border-primary', 'bg-primary/10', 'text-primary')
         b.classList.add('border-border/60')
       })

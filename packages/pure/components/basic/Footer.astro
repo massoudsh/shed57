@@ -47,7 +47,9 @@ const footerLink1 = footerConf.links?.filter(({ pos }) => pos === 1) || []
         </div>
       )
     }
-    <div class={`flex items-center gap-y-3 max-sm:flex-col sm:justify-between sm:gap-y-0 ${config.locale.lang.startsWith('fa') ? 'persian-footer-content' : ''}`}>
+    <div
+      class={`flex items-center gap-y-3 max-sm:flex-col sm:justify-between sm:gap-y-0 ${config.locale.lang.startsWith('fa') ? 'persian-footer-content' : ''}`}
+    >
       <div
         class='flex items-center gap-x-4 gap-y-2 text-muted-foreground max-sm:flex-col [&_a]:text-foreground'
       >

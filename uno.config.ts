@@ -214,8 +214,8 @@ export default defineConfig({
   theme: {
     colors: themeColors,
     fontFamily: {
-      'persian': ['Vazir', 'Tahoma', 'Arial', 'sans-serif'],
-      'persian-bold': ['Vazir', 'Tahoma', 'Arial', 'sans-serif'],
+      persian: ['Vazir', 'Tahoma', 'Arial', 'sans-serif'],
+      'persian-bold': ['Vazir', 'Tahoma', 'Arial', 'sans-serif']
     }
   },
   // https://unocss.dev/guide/extracting#limitations

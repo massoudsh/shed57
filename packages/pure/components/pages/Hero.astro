@@ -79,9 +79,12 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
     {/* Times read */}
     <div class='flex items-center gap-1'>
       <Icon name='time' class='size-5' />
-      {(remarkPluginFrontmatter.minutesReadNumber && typeof remarkPluginFrontmatter.minutesReadNumber === 'number')
-        ? `${remarkPluginFrontmatter.minutesReadNumber} دقیقه مطالعه`
-        : remarkPluginFrontmatter.minutesRead}
+      {
+        remarkPluginFrontmatter.minutesReadNumber &&
+        typeof remarkPluginFrontmatter.minutesReadNumber === 'number'
+          ? `${remarkPluginFrontmatter.minutesReadNumber} دقیقه مطالعه`
+          : remarkPluginFrontmatter.minutesRead
+      }
     </div>
     {
       // Language

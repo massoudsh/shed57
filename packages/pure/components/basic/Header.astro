@@ -7,26 +7,27 @@ const currentLang = Astro.url.pathname.startsWith('/en') ? 'en' : 'fa'
 
 // Language-aware menu translations
 const menuTranslations: Record<string, { en: string; fa: string }> = {
-  'وبلاگ': { en: 'Blog', fa: 'وبلاگ' },
-  'پروژه‌ها': { en: 'Projects', fa: 'پروژه‌ها' },
+  وبلاگ: { en: 'Blog', fa: 'وبلاگ' },
+  پروژه‌ها: { en: 'Projects', fa: 'پروژه‌ها' },
   'چارچوب 18 ساعته': { en: '18-Hour Framework', fa: 'چارچوب 18 ساعته' },
   'مرام نامه شرکا': { en: 'Partners Handbook', fa: 'مرام نامه شرکا' },
-  'صدای': { en: 'Voice', fa: 'صدای' },
-  'نقاشی‌ها': { en: 'Drawings', fa: 'نقاشی‌ها' },
+  صدای: { en: 'Voice', fa: 'صدای' },
+  نقاشی‌ها: { en: 'Drawings', fa: 'نقاشی‌ها' },
   'مد و فشن': { en: 'Fashion', fa: 'مد و فشن' },
   'حمایت مالی': { en: 'Sponsorship', fa: 'حمایت مالی' },
-  'درباره': { en: 'About', fa: 'درباره' }
+  درباره: { en: 'About', fa: 'درباره' }
 }
 
 // Language-aware menu
-const menu = config.header.menu.map(item => {
+const menu = config.header.menu.map((item) => {
   const translation = menuTranslations[item.title] || { en: item.title, fa: item.title }
   return {
     ...item,
     title: currentLang === 'en' ? translation.en : translation.fa,
-    link: currentLang === 'en' && !item.link.startsWith('/en') 
-      ? `/en${item.link}` 
-      : item.link.replace(/^\/en/, '')
+    link:
+      currentLang === 'en' && !item.link.startsWith('/en')
+        ? `/en${item.link}`
+        : item.link.replace(/^\/en/, '')
   }
 })
 ---
@@ -48,7 +49,9 @@ const menu = config.header.menu.map(item => {
       id='headerExpandContent'
       class={`end-0 start-0 top-12 grid border border-transparent group-[.not-top]:rounded-xl group-[.expanded]:opacity-100 dark:group-[.expanded.not-top]:bg-muted max-sm:absolute max-sm:opacity-0 max-sm:group-[.not-top]:border-border max-sm:group-[.expanded.not-top]:bg-background max-sm:group-[.not-top]:px-4 max-sm:group-[.not-top]:py-2 sm:grid-rows-1 ${currentLang === 'fa' ? 'persian-nav-menu' : ''}`}
     >
-      <div class={`flex flex-col items-center justify-center overflow-hidden sm:flex-row ${currentLang === 'fa' ? 'persian-nav' : ''}`}>
+      <div
+        class={`flex flex-col items-center justify-center overflow-hidden sm:flex-row ${currentLang === 'fa' ? 'persian-nav' : ''}`}
+      >
         {
           menu.map((item) => (
             <a

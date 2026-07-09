@@ -6,9 +6,11 @@ declare global {
 }
 
 // Create a singleton Prisma client
-export const prisma = globalThis.__prisma || new PrismaClient({
-  log: process.env.NODE_ENV === 'development' ? ['query', 'error', 'warn'] : ['error'],
-})
+export const prisma =
+  globalThis.__prisma ||
+  new PrismaClient({
+    log: process.env.NODE_ENV === 'development' ? ['query', 'error', 'warn'] : ['error']
+  })
 
 // Store the client in global scope to prevent multiple instances
 if (process.env.NODE_ENV !== 'production') {
@@ -122,9 +124,9 @@ export class DatabaseService {
 
   static async findPublishedPosts(page: number = 1, limit: number = 10) {
     const skip = (page - 1) * limit
-    
+
     return await prisma.post.findMany({
-      where: { 
+      where: {
         status: 'PUBLISHED',
         publishedAt: { not: null }
       },
@@ -205,7 +207,7 @@ export class DatabaseService {
   // Search operations
   static async searchPosts(query: string, page: number = 1, limit: number = 10) {
     const skip = (page - 1) * limit
-    
+
     return await prisma.post.findMany({
       where: {
         OR: [
@@ -298,7 +300,9 @@ export class DatabaseService {
 }
 
 // Export the prisma client for direct use
-export { prisma as db }
+export {
+  prisma as db
 
-// Extend DatabaseService with prisma property
+  // Extend DatabaseService with prisma property
+}
 ;(DatabaseService as unknown as { prisma: PrismaClient }).prisma = prisma

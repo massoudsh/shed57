@@ -1,6 +1,7 @@
+import { randomBytes } from 'crypto'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
-import { randomBytes } from 'crypto'
+
 import { DatabaseService, prisma } from './database'
 
 // Types
@@ -180,7 +181,7 @@ export class AuthService {
   // Verify session
   static async verifySession(sessionToken: string): Promise<UserSession | null> {
     const session = await DatabaseService.findSessionByToken(sessionToken)
-    
+
     if (!session) {
       return null
     }
@@ -260,11 +261,11 @@ export class AuthService {
 
   static async requireRole(sessionToken: string, requiredRole: string): Promise<UserSession> {
     const user = await this.requireAuth(sessionToken)
-    
+
     if (user.role !== requiredRole && user.role !== 'ADMIN') {
       throw new Error('Insufficient permissions')
     }
-    
+
     return user
   }
 
@@ -287,11 +288,14 @@ export class AuthService {
     }
   }
 
-  static async updateUserProfile(userId: string, data: {
-    name?: string
-    bio?: string
-    avatar?: string
-  }) {
+  static async updateUserProfile(
+    userId: string,
+    data: {
+      name?: string
+      bio?: string
+      avatar?: string
+    }
+  ) {
     return await prisma.user.update({
       where: { id: userId },
       data

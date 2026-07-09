@@ -1,31 +1,19 @@
 ---
 import { cn } from 'astro-pure/utils'
 
-const { class: className, title, subtitle, id } = Astro.props
+const { class: className, title, subtitle } = Astro.props
 ---
 
-<section
-  id={id}
-  class={cn(
-    'group relative flex flex-col gap-y-5 md:flex-row md:gap-x-8 md:gap-y-0',
-    'py-6 border-b border-border/40 last:border-b-0',
-    className
-  )}
->
-  {/* Section label — right side in RTL */}
-  <div class='md:min-w-40 md:pt-1 shrink-0'>
-    <h2 class='text-base font-semibold text-foreground tracking-wide flex items-center gap-2'>
-      <span
-        class='inline-block w-1 h-5 rounded-full bg-gradient-to-b from-emerald-500 to-teal-500 shrink-0'
-      ></span>
+<section class={cn('flex flex-col gap-y-5 md:flex-row md:gap-y-0 group', className)}>
+  <div class='text-xl font-semibold md:min-w-36 relative'>
+    <h2 class='relative inline-block'>
       {title}
+      <span
+        class='absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-emerald-500 to-teal-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300'
+      ></span>
     </h2>
-    {subtitle && (
-      <p class='text-xs text-muted-foreground mt-1 ms-3'>{subtitle}</p>
-    )}
+    {subtitle && <p class='text-sm text-muted-foreground mt-1'>{subtitle}</p>}
   </div>
-
-  {/* Content */}
   <div class='flex flex-1 flex-col gap-y-3'>
     <slot />
   </div>

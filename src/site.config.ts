@@ -7,8 +7,7 @@ export const theme = {
   /** Will be used in index page & copyright declaration */
   author: 'سوله ۵۷',
   /** Description metadata for your website. Can be used in page metadata. */
-  description:
-    'سوله ۵۷؛ یادداشت‌هایی درباره ذهن، آگاهی، سفرهای درونی و تجربه‌های زیسته.',
+  description: 'سوله ۵۷؛ یادداشت‌هایی درباره ذهن، آگاهی، سفرهای درونی و تجربه‌های زیسته.',
   /** The default favicon for your site which should be a path to an image in the `public/` directory. */
   favicon: '/favicon/favicon.ico',
   /** Specify the default language for this site. */

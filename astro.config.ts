@@ -5,33 +5,56 @@ import { defineConfig } from 'astro/config'
 import rehypeKatex from 'rehype-katex'
 import remarkMath from 'remark-math'
 
-// Others
-// import { visualizer } from 'rollup-plugin-visualizer'
-
-// Local integrations
-// Local rehype & remark plugins
 import rehypeAutolinkHeadings from './src/plugins/rehype-auto-link-headings.ts'
-// Shiki
-import {
-  addCopyButton,
-  addLanguage,
-  addTitle,
-  transformerNotationDiff,
-  transformerNotationHighlight,
-  updateStyle
-} from './src/plugins/shiki-transformers.ts'
+// Local integrations
 import config from './src/site.config.ts'
 
-// https://astro.build/config
+// Helper function to define standard server headers for security and compliance
+const getSecurityHeaders = () => ({
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'X-XSS-Protection': '1; mode=block',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:;"
+})
+
+// Helper function to configure standard markdown processing plugins
+const getMarkdownPlugins = () => ({
+  remarkPlugins: [remarkMath],
+  rehypePlugins: [
+    [rehypeKatex, {}], // For KaTeX rendering
+    rehypeHeadingIds, // Generates IDs for headings
+    [
+      rehypeAutolinkHeadings,
+      {
+        behavior: 'append',
+        properties: { className: ['anchor'] },
+        content: { type: 'text', value: '#' }
+      }
+    ] // Adds anchor links to headings
+  ]
+})
+
+// Helper function for Astro's Vite config to optimize build settings
+const getViteConfig = () => ({
+  plugins: [
+    // visualizer({ ... }) - Uncomment if needed for bundle analysis
+  ],
+  build: {
+    sourcemap: process.env.NODE_ENV === 'development' // Only source maps in development
+  },
+  ssr: {
+    noExternal: ['@astrojs/vercel']
+  }
+})
+
 export default defineConfig({
   // Top-Level Options
   site: 'https://massoud.dev',
-  // base: '/docs',
   trailingSlash: 'never',
 
-  // Adapter
-  // https://docs.astro.build/en/guides/deploy/
-  // 1. Vercel (serverless) - Production Ready
+  // Adapter (Vercel recommended)
   adapter: vercel(),
   output: 'server', // Enable server-side rendering for dynamic features
 
@@ -42,87 +65,20 @@ export default defineConfig({
     }
   },
 
-  integrations: [
-    // astro-pure will automatically add sitemap, mdx & unocss
-    // sitemap(),
-    // mdx(),
-    AstroPureIntegration(config)
-    // (await import('@playform/compress')).default({
-    //   SVG: false,
-    //   Exclude: ['index.*.js']
-    // }),
+  integrations: [AstroPureIntegration(config)],
 
-    // Temporary fix vercel adapter
-    // static build method is not needed
-  ],
-
-  // Prefetch Options
-  prefetch: true,
-  
-  // Server Options - Production Ready
+  // --- Configuration Blocks ---
   server: {
     host: '127.0.0.1',
     port: parseInt(process.env.PORT || '4321'),
-    // Security headers
-    headers: {
-      'X-Content-Type-Options': 'nosniff',
-      'X-Frame-Options': 'DENY',
-      'X-XSS-Protection': '1; mode=block',
-      'Referrer-Policy': 'strict-origin-when-cross-origin',
-      'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:;"
-    }
+    headers: getSecurityHeaders() // Use helper for security headers
   },
-  
-  // Markdown Options
-  markdown: {
-    remarkPlugins: [remarkMath],
-    rehypePlugins: [
-      [rehypeKatex, {}],
-      rehypeHeadingIds,
-      [
-        rehypeAutolinkHeadings,
-        {
-          behavior: 'append',
-          properties: { className: ['anchor'] },
-          content: { type: 'text', value: '#' }
-        }
-      ]
-    ],
-    // https://docs.astro.build/en/guides/syntax-highlighting/
-    shikiConfig: {
-      themes: {
-        light: 'github-light',
-        dark: 'github-dark'
-      },
-      transformers: [
-        transformerNotationDiff(),
-        transformerNotationHighlight(),
-        updateStyle(),
-        addTitle(),
-        addLanguage(),
-        addCopyButton(2000)
-      ]
-    }
-  },
-  
+
+  markdown: getMarkdownPlugins(), // Use helper function for structured plugin loading
+
   experimental: {
     contentIntellisense: true
   },
-  
-  vite: {
-    plugins: [
-      //   visualizer({
-      //     emitFile: true,
-      //     filename: 'stats.html'
-      //   })
-    ],
-    // Security: Disable source maps in production
-    build: {
-      sourcemap: process.env.NODE_ENV === 'development'
-    },
-    // Performance optimizations
-    ssr: {
-      noExternal: ['@astrojs/vercel']
-    }
-  }
+
+  vite: getViteConfig() // Use helper function for clean vite configuration
 })

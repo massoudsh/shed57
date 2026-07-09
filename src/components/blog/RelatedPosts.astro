@@ -24,20 +24,22 @@ const related =
     : withScore.slice(0, limit).map((r) => r.post)
 ---
 
-{related.length > 0 && (
-  <section class='mt-8 border-t border-border/60 pt-6' aria-label='نوشته‌های مرتبط'>
-    <h2 class='mb-4 text-lg font-semibold'>نوشته‌های مرتبط</h2>
-    <ul class='flex flex-col gap-2'>
-      {related.slice(0, limit).map((p) => (
-        <li>
-          <a
-            href={`/blog/${p.id}`}
-            class='text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline'
-          >
-            {p.data.title}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-)}
+{
+  related.length > 0 && (
+    <section class='mt-8 border-t border-border/60 pt-6' aria-label='نوشته‌های مرتبط'>
+      <h2 class='mb-4 text-lg font-semibold'>نوشته‌های مرتبط</h2>
+      <ul class='flex flex-col gap-2'>
+        {related.slice(0, limit).map((p) => (
+          <li>
+            <a
+              href={`/blog/${p.id}`}
+              class='text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline'
+            >
+              {p.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

@@ -157,13 +157,14 @@ GOOGLE_TAG_MANAGER_ID="GTM_ID"
    - Or use Vercel Postgres, Railway Postgres, etc.
 
 2. **Run migrations**
+
    ```bash
    # Generate Prisma client
    npm run db:generate
-   
+
    # Push schema to production database
    DATABASE_URL="your-production-database-url" npm run db:push
-   
+
    # Seed with initial data
    DATABASE_URL="your-production-database-url" npm run db:seed
    ```
@@ -216,6 +217,7 @@ npm audit
 ### Error Monitoring
 
 Consider integrating:
+
 - Sentry for error tracking
 - LogRocket for session replay
 - Google Analytics for usage analytics
@@ -285,6 +287,7 @@ npm install prisma@latest @prisma/client@latest
 ## Support
 
 For additional support:
+
 - GitHub Issues: [Create an issue](https://github.com/cworld1/astro-theme-pure/issues)
 - Documentation: [Astro Theme Pure Docs](https://astro-pure.js.org/docs)
 - Community: [Astro Discord](https://astro.build/chat)

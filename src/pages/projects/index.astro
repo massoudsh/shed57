@@ -1,7 +1,7 @@
 ---
-import PageLayout from '@/layouts/CommonPage.astro'
 import type { iconsType } from 'astro-pure/types'
 import { Icon } from 'astro-pure/user'
+import PageLayout from '@/layouts/CommonPage.astro'
 
 interface GhRepo {
   id: number
@@ -67,11 +67,14 @@ let githubProjects: Array<{
   links: ProjectLink[]
 }> = []
 try {
-  const githubResponse = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=10`, {
-    headers: {
-      'Accept': 'application/vnd.github.v3+json'
+  const githubResponse = await fetch(
+    `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=10`,
+    {
+      headers: {
+        Accept: 'application/vnd.github.v3+json'
+      }
     }
-  })
+  )
   if (githubResponse.ok) {
     const repos = (await githubResponse.json()) as GhRepo[]
     githubProjects = repos
@@ -88,7 +91,9 @@ try {
         updated: repo.updated_at,
         links: [
           { label: 'GitHub', href: repo.html_url, icon: 'github' as iconsType },
-          ...(repo.homepage ? [{ label: 'Website', href: repo.homepage, icon: 'external-link' as iconsType }] : [])
+          ...(repo.homepage
+            ? [{ label: 'Website', href: repo.homepage, icon: 'external-link' as iconsType }]
+            : [])
         ]
       }))
   }
@@ -97,7 +102,13 @@ try {
 }
 
 // Fetch Kaggle datasets/kernels (placeholder: set KAGGLE_USERNAME and implement API when needed)
-let kaggleProjects: Array<{ id: string; name: string; summary: string; type: 'kaggle'; links: ProjectLink[] }> = []
+let kaggleProjects: Array<{
+  id: string
+  name: string
+  summary: string
+  type: 'kaggle'
+  links: ProjectLink[]
+}> = []
 try {
   // Note: Kaggle API requires authentication. For public access, you might need to use a different approach
   // This is a placeholder structure - you may need to implement a server-side API route
@@ -121,8 +132,9 @@ const allProjects = [...localProjects, ...githubProjects, ...kaggleProjects]
   <div class='space-y-8'>
     <section>
       <p class='text-muted-foreground leading-relaxed mb-6'>
-        این صفحه نماهایی کوتاه از پروژه‌های جاری و گذشته است؛ روایت‌هایی که به مرور با جزئیات بیشتر و کیس‌استادی
-        کامل‌تر در وبلاگ گسترش می‌یابد. شامل پروژه‌های محلی، مخازن GitHub و پروژه‌های Kaggle.
+        این صفحه نماهایی کوتاه از پروژه‌های جاری و گذشته است؛ روایت‌هایی که به مرور با جزئیات بیشتر
+        و کیس‌استادی کامل‌تر در وبلاگ گسترش می‌یابد. شامل پروژه‌های محلی، مخازن GitHub و پروژه‌های
+        Kaggle.
       </p>
 
       <!-- Filter Tabs -->
@@ -165,108 +177,112 @@ const allProjects = [...localProjects, ...githubProjects, ...kaggleProjects]
     <!-- Projects List -->
     <section>
       <div id='projects-list' class='space-y-6'>
-        {allProjects.map((project) => (
-          <article
-            data-project-type={project.type}
-            class='project-item group rounded-2xl border border-border/60 bg-card/40 p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md'
-          >
-            <header class='flex flex-col gap-2 mb-4'>
-              <div class='flex items-start justify-between gap-4'>
-                <div class='flex-1'>
-                  <div class='flex items-center gap-2 mb-2'>
-                    <h2 class='text-xl font-semibold text-foreground'>{project.name}</h2>
-                    {project.type === 'github' && (
-                      <span class='flex items-center gap-1 rounded-full bg-primary/10 px-2 py-1 text-xs text-primary'>
-                        <Icon name='github' class='size-3' />
-                        GitHub
+        {
+          allProjects.map((project) => (
+            <article
+              data-project-type={project.type}
+              class='project-item group rounded-2xl border border-border/60 bg-card/40 p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md'
+            >
+              <header class='flex flex-col gap-2 mb-4'>
+                <div class='flex items-start justify-between gap-4'>
+                  <div class='flex-1'>
+                    <div class='flex items-center gap-2 mb-2'>
+                      <h2 class='text-xl font-semibold text-foreground'>{project.name}</h2>
+                      {project.type === 'github' && (
+                        <span class='flex items-center gap-1 rounded-full bg-primary/10 px-2 py-1 text-xs text-primary'>
+                          <Icon name='github' class='size-3' />
+                          GitHub
+                        </span>
+                      )}
+                      {project.type === 'kaggle' && (
+                        <span class='flex items-center gap-1 rounded-full bg-primary/10 px-2 py-1 text-xs text-primary'>
+                          <Icon name='package' class='size-3' />
+                          Kaggle
+                        </span>
+                      )}
+                      {project.type === 'local' && (
+                        <span class='flex items-center gap-1 rounded-full bg-primary/10 px-2 py-1 text-xs text-primary'>
+                          <Icon name='package' class='size-3' />
+                          محلی
+                        </span>
+                      )}
+                    </div>
+                    <p class='text-sm text-muted-foreground leading-relaxed'>{project.summary}</p>
+                  </div>
+                </div>
+
+                {/* GitHub Stats */}
+                {project.type === 'github' && (
+                  <div class='flex flex-wrap items-center gap-4 text-xs text-muted-foreground mt-2'>
+                    {project.language && (
+                      <span class='flex items-center gap-1'>
+                        <span
+                          class='language-color inline-block h-3 w-3 rounded-full'
+                          data-language={project.language}
+                        />
+                        {project.language}
                       </span>
                     )}
-                    {project.type === 'kaggle' && (
-                      <span class='flex items-center gap-1 rounded-full bg-primary/10 px-2 py-1 text-xs text-primary'>
-                        <Icon name='package' class='size-3' />
-                        Kaggle
+                    {project.stars !== undefined && (
+                      <span class='flex items-center gap-1'>
+                        <Icon name='sun' class='size-3' />
+                        {project.stars}
                       </span>
                     )}
-                    {project.type === 'local' && (
-                      <span class='flex items-center gap-1 rounded-full bg-primary/10 px-2 py-1 text-xs text-primary'>
-                        <Icon name='package' class='size-3' />
-                        محلی
+                    {project.forks !== undefined && (
+                      <span class='flex items-center gap-1'>
+                        <Icon name='link' class='size-3' />
+                        {project.forks}
+                      </span>
+                    )}
+                    {project.updated && (
+                      <span class='flex items-center gap-1'>
+                        <Icon name='time' class='size-3' />
+                        {new Date(project.updated).toLocaleDateString('fa-IR')}
                       </span>
                     )}
                   </div>
-                  <p class='text-sm text-muted-foreground leading-relaxed'>{project.summary}</p>
-                </div>
-              </div>
+                )}
+              </header>
 
-              {/* GitHub Stats */}
-              {project.type === 'github' && (
-                <div class='flex flex-wrap items-center gap-4 text-xs text-muted-foreground mt-2'>
-                  {project.language && (
-                    <span class='flex items-center gap-1'>
-                      <span
-                        class='language-color inline-block h-3 w-3 rounded-full'
-                        data-language={project.language}
-                      ></span>
-                      {project.language}
-                    </span>
-                  )}
-                  {project.stars !== undefined && (
-                    <span class='flex items-center gap-1'>
-                      <Icon name='sun' class='size-3' />
-                      {project.stars}
-                    </span>
-                  )}
-                  {project.forks !== undefined && (
-                    <span class='flex items-center gap-1'>
-                      <Icon name='link' class='size-3' />
-                      {project.forks}
-                    </span>
-                  )}
-                  {project.updated && (
-                    <span class='flex items-center gap-1'>
-                      <Icon name='time' class='size-3' />
-                      {new Date(project.updated).toLocaleDateString('fa-IR')}
-                    </span>
-                  )}
+              {/* Highlights (for local projects) */}
+              {'highlights' in project && project.highlights && project.highlights.length > 0 && (
+                <ul class='mt-4 list-disc space-y-2 ps-6 text-sm text-muted-foreground'>
+                  {project.highlights.map((highlight: string) => (
+                    <li>{highlight}</li>
+                  ))}
+                </ul>
+              )}
+
+              {/* Links */}
+              {project.links && project.links.length > 0 && (
+                <div class='mt-4 flex flex-wrap gap-3'>
+                  {project.links.map((link: ProjectLink) => (
+                    <a
+                      class='inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
+                      href={link.href}
+                      target={link.href.startsWith('http') ? '_blank' : undefined}
+                      rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    >
+                      {link.icon && <Icon name={link.icon} class='size-4' />}
+                      <span>{link.label}</span>
+                    </a>
+                  ))}
                 </div>
               )}
-            </header>
-
-            {/* Highlights (for local projects) */}
-            {'highlights' in project && project.highlights && project.highlights.length > 0 && (
-              <ul class='mt-4 list-disc space-y-2 ps-6 text-sm text-muted-foreground'>
-                {project.highlights.map((highlight: string) => (
-                  <li>{highlight}</li>
-                ))}
-              </ul>
-            )}
-
-            {/* Links */}
-            {project.links && project.links.length > 0 && (
-              <div class='mt-4 flex flex-wrap gap-3'>
-                {project.links.map((link: ProjectLink) => (
-                  <a
-                    class='inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
-                    href={link.href}
-                    target={link.href.startsWith('http') ? '_blank' : undefined}
-                    rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  >
-                    {link.icon && <Icon name={link.icon} class='size-4' />}
-                    <span>{link.label}</span>
-                  </a>
-                ))}
-              </div>
-            )}
-          </article>
-        ))}
+            </article>
+          ))
+        }
       </div>
 
-      {allProjects.length === 0 && (
-        <div class='rounded-xl border border-border/60 bg-card/40 p-8 text-center'>
-          <Icon name='package' class='mx-auto mb-4 size-12 text-muted-foreground/50' />
-          <p class='text-muted-foreground'>هنوز پروژه‌ای اضافه نشده است.</p>
-        </div>
-      )}
+      {
+        allProjects.length === 0 && (
+          <div class='rounded-xl border border-border/60 bg-card/40 p-8 text-center'>
+            <Icon name='package' class='mx-auto mb-4 size-12 text-muted-foreground/50' />
+            <p class='text-muted-foreground'>هنوز پروژه‌ای اضافه نشده است.</p>
+          </div>
+        )
+      }
     </section>
   </div>
 </PageLayout>

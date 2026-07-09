@@ -10,13 +10,13 @@ Phased development plan for the سوله ۵۷ (Shed 57) Astro site. Each phase h
 
 **Milestone:** [Phase 1: Content & UX](https://github.com/massoudsh/shed57/milestone/1)
 
-| Priority | Focus |
-|----------|--------|
-| High | Blog: reading time, better meta, related posts |
-| High | Search: improve Pagefind UX (results page, keyboard nav) |
-| Medium | RTL and Persian typography audit |
-| Medium | Accessibility (a11y) audit and fixes |
-| Low | Footer links and optional sitemap page |
+| Priority | Focus                                                    |
+| -------- | -------------------------------------------------------- |
+| High     | Blog: reading time, better meta, related posts           |
+| High     | Search: improve Pagefind UX (results page, keyboard nav) |
+| Medium   | RTL and Persian typography audit                         |
+| Medium   | Accessibility (a11y) audit and fixes                     |
+| Low      | Footer links and optional sitemap page                   |
 
 **Issues:** See [GitHub issues labeled `phase-1`](https://github.com/massoudsh/shed57/issues?q=is%3Aissue+label%3Aphase-1).
 
@@ -28,12 +28,12 @@ Phased development plan for the سوله ۵۷ (Shed 57) Astro site. Each phase h
 
 **Milestone:** [Phase 2: Engagement](https://github.com/massoudsh/shed57/milestone/2)
 
-| Priority | Focus |
-|----------|--------|
-| High | Email / newsletter signup and basic automation |
-| Medium | Optional social login (e.g. GitHub) for comments or admin |
-| Medium | Comment system improvements (nested replies, moderation UX) |
-| Low | RSS improvements and promo (e.g. “Subscribe” CTA) |
+| Priority | Focus                                                       |
+| -------- | ----------------------------------------------------------- |
+| High     | Email / newsletter signup and basic automation              |
+| Medium   | Optional social login (e.g. GitHub) for comments or admin   |
+| Medium   | Comment system improvements (nested replies, moderation UX) |
+| Low      | RSS improvements and promo (e.g. “Subscribe” CTA)           |
 
 **Issues:** See [GitHub issues labeled `phase-2`](https://github.com/massoudsh/shed57/issues?q=is%3Aissue+label%3Aphase-2).
 
@@ -45,12 +45,12 @@ Phased development plan for the سوله ۵۷ (Shed 57) Astro site. Each phase h
 
 **Milestone:** [Phase 3: Content & media](https://github.com/massoudsh/shed57/milestone/3)
 
-| Priority | Focus |
-|----------|--------|
-| High | Media library / file management for images and audio |
-| High | PWA: offline support, install prompt, manifest |
-| Medium | Drawings/Voice/Fashion: real content pipeline (e.g. content collections) |
-| Low | Optional i18n (EN/FA) beyond current bilingual spots |
+| Priority | Focus                                                                    |
+| -------- | ------------------------------------------------------------------------ |
+| High     | Media library / file management for images and audio                     |
+| High     | PWA: offline support, install prompt, manifest                           |
+| Medium   | Drawings/Voice/Fashion: real content pipeline (e.g. content collections) |
+| Low      | Optional i18n (EN/FA) beyond current bilingual spots                     |
 
 **Issues:** See [GitHub issues labeled `phase-3`](https://github.com/massoudsh/shed57/issues?q=is%3Aissue+label%3Aphase-3).
 
@@ -62,12 +62,12 @@ Phased development plan for the سوله ۵۷ (Shed 57) Astro site. Each phase h
 
 **Milestone:** [Phase 4: Platform](https://github.com/massoudsh/shed57/milestone/4)
 
-| Priority | Focus |
-|----------|--------|
-| Medium | API documentation (OpenAPI/Swagger) if APIs are exposed |
-| Medium | Performance and Core Web Vitals monitoring |
-| Low | Real-time features (e.g. WebSocket) only if required |
-| Low | Scalability (caching, CDN) as traffic grows |
+| Priority | Focus                                                   |
+| -------- | ------------------------------------------------------- |
+| Medium   | API documentation (OpenAPI/Swagger) if APIs are exposed |
+| Medium   | Performance and Core Web Vitals monitoring              |
+| Low      | Real-time features (e.g. WebSocket) only if required    |
+| Low      | Scalability (caching, CDN) as traffic grows             |
 
 **Issues:** See [GitHub issues labeled `phase-4`](https://github.com/massoudsh/shed57/issues?q=is%3Aissue+label%3Aphase-4).
 
@@ -86,7 +86,7 @@ Phased development plan for the سوله ۵۷ (Shed 57) Astro site. Each phase h
 
 ## Links
 
-- **Repo:** https://github.com/massoudsh/shed57  
-- **Issues:** https://github.com/massoudsh/shed57/issues  
-- **Roadmap (legacy):** [ROADMAP_COMPLETION.md](../ROADMAP_COMPLETION.md)  
+- **Repo:** https://github.com/massoudsh/shed57
+- **Issues:** https://github.com/massoudsh/shed57/issues
+- **Roadmap (legacy):** [ROADMAP_COMPLETION.md](../ROADMAP_COMPLETION.md)
 - **CI:** [.github/workflows/ci.yml](../.github/workflows/ci.yml) (lint, check, build, deploy)

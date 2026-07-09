@@ -98,7 +98,8 @@ const postDate = data.updatedDate ?? data.publishDate
               {/* reading time */}
               <span class='flex items-center gap-1'>
                 <Icon name='time' class='size-4' />
-                {(remarkPluginFrontmatter.minutesReadNumber && typeof remarkPluginFrontmatter.minutesReadNumber === 'number')
+                {remarkPluginFrontmatter.minutesReadNumber &&
+                typeof remarkPluginFrontmatter.minutesReadNumber === 'number'
                   ? `${remarkPluginFrontmatter.minutesReadNumber} دقیقه مطالعه`
                   : remarkPluginFrontmatter.minutesRead}
               </span>

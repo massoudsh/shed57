@@ -113,6 +113,7 @@ After deployment, create your first admin user:
 ## 🎉 Your App is Live!
 
 Your application will be available at:
+
 - **Development**: `https://your-app.vercel.app`
 - **Production**: `https://yourdomain.com` (if custom domain)
 

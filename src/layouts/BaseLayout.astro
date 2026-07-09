@@ -27,7 +27,7 @@ const currentLang = getLanguageFromPath(Astro.url.pathname)
 const isRTL = currentLang === 'fa'
 ---
 
-<html lang={currentLang === 'fa' ? 'fa-IR' : 'en'} class={isRTL ? 'rtl' : ''}>
+<html lang={currentLang === 'fa' ? 'fa-IR' : 'en'} dir={isRTL ? 'rtl' : 'ltr'} class={isRTL ? 'rtl' : ''}>
   <head>
     <BaseHead {articleDate} {description} {ogImage} {title} />
     <ThemeProvider />
@@ -37,6 +37,12 @@ const isRTL = currentLang === 'fa'
     class={`flex justify-center bg-background text-foreground ${isRTL ? 'persian-main' : ''}`}
     {...props}
   >
+    <img
+      src='/images/bg.png'
+      alt=''
+      aria-hidden='true'
+      class='pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover opacity-10 select-none'
+    />
     <ReadingProgress />
     <BackToTop />
     {

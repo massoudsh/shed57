@@ -17,6 +17,21 @@ const footerLink1 = footerConf.links?.filter(({ pos }) => pos === 1) || []
 
 <footer class={`mx-auto mb-5 mt-16 ${config.locale.lang.startsWith('fa') ? 'persian-footer' : ''}`}>
   <div class='border-t pt-5'>
+    {/* Nav links row */}
+    {
+      config.header?.menu && config.header.menu.length > 0 && (
+        <nav class='mb-5 flex flex-wrap justify-center gap-x-5 gap-y-2'>
+          {config.header.menu.map(({ title, link }: { title: string; link: string }) => (
+            <a
+              href={link}
+              class='text-sm text-muted-foreground transition-colors hover:text-foreground'
+            >
+              {title}
+            </a>
+          ))}
+        </nav>
+      )
+    }
     {
       footerConf.newsletter && (
         <div class='mb-6'>

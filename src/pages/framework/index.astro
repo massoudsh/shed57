@@ -532,7 +532,7 @@ const frameworkItems = [
   .fw-segments {
     display: flex;
     gap: 3px;
-    height: 72px;
+    height: 90px;
     border-radius: .75rem;
     overflow: hidden;
   }
@@ -551,7 +551,7 @@ const frameworkItems = [
     color: var(--seg-color);
     padding: .25rem .5rem;
     transition: all .25s ease;
-    font-size: .6rem;
+    font-size: .75rem;
     position: relative;
     overflow: hidden;
   }
@@ -575,13 +575,13 @@ const frameworkItems = [
     transform: scaleY(1.06);
     box-shadow: 0 0 20px color-mix(in srgb, var(--seg-color) 55%, transparent);
   }
-  .fw-seg-emoji { font-size: 1.1rem; line-height: 1; }
-  .fw-seg-label { font-size: .6rem; font-weight: 600; }
-  .fw-seg-time  { font-size: .55rem; opacity: .6; }
+  .fw-seg-emoji { font-size: 1.4rem; line-height: 1; }
+  .fw-seg-label { font-size: .75rem; font-weight: 600; }
+  .fw-seg-time  { font-size: .68rem; opacity: .7; }
 
   /* legend */
   .fw-legend-dot {
-    font-size: .7rem;
+    font-size: .82rem;
     padding: .2rem .65rem;
     border-radius: 99px;
     background: color-mix(in srgb, var(--seg-color) 15%, transparent);
@@ -595,7 +595,7 @@ const frameworkItems = [
     border-radius: 99px;
     border: 1px solid var(--glass-border);
     background: var(--glass-bg);
-    font-size: .8rem;
+    font-size: .92rem;
     cursor: pointer;
     transition: all .2s ease;
     color: inherit;
@@ -664,21 +664,21 @@ const frameworkItems = [
     filter: drop-shadow(0 0 8px color-mix(in srgb, var(--card-color) 60%, transparent));
   }
   .fw-card-time {
-    font-size: .65rem;
+    font-size: .78rem;
     color: var(--card-color);
     font-weight: 600;
-    letter-spacing: .05em;
-    margin-bottom: .15rem;
+    letter-spacing: .04em;
+    margin-bottom: .2rem;
   }
   .fw-card-title {
-    font-size: .95rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    margin-bottom: .25rem;
+    margin-bottom: .3rem;
     line-height: 1.4;
   }
   .fw-card-desc {
-    font-size: .75rem;
-    opacity: .6;
+    font-size: .875rem;
+    opacity: .65;
     line-height: 1.5;
   }
 
@@ -718,17 +718,17 @@ const frameworkItems = [
 
   /* full detail content */
   .fw-detail {
-    font-size: .78rem;
-    line-height: 1.7;
+    font-size: .9rem;
+    line-height: 1.75;
     color: inherit;
-    opacity: .85;
+    opacity: .88;
     margin-bottom: .9rem;
   }
   .fw-detail h3 {
-    font-size: .82rem;
+    font-size: .95rem;
     font-weight: 700;
     color: var(--card-color);
-    margin: .9rem 0 .35rem;
+    margin: 1rem 0 .4rem;
   }
   .fw-detail h3:first-child { margin-top: 0; }
   .fw-detail ul {
@@ -768,12 +768,12 @@ const frameworkItems = [
   .fw-step {
     display: flex;
     align-items: center;
-    gap: .7rem;
-    font-size: .78rem;
+    gap: .75rem;
+    font-size: .9rem;
   }
   .fw-step-num {
-    width: 1.3rem;
-    height: 1.3rem;
+    width: 1.5rem;
+    height: 1.5rem;
     border-radius: 50%;
     background: color-mix(in srgb, var(--card-color) 20%, transparent);
     border: 1px solid color-mix(in srgb, var(--card-color) 40%, transparent);
@@ -781,14 +781,14 @@ const frameworkItems = [
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: .65rem;
+    font-size: .72rem;
     font-weight: 700;
     flex-shrink: 0;
   }
   .fw-step-label { flex: 1; }
   .fw-step-badge {
-    font-size: .62rem;
-    padding: .1rem .45rem;
+    font-size: .75rem;
+    padding: .15rem .55rem;
     border-radius: 99px;
     background: color-mix(in srgb, var(--card-color) 12%, transparent);
     color: var(--card-color);
@@ -798,8 +798,8 @@ const frameworkItems = [
 
   /* note */
   .fw-card-note {
-    font-size: .73rem;
-    opacity: .6;
+    font-size: .85rem;
+    opacity: .65;
     line-height: 1.6;
     padding: .7rem;
     border-radius: .5rem;
@@ -833,19 +833,19 @@ const frameworkItems = [
     margin-bottom: .3rem;
   }
   .fw-summary-label {
-    font-size: .8rem;
+    font-size: .9rem;
     font-weight: 600;
     margin-bottom: .2rem;
   }
   .fw-summary-sub {
-    font-size: .7rem;
-    opacity: .55;
+    font-size: .82rem;
+    opacity: .6;
   }
 
   /* ── Responsive tweaks ── */
   @media (max-width: 480px) {
     .fw-seg-label, .fw-seg-time { display: none; }
-    .fw-seg-emoji { font-size: 1.3rem; }
-    .fw-segments { height: 54px; }
+    .fw-seg-emoji { font-size: 1.5rem; }
+    .fw-segments { height: 64px; }
   }
 </style>

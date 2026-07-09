@@ -68,7 +68,7 @@ let githubProjects: Array<{
 }> = []
 try {
   const githubResponse = await fetch(
-    `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=10`,
+    `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`,
     {
       headers: {
         Accept: 'application/vnd.github.v3+json'
@@ -78,12 +78,11 @@ try {
   if (githubResponse.ok) {
     const repos = (await githubResponse.json()) as GhRepo[]
     githubProjects = repos
-      .filter((repo) => !repo.fork && repo.description)
-      .slice(0, 6)
+      .filter((repo) => !repo.fork)
       .map((repo) => ({
         id: `github-${repo.id}`,
         name: repo.name,
-        summary: repo.description || 'No description available',
+        summary: repo.description || 'توضیحاتی ثبت نشده است.',
         type: 'github' as const,
         language: repo.language,
         stars: repo.stargazers_count,

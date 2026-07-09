@@ -46,7 +46,8 @@ export const theme = {
       { title: 'آوا', link: '/voice' },
       { title: 'نقاشی‌ها', link: '/drawings' },
       { title: 'استایل', link: '/fashion' },
-      { title: 'من کیستم؟', link: '/about' }
+      { title: 'من کیستم؟', link: '/about' },
+      { title: 'دونیت', link: '/donate' }
     ]
   },
 

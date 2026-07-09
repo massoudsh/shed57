@@ -255,6 +255,12 @@ const audioEpisodes = [
       currentAudio = null
       currentEpisodeId = null
     })
+
+    audio.addEventListener('error', (e) => {
+      const err = (e.target as HTMLAudioElement).error
+      console.error(`Audio error [${episodeId}]:`, err?.code, err?.message)
+      if (btn) showPlay(btn)
+    })
   })
 
   const playPauseButtons = document.querySelectorAll('.play-pause-btn')
@@ -272,7 +278,10 @@ const audioEpisodes = [
       }
 
       if (audio.paused) {
-        audio.play().catch(() => {})
+        audio.play().catch((err) => {
+          console.error('Play rejected:', err)
+          showPlay(btn)
+        })
         showPause(btn)
         currentAudio = audio
         currentEpisodeId = episodeId

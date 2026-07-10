@@ -161,3 +161,17 @@ section[id] {
 .font-persian {
   font-family: 'Vazir', 'Tahoma', 'Arial', sans-serif;
 }
+
+/* ── Subpage background gradient (cyan · olive · pectoral) ── */
+.subpage-gradient {
+  background:
+    radial-gradient(ellipse 70% 45% at 95% 5%,  rgba(6, 182, 212, 0.09) 0%, transparent 65%),   /* cyan */
+    radial-gradient(ellipse 55% 40% at 5% 90%,  rgba(124, 140, 40, 0.08) 0%, transparent 60%),  /* olive */
+    radial-gradient(ellipse 65% 55% at 45% 50%, rgba(18, 107, 107, 0.06) 0%, transparent 65%);  /* pectoral */
+}
+.dark .subpage-gradient {
+  background:
+    radial-gradient(ellipse 70% 45% at 95% 5%,  rgba(6, 182, 212, 0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 40% at 5% 90%,  rgba(124, 140, 40, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 55% at 45% 50%, rgba(18, 107, 107, 0.09) 0%, transparent 65%);
+}

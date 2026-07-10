@@ -39,12 +39,17 @@ const isRTL = currentLang === 'fa'
     class={`flex justify-center bg-background text-foreground ${isRTL ? 'persian-main' : ''}`}
     {...props}
   >
-    {showBg && (
+    {showBg ? (
       <img
         src='/images/bg.png'
         alt=''
         aria-hidden='true'
         class='pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover opacity-25 select-none translate-y-16'
+      />
+    ) : (
+      <div
+        aria-hidden='true'
+        class='pointer-events-none fixed inset-0 -z-10 select-none subpage-gradient'
       />
     )}
     <ReadingProgress />

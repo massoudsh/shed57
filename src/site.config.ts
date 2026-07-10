@@ -66,7 +66,9 @@ export const theme = {
       buttonLabel: 'ثبت'
     },
     social: {
-      github: 'https://github.com/massoudsh'
+      github: 'https://github.com/massoudsh',
+      telegram: 'https://t.me/massoudshemirani',
+      linkedin: 'https://www.linkedin.com/in/massoudshemirani/'
     }
   },
 

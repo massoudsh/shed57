@@ -16,12 +16,12 @@ const categories: { id: PortraitCategory; label: string }[] = [
 const portraits = [
   {
     id: 1,
-    title: 'نگاه',
-    description: 'لحظه‌ای که چشم‌ها حرف می‌زنند',
-    image: '/images/portrait/look.jpg',
+    title: 'جشن رنگ‌ها',
+    description: 'هند — جایی که رنگ معنا می‌گیرد',
+    image: '/images/portrait/IndiaColorfest.JPG',
     category: 'people' as PortraitCategory,
     date: '۱۴۰۳/۰۴/۱۰',
-    location: 'تهران'
+    location: 'هند'
   },
   {
     id: 2,
@@ -43,30 +43,30 @@ const portraits = [
   },
   {
     id: 4,
-    title: 'پیرمرد چای',
-    description: 'هر چین صورتش یک روایت است',
-    image: '/images/portrait/old-man.jpg',
-    category: 'people' as PortraitCategory,
+    title: 'مسیر مزودار',
+    description: 'جاده‌ای که آدم را به خودش برمی‌گرداند',
+    image: '/images/portrait/MazoodarTrack.jpg',
+    category: 'nature' as PortraitCategory,
     date: '۱۴۰۳/۰۲/۰۸',
-    location: 'رشت'
+    location: 'ایران'
   },
   {
     id: 5,
-    title: 'آستانه',
-    description: 'بین رفتن و ماندن',
-    image: '/images/portrait/threshold.jpg',
+    title: 'کلوت',
+    description: 'شهر ارواح زیر آفتاب لوت',
+    image: '/images/portrait/kalut.jpg',
     category: 'moment' as PortraitCategory,
     date: '۱۴۰۳/۰۱/۳۰',
-    location: 'اصفهان'
+    location: 'کرمان'
   },
   {
     id: 6,
-    title: 'سایه‌روشن',
-    description: 'نور نیمه روز روی دیوار قدیمی',
-    image: '/images/portrait/shadow.jpg',
-    category: 'black-white' as PortraitCategory,
+    title: 'رخ دماوند',
+    description: 'ناندل — آن‌جا که قله روبه‌رو می‌شود',
+    image: '/images/portrait/ناندل-رخ دماوند.jpg',
+    category: 'nature' as PortraitCategory,
     date: '۱۴۰۳/۰۱/۱۵',
-    location: 'یزد'
+    location: 'دماوند'
   }
 ]
 ---
@@ -235,12 +235,12 @@ const portraits = [
   const closeLightbox = document.getElementById('close-lightbox')
 
   const data: Record<number, { title: string; description: string; location: string; image: string }> = {
-    1: { title: 'نگاه', description: 'لحظه‌ای که چشم‌ها حرف می‌زنند', location: 'تهران', image: '/images/portrait/look.jpg' },
+    1: { title: 'جشن رنگ‌ها', description: 'هند — جایی که رنگ معنا می‌گیرد', location: 'هند', image: '/images/portrait/IndiaColorfest.JPG' },
     2: { title: 'خیابان باران‌زده', description: 'پس از باران، شهر نفس می‌کشد', location: 'تهران', image: '/images/portrait/street-rain.jpg' },
     3: { title: 'سکوت جنگل', description: 'جایی که صدا شکل می‌گیرد', location: 'شمال', image: '/images/portrait/forest.jpg' },
-    4: { title: 'پیرمرد چای', description: 'هر چین صورتش یک روایت است', location: 'رشت', image: '/images/portrait/old-man.jpg' },
-    5: { title: 'آستانه', description: 'بین رفتن و ماندن', location: 'اصفهان', image: '/images/portrait/threshold.jpg' },
-    6: { title: 'سایه‌روشن', description: 'نور نیمه روز روی دیوار قدیمی', location: 'یزد', image: '/images/portrait/shadow.jpg' }
+    4: { title: 'مسیر مزودار', description: 'جاده‌ای که آدم را به خودش برمی‌گرداند', location: 'ایران', image: '/images/portrait/MazoodarTrack.jpg' },
+    5: { title: 'کلوت', description: 'شهر ارواح زیر آفتاب لوت', location: 'کرمان', image: '/images/portrait/kalut.jpg' },
+    6: { title: 'رخ دماوند', description: 'ناندل — آن‌جا که قله روبه‌رو می‌شود', location: 'دماوند', image: '/images/portrait/ناندل-رخ دماوند.jpg' }
   }
 
   items.forEach((item) => {

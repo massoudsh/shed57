@@ -15,11 +15,13 @@ import '@/assets/styles/app.css'
 interface Props {
   meta: SiteMeta
   highlightColor?: string
+  showBg?: boolean
 }
 
 const {
   meta: { articleDate, description = config.description, ogImage, title },
   highlightColor,
+  showBg = false,
   ...props
 } = Astro.props
 
@@ -37,12 +39,14 @@ const isRTL = currentLang === 'fa'
     class={`flex justify-center bg-background text-foreground ${isRTL ? 'persian-main' : ''}`}
     {...props}
   >
-    <img
-      src='/images/bg.png'
-      alt=''
-      aria-hidden='true'
-      class='pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover opacity-25 select-none translate-y-16'
-    />
+    {showBg && (
+      <img
+        src='/images/bg.png'
+        alt=''
+        aria-hidden='true'
+        class='pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover opacity-25 select-none translate-y-16'
+      />
+    )}
     <ReadingProgress />
     <BackToTop />
     {

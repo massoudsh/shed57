@@ -45,6 +45,7 @@ export const theme = {
       { title: 'مرام نامه شرکا', link: '/partners-handbook' },
       { title: 'آوا', link: '/voice' },
       { title: 'نقاشی‌ها', link: '/drawings' },
+      { title: 'پرتره', link: '/portrait' },
       { title: 'استایل', link: '/fashion' },
       { title: 'من کیستم؟', link: '/about' },
       { title: 'دونیت', link: '/donate' }

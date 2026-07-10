@@ -1,40 +1,63 @@
 ---
-import { Icon } from 'astro-pure/user'
 import PageLayout from '@/layouts/CommonPage.astro'
 
 const entries = [
   {
+    id: 1,
     slug: 'framework',
     href: '/framework',
     title: 'چارچوب ۱۸ ساعته',
     description:
       'ساختار روز به ۱۸ بلوک زمانی — از بیداری تا خواب. الگویی که چند سال آزمون‌وخطا پشتش است.',
     tags: ['زمان', 'روتین', 'تمرکز'],
-    color: '#f59e0b',
-    icon: 'time',
-    status: 'فعال'
+    gradient: 'from-amber-500/20 via-orange-400/10 to-transparent',
+    borderGlow: 'hover:border-amber-400/50',
+    badgeColor: 'bg-amber-500/10 text-amber-500 border-amber-500/20',
+    iconBg: 'bg-amber-500/10',
+    iconColor: 'text-amber-500',
+    dotColor: 'bg-amber-400',
+    accentColor: '#f59e0b',
+    status: 'active',
+    emoji: '⏱',
+    stat: '۱۸ بلوک'
   },
   {
+    id: 2,
     slug: 'partners-handbook',
     href: '/partners-handbook',
     title: 'مرام‌نامه شرکا',
     description:
       '۱۷ اصل برای همکاری‌های بلندمدت — از تعارض تا کرامت، از شفافیت تا تداوم.',
     tags: ['همکاری', 'اصول', 'تیم'],
-    color: '#8b5cf6',
-    icon: 'list',
-    status: 'فعال'
+    gradient: 'from-violet-500/20 via-purple-400/10 to-transparent',
+    borderGlow: 'hover:border-violet-400/50',
+    badgeColor: 'bg-violet-500/10 text-violet-500 border-violet-500/20',
+    iconBg: 'bg-violet-500/10',
+    iconColor: 'text-violet-500',
+    dotColor: 'bg-violet-400',
+    accentColor: '#8b5cf6',
+    status: 'active',
+    emoji: '🤝',
+    stat: '۱۷ اصل'
   },
   {
+    id: 3,
     slug: 'methods',
     href: '/runbook/methods',
     title: 'روش‌های در حال شکل‌گیری',
     description:
       'الگوهایی که هنوز در حال آزمون‌اند — نه قانون، نه توصیه. فقط چیزهایی که تا اینجا جواب داده.',
     tags: ['آزمایش', 'ایده', 'الگو'],
-    color: '#06b6d4',
-    icon: 'document',
-    status: 'به‌زودی'
+    gradient: 'from-cyan-500/15 via-sky-400/8 to-transparent',
+    borderGlow: 'hover:border-cyan-400/40',
+    badgeColor: 'bg-cyan-500/10 text-cyan-500 border-cyan-500/20',
+    iconBg: 'bg-cyan-500/10',
+    iconColor: 'text-cyan-500',
+    dotColor: 'bg-cyan-400',
+    accentColor: '#06b6d4',
+    status: 'soon',
+    emoji: '🧪',
+    stat: 'در حال رشد'
   }
 ]
 ---
@@ -46,88 +69,138 @@ const entries = [
     hideComment: true
   }}
 >
-  <div class='space-y-8'>
+  <div class='space-y-10'>
 
     <!-- Intro -->
-    <section>
-      <p class='text-muted-foreground leading-relaxed'>
-        نه بهترین روش — بلکه روش‌هایی که بارها تست شده‌اند و به الگوی تکرارشونده تبدیل شده‌اند.
-        اینجا جایی است که تجربه‌های کار، زندگی و همکاری به شکل ساختار درمی‌آیند.
-      </p>
+    <section class='relative overflow-hidden rounded-2xl border border-border/40 bg-gradient-to-br from-card/80 via-card/40 to-transparent p-6'>
+      <div class='absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/5 blur-3xl'></div>
+      <div class='absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-primary/5 blur-2xl'></div>
+      <div class='relative'>
+        <div class='mb-3 flex items-center gap-2'>
+          <span class='inline-flex items-center rounded-full border border-border/50 bg-card/60 px-3 py-1 text-xs text-muted-foreground backdrop-blur-sm'>
+            <span class='mr-1.5 h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse'></span>
+            سند زنده
+          </span>
+        </div>
+        <p class='text-base leading-loose text-muted-foreground'>
+          نه بهترین روش — بلکه روش‌هایی که بارها تست شده‌اند و به الگوی تکرارشونده تبدیل شده‌اند.
+          اینجا جایی است که تجربه‌های کار، زندگی و همکاری به شکل ساختار درمی‌آیند.
+        </p>
+      </div>
     </section>
 
-    <!-- Entries -->
-    <section class='grid gap-5 sm:grid-cols-1 md:grid-cols-1'>
+    <!-- Cards Grid -->
+    <section class='grid gap-5 sm:grid-cols-2'>
       {
-        entries.map((entry) => (
+        entries.map((entry, i) => (
           <a
-            href={entry.status === 'به‌زودی' ? undefined : entry.href}
-            class={`group block rounded-2xl border p-6 transition-all duration-200 ${
-              entry.status === 'به‌زودی'
-                ? 'cursor-default border-border/40 bg-card/20 opacity-60'
-                : 'border-border/60 bg-card/40 hover:border-[var(--entry-color)]/50 hover:shadow-md hover:bg-card/60'
+            href={entry.status === 'soon' ? undefined : entry.href}
+            class={`runbook-card group relative overflow-hidden rounded-2xl border transition-all duration-300 ${
+              entry.status === 'soon'
+                ? 'cursor-default border-border/30 opacity-70'
+                : `cursor-pointer border-border/50 ${entry.borderGlow} hover:-translate-y-1 hover:shadow-xl hover:shadow-black/10 dark:hover:shadow-black/30`
             }`}
-            style={`--entry-color: ${entry.color}`}
-            aria-disabled={entry.status === 'به‌زودی'}
+            aria-disabled={entry.status === 'soon'}
+            style={`animation-delay: ${i * 100}ms`}
           >
-            <div class='flex items-start gap-5'>
-              {/* Icon */}
-              <div
-                class='mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl'
-                style={`background-color: ${entry.color}18; color: ${entry.color}`}
-              >
-                <Icon name={entry.icon as any} class='size-5' />
-              </div>
+            {/* Gradient background */}
+            <div class={`absolute inset-0 bg-gradient-to-br ${entry.gradient} opacity-0 transition-opacity duration-300 group-hover:opacity-100`}></div>
 
-              {/* Content */}
-              <div class='min-w-0 flex-1'>
-                <div class='mb-1.5 flex flex-wrap items-center gap-2'>
-                  <h2 class='text-lg font-semibold text-foreground'>{entry.title}</h2>
-                  {entry.status === 'به‌زودی' && (
-                    <span class='rounded-full bg-border/60 px-2.5 py-0.5 text-xs text-muted-foreground'>
+            {/* Content */}
+            <div class='relative p-6'>
+
+              {/* Top row */}
+              <div class='mb-4 flex items-start justify-between'>
+                <div class={`flex h-12 w-12 items-center justify-center rounded-2xl ${entry.iconBg} text-2xl transition-transform duration-300 group-hover:scale-110`}>
+                  {entry.emoji}
+                </div>
+                <div class='flex items-center gap-2'>
+                  {entry.status === 'active' ? (
+                    <span class={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${entry.badgeColor}`}>
+                      <span class={`h-1.5 w-1.5 rounded-full ${entry.dotColor}`}></span>
+                      فعال
+                    </span>
+                  ) : (
+                    <span class='inline-flex items-center gap-1.5 rounded-full border border-border/40 bg-muted/40 px-2.5 py-0.5 text-xs text-muted-foreground'>
+                      <span class='h-1.5 w-1.5 rounded-full bg-muted-foreground/50 animate-pulse'></span>
                       به‌زودی
                     </span>
                   )}
-                  {entry.status === 'فعال' && (
-                    <span
-                      class='rounded-full px-2.5 py-0.5 text-xs'
-                      style={`background-color: ${entry.color}18; color: ${entry.color}`}
-                    >
-                      فعال
-                    </span>
-                  )}
-                </div>
-                <p class='mb-3 text-sm text-muted-foreground leading-relaxed'>
-                  {entry.description}
-                </p>
-                <div class='flex flex-wrap gap-2'>
-                  {entry.tags.map((tag) => (
-                    <span class='rounded-full border border-border/50 px-2.5 py-0.5 text-xs text-muted-foreground'>
-                      {tag}
-                    </span>
-                  ))}
                 </div>
               </div>
 
-              {/* Arrow */}
-              {entry.status !== 'به‌زودی' && (
-                <div
-                  class='mt-1 shrink-0 text-muted-foreground/40 transition-all group-hover:translate-x-0.5 group-hover:text-foreground/60'
-                  style='transform: scaleX(-1)'
-                >
-                  <Icon name='arrow-left' class='size-5' />
-                </div>
-              )}
+              {/* Title */}
+              <h2 class='mb-2 text-lg font-bold text-foreground'>{entry.title}</h2>
+
+              {/* Description */}
+              <p class='mb-4 text-sm leading-relaxed text-muted-foreground'>{entry.description}</p>
+
+              {/* Tags */}
+              <div class='mb-5 flex flex-wrap gap-1.5'>
+                {entry.tags.map((tag) => (
+                  <span class='rounded-full border border-border/40 bg-background/50 px-2.5 py-0.5 text-xs text-muted-foreground'>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {/* Footer */}
+              <div class='flex items-center justify-between border-t border-border/30 pt-4'>
+                <span class={`text-xs font-medium ${entry.iconColor}`}>{entry.stat}</span>
+                {entry.status === 'active' && (
+                  <span class={`flex items-center gap-1 text-xs ${entry.iconColor} opacity-0 transition-opacity duration-200 group-hover:opacity-100`}>
+                    مشاهده
+                    <svg class='size-3 rotate-180' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+                      <path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M9 5l7 7-7 7' />
+                    </svg>
+                  </span>
+                )}
+              </div>
             </div>
+
+            {/* Bottom accent line */}
+            {entry.status === 'active' && (
+              <div
+                class='absolute bottom-0 left-0 h-0.5 w-0 bg-gradient-to-r transition-all duration-500 group-hover:w-full'
+                style={`background-color: ${entry.accentColor}`}
+              ></div>
+            )}
           </a>
         ))
       }
+
+      {/* Coming Soon filler card — only shown when 3 entries (odd count) */}
+      <div class='hidden rounded-2xl border border-dashed border-border/30 bg-card/10 p-6 sm:flex flex-col items-center justify-center text-center gap-3 opacity-40'>
+        <div class='text-3xl'>＋</div>
+        <p class='text-xs text-muted-foreground'>الگوی بعدی در راه است</p>
+      </div>
+
     </section>
 
-    <!-- Note -->
-    <section class='rounded-xl border border-border/40 bg-card/20 px-5 py-4 text-sm text-muted-foreground'>
-      این صفحه یک سند زنده است — الگوها تغییر می‌کنند و با تجربه بازنویسی می‌شوند.
+    <!-- Bottom note -->
+    <section class='flex items-start gap-3 rounded-xl border border-border/30 bg-card/20 px-5 py-4'>
+      <span class='mt-0.5 text-base'>📌</span>
+      <p class='text-sm leading-relaxed text-muted-foreground'>
+        این صفحه یک سند زنده است — الگوها تغییر می‌کنند و با تجربه بازنویسی می‌شوند.
+      </p>
     </section>
 
   </div>
 </PageLayout>
+
+<style>
+  .runbook-card {
+    animation: fadeInUp 0.4s ease both;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

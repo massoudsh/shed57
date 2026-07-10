@@ -1,0 +1,133 @@
+---
+import { Icon } from 'astro-pure/user'
+import PageLayout from '@/layouts/CommonPage.astro'
+
+const entries = [
+  {
+    slug: 'framework',
+    href: '/framework',
+    title: 'چارچوب ۱۸ ساعته',
+    description:
+      'ساختار روز به ۱۸ بلوک زمانی — از بیداری تا خواب. الگویی که چند سال آزمون‌وخطا پشتش است.',
+    tags: ['زمان', 'روتین', 'تمرکز'],
+    color: '#f59e0b',
+    icon: 'time',
+    status: 'فعال'
+  },
+  {
+    slug: 'partners-handbook',
+    href: '/partners-handbook',
+    title: 'مرام‌نامه شرکا',
+    description:
+      '۱۷ اصل برای همکاری‌های بلندمدت — از تعارض تا کرامت، از شفافیت تا تداوم.',
+    tags: ['همکاری', 'اصول', 'تیم'],
+    color: '#8b5cf6',
+    icon: 'list',
+    status: 'فعال'
+  },
+  {
+    slug: 'methods',
+    href: '/runbook/methods',
+    title: 'روش‌های در حال شکل‌گیری',
+    description:
+      'الگوهایی که هنوز در حال آزمون‌اند — نه قانون، نه توصیه. فقط چیزهایی که تا اینجا جواب داده.',
+    tags: ['آزمایش', 'ایده', 'الگو'],
+    color: '#06b6d4',
+    icon: 'document',
+    status: 'به‌زودی'
+  }
+]
+---
+
+<PageLayout
+  title='ران‌بوک'
+  info={{
+    slug: '/runbook',
+    hideComment: true
+  }}
+>
+  <div class='space-y-8'>
+
+    <!-- Intro -->
+    <section>
+      <p class='text-muted-foreground leading-relaxed'>
+        نه بهترین روش — بلکه روش‌هایی که بارها تست شده‌اند و به الگوی تکرارشونده تبدیل شده‌اند.
+        اینجا جایی است که تجربه‌های کار، زندگی و همکاری به شکل ساختار درمی‌آیند.
+      </p>
+    </section>
+
+    <!-- Entries -->
+    <section class='grid gap-5 sm:grid-cols-1 md:grid-cols-1'>
+      {
+        entries.map((entry) => (
+          <a
+            href={entry.status === 'به‌زودی' ? undefined : entry.href}
+            class={`group block rounded-2xl border p-6 transition-all duration-200 ${
+              entry.status === 'به‌زودی'
+                ? 'cursor-default border-border/40 bg-card/20 opacity-60'
+                : 'border-border/60 bg-card/40 hover:border-[var(--entry-color)]/50 hover:shadow-md hover:bg-card/60'
+            }`}
+            style={`--entry-color: ${entry.color}`}
+            aria-disabled={entry.status === 'به‌زودی'}
+          >
+            <div class='flex items-start gap-5'>
+              {/* Icon */}
+              <div
+                class='mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl'
+                style={`background-color: ${entry.color}18; color: ${entry.color}`}
+              >
+                <Icon name={entry.icon as any} class='size-5' />
+              </div>
+
+              {/* Content */}
+              <div class='min-w-0 flex-1'>
+                <div class='mb-1.5 flex flex-wrap items-center gap-2'>
+                  <h2 class='text-lg font-semibold text-foreground'>{entry.title}</h2>
+                  {entry.status === 'به‌زودی' && (
+                    <span class='rounded-full bg-border/60 px-2.5 py-0.5 text-xs text-muted-foreground'>
+                      به‌زودی
+                    </span>
+                  )}
+                  {entry.status === 'فعال' && (
+                    <span
+                      class='rounded-full px-2.5 py-0.5 text-xs'
+                      style={`background-color: ${entry.color}18; color: ${entry.color}`}
+                    >
+                      فعال
+                    </span>
+                  )}
+                </div>
+                <p class='mb-3 text-sm text-muted-foreground leading-relaxed'>
+                  {entry.description}
+                </p>
+                <div class='flex flex-wrap gap-2'>
+                  {entry.tags.map((tag) => (
+                    <span class='rounded-full border border-border/50 px-2.5 py-0.5 text-xs text-muted-foreground'>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Arrow */}
+              {entry.status !== 'به‌زودی' && (
+                <div
+                  class='mt-1 shrink-0 text-muted-foreground/40 transition-all group-hover:translate-x-0.5 group-hover:text-foreground/60'
+                  style='transform: scaleX(-1)'
+                >
+                  <Icon name='arrow-left' class='size-5' />
+                </div>
+              )}
+            </div>
+          </a>
+        ))
+      }
+    </section>
+
+    <!-- Note -->
+    <section class='rounded-xl border border-border/40 bg-card/20 px-5 py-4 text-sm text-muted-foreground'>
+      این صفحه یک سند زنده است — الگوها تغییر می‌کنند و با تجربه بازنویسی می‌شوند.
+    </section>
+
+  </div>
+</PageLayout>

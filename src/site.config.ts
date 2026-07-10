@@ -41,8 +41,7 @@ export const theme = {
     menu: [
       { title: 'هذیان', link: '/blog' },
       { title: 'پروژه‌ها', link: '/projects' },
-      { title: 'چارچوب 18 ساعته', link: '/framework' },
-      { title: 'مرام نامه شرکا', link: '/partners-handbook' },
+      { title: 'ران‌بوک', link: '/runbook' },
       { title: 'آوا', link: '/voice' },
       { title: 'نقاشی‌ها', link: '/drawings' },
       { title: 'پرتره', link: '/portrait' },

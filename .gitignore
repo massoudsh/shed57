@@ -84,3 +84,6 @@ bunfig.toml
 /test/
 
 /generated/prisma
+
+# Local tooling (not part of project)
+.gh/

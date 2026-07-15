@@ -39,6 +39,9 @@ const isRTL = currentLang === 'fa'
     class={`flex justify-center text-foreground ${showBg ? 'bg-background' : 'subpage-bg'} ${isRTL ? 'persian-main' : ''}`}
     {...props}
   >
+    <a href='#main-content' class='skip-to-content'>
+      {isRTL ? 'رفتن به محتوای اصلی' : 'Skip to main content'}
+    </a>
     {showBg && (
       <img
         src='/images/bg.png'
@@ -58,7 +61,10 @@ const isRTL = currentLang === 'fa'
         />
       )
     }
-    <div class={`w-full max-w-[70rem] px-4 sm:px-7 lg:px-10 ${isRTL ? 'persian-content' : ''}`}>
+    <div
+      id='main-content'
+      class={`w-full max-w-[70rem] px-4 sm:px-7 lg:px-10 ${isRTL ? 'persian-content' : ''}`}
+    >
       <Header>
         <LanguageSwitcher
           slot='language-switcher'

@@ -35,6 +35,12 @@ export interface Translations {
     date: string
     tags: string
   }
+  // Search page
+  search: {
+    heading: string
+    hint: string
+    disabled: string
+  }
 }
 
 export const translations: Record<Language, Translations> = {
@@ -70,6 +76,11 @@ export const translations: Record<Language, Translations> = {
       filter: 'فیلتر',
       date: 'تاریخ',
       tags: 'برچسب‌ها'
+    },
+    search: {
+      heading: 'جستجو',
+      hint: 'عبارت یا کلمه‌ای برای جستجو در کل وبلاگ وارد کنید.',
+      disabled: 'قابلیت جستجو غیرفعال است.'
     }
   },
   en: {
@@ -104,6 +115,11 @@ export const translations: Record<Language, Translations> = {
       filter: 'Filter',
       date: 'Date',
       tags: 'Tags'
+    },
+    search: {
+      heading: 'Search',
+      hint: 'Enter a search term or phrase to search the whole blog.',
+      disabled: 'Search is currently disabled.'
     }
   }
 }

@@ -162,6 +162,33 @@ section[id] {
   font-family: 'Vazir', 'Tahoma', 'Arial', sans-serif;
 }
 
+/* ===== Accessibility ===== */
+
+/* Skip-to-content link: hidden until focused via keyboard */
+.skip-to-content {
+  position: fixed;
+  top: -3rem;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  transition: top 0.2s ease;
+}
+.skip-to-content:focus {
+  top: 1rem;
+}
+
+/* Consistent, visible focus ring across the site (keyboard-only) */
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
 /* ── Subpage background (cyan · olive · pectoral) — applied directly to body ── */
 .subpage-bg {
   background-color: #6B7280;

@@ -26,6 +26,13 @@ export const PostSchema = z.object({
   categories: z.array(z.string()).optional()
 })
 
+export const SubscribeSchema = z.object({
+  email: z.string().email('Invalid email address'),
+  // Honeypot field: must stay empty. Bots that auto-fill every input will
+  // trip this and get silently rejected.
+  website: z.string().max(0, 'Spam detected').optional().or(z.literal(''))
+})
+
 export const CommentSchema = z.object({
   content: z
     .string()

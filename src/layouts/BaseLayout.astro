@@ -4,6 +4,7 @@ import type { SiteMeta } from 'astro-pure/types'
 import BackToTop from '@/components/BackToTop.astro'
 import BaseHead from '@/components/BaseHead.astro'
 import LanguageSwitcher from '@/components/LanguageSwitcher.astro'
+import NewsletterSignup from '@/components/NewsletterSignup.astro'
 import ReadingProgress from '@/components/ReadingProgress.astro'
 import { getLanguageFromPath } from '@/utils/translations'
 import config from '@/site-config'
@@ -73,6 +74,7 @@ const isRTL = currentLang === 'fa'
         />
       </Header>
       <slot />
+      <NewsletterSignup lang={currentLang} />
       <Footer />
     </div>
 

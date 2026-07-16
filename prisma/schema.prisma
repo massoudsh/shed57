@@ -234,6 +234,23 @@ model PageView {
   @@map("page_views")
 }
 
+// Newsletter Subscribers
+model Subscriber {
+  id               String             @id @default(cuid())
+  email            String             @unique
+  status           SubscriberStatus   @default(ACTIVE)
+  unsubscribeToken String             @unique
+  createdAt        DateTime           @default(now())
+  unsubscribedAt   DateTime?
+
+  @@map("subscribers")
+}
+
+enum SubscriberStatus {
+  ACTIVE
+  UNSUBSCRIBED
+}
+
 // Search Index (for full-text search)
 model SearchIndex {
   id        String   @id @default(cuid())

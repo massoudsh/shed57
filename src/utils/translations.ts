@@ -41,6 +41,16 @@ export interface Translations {
     hint: string
     disabled: string
   }
+  // Newsletter signup
+  newsletter: {
+    heading: string
+    hint: string
+    placeholder: string
+    submit: string
+    submitting: string
+    success: string
+    error: string
+  }
 }
 
 export const translations: Record<Language, Translations> = {
@@ -81,6 +91,15 @@ export const translations: Record<Language, Translations> = {
       heading: 'جستجو',
       hint: 'عبارت یا کلمه‌ای برای جستجو در کل وبلاگ وارد کنید.',
       disabled: 'قابلیت جستجو غیرفعال است.'
+    },
+    newsletter: {
+      heading: 'عضویت در خبرنامه',
+      hint: 'با ثبت ایمیل، از نوشته‌های تازه سوله ۵۷ باخبر شوید.',
+      placeholder: 'ایمیل شما',
+      submit: 'عضویت',
+      submitting: 'در حال ارسال...',
+      success: 'با تشکر! عضویت شما ثبت شد.',
+      error: 'خطایی رخ داد. دوباره تلاش کنید.',
     }
   },
   en: {
@@ -120,6 +139,15 @@ export const translations: Record<Language, Translations> = {
       heading: 'Search',
       hint: 'Enter a search term or phrase to search the whole blog.',
       disabled: 'Search is currently disabled.'
+    },
+    newsletter: {
+      heading: 'Subscribe to the newsletter',
+      hint: 'Get new Shed 57 posts delivered to your inbox.',
+      placeholder: 'Your email',
+      submit: 'Subscribe',
+      submitting: 'Submitting...',
+      success: 'Thanks! You are subscribed.',
+      error: 'Something went wrong. Please try again.',
     }
   }
 }

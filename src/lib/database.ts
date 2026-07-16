@@ -237,6 +237,36 @@ export class DatabaseService {
     })
   }
 
+  // Newsletter subscriber operations
+  static async findSubscriberByEmail(email: string) {
+    return await prisma.subscriber.findUnique({
+      where: { email }
+    })
+  }
+
+  static async createSubscriber(data: { email: string; unsubscribeToken: string }) {
+    return await prisma.subscriber.create({
+      data: {
+        ...data,
+        status: 'ACTIVE'
+      }
+    })
+  }
+
+  static async resubscribe(email: string) {
+    return await prisma.subscriber.update({
+      where: { email },
+      data: { status: 'ACTIVE', unsubscribedAt: null }
+    })
+  }
+
+  static async unsubscribeByToken(token: string) {
+    return await prisma.subscriber.update({
+      where: { unsubscribeToken: token },
+      data: { status: 'UNSUBSCRIBED', unsubscribedAt: new Date() }
+    })
+  }
+
   // Analytics operations
   static async logPageView(data: {
     page: string

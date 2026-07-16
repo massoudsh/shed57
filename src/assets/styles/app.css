@@ -40,9 +40,14 @@ html[lang='fa'] {
   --primary-foreground: 0 0% 98%;
   --brand-link: 189 94% 43%;        /* Electric Cyan #06B6D4 — لینک‌ها و هایلایت */
   --success: 160 84% 39%;           /* AI Green  #10B981 — پیام‌های موفقیت */
-  --success-foreground: 0 0% 98%;
+  --success-foreground: 160 50% 10%;
   --warning: 38 92% 50%;            /* Amber  #F59E0B — هشدار */
   --warning-foreground: 0 0% 10%;
+  /* Darkened variants for text-on-light-background usage (WCAG AA 4.5:1+).
+     The brand hues above stay untouched for backgrounds/icons/borders. */
+  --brand-link-text: 189 94% 28%;
+  --success-text: 160 84% 26%;
+  --warning-text: 38 92% 32%;
 
   --secondary: 240 4.8% 95.9%;
   --secondary-foreground: 240 5.9% 10%;
@@ -73,6 +78,10 @@ html[lang='fa'] {
   --success-foreground: 160 50% 10%;
   --warning: 38 85% 62%;
   --warning-foreground: 38 50% 10%;
+  /* Already high-contrast on the dark background, reuse as-is */
+  --brand-link-text: 189 85% 58%;
+  --success-text: 160 70% 52%;
+  --warning-text: 38 85% 62%;
 
   --secondary: 240 3.7% 15.9%;
   --secondary-foreground: 0 0% 98%;
@@ -97,29 +106,31 @@ html.dark {
 a {
   transition: color 0.2s ease;
   &:hover {
-    color: hsl(var(--brand-link) / var(--un-text-opacity, 1)); /* Electric Cyan on hover */
+    color: hsl(var(--brand-link-text) / var(--un-text-opacity, 1)); /* Electric Cyan, darkened for AA contrast on hover */
   }
 }
 
-/* ── Brand utility classes ── */
-.text-success { color: hsl(var(--success)); }
+/* ── Brand utility classes ──
+   Text color variants use the darkened *-text vars (WCAG AA 4.5:1+ on light bg).
+   Backgrounds/borders keep the exact brand hue. */
+.text-success { color: hsl(var(--success-text)); }
 .bg-success    { background-color: hsl(var(--success)); color: hsl(var(--success-foreground)); }
-.text-warning  { color: hsl(var(--warning)); }
+.text-warning  { color: hsl(var(--warning-text)); }
 .bg-warning    { background-color: hsl(var(--warning)); color: hsl(var(--warning-foreground)); }
-.text-brand-link { color: hsl(var(--brand-link)); }
+.text-brand-link { color: hsl(var(--brand-link-text)); }
 
 /* Alert / badge helpers */
 .alert-success {
   background-color: hsl(var(--success) / 0.1);
   border: 1px solid hsl(var(--success) / 0.35);
-  color: hsl(var(--success));
+  color: hsl(var(--success-text));
   border-radius: var(--radius);
   padding: 0.75rem 1rem;
 }
 .alert-warning {
   background-color: hsl(var(--warning) / 0.1);
   border: 1px solid hsl(var(--warning) / 0.35);
-  color: hsl(var(--warning));
+  color: hsl(var(--warning-text));
   border-radius: var(--radius);
   padding: 0.75rem 1rem;
 }

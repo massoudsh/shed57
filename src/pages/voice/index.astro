@@ -55,6 +55,7 @@ const audioEpisodes = [
             data-category={cat.id}
             class='voice-filter-btn group flex items-center gap-2 rounded-full border border-border/60 bg-card/40 px-4 py-2 text-sm transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
             data-active={cat.id === 'all' ? 'true' : 'false'}
+            aria-pressed={cat.id === 'all' ? 'true' : 'false'}
           >
             <Icon name={cat.icon as iconsType} class='size-4' />
             <span>{cat.label}</span>
@@ -102,7 +103,8 @@ const audioEpisodes = [
                   <div class='flex items-center gap-3'>
                     <button
                       data-episode-id={episode.id}
-                      class='play-pause-btn flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground transition-all hover:bg-primary/90'
+                      class='play-pause-btn flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground transition-all hover:bg-primary/90'
+                      aria-label='پخش'
                     >
                       <svg data-play-icon class='size-5' viewBox='0 0 24 24' fill='currentColor'>
                         <path d='M8 5v14l11-7z'/>
@@ -128,6 +130,7 @@ const audioEpisodes = [
                       data-download-id={episode.id}
                       class='download-btn rounded-full p-2 transition-colors hover:bg-muted'
                       title='دانلود'
+                      aria-label='دانلود'
                     >
                       <Icon name='link' class='size-4' />
                     </button>
@@ -139,7 +142,8 @@ const audioEpisodes = [
                   {episode.transcript && (
                     <button
                       data-transcript-id={episode.id}
-                      class='transcript-btn text-primary hover:underline'
+                      class='transcript-btn -my-1.5 inline-block py-1.5 text-primary hover:underline'
+                      aria-expanded='false'
                     >
                       متن گفتار
                     </button>
@@ -176,10 +180,12 @@ const audioEpisodes = [
       // Update active state
       filterButtons.forEach((b) => {
         ;(b as HTMLElement).dataset.active = 'false'
+        b.setAttribute('aria-pressed', 'false')
         b.classList.remove('border-primary', 'bg-primary/10', 'text-primary')
         b.classList.add('border-border/60')
       })
       ;(btn as HTMLElement).dataset.active = 'true'
+      btn.setAttribute('aria-pressed', 'true')
       btn.classList.add('border-primary', 'bg-primary/10', 'text-primary')
       btn.classList.remove('border-border/60')
 
@@ -225,6 +231,7 @@ const audioEpisodes = [
     const pa = b.querySelector('[data-pause-icon]') as HTMLElement
     if (pi) pi.classList.remove('hidden')
     if (pa) pa.classList.add('hidden')
+    b.setAttribute('aria-label', 'پخش')
   }
 
   const showPause = (b: Element) => {
@@ -232,6 +239,7 @@ const audioEpisodes = [
     const pa = b.querySelector('[data-pause-icon]') as HTMLElement
     if (pi) pi.classList.add('hidden')
     if (pa) pa.classList.remove('hidden')
+    b.setAttribute('aria-label', 'توقف')
   }
 
   // Bind timeupdate and ended listeners once per audio element
@@ -319,9 +327,9 @@ const audioEpisodes = [
       ) as HTMLElement
       if (transcriptContent) {
         transcriptContent.classList.toggle('hidden')
-        btn.textContent = transcriptContent.classList.contains('hidden')
-          ? 'متن گفتار'
-          : 'بستن متن'
+        const isHidden = transcriptContent.classList.contains('hidden')
+        btn.textContent = isHidden ? 'متن گفتار' : 'بستن متن'
+        btn.setAttribute('aria-expanded', String(!isHidden))
       }
     })
   })

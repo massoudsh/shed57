@@ -44,12 +44,16 @@ const isRTL = currentLang === 'fa'
       {isRTL ? 'رفتن به محتوای اصلی' : 'Skip to main content'}
     </a>
     {showBg && (
-      <img
-        src='/images/bg.png'
-        alt=''
-        aria-hidden='true'
-        class='pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover opacity-25 select-none translate-y-16'
-      />
+      <picture>
+        <source srcset='/images/bg.avif' type='image/avif' />
+        <source srcset='/images/bg.webp' type='image/webp' />
+        <img
+          src='/images/bg.png'
+          alt=''
+          aria-hidden='true'
+          class='pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover opacity-25 select-none translate-y-16'
+        />
+      </picture>
     )}
     <ReadingProgress />
     <BackToTop />

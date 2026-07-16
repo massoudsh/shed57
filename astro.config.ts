@@ -7,6 +7,7 @@ import rehypeKatex from 'rehype-katex'
 import remarkMath from 'remark-math'
 
 import rehypeAutolinkHeadings from './src/plugins/rehype-auto-link-headings.ts'
+import rehypePersianReadingTime from './src/plugins/rehype-persian-reading-time.ts'
 // Local integrations
 import config from './src/site.config.ts'
 
@@ -33,7 +34,8 @@ const getMarkdownPlugins = () => ({
         properties: { className: ['anchor'] },
         content: { type: 'text', value: '#' }
       }
-    ] // Adds anchor links to headings
+    ], // Adds anchor links to headings
+    rehypePersianReadingTime // Localizes astro-pure's reading time string to Persian
   ]
 })
 

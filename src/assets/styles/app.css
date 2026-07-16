@@ -149,6 +149,13 @@ section[id] {
   text-align: right;
 }
 
+/* Code blocks/inline code always stay LTR, even inside RTL pages */
+[dir='rtl'] .prose pre,
+[dir='rtl'] .prose code {
+  direction: ltr;
+  text-align: left;
+}
+
 [dir='rtl'] .prose ul,
 [dir='rtl'] .prose ol {
   padding-inline-start: 1.5rem;

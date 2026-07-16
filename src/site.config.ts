@@ -65,18 +65,20 @@ export const theme = {
       action: '',
       buttonLabel: 'ثبت'
     },
-    social: {
-      github: 'https://github.com/massoudsh',
-      telegram: 'https://t.me/massoudshemirani',
-      linkedin: 'https://www.linkedin.com/in/massoudshemirani/'
-    }
+    social: [
+      { icon: 'github', label: 'GitHub', href: 'https://github.com/massoudsh' },
+      { icon: 'telegram', label: 'Telegram', href: 'https://t.me/massoudshemirani' },
+      { icon: 'link', label: 'LinkedIn', href: 'https://www.linkedin.com/in/massoudshemirani/' }
+    ]
   },
 
   content: {
-    externalLinksContent: ' ↗',
+    externalLinks: {
+      content: ' ↗',
+      properties: { style: 'user-select:none' }
+    },
     /** Blog page size for pagination (optional) */
     blogPageSize: 8,
-    externalLinkArrow: true, // show external link arrow
     // Currently support weibo, x, bluesky
     share: []
   }

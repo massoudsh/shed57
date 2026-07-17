@@ -1,0 +1,40 @@
+❯ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	deleted:    bun.lock
+	modified:   package-lock.json
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+─────────────── ◆ ◆ ◆ ───────────────
+
+  v22.22.3    ~/MyProjects/shed57    main   ± 2  
+
+❯ git log -1 --oneline -- src/site.config.ts
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+40822c9 (HEAD -> main, origin/main, origin/HEAD) feat: fix subpage bg color, add telegram/linkedin to footer, remove github from home header

@@ -2,7 +2,7 @@ import { rehypeHeadingIds } from '@astrojs/markdown-remark'
 import vercel from '@astrojs/vercel'
 import AstroPureIntegration from 'astro-pure'
 import { defineConfig } from 'astro/config'
-import { compressHTML } from '@playform/compress'
+import compress from '@playform/compress'
 import rehypeKatex from 'rehype-katex'
 import remarkMath from 'remark-math'
 
@@ -68,7 +68,10 @@ export default defineConfig({
     }
   },
 
-  integrations: [AstroPureIntegration(config), compressHTML()],
+  integrations: [
+    AstroPureIntegration(config),
+    compress({ CSS: false, Image: false, JavaScript: false, JSON: false, SVG: false })
+  ],
 
   // --- Configuration Blocks ---
   server: {

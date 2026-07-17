@@ -1,0 +1,27 @@
+❯ npm run dev
+
+> astro-theme-pure@4.0.6 dev
+> astro dev
+
+12:43:17 PM [vite] (ssr) Error when evaluating SSR module /Users/massoudshemirani/MyProjects/shed57/astro.config.ts: [vite] The requested module '@playform/compress' does not provide an export named 'compressHTML'
+      at analyzeImportedModDifference (file:///Users/massoudshemirani/MyProjects/shed57/node_modules/vite/dist/node/module-runner.js:530:39)
+      at SSRCompatModuleRunner.processImport (file:///Users/massoudshemirani/MyProjects/shed57/node_modules/vite/dist/node/module-runner.js:1142:56)
+      at SSRCompatModuleRunner.cachedRequest (file:///Users/massoudshemirani/MyProjects/shed57/node_modules/vite/dist/node/module-runner.js:1180:62)
+      at async eval (/Users/massoudshemirani/MyProjects/shed57/astro.config.ts:5:1)
+      at async ESModulesEvaluator.runInlinedModule (file:///Users/massoudshemirani/MyProjects/shed57/node_modules/vite/dist/node/module-runner.js:1062:5)
+      at async SSRCompatModuleRunner.directRequest (file:///Users/massoudshemirani/MyProjects/shed57/node_modules/vite/dist/node/module-runner.js:1284:61)
+      at async SSRCompatModuleRunner.directRequest (file:///Users/massoudshemirani/MyProjects/shed57/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:25274:23)
+      at async SSRCompatModuleRunner.cachedRequest (file:///Users/massoudshemirani/MyProjects/shed57/node_modules/vite/dist/node/module-runner.js:1180:76)
+      at async SSRCompatModuleRunner.import (file:///Users/massoudshemirani/MyProjects/shed57/node_modules/vite/dist/node/module-runner.js:1117:12)
+      at async instantiateModule (file:///Users/massoudshemirani/MyProjects/shed57/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:25231:12)
+[astro] Unable to load your Astro config
+
+[vite] The requested module '@playform/compress' does not provide an export named 'compressHTML'
+  Location:
+    /Users/massoudshemirani/MyProjects/shed57/node_modules/vite/dist/node/module-runner.js:530:39
+  Stack trace:
+    at analyzeImportedModDifference (file:///Users/massoudshemirani/MyProjects/shed57/node_modules/vite/dist/node/module-runner.js:530:39)
+    at SSRCompatModuleRunner.cachedRequest (file:///Users/massoudshemirani/MyProjects/shed57/node_modules/vite/dist/node/module-runner.js:1180:62)
+    at async ESModulesEvaluator.runInlinedModule (file:///Users/massoudshemirani/MyProjects/shed57/node_modules/vite/dist/node/module-runner.js:1062:5)
+    at async SSRCompatModuleRunner.directRequest (file:///Users/massoudshemirani/MyProjects/shed57/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:25274:23)
+    at async SSRCompatModuleRunner.import (file:///Users/massoudshemirani/MyProjects/shed57/node_modules/vite/dist/node/module-runner.js:1117:12)

@@ -8,11 +8,10 @@ Your Astro Theme Pure project is now ready for deployment! This guide will help 
 
 ## 🎯 Quick Deployment Options
 
-### Option 1: Vercel (Recommended - Easiest)
+### Option 1: Self-hosted (Node, Recommended)
 
-1. **Go to [vercel.com](https://vercel.com)** and sign in with your GitHub account
-2. **Click "New Project"** and import your repository `massoudsh/kyleandkenny`
-3. **Configure Environment Variables**:
+1. **Provision a server** you control (VPS, home server, Raspberry Pi, etc.) with SSH access
+2. **Configure Environment Variables** in `.env` on the server:
 
    ```bash
    # Required
@@ -23,12 +22,20 @@ Your Astro Theme Pure project is now ready for deployment! This guide will help 
    ADMIN_PASSWORD=your-secure-admin-password
 
    # Optional
-   SITE_URL=https://yourdomain.vercel.app
+   SITE_URL=https://yourdomain.com
    SITE_NAME=Kyle & Kenny Blog
    SITE_DESCRIPTION=Meet your creators, Kyle & Kenny
    ```
 
-4. **Deploy** - Vercel will automatically build and deploy your site!
+3. **Build & run**:
+
+   ```bash
+   npm ci
+   npm run build
+   npm run start   # runs dist/server/entry.mjs, keep alive with pm2/systemd
+   ```
+
+4. **Deploy** - put a reverse proxy (nginx/Caddy) in front for TLS, and re-run the build/restart step on each push to main (via a CI job or server-side webhook/cron).
 
 ### Option 2: Netlify
 
@@ -49,30 +56,21 @@ Your Astro Theme Pure project is now ready for deployment! This guide will help 
 
 ## 🗄️ Database Setup
 
-### For Vercel (Recommended)
+Use any PostgreSQL database service, then run:
 
-1. **Add Vercel Postgres**:
-   - In your Vercel project dashboard
-   - Go to Storage tab
-   - Add Postgres database
-   - Copy the connection string to `DATABASE_URL`
+```bash
+npm run db:generate
+npm run db:push
+npm run db:seed
+```
 
-2. **Run Database Setup**:
-   ```bash
-   # In Vercel dashboard, add these build commands:
-   npm run db:generate
-   npm run db:push
-   npm run db:seed
-   ```
-
-### For Other Platforms
-
-Use any PostgreSQL database service:
+Options:
 
 - **Supabase** (free tier available)
 - **Railway Postgres**
 - **AWS RDS**
 - **Google Cloud SQL**
+- Self-hosted PostgreSQL on your own server
 
 ## 🔐 Environment Variables Setup
 

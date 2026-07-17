@@ -1,5 +1,5 @@
 import { rehypeHeadingIds } from '@astrojs/markdown-remark'
-import vercel from '@astrojs/vercel'
+import node from '@astrojs/node'
 import AstroPureIntegration from 'astro-pure'
 import { defineConfig } from 'astro/config'
 import { compressHTML } from '@playform/compress'
@@ -46,9 +46,6 @@ const getViteConfig = () => ({
   ],
   build: {
     sourcemap: process.env.NODE_ENV === 'development' // Only source maps in development
-  },
-  ssr: {
-    noExternal: ['@astrojs/vercel']
   }
 })
 
@@ -57,8 +54,8 @@ export default defineConfig({
   site: 'https://massoud.dev',
   trailingSlash: 'never',
 
-  // Adapter (Vercel recommended)
-  adapter: vercel(),
+  // Adapter (self-hosted Node, standalone server)
+  adapter: node({ mode: 'standalone' }),
   output: 'server', // Enable server-side rendering for dynamic features
 
   // Image optimization

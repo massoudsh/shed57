@@ -10,13 +10,13 @@
 
 | لایه | ابزار |
 |---|---|
-| Framework | [Astro 5](https://astro.build) + [astro-pure](https://astro-pure.js.org) 1.4.x |
-| Adapter | `@astrojs/vercel` (SSR) |
+| Framework | [Astro 7](https://astro.build) + [astro-pure](https://astro-pure.js.org) 1.4.x |
+| Adapter | `@astrojs/node` (SSR, standalone) |
 | Styling | UnoCSS + custom CSS |
 | Fonts | Satoshi (en) / Vazir woff2 (fa) |
 | Database | Prisma 6.x + Supabase (PostgreSQL) |
 | Auth | JWT + bcryptjs (admin-only) |
-| Deploy | Vercel (site) + Raspberry Pi 400 (static assets, optional) |
+| Deploy | Self-hosted (Node) + Raspberry Pi 400 (static assets, optional) |
 | Language | TypeScript + Astro |
 
 ---
@@ -109,7 +109,7 @@ SITE_URL="https://yourdomain.com"
 
 # سرویس دارایی از Raspberry Pi (اختیاری)
 # PUBLIC_ASSET_BASE="http://192.168.1.x:8080"
-# برای Vercel خالی بگذار
+# برای سرو از همان سرور اصلی خالی بگذار
 PUBLIC_ASSET_BASE=""
 ```
 
@@ -156,7 +156,7 @@ tags: ["تگ۱", "تگ۲"]
 
 | حالت | توضیح |
 |---|---|
-| **Vercel** | دارایی‌ها از همان سرور Vercel سرو می‌شوند (`PUBLIC_ASSET_BASE=""`) |
+| **حالت پیش‌فرض** | دارایی‌ها از همان سرور اصلی سرو می‌شوند (`PUBLIC_ASSET_BASE=""`) |
 | **Pi mode** | فونت‌ها و تصاویر از Raspberry Pi لوکال سرو می‌شوند (`PUBLIC_ASSET_BASE="http://<Pi-IP>:8080"`) |
 
 برای راه‌اندازی سرور Pi:
@@ -203,11 +203,16 @@ npm run smoke          # اجرای smoke test
 
 ## استقرار
 
-### Vercel (توصیه‌شده)
+### خودمیزبان (Self-hosted, Node)
 
-1. ریپو را به Vercel متصل کنید.
-2. متغیرهای محیطی را در داشبورد Vercel تنظیم کنید.
-3. push به branch اصلی باعث deploy خودکار می‌شود.
+پروژه با آداپتور `@astrojs/node` (حالت standalone) build می‌شود:
+
+```bash
+npm run build
+npm run start   # اجرای سرور تولیدشده روی dist/server/entry.mjs
+```
+
+متغیرهای محیطی را در فایل `.env` روی سرور تنظیم کنید و فرآیند را با یک process manager (مثل `pm2` یا `systemd`) نگه دارید.
 
 برای راهنمای کامل استقرار، فایل [`DEPLOYMENT.md`](./DEPLOYMENT.md) را ببینید.
 

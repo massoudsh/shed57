@@ -6,7 +6,7 @@ This guide will help you deploy your Astro Theme Pure blog to production.
 
 - Node.js 18.0.0 or higher
 - A database (PostgreSQL recommended)
-- A deployment platform (Vercel, Netlify, etc.)
+- A server you control (VPS, home server, Raspberry Pi, etc.) with SSH access
 
 ## Quick Start
 
@@ -55,26 +55,31 @@ npm run preview
 
 ## Deployment Options
 
-### Vercel (Recommended)
+### Self-hosted (Node, Recommended)
 
-1. **Connect your repository to Vercel**
-   - Go to [vercel.com](https://vercel.com)
-   - Import your GitHub repository
-   - Vercel will automatically detect Astro
+The project builds a standalone Node server via `@astrojs/node`.
+
+1. **Build on the server**
+
+   ```bash
+   git pull
+   npm ci
+   npm run build
+   ```
 
 2. **Configure environment variables**
-   - In your Vercel dashboard, go to Settings > Environment Variables
-   - Add all the variables from your `.env` file
-   - Make sure to use production values for sensitive data
+   - Create/update `.env` on the server with production values (see Environment Variables below).
 
-3. **Database setup**
-   - Use Vercel Postgres or any external PostgreSQL database
-   - Update your `DATABASE_URL` in Vercel environment variables
-   - Run database migrations in production
+3. **Run the server**
 
-4. **Deploy**
-   - Push to your main branch
-   - Vercel will automatically deploy
+   ```bash
+   npm run start   # runs dist/server/entry.mjs
+   ```
+
+   Keep it alive with a process manager (`pm2 start npm --name shed57 -- run start`, or a `systemd` unit), and put it behind a reverse proxy (nginx/Caddy) for TLS.
+
+4. **Deploy on push**
+   - Set up a CI job (or a simple `git pull` webhook/cron on the server) to rebuild and restart the process manager after each push to `main`.
 
 ### Netlify
 
@@ -153,8 +158,8 @@ GOOGLE_TAG_MANAGER_ID="GTM_ID"
 ### Production Database Setup
 
 1. **Create a production database**
-   - Use a managed PostgreSQL service (AWS RDS, Google Cloud SQL, etc.)
-   - Or use Vercel Postgres, Railway Postgres, etc.
+   - Use a managed PostgreSQL service (AWS RDS, Google Cloud SQL, Supabase, etc.)
+   - Or use Railway Postgres, etc.
 
 2. **Run migrations**
 

@@ -53,7 +53,7 @@ const audioEpisodes = [
         {categories.map((cat) => (
           <button
             data-category={cat.id}
-            class='voice-filter-btn group flex items-center gap-2 rounded-full border border-border/60 bg-card/40 px-4 py-2 text-sm transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
+            class='voice-filter-btn card-surface group flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
             data-active={cat.id === 'all' ? 'true' : 'false'}
             aria-pressed={cat.id === 'all' ? 'true' : 'false'}
           >
@@ -70,7 +70,7 @@ const audioEpisodes = [
         {audioEpisodes.map((episode) => (
           <article
             data-category={episode.category}
-            class='voice-item group rounded-xl border border-border/60 bg-card/40 p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md'
+            class='voice-item card-surface group rounded-xl p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md'
           >
             <div class='flex flex-col gap-4 md:flex-row'>
               <!-- Thumbnail -->

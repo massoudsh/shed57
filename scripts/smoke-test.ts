@@ -26,6 +26,7 @@ const TESTS: TestCase[] = [
   { name: 'وبلاگ', path: '/blog', expectedStatus: 200 },
   { name: 'درباره', path: '/about', expectedStatus: 200 },
   { name: 'پروژه‌ها', path: '/projects', expectedStatus: 200 },
+  { name: 'ران‌بوک', path: '/runbook', expectedStatus: 200 },
   { name: 'RSS Feed', path: '/rss.xml', expectedStatus: 200, bodyContains: '<rss' },
   { name: 'Sitemap', path: '/sitemap-index.xml', expectedStatus: 200 },
   { name: 'Quote API', path: '/api/quote.json', expectedStatus: 200 },

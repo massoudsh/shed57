@@ -1,6 +1,7 @@
 ---
 import { Footer, Header, ThemeProvider } from 'astro-pure/components/basic'
 import type { SiteMeta } from 'astro-pure/types'
+import Analytics from '@/components/Analytics.astro'
 import BackToTop from '@/components/BackToTop.astro'
 import BaseHead from '@/components/BaseHead.astro'
 import LanguageSwitcher from '@/components/LanguageSwitcher.astro'
@@ -28,12 +29,16 @@ const {
 
 const currentLang = getLanguageFromPath(Astro.url.pathname)
 const isRTL = currentLang === 'fa'
+// Never track admin/auth pages, even if analytics is enabled site-wide.
+const isTrackingExcluded =
+  Astro.url.pathname.startsWith('/admin') || Astro.url.pathname.startsWith('/auth')
 ---
 
 <html lang={currentLang === 'fa' ? 'fa-IR' : 'en'} dir={isRTL ? 'rtl' : 'ltr'} class={isRTL ? 'rtl' : ''}>
   <head>
     <BaseHead {articleDate} {description} {ogImage} {title} />
     <ThemeProvider />
+    {!isTrackingExcluded && <Analytics />}
   </head>
 
   <body

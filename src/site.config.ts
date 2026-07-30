@@ -65,11 +65,15 @@ export const theme = {
       action: '',
       buttonLabel: 'ثبت'
     },
-    social: [
-      { icon: 'github', label: 'GitHub', href: 'https://github.com/massoudsh' },
-      { icon: 'telegram', label: 'Telegram', href: 'https://t.me/massoudshemirani' },
-      { icon: 'link', label: 'LinkedIn', href: 'https://www.linkedin.com/in/massoudshemirani/' }
-    ]
+    // Record of platform -> profile URL (astro-pure's SocialLinksSchema).
+    // Previously an array of {icon,label,href} objects, which does not match
+    // the package's schema (record of enum platform -> url string) and
+    // rendered broken/missing footer social icons.
+    social: {
+      github: 'https://github.com/massoudsh',
+      telegram: 'https://t.me/massoudshemirani',
+      linkedin: 'https://www.linkedin.com/in/massoudshemirani/'
+    }
   },
 
   content: {

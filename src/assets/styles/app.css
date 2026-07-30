@@ -211,6 +211,16 @@ section[id] {
   border-radius: var(--radius);
 }
 
+/* ── Card surface — shared base for content cards across pages.
+   Compose with a radius utility (rounded-lg/xl/2xl), spacing, shadow and any
+   per-page hover accent color; this only standardizes the border/background.
+   Wrapped in :where() (zero specificity) so per-page hover:border-* utility
+   classes always win regardless of stylesheet load order. ── */
+:where(.card-surface) {
+  border: 1px solid hsl(var(--border) / 0.6);
+  background-color: hsl(var(--card) / 0.4);
+}
+
 /* ── Subpage background (cyan · olive · pectoral) — applied directly to body ── */
 .subpage-bg {
   background-color: #6B7280;

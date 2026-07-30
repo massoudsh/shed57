@@ -21,7 +21,7 @@ const { class: className, methods, ...props } = Astro.props
 <div class={cn('flex flex-col justify-center gap-4 sm:flex-row', className)} {...props}>
   {
     methods.map((item) => (
-      <div class='sponsorship-card relative justify-center overflow-hidden rounded-xl border bg-white p-6'>
+      <div class='sponsorship-card card-surface relative justify-center overflow-hidden rounded-xl p-6'>
         <div class='sponsorship-card-icon flex items-center justify-center transition-opacity'>
           <Icon class='size-20' name={item.icon as iconsType} />
         </div>

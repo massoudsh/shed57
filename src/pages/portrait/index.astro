@@ -95,7 +95,7 @@ const portraits = [
           categories.map((cat) => (
             <button
               data-cat={cat.id}
-              class='portrait-filter-btn rounded-full border border-border/60 bg-card/40 px-4 py-1.5 text-sm transition-all hover:border-[#EF4444]/60 hover:bg-[#EF4444]/10 hover:text-[#EF4444]'
+              class='portrait-filter-btn card-surface rounded-full px-4 py-1.5 text-sm transition-all hover:border-[#EF4444]/60 hover:bg-[#EF4444]/10 hover:text-[#EF4444]'
               data-active={cat.id === 'all' ? 'true' : 'false'}
             >
               {cat.label}
@@ -113,7 +113,7 @@ const portraits = [
             <article
               data-cat={p.category}
               data-id={p.id}
-              class='portrait-item group relative cursor-pointer overflow-hidden rounded-2xl border border-border/60 bg-card/40 shadow-sm transition-all hover:border-[#EF4444]/40 hover:shadow-lg'
+              class='portrait-item card-surface group relative cursor-pointer overflow-hidden rounded-2xl shadow-sm transition-all hover:border-[#EF4444]/40 hover:shadow-lg'
             >
               {/* Image */}
               <div class='relative aspect-[4/5] w-full overflow-hidden bg-muted'>

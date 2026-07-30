@@ -12,14 +12,29 @@ import rehypePersianReadingTime from './src/plugins/rehype-persian-reading-time.
 import config from './src/site.config.ts'
 
 // Helper function to define standard server headers for security and compliance
-const getSecurityHeaders = () => ({
-  'X-Content-Type-Options': 'nosniff',
-  'X-Frame-Options': 'DENY',
-  'X-XSS-Protection': '1; mode=block',
-  'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'Content-Security-Policy':
-    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:;"
-})
+const getSecurityHeaders = () => {
+  // If a privacy-first analytics script is configured (see Analytics.astro),
+  // widen script-src to allow that single origin. Left empty by default so
+  // CSP stays 'self'-only when analytics is not enabled.
+  const analyticsScriptSrc = process.env.PUBLIC_ANALYTICS_SCRIPT_SRC || ''
+  const analyticsOrigin = analyticsScriptSrc ? new URL(analyticsScriptSrc).origin : ''
+  const provider = process.env.PUBLIC_ANALYTICS_PROVIDER || ''
+  const DEFAULT_ANALYTICS_ORIGIN: Record<string, string> = {
+    plausible: 'https://plausible.io',
+    umami: 'https://analytics.umami.is'
+  }
+  const scriptSrcExtra = analyticsOrigin || DEFAULT_ANALYTICS_ORIGIN[provider] || ''
+
+  return {
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'X-XSS-Protection': '1; mode=block',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Content-Security-Policy':
+      `default-src 'self'; script-src 'self' 'unsafe-inline'${scriptSrcExtra ? ` ${scriptSrcExtra}` : ''}; ` +
+      "style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:;"
+  }
+}
 
 // Helper function to configure standard markdown processing plugins
 const getMarkdownPlugins = () => ({

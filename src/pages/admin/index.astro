@@ -20,6 +20,10 @@ if (sessionToken) {
 }
 
 // Get dashboard stats
+// NOTE: `Post` here is the Prisma model, not the public blog. The live blog
+// is rendered from Markdown/MDX in src/content/blog/ (see
+// docs/CONTENT-WORKFLOW.md). These counters do not reflect published MDX
+// posts until a DB->MDX authoring flow is built.
 const stats = {
   totalPosts: await prisma.post.count(),
   publishedPosts: await prisma.post.count({ where: { status: 'PUBLISHED' } }),

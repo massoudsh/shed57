@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro'
 import { DatabaseService } from '@/lib/database'
 import { SecurityUtils, SubscribeSchema } from '@/lib/security'
+import { reportError } from '@/utils/monitoring'
 
 export const prerender = false
 
@@ -62,7 +63,7 @@ export const POST: APIRoute = async (context) => {
 
     return json({ success: true, message: 'Thanks for subscribing!' })
   } catch (error) {
-    console.error('[subscribe] failed:', error)
+    reportError('subscribe', error, { email })
     return json({ success: false, message: 'Something went wrong. Please try again.' }, 500)
   }
 }

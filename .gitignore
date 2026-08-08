@@ -1,6 +1,7 @@
 # Noqte Platform
 .vibe/
 .noqte/
+.whisper-cache/
 
 # Created by https://www.toptal.com/developers/gitignore/api/astro,vim,visualstudiocode,vercel
 # Edit at https://www.toptal.com/developers/gitignore?templates=astro,vim,visualstudiocode,vercel

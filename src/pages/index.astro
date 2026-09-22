@@ -86,11 +86,12 @@ const aboutText =
 ---
 
 <PageLayout meta={{ title: 'خانه' }} highlightColor='#047857' showBg={true}>
-  <main class='flex w-full flex-col items-center' dir={isRTL ? 'rtl' : 'ltr'}>
+  <main class='home-page flex w-full flex-col items-center' dir={isRTL ? 'rtl' : 'ltr'}>
     <section
-      class={`animate mb-12 flex flex-col items-center gap-y-6 relative ${isRTL ? 'text-center' : 'text-center'}`}
+      class={`home-hero animate mb-14 flex w-full flex-col items-center gap-y-6 relative ${isRTL ? 'text-center' : 'text-center'}`}
       id='content-header'
     >
+      <p class='home-eyebrow'>{isRTL ? 'کارگاه شخصیِ فکر و تجربه' : 'A personal workshop for thought and experience'}</p>
       <!-- Gradient background -->
       <div
         class='absolute inset-0 -z-10 bg-gradient-to-br from-emerald-500/5 via-teal-500/5 to-blue-500/5 rounded-3xl blur-3xl'
@@ -101,7 +102,7 @@ const aboutText =
         <Image
           src={avatar}
           alt='profile'
-          class='h-28 w-auto rounded-full border-2 border-primary/20 p-1 shadow-lg transition-transform duration-300 hover:scale-110'
+          class='home-avatar h-28 w-auto rounded-full border-2 border-primary/20 p-1 shadow-lg transition-transform duration-300 hover:scale-105'
           loading='eager'
         />
         <div
@@ -111,12 +112,12 @@ const aboutText =
       </div>
       <div class='flex flex-col items-center gap-y-3 relative z-10'>
         <h1
-          class='text-3xl font-bold md:text-4xl bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent'
+          class='home-title text-3xl font-bold md:text-5xl bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent'
         >
           {t.home.title}
         </h1>
         <p
-          class={`max-w-2xl text-balance text-muted-foreground md:text-lg ${isRTL ? 'leading-9' : ''}`}
+          class={`home-lede max-w-2xl text-balance text-muted-foreground md:text-lg ${isRTL ? 'leading-9' : ''}`}
         >
           {t.home.description}
         </p>
@@ -138,7 +139,7 @@ const aboutText =
 
     <div
       id='content'
-      class={`animate flex w-full flex-col gap-y-10 md:w-4/5 lg:w-2/3 ${isRTL ? 'items-start text-right' : ''}`}
+      class={`home-content animate flex w-full flex-col gap-y-10 md:w-4/5 lg:w-2/3 ${isRTL ? 'items-start text-right' : ''}`}
     >
       <Section title={t.home.aboutShed}>
         <div class='space-y-3 text-muted-foreground'>

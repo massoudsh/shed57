@@ -223,10 +223,203 @@ section[id] {
 
 /* ── Subpage background (cyan · olive · pectoral) — applied directly to body ── */
 .subpage-bg {
-  background-color: #6B7280;
+  background-color: hsl(var(--background));
   background-image:
-    radial-gradient(ellipse 70% 45% at 95% 5%,  rgba(6, 182, 212, 0.28) 0%, transparent 65%),   /* cyan */
-    radial-gradient(ellipse 55% 40% at 5% 90%,  rgba(124, 140, 40, 0.22) 0%, transparent 60%),  /* olive */
-    radial-gradient(ellipse 65% 55% at 45% 50%, rgba(18, 107, 107, 0.18) 0%, transparent 65%);  /* pectoral */
+    radial-gradient(ellipse 56% 38% at 100% 0%, hsl(var(--primary) / 0.09), transparent 70%),
+    radial-gradient(ellipse 48% 35% at 0% 80%, hsl(var(--brand-link) / 0.08), transparent 72%);
   background-attachment: fixed;
+}
+
+/* ===== Design system ===== */
+:root {
+  --surface-raised: 0 0% 100%;
+  --surface-muted: 220 20% 97%;
+  --shadow-soft: 220 30% 20%;
+  --radius-sm: 0.75rem;
+  --radius-md: 1.125rem;
+  --radius-lg: 1.5rem;
+}
+
+.dark {
+  --surface-raised: 228 22% 9%;
+  --surface-muted: 228 17% 12%;
+  --shadow-soft: 228 45% 2%;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: hsl(var(--background));
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.8;
+  letter-spacing: -0.01em;
+}
+
+.persian-main {
+  font-size: 16px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.site-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The theme package emits semantic header/nav elements; these rules turn them
+   into one compact, consistent navigation experience without coupling to its markup. */
+.site-shell > header {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 30;
+  margin-block: 0.75rem 2.5rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid hsl(var(--border) / 0.72);
+  border-radius: var(--radius-lg);
+  background: hsl(var(--surface-raised) / 0.82);
+  box-shadow: 0 12px 32px hsl(var(--shadow-soft) / 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.site-shell header nav {
+  gap: 0.25rem;
+}
+
+.site-shell header a {
+  border-radius: 0.65rem;
+  font-weight: 600;
+}
+
+.site-shell header nav a {
+  padding: 0.5rem 0.65rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.site-shell header nav a:hover,
+.site-shell header nav a[aria-current='page'] {
+  color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.1);
+}
+
+[dir='rtl'] nav a[aria-current='page'] {
+  border-inline: none;
+}
+
+.home-page {
+  padding-bottom: 2.5rem;
+}
+
+.home-hero {
+  overflow: hidden;
+  padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1rem, 5vw, 4rem);
+  border: 1px solid hsl(var(--border) / 0.72);
+  border-radius: clamp(1.5rem, 4vw, 2.5rem);
+  background:
+    linear-gradient(135deg, hsl(var(--card) / 0.9), hsl(var(--card) / 0.58)),
+    radial-gradient(circle at 85% 15%, hsl(var(--success) / 0.13), transparent 32%);
+  box-shadow: 0 24px 60px hsl(var(--shadow-soft) / 0.11);
+}
+
+.home-eyebrow {
+  margin: 0;
+  color: hsl(var(--primary));
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.home-title {
+  letter-spacing: -0.04em;
+}
+
+.home-lede {
+  font-size: 1.06rem;
+}
+
+.home-avatar {
+  position: relative;
+  z-index: 1;
+  background: hsl(var(--card));
+}
+
+.home-content > * {
+  width: 100%;
+}
+
+:where(.card-surface) {
+  border-radius: var(--radius-md);
+  background-color: hsl(var(--surface-raised) / 0.84);
+  box-shadow: 0 8px 24px hsl(var(--shadow-soft) / 0.05);
+}
+
+.card-hover:hover {
+  border-color: hsl(var(--primary) / 0.36);
+  box-shadow: 0 18px 36px hsl(var(--shadow-soft) / 0.12);
+}
+
+.content-layout article,
+.content-layout aside {
+  border-radius: var(--radius-md);
+}
+
+.content-layout aside {
+  padding: 0.75rem;
+  border: 1px solid hsl(var(--border) / 0.7);
+  background: hsl(var(--surface-raised) / 0.7);
+}
+
+.prose {
+  line-height: 2;
+}
+
+.prose :is(h1, h2, h3) {
+  color: hsl(var(--foreground));
+  letter-spacing: -0.025em;
+}
+
+.prose :is(a) {
+  color: hsl(var(--primary));
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 767px) {
+  .site-shell > header {
+    top: 0.5rem;
+    margin-block-end: 1.5rem;
+    border-radius: var(--radius-md);
+  }
+
+  .site-shell header nav {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .site-shell header nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-shell header nav a {
+    flex: 0 0 auto;
+    font-size: 0.875rem;
+  }
+
+  .home-hero {
+    padding-inline: 1.25rem;
+  }
+
+  .home-lede {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

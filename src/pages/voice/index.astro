@@ -38,12 +38,16 @@ const audioEpisodes = [
   }}
 >
   <div class='space-y-8'>
-    <section>
-      <h2 class='mb-4 text-xl font-semibold'>گالری صوتی</h2>
-      <p class='text-muted-foreground leading-relaxed'>
-        مجموعه‌ای از پادکست‌ها، گفت‌وگوها، داستان‌ها و ضبط‌های صوتی. 
-        از تأملات شخصی تا مصاحبه‌ها و موسیقی، هر صوت روایتی است که با گوش شنیده می‌شود.
-      </p>
+    <section class='page-media-hero'>
+      <div>
+        <p class='home-eyebrow'>آرشیو صداهای مسعود</p>
+        <h2 class='mb-4 mt-2 text-2xl font-bold text-foreground md:text-3xl'>گالری صوتی</h2>
+        <p class='text-muted-foreground leading-relaxed'>
+          مجموعه‌ای از پادکست‌ها، گفت‌وگوها، داستان‌ها و ضبط‌های صوتی. از تأملات شخصی تا
+          مصاحبه‌ها و موسیقی، هر صوت روایتی است که با گوش شنیده می‌شود.
+        </p>
+      </div>
+      <div class='voice-wave' aria-hidden='true'></div>
     </section>
 
     <!-- Category Filter -->
@@ -75,9 +79,13 @@ const audioEpisodes = [
             <div class='flex flex-col gap-4 md:flex-row'>
               <!-- Thumbnail -->
               <div class='relative h-32 w-full flex-shrink-0 overflow-hidden rounded-lg bg-muted md:h-32 md:w-32'>
-                <div class='absolute inset-0 flex items-center justify-center bg-gradient-to-br from-muted to-muted/50'>
-                  <Icon name='sun' class='size-12 text-muted-foreground/30' />
-                </div>
+                <img
+                  src='/logo.jpeg'
+                  alt='کاور صدای مسعود'
+                  class='h-full w-full object-cover'
+                  loading='lazy'
+                />
+                <div class='absolute inset-0 bg-gradient-to-t from-black/45 to-transparent' />
               </div>
 
               <!-- Content -->

@@ -73,6 +73,22 @@ const callsToAction = [
   { title: t.home.viewProjects, href: currentLang === 'en' ? '/en/projects' : '/projects' }
 ]
 
+const featuredSound = {
+  title: currentLang === 'fa' ? 'رستگاری در سوئه چاله' : 'Redemption in Sueh Chaleh',
+  description:
+    currentLang === 'fa'
+      ? 'یک قطعه صوتی شخصی برای ورود به جهان سوله ۵۷؛ صدا، مکث و روایت.'
+      : 'A personal audio piece for entering Shed 57; voice, pause, and narration.',
+  href: currentLang === 'en' ? '/en/voice' : '/voice',
+  audioUrl: '/audio/rastegari.mp3'
+}
+
+const visualMoments = [
+  { title: 'مسیر مزودار', image: '/images/portrait/MazoodarTrack.jpg' },
+  { title: 'سکوت جنگل', image: '/images/portrait/forest.jpg' },
+  { title: 'کلوت', image: '/images/portrait/kalut.jpg' }
+]
+
 const aboutText =
   currentLang === 'fa'
     ? [
@@ -88,58 +104,67 @@ const aboutText =
 <PageLayout meta={{ title: 'خانه' }} highlightColor='#047857' showBg={true}>
   <main class='home-page flex w-full flex-col items-center' dir={isRTL ? 'rtl' : 'ltr'}>
     <section
-      class={`home-hero animate mb-14 flex w-full flex-col items-center gap-y-6 relative ${isRTL ? 'text-center' : 'text-center'}`}
+      class={`home-hero animate mb-14 grid w-full gap-8 relative lg:grid-cols-[1.05fr_0.95fr] lg:items-center ${isRTL ? 'text-right' : 'text-left'}`}
       id='content-header'
     >
-      <p class='home-eyebrow'>{isRTL ? 'کارگاه شخصیِ فکر و تجربه' : 'A personal workshop for thought and experience'}</p>
-      <!-- Gradient background -->
-      <div
-        class='absolute inset-0 -z-10 bg-gradient-to-br from-emerald-500/5 via-teal-500/5 to-blue-500/5 rounded-3xl blur-3xl'
-      >
-      </div>
+      <div class='absolute inset-0 -z-10 rounded-3xl bg-gradient-to-br from-emerald-500/5 via-teal-500/5 to-blue-500/5 blur-3xl' />
 
-      <div class='relative'>
-        <Image
-          src={avatar}
-          alt='profile'
-          class='home-avatar h-28 w-auto rounded-full border-2 border-primary/20 p-1 shadow-lg transition-transform duration-300 hover:scale-105'
-          loading='eager'
-        />
-        <div
-          class='absolute -inset-1 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 rounded-full blur opacity-75 animate-pulse'
-        >
+      <div class='home-hero-copy flex flex-col items-center gap-y-6 text-center lg:items-start lg:text-start'>
+        <p class='home-eyebrow'>
+          {isRTL ? 'کارگاه شخصیِ فکر، تصویر و صدا' : 'A personal workshop of thought, image, and sound'}
+        </p>
+        <div class='relative'>
+          <Image
+            src={avatar}
+            alt={isRTL ? 'تصویر مسعود شمیرانی' : 'Massoud Shemirani portrait'}
+            class='home-avatar h-28 w-auto rounded-full border-2 border-primary/20 p-1 shadow-lg transition-transform duration-300 hover:scale-105'
+            loading='eager'
+          />
+          <div class='absolute -inset-1 -z-10 rounded-full bg-gradient-to-r from-emerald-500/20 to-teal-500/20 opacity-75 blur animate-pulse' />
+        </div>
+        <div class='relative z-10 flex flex-col items-center gap-y-3 lg:items-start'>
+          <h1 class='home-title bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-3xl font-bold text-transparent md:text-5xl'>
+            {t.home.title}
+          </h1>
+          <p class={`home-lede max-w-2xl text-balance text-muted-foreground md:text-lg ${isRTL ? 'leading-9' : ''}`}>
+            {t.home.description}
+          </p>
+        </div>
+        <div class='flex flex-wrap justify-center gap-3 lg:justify-start'>
+          {
+            callsToAction.map((item) => (
+              <Button
+                key={item.title}
+                href={item.href}
+                title={item.title}
+                style='ahead'
+                class='min-w-40 justify-center'
+              />
+            ))
+          }
         </div>
       </div>
-      <div class='flex flex-col items-center gap-y-3 relative z-10'>
-        <h1
-          class='home-title text-3xl font-bold md:text-5xl bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent'
-        >
-          {t.home.title}
-        </h1>
-        <p
-          class={`home-lede max-w-2xl text-balance text-muted-foreground md:text-lg ${isRTL ? 'leading-9' : ''}`}
-        >
-          {t.home.description}
-        </p>
-      </div>
-      <div class='flex flex-wrap justify-center gap-3'>
-        {
-          callsToAction.map((item) => (
-            <Button
-              key={item.title}
-              href={item.href}
-              title={item.title}
-              style='ahead'
-              class='min-w-40 justify-center'
-            />
-          ))
-        }
-      </div>
+
+      <aside class='personal-media-card card-surface'>
+        <div class='media-collage' aria-label={isRTL ? 'تصاویر منتخب مسعود' : 'Selected personal images'}>
+          <img src='/logo.jpeg' alt={isRTL ? 'تصویر شخصی' : 'Personal portrait'} loading='eager' />
+          {visualMoments.map((moment) => <img src={moment.image} alt={moment.title} loading='lazy' />)}
+        </div>
+        <div class='sound-card'>
+          <p class='sound-label'>{isRTL ? 'صدای منتخب' : 'Featured sound'}</p>
+          <h2>{featuredSound.title}</h2>
+          <p>{featuredSound.description}</p>
+          <audio controls preload='metadata' src={featuredSound.audioUrl} dir='ltr'>
+            {isRTL ? 'مرورگر شما از پخش صوت پشتیبانی نمی‌کند.' : 'Your browser does not support audio playback.'}
+          </audio>
+          <a href={featuredSound.href}>{isRTL ? 'شنیدن صداهای بیشتر' : 'Hear more sounds'}</a>
+        </div>
+      </aside>
     </section>
 
     <div
       id='content'
-      class={`home-content animate flex w-full flex-col gap-y-10 md:w-4/5 lg:w-2/3 ${isRTL ? 'items-start text-right' : ''}`}
+      class={`home-content animate flex w-full max-w-[64rem] flex-col gap-y-10 ${isRTL ? 'items-start text-right' : ''}`}
     >
       <Section title={t.home.aboutShed}>
         <div class='space-y-3 text-muted-foreground'>

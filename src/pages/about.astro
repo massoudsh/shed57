@@ -3,21 +3,42 @@ import PageLayout from '@/layouts/CommonPage.astro'
 ---
 
 <PageLayout title='من کیستم؟' info={{ slug: '/about', hideComment: true }}>
-  <section dir='rtl' class='space-y-4 leading-8 text-muted-foreground'>
-    <p>
-      سوله ۵۷ مرام نامه‌ای دیجیتال برای ثبت مواجهه‌های ذهنی، تجربه‌های بدن و گفت‌وگو میان شهود و علم
-      است. اینجا هر نسخه ادامه‌ای از نسخه قبل محسوب می‌شود؛ بازخوانی مداوم مفاهیمی که در سفر، کار و
-      سکوت ساخته می‌شوند.
-    </p>
+  <section dir='rtl' class='page-media-hero leading-8'>
+    <div class='space-y-4 text-muted-foreground'>
+      <p class='home-eyebrow'>دربارهٔ مسعود و سوله ۵۷</p>
+      <p>
+        سوله ۵۷ مرام نامه‌ای دیجیتال برای ثبت مواجهه‌های ذهنی، تجربه‌های بدن و گفت‌وگو میان شهود و علم
+        است. اینجا هر نسخه ادامه‌ای از نسخه قبل محسوب می‌شود؛ بازخوانی مداوم مفاهیمی که در سفر، کار و
+        سکوت ساخته می‌شوند.
+      </p>
 
-    <p>
-      تمرکز اصلی این سوله بر ترکیب فناوری، آگاهی و زیست روزمره است؛ از ساخت محصولات داده‌محور گرفته
-      تا آزمایش‌های کوچک درباره تغذیه، حرکت و هم‌نشینی انسان و ماشین.
-    </p>
+      <p>
+        تمرکز اصلی این سوله بر ترکیب فناوری، آگاهی و زیست روزمره است؛ از ساخت محصولات داده‌محور گرفته
+        تا آزمایش‌های کوچک درباره تغذیه، حرکت و هم‌نشینی انسان و ماشین.
+      </p>
 
-    <p>
-      اگر این مسیر برایتان آشناست یا روایت مشابهی دارید، در هذیان بمانید و یادداشت‌ها و صداهای تازه
-      را دنبال کنید.
-    </p>
+      <p>
+        اگر این مسیر برایتان آشناست یا روایت مشابهی دارید، در هذیان بمانید و یادداشت‌ها و صداهای تازه
+        را دنبال کنید.
+      </p>
+    </div>
+    <figure class='overflow-hidden rounded-2xl border border-border/60 bg-muted'>
+      <img src='/logo.jpeg' alt='تصویر مسعود شمیرانی' class='h-full min-h-72 w-full object-cover' loading='eager' />
+    </figure>
+  </section>
+
+  <section class='mt-8 grid gap-4 md:grid-cols-3'>
+    <article class='card-surface p-5'>
+      <h2 class='mb-2 font-bold text-foreground'>فکر</h2>
+      <p class='text-sm leading-7 text-muted-foreground'>یادداشت‌هایی درباره آگاهی، فناوری و تجربه زیسته.</p>
+    </article>
+    <article class='card-surface p-5'>
+      <h2 class='mb-2 font-bold text-foreground'>تصویر</h2>
+      <p class='text-sm leading-7 text-muted-foreground'>پرتره‌هایی از مسیر، شهر، طبیعت و لحظه‌های گذرا.</p>
+    </article>
+    <article class='card-surface p-5'>
+      <h2 class='mb-2 font-bold text-foreground'>صدا</h2>
+      <p class='text-sm leading-7 text-muted-foreground'>روایت‌های صوتی برای شنیدن مکث‌ها و لایه‌های درونی متن.</p>
+    </article>
   </section>
 </PageLayout>

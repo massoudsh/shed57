@@ -546,6 +546,54 @@ body {
   }
 }
 
+:root {
+  --background: 45 25% 97%;
+  --foreground: 180 12% 13%;
+  --primary: 164 44% 25%;
+  --primary-foreground: 0 0% 100%;
+  --border: 40 14% 82%;
+  --ring: 164 44% 25%;
+}
+
+html.dark {
+  --background: 180 8% 10%;
+  --foreground: 40 20% 94%;
+  --primary: 160 45% 70%;
+  --primary-foreground: 180 20% 10%;
+  --border: 180 8% 26%;
+  --ring: 160 45% 70%;
+  --card: 180 8% 13%;
+  --surface-raised: 180 8% 13%;
+}
+
+.editorial-toolbar, .editorial-actions, .editorial-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.editorial-toolbar { justify-content: space-between; flex-wrap: wrap; padding: 0.5rem; }
+.editorial-brand { color: hsl(var(--foreground)); font-size: 1.25rem; }
+.editorial-brand small { display: block; font-size: 0.75rem; font-weight: 400; color: hsl(var(--muted-foreground)); }
+.brand-number { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 1rem; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.editorial-actions { flex-wrap: wrap; }
+.shell-control { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.4rem 0.8rem; border: 1px solid hsl(var(--border)); border-radius: 0.75rem; font-size: 0.875rem; cursor: pointer; }
+.shell-control:hover { background: hsl(var(--muted)); }
+.editorial-nav { display: flex; flex-wrap: wrap; border-block-start: 1px solid hsl(var(--border)); padding-block-start: 0.5rem; }
+.editorial-nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.home-title { color: hsl(var(--primary)); background: none; -webkit-text-fill-color: currentColor; }
+.home-hero { box-shadow: none; background: hsl(var(--card) / 0.85); }
+.home-hero-copy, .personal-media-card { min-width: 0; }
+.media-collage img:last-child { grid-column: 1 / -1; }
+.content-layout article { width: 100%; }
+.content-layout #content { min-width: 0; }
+input, select, textarea { font-size: 1rem; }
+[dir='rtl'] :is(body, .home-title, .home-eyebrow, .prose h1, .prose h2, .prose h3) { letter-spacing: normal; }
+@media (max-width: 767px) {
+  .site-shell > .editorial-header { position: relative; top: 0; }
+  .editorial-actions { width: 100%; }
+  .editorial-nav { gap: 0.25rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;

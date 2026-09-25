@@ -1,5 +1,5 @@
 ---
-import { Footer, Header, ThemeProvider } from 'astro-pure/components/basic'
+import { Footer, ThemeProvider } from 'astro-pure/components/basic'
 import type { SiteMeta } from 'astro-pure/types'
 import Analytics from '@/components/Analytics.astro'
 import BackToTop from '@/components/BackToTop.astro'
@@ -72,17 +72,31 @@ const isTrackingExcluded =
       )
     }
     <div
-      id='main-content'
       class={`site-shell w-full max-w-[76rem] px-4 sm:px-7 lg:px-10 ${isRTL ? 'persian-content' : ''}`}
     >
-      <Header>
-        <LanguageSwitcher
-          slot='language-switcher'
-          currentLang={currentLang}
-          currentPath={Astro.url.pathname}
-        />
-      </Header>
-      <slot />
+      <header class='editorial-header'>
+        <div class='editorial-toolbar'>
+          <a class='editorial-brand' href={isRTL ? '/' : '/en'}>
+            <span class='brand-number' aria-hidden='true'>۵۷</span>
+            <span>{isRTL ? config.title : 'Shed 57'}<small>{isRTL ? 'فکر، تصویر و صدا' : 'Thought, image & sound'}</small></span>
+          </a>
+          <div class='editorial-actions'>
+            <a href='/search' class='shell-control'>{isRTL ? 'جست‌وجو' : 'Search'}</a>
+            <LanguageSwitcher currentLang={currentLang} currentPath={Astro.url.pathname} />
+            <button type='button' id='site-theme-toggle' class='shell-control' aria-pressed='false'>
+              {isRTL ? 'حالت تیره' : 'Dark mode'}
+            </button>
+          </div>
+        </div>
+        <nav aria-label={isRTL ? 'ناوبری اصلی' : 'Main navigation'} class='editorial-nav'>
+          {config.header.menu.map((item) => (
+            <a href={item.link} aria-current={Astro.url.pathname === item.link || Astro.url.pathname.startsWith(`${item.link}/`) ? 'page' : undefined}>
+              {item.title}
+            </a>
+          ))}
+        </nav>
+      </header>
+      <div id='main-content' tabindex='-1'><slot /></div>
       <NewsletterSignup lang={currentLang} />
       <Footer />
     </div>
@@ -101,3 +115,15 @@ const isTrackingExcluded =
     </style>
   </body>
 </html>
+
+<script>
+  const themeButton = document.getElementById('site-theme-toggle')
+  const syncThemeButton = () => themeButton?.setAttribute('aria-pressed', String(document.documentElement.classList.contains('dark')))
+  syncThemeButton()
+  new MutationObserver(syncThemeButton).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  themeButton?.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#171b1b' : '#faf9f6')
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light') } catch { /* Theme remains usable when storage is blocked. */ }
+  })
+</script>

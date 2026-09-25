@@ -1,5 +1,4 @@
 ---
-import { Icon } from 'astro-pure/user'
 import type { Language } from '@/utils/translations'
 
 interface Props {
@@ -7,45 +6,16 @@ interface Props {
   currentPath: string
 }
 
-const { currentLang, currentPath } = Astro.props
-
-const otherLang: Language = currentLang === 'fa' ? 'en' : 'fa'
-const otherLangLabel = otherLang === 'fa' ? 'فارسی' : 'English'
-const currentLangLabel = currentLang === 'fa' ? 'فارسی' : 'English'
-
-// Get clean path without language prefix
-const cleanPath = currentPath.replace(/^\/(en|fa)/, '')
-const otherLangPath = otherLang === 'en' ? `/en${cleanPath}` : cleanPath
+const { currentLang } = Astro.props
+const otherLang = currentLang === 'fa' ? 'en' : 'fa'
 ---
 
-<button
-  id='language-switcher'
-  class='language-switcher card-surface group flex items-center gap-2 rounded-md px-3 py-1.5 text-sm transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
-  data-current-lang={currentLang}
-  data-current-path={currentPath}
-  data-other-lang={otherLang}
-  data-other-path={otherLangPath}
-  title={`Switch to ${otherLangLabel}`}
+<a
+  class='language-switcher shell-control'
+  href={otherLang === 'en' ? '/en' : '/'}
+  lang={otherLang}
+  hreflang={otherLang}
+  aria-label={otherLang === 'en' ? 'English homepage' : 'صفحهٔ اصلی فارسی'}
 >
-  <Icon name='earth' class='size-4' />
-  <span class='hidden sm:inline'>{currentLangLabel}</span>
-  <span class='sm:hidden'>{currentLang.toUpperCase()}</span>
-</button>
-
-<script>
-  const switcher = document.getElementById('language-switcher')
-  if (switcher) {
-    switcher.addEventListener('click', () => {
-      const otherPath = switcher.dataset.otherPath
-      if (otherPath) {
-        window.location.href = otherPath
-      }
-    })
-  }
-</script>
-
-<style>
-  .language-switcher {
-    min-width: fit-content;
-  }
-</style>
+  {otherLang === 'en' ? 'English' : 'فارسی'}
+</a>

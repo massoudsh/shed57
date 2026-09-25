@@ -16,19 +16,20 @@ interface Props {
 
 const { meta, highlightColor, back = '/', ...props } = Astro.props
 const isRTL = getLanguageFromPath(Astro.url.pathname) === 'fa'
+const hasSidebar = Astro.slots.has('sidebar')
 ---
 
 <PageLayout {meta} {highlightColor} {...props}>
   <Button title={isRTL ? 'بازگشت' : 'Back'} href={back} style='back' />
   <main class='content-layout mt-6 items-start gap-x-10 md:flex'>
     {/* Sidebar */}
-    <aside
+    {hasSidebar && <aside
       class='animate top-20 min-w-48 basis-60 overflow-y-scroll max-md:hidden z-40 fixed md:sticky md:order-2 lg:shrink-0 max-md:border max-md:px-4 max-md:py-3 max-md:bg-muted max-md:rounded-xl'
       style='height:calc(100vh - 7rem);'
       id='sidebar'
     >
       <slot name='sidebar' />
-    </aside>
+    </aside>}
     <div
       id='sidebar-shade'
       class='fixed top-0 start-0 w-full h-full'
@@ -66,14 +67,14 @@ const isRTL = getLanguageFromPath(Astro.url.pathname) === 'fa'
   </div>
 
   <BackToTop header='content-header' content='content'>
-    <button
+    {hasSidebar && <button
       slot='other-icons'
       aria-label='Toggle sidebar'
       class='size-10 flex items-center justify-center rounded-full border-2 border-transparent bg-muted text-muted-foreground duration-300 hover:border-border/75 md:hidden sm:size-12'
       id='sidebar-btn'
     >
       <Icon name='list' />
-    </button>
+    </button>}
   </BackToTop>
 </PageLayout>
 

@@ -1,354 +1,85 @@
 ---
 import PageLayout from '@/layouts/CommonPage.astro'
-import type { iconsType } from 'astro-pure/types'
-import { Icon } from 'astro-pure/user'
 
-type PodcastCategory = 'all' | 'podcast' | 'narration'
-
-const categories: { id: PodcastCategory; label: string; icon: string }[] = [
-  { id: 'all', label: 'همه', icon: 'list' },
-  { id: 'podcast', label: 'پادکست', icon: 'document' },
-  { id: 'narration', label: 'روایت صوتی', icon: 'bulb' }
-]
-
-const audioEpisodes = [
+const episodes = [
   {
-    id: 1,
     title: 'پادکست رستگاری در سوئه چاله',
     description: 'یک روایت صوتی شخصی درباره مکث، مسیر و جست‌وجوی رستگاری.',
-    audioUrl: '/audio/rastegari.mp3',
-    duration: '۵:۱۴',
-    date: '۱۴۰۳',
-    category: 'podcast' as PodcastCategory,
-    tags: ['پادکست', 'روایت', 'تأمل'],
-    thumbnail: '/logo.jpeg',
-    transcript: ''
+    audio: '/audio/rastegari.mp3',
+    category: 'podcast'
   }
+]
+const categories = [
+  { id: 'all', label: 'همه' },
+  { id: 'podcast', label: 'پادکست' },
+  { id: 'narration', label: 'روایت صوتی' }
 ]
 ---
 
-<PageLayout
-  title='آوا'
-  info={{
-    slug: '/voice',
-    hideComment: true
-  }}
->
-  <div class='space-y-8'>
-    <section class='page-media-hero'>
-      <div>
-        <p class='home-eyebrow'>پادکست سوله ۵۷</p>
-        <h2 class='mb-4 mt-2 text-2xl font-bold text-foreground md:text-3xl'>آوا</h2>
-        <p class='text-muted-foreground leading-relaxed'>
-          پادکست‌ها و روایت‌های صوتی سوله ۵۷؛ جایی برای شنیدن مکث‌ها، مسیرها و فکرهایی که با صدا
-          کامل‌تر می‌شوند.
-        </p>
-      </div>
-      <div class='voice-wave' aria-hidden='true'></div>
-    </section>
+<PageLayout title='آوا' info={{ slug: '/voice', hideComment: true }}>
+  <section class='page-media-hero'>
+    <div>
+      <p class='home-eyebrow'>آرشیو شنیدنی سوله ۵۷</p>
+      <h2>گاهی باید فقط شنید.</h2>
+      <p>پادکست‌ها و روایت‌های صوتی؛ مکث‌ها، مسیرها و فکرهایی که با صدا کامل‌تر می‌شوند.</p>
+    </div>
+    <img src='/logo.jpeg' alt='نشان سوله ۵۷' width='150' height='150' class='audio-cover' />
+  </section>
 
-    <!-- Category Filter -->
-    <section>
-      <h2 class='mb-4 text-xl font-semibold'>دسته‌بندی</h2>
-      <div class='flex flex-wrap gap-3 mb-6'>
-        {categories.map((cat) => (
-          <button
-            data-category={cat.id}
-            class='voice-filter-btn card-surface group flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
-            data-active={cat.id === 'all' ? 'true' : 'false'}
-            aria-pressed={cat.id === 'all' ? 'true' : 'false'}
-          >
-            <Icon name={cat.icon as iconsType} class='size-4' />
-            <span>{cat.label}</span>
-          </button>
-        ))}
-      </div>
-    </section>
-
-    <!-- Audio Episodes -->
-    <section>
-      <div id='voice-grid' class='space-y-6'>
-        {audioEpisodes.map((episode) => (
-          <article
-            data-category={episode.category}
-            class='voice-item card-surface group rounded-xl p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md'
-          >
-            <div class='flex flex-col gap-4 md:flex-row'>
-              <!-- Thumbnail -->
-              <div class='relative h-32 w-full flex-shrink-0 overflow-hidden rounded-lg bg-muted md:h-32 md:w-32'>
-                <img
-                  src={episode.thumbnail}
-                  alt={`کاور ${episode.title}`}
-                  class='h-full w-full object-cover'
-                  loading='lazy'
-                />
-                <div class='absolute inset-0 bg-gradient-to-t from-black/45 to-transparent' />
-              </div>
-
-              <!-- Content -->
-              <div class='flex-1'>
-                <div class='mb-2 flex flex-wrap gap-2'>
-                  {episode.tags.map((tag) => (
-                    <span class='rounded-full bg-primary/10 px-2 py-1 text-xs text-primary'>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <h3 class='mb-2 text-lg font-semibold'>{episode.title}</h3>
-                <p class='mb-4 text-sm text-muted-foreground leading-relaxed'>{episode.description}</p>
-
-                <!-- Audio Player -->
-                <div class='audio-player-container mb-3 rounded-lg bg-muted/50 p-3'>
-                  <audio
-                    id={`audio-${episode.id}`}
-                    src={episode.audioUrl}
-                    preload='metadata'
-                    class='hidden'
-                  ></audio>
-                  <div class='flex items-center gap-3'>
-                    <button
-                      data-episode-id={episode.id}
-                      class='play-pause-btn flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground transition-all hover:bg-primary/90'
-                      aria-label='پخش'
-                    >
-                      <svg data-play-icon class='size-5' viewBox='0 0 24 24' fill='currentColor'>
-                        <path d='M8 5v14l11-7z'/>
-                      </svg>
-                      <svg data-pause-icon class='size-5 hidden' viewBox='0 0 24 24' fill='currentColor'>
-                        <path d='M6 19h4V5H6v14zm8-14v14h4V5h-4z'/>
-                      </svg>
-                    </button>
-                    <div class='flex-1'>
-                      <div class='relative mb-1 h-1 w-full overflow-hidden rounded-full bg-muted'>
-                        <div
-                          data-progress-id={episode.id}
-                          class='progress-bar h-full bg-primary transition-all'
-                          style='width: 0%'
-                        ></div>
-                      </div>
-                      <div class='flex items-center justify-between text-xs text-muted-foreground'>
-                        <span data-time-current-id={episode.id}>0:00</span>
-                        <span>{episode.duration}</span>
-                      </div>
-                    </div>
-                    <button
-                      data-download-id={episode.id}
-                      class='download-btn rounded-full p-2 transition-colors hover:bg-muted'
-                      title='دانلود'
-                      aria-label='دانلود'
-                    >
-                      <Icon name='link' class='size-4' />
-                    </button>
-                  </div>
-                </div>
-
-                <div class='flex items-center justify-between text-xs text-muted-foreground'>
-                  <span>{episode.date}</span>
-                  {episode.transcript && (
-                    <button
-                      data-transcript-id={episode.id}
-                      class='transcript-btn -my-1.5 inline-block py-1.5 text-primary hover:underline'
-                      aria-expanded='false'
-                    >
-                      متن گفتار
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <!-- Transcript (hidden by default) -->
-            {episode.transcript && (
-              <div
-                data-transcript-content-id={episode.id}
-                class='mt-4 hidden rounded-lg border border-border/60 bg-muted/30 p-4 text-sm text-muted-foreground'
-              >
-                {episode.transcript}
-              </div>
-            )}
-          </article>
-        ))}
-      </div>
-    </section>
+  <div class='voice-filters' role='group' aria-label='دسته‌بندی صداها'>
+    {categories.map((category) => (
+      <button type='button' class='shell-control' data-voice-filter={category.id} aria-pressed={category.id === 'all'}>
+        {category.label}
+      </button>
+    ))}
   </div>
+  <div class='voice-list'>
+    {episodes.map((episode, index) => (
+      <article class='voice-item card-surface' data-category={episode.category}>
+        <p class='home-eyebrow'>روایت صوتی</p>
+        <h2 id={`episode-${index}`}>{episode.title}</h2>
+        <p>{episode.description}</p>
+        <audio controls preload='metadata' src={episode.audio} dir='ltr' aria-labelledby={`episode-${index}`}>
+          مرورگر شما از پخش صوت پشتیبانی نمی‌کند.
+        </audio>
+        <p class='audio-error' role='status' hidden>بارگذاری صدا ممکن نشد؛ دوباره تلاش کنید یا فایل را دریافت کنید.</p>
+        <a href={episode.audio} download>دریافت فایل صوتی</a>
+      </article>
+    ))}
+  </div>
+  <p id='voice-empty' class='card-surface' role='status' hidden>هنوز صدایی در این دسته منتشر نشده است.</p>
 </PageLayout>
 
 <script>
-  // Category filtering
-  const filterButtons = document.querySelectorAll('.voice-filter-btn')
-  const voiceItems = document.querySelectorAll('.voice-item')
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const selectedCategory = (btn as HTMLElement).dataset.category
-
-      // Update active state
-      filterButtons.forEach((b) => {
-        ;(b as HTMLElement).dataset.active = 'false'
-        b.setAttribute('aria-pressed', 'false')
-        b.classList.remove('border-primary', 'bg-primary/10', 'text-primary')
-        b.classList.add('border-border/60')
-      })
-      ;(btn as HTMLElement).dataset.active = 'true'
-      btn.setAttribute('aria-pressed', 'true')
-      btn.classList.add('border-primary', 'bg-primary/10', 'text-primary')
-      btn.classList.remove('border-border/60')
-
-      // Filter items
-      voiceItems.forEach((item) => {
-        const itemCategory = (item as HTMLElement).dataset.category
-        if (selectedCategory === 'all' || itemCategory === selectedCategory) {
-          ;(item as HTMLElement).style.display = 'block'
-          setTimeout(() => {
-            ;(item as HTMLElement).style.opacity = '1'
-            ;(item as HTMLElement).style.transform = 'scale(1)'
-          }, 10)
-        } else {
-          ;(item as HTMLElement).style.opacity = '0'
-          ;(item as HTMLElement).style.transform = 'scale(0.95)'
-          setTimeout(() => {
-            ;(item as HTMLElement).style.display = 'none'
-          }, 200)
-        }
-      })
-    })
+  const players = document.querySelectorAll<HTMLAudioElement>('.voice-list audio')
+  players.forEach((player) => {
+    player.addEventListener('play', () => players.forEach((other) => {
+      if (other !== player) other.pause()
+    }))
+    const error = player.parentElement?.querySelector<HTMLElement>('.audio-error')
+    player.addEventListener('error', () => { if (error) error.hidden = false })
+    player.addEventListener('canplay', () => { if (error) error.hidden = true })
   })
-
-  // Initialize items
-  voiceItems.forEach((item) => {
-    ;(item as HTMLElement).style.transition = 'opacity 0.2s ease, transform 0.2s ease'
-    ;(item as HTMLElement).style.opacity = '1'
-    ;(item as HTMLElement).style.transform = 'scale(1)'
-  })
-
-  // Audio player functionality
-  let currentAudio: HTMLAudioElement | null = null
-  let currentEpisodeId: number | null = null
-
-  const formatTime = (seconds: number): string => {
-    const mins = Math.floor(seconds / 60)
-    const secs = Math.floor(seconds % 60)
-    return `${mins}:${secs.toString().padStart(2, '0')}`
-  }
-
-  const showPlay = (b: Element) => {
-    const pi = b.querySelector('[data-play-icon]') as HTMLElement
-    const pa = b.querySelector('[data-pause-icon]') as HTMLElement
-    if (pi) pi.classList.remove('hidden')
-    if (pa) pa.classList.add('hidden')
-    b.setAttribute('aria-label', 'پخش')
-  }
-
-  const showPause = (b: Element) => {
-    const pi = b.querySelector('[data-play-icon]') as HTMLElement
-    const pa = b.querySelector('[data-pause-icon]') as HTMLElement
-    if (pi) pi.classList.add('hidden')
-    if (pa) pa.classList.remove('hidden')
-    b.setAttribute('aria-label', 'توقف')
-  }
-
-  // Bind timeupdate and ended listeners once per audio element
-  document.querySelectorAll('audio').forEach((audio) => {
-    const episodeId = audio.id.replace('audio-', '')
-    const progressBar = document.querySelector(`[data-progress-id="${episodeId}"]`) as HTMLElement
-    const timeCurrent = document.querySelector(`[data-time-current-id="${episodeId}"]`) as HTMLElement
-    const btn = document.querySelector(`[data-episode-id="${episodeId}"]`)
-
-    audio.addEventListener('timeupdate', () => {
-      if (!progressBar || !timeCurrent || isNaN(audio.duration)) return
-      const percent = (audio.currentTime / audio.duration) * 100
-      progressBar.style.width = `${percent}%`
-      timeCurrent.textContent = formatTime(audio.currentTime)
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-voice-filter]')
+  const items = document.querySelectorAll<HTMLElement>('.voice-item')
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)))
+    let visible = 0
+    items.forEach((item) => {
+      item.hidden = button.dataset.voiceFilter !== 'all' && item.dataset.category !== button.dataset.voiceFilter
+      if (item.hidden) item.querySelector('audio')?.pause()
+      else visible++
     })
-
-    audio.addEventListener('ended', () => {
-      if (btn) showPlay(btn)
-      if (progressBar) progressBar.style.width = '0%'
-      if (timeCurrent) timeCurrent.textContent = '0:00'
-      currentAudio = null
-      currentEpisodeId = null
-    })
-
-    audio.addEventListener('error', (e) => {
-      const err = (e.target as HTMLAudioElement).error
-      console.error(`Audio error [${episodeId}]:`, err?.code, err?.message)
-      if (btn) showPlay(btn)
-    })
-  })
-
-  const playPauseButtons = document.querySelectorAll('.play-pause-btn')
-  playPauseButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const episodeId = parseInt((btn as HTMLElement).dataset.episodeId || '0')
-      const audio = document.getElementById(`audio-${episodeId}`) as HTMLAudioElement
-      if (!audio) return
-
-      // Stop previous audio
-      if (currentAudio && currentAudio !== audio) {
-        currentAudio.pause()
-        const prevBtn = document.querySelector(`[data-episode-id="${currentEpisodeId}"]`)
-        if (prevBtn) showPlay(prevBtn)
-      }
-
-      if (audio.paused) {
-        audio.play().catch((err) => {
-          console.error('Play rejected:', err)
-          showPlay(btn)
-        })
-        showPause(btn)
-        currentAudio = audio
-        currentEpisodeId = episodeId
-      } else {
-        audio.pause()
-        showPlay(btn)
-        currentAudio = null
-        currentEpisodeId = null
-      }
-    })
-  })
-
-  // Download buttons
-  const downloadButtons = document.querySelectorAll('.download-btn')
-  downloadButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const episodeId = parseInt((btn as HTMLElement).dataset.downloadId || '0')
-      const audio = document.getElementById(`audio-${episodeId}`) as HTMLAudioElement
-      if (audio && audio.src) {
-        const a = document.createElement('a')
-        a.href = audio.src
-        a.download = ''
-        a.click()
-      }
-    })
-  })
-
-  // Transcript toggle
-  const transcriptButtons = document.querySelectorAll('.transcript-btn')
-  transcriptButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const episodeId = parseInt((btn as HTMLElement).dataset.transcriptId || '0')
-      const transcriptContent = document.querySelector(
-        `[data-transcript-content-id="${episodeId}"]`
-      ) as HTMLElement
-      if (transcriptContent) {
-        transcriptContent.classList.toggle('hidden')
-        const isHidden = transcriptContent.classList.contains('hidden')
-        btn.textContent = isHidden ? 'متن گفتار' : 'بستن متن'
-        btn.setAttribute('aria-expanded', String(!isHidden))
-      }
-    })
-  })
+    const empty = document.getElementById('voice-empty')
+    if (empty) empty.hidden = visible !== 0
+  }))
 </script>
 
 <style>
-  .voice-filter-btn[data-active='true'] {
-    border-color: hsl(var(--primary));
-    background-color: hsl(var(--primary) / 0.1);
-    color: hsl(var(--primary));
-  }
-
-  .progress-bar {
-    transition: width 0.1s linear;
-  }
+  .voice-filters { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block: 2rem; }
+  .voice-filters [aria-pressed='true'] { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+  .voice-item, #voice-empty { padding: clamp(1rem, 4vw, 2rem); }
+  .voice-item audio { display: block; width: 100%; margin-block: 1.5rem; }
+  .audio-cover { border-radius: 50%; margin-inline: auto; }
+  [hidden] { display: none !important; }
 </style>
-

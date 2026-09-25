@@ -69,7 +69,7 @@ export const theme = {
     social: [
       { icon: 'github', label: 'GitHub', href: 'https://github.com/massoudsh' },
       { icon: 'telegram', label: 'Telegram', href: 'https://t.me/massoudshemirani' },
-      { icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/massoudshemirani/' }
+      { icon: 'link', label: 'LinkedIn', href: 'https://www.linkedin.com/in/massoudshemirani/' }
     ]
   },
 

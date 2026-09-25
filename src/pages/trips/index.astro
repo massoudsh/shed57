@@ -1,0 +1,92 @@
+---
+import { Icon } from 'astro-pure/user'
+import PageLayout from '@/layouts/CommonPage.astro'
+
+const trips = [
+  {
+    title: 'کلوت‌های لوت',
+    location: 'کرمان',
+    image: '/images/portrait/kalut.jpg',
+    description: 'تماشای سکوت، گرما و شهر خیالی‌ای که باد از خاک ساخته است.',
+    season: 'بهار'
+  },
+  {
+    title: 'رخ دماوند از ناندل',
+    location: 'دماوند',
+    image: '/images/portrait/ناندل-رخ دماوند.jpg',
+    description: 'جایی که کوه روبه‌رو می‌ایستد و مسیر، آهسته آدم را جمع می‌کند.',
+    season: 'بهار'
+  },
+  {
+    title: 'مسیر مزودار',
+    location: 'ایران',
+    image: '/images/portrait/MazoodarTrack.jpg',
+    description: 'ردی از جاده، خاک و رفتن؛ سفری که بیشتر از مقصد، با مسیر تعریف می‌شود.',
+    season: 'تابستان'
+  }
+]
+---
+
+<PageLayout
+  title='سفرها'
+  showBg
+  info={{
+    slug: '/trips',
+    hideComment: true
+  }}
+>
+  <div class='space-y-10'>
+    <section class='relative overflow-hidden rounded-3xl border border-border/60 bg-card/70 p-6 shadow-sm backdrop-blur md:p-10'>
+      <div class='absolute inset-0 -z-10'>
+        <picture>
+          <source srcset='/images/bg.avif' type='image/avif' />
+          <source srcset='/images/bg.webp' type='image/webp' />
+          <img src='/images/bg.png' alt='' class='h-full w-full object-cover opacity-35' />
+        </picture>
+        <div class='absolute inset-0 bg-gradient-to-l from-background/95 via-background/70 to-background/35'></div>
+      </div>
+      <p class='home-eyebrow'>دفتر مسیرها</p>
+      <h2 class='mb-4 mt-2 text-3xl font-bold text-foreground md:text-5xl'>سفرهایی که در من مانده‌اند</h2>
+      <p class='max-w-2xl text-muted-foreground leading-8'>
+        این‌جا جای روایت مسیرهاست؛ از کویر و کوه تا جاده‌هایی که بیشتر از مقصد، آدم را عوض می‌کنند.
+      </p>
+    </section>
+
+    <section class='grid gap-5 md:grid-cols-3'>
+      {
+        trips.map((trip) => (
+          <article class='card-surface group overflow-hidden rounded-2xl shadow-sm transition-all hover:border-primary/50 hover:shadow-lg'>
+            <div class='relative aspect-[4/3] overflow-hidden bg-muted'>
+              <img
+                src={trip.image}
+                alt={trip.title}
+                class='h-full w-full object-cover transition-transform duration-500 group-hover:scale-105'
+                loading='lazy'
+              />
+              <div class='absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent'></div>
+              <span class='absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-foreground'>
+                {trip.location}
+              </span>
+            </div>
+            <div class='p-5'>
+              <div class='mb-3 flex items-center gap-2 text-xs text-muted-foreground'>
+                <Icon name='location' class='size-4 text-primary' />
+                <span>{trip.season}</span>
+              </div>
+              <h3 class='mb-2 text-lg font-semibold text-foreground'>{trip.title}</h3>
+              <p class='text-sm text-muted-foreground leading-7'>{trip.description}</p>
+            </div>
+          </article>
+        ))
+      }
+    </section>
+
+    <section class='card-surface rounded-2xl p-6'>
+      <h3 class='mb-3 text-xl font-semibold'>یادداشت سفر</h3>
+      <p class='text-muted-foreground leading-8'>
+        سفر برای من فقط حرکت روی نقشه نیست؛ تمرین دیدن است. این صفحه به مرور با روایت‌ها، عکس‌ها و
+        مسیرهای تازه کامل‌تر می‌شود.
+      </p>
+    </section>
+  </div>
+</PageLayout>

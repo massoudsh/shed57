@@ -1,6 +1,23 @@
 ---
 import PageLayout from '@/layouts/CommonPage.astro'
 
+type LabeledDesc = { label: string; desc: string }
+type LevelRow = { dot: string; label: string; desc: string }
+type Principle = {
+  num: string
+  title: string
+  subtitle?: string
+  intro?: string
+  body?: string
+  note?: string
+  items?: string[]
+  types?: LabeledDesc[]
+  steps?: string[]
+  levels?: LevelRow[]
+  required?: string[]
+  forbidden?: string[]
+}
+
 const categories = [
   {
     id: 'foundation',
@@ -183,8 +200,6 @@ const categories = [
   },
 ]
 
-const redLines = 'خیانت؛ خشونت؛ فریب مالی؛ اعتیاد بدون درمان؛ بی‌احترامی مزمن؛ کنترل‌گری.'
-
 const actionSteps = [
   'این سند را قبل از امضا، بلند بخوانید. نقاطی که ایجاد مقاومت می‌کنند، همان نقاط ریسک‌اند.',
   'یک «Failure Premortem» انجام دهید: فرض کنید ۵ سال بعد جدا شده‌اید. چرا؟',
@@ -234,7 +249,7 @@ const actionSteps = [
 
         <!-- principles grid -->
         <div class='grid gap-4 md:grid-cols-2'>
-          {cat.principles.map((p: any) => (
+          {(cat.principles as Principle[]).map((p) => (
             <article class='ph-card' style={`--card-color:${cat.color}`}>
               <!-- number badge -->
               <div class='ph-card-num'>اصل {p.num}</div>
@@ -265,7 +280,7 @@ const actionSteps = [
 
               {p.types && (
                 <div class='ph-types'>
-                  {p.types.map((t: any) => (
+                  {p.types.map((t: LabeledDesc) => (
                     <div class='ph-type-row'>
                       <span class='ph-type-label'>{t.label}</span>
                       <span class='ph-type-desc'>{t.desc}</span>
@@ -287,7 +302,7 @@ const actionSteps = [
 
               {p.levels && (
                 <div class='ph-levels'>
-                  {p.levels.map((l: any) => (
+                  {p.levels.map((l: LevelRow) => (
                     <div class='ph-level-row'>
                       <span class='ph-level-dot'>{l.dot}</span>
                       <span class='ph-level-label'>{l.label}</span>

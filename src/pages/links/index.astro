@@ -50,7 +50,7 @@ const linksConf = config.integ.links
         class='not-prose grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 break-words border-s-4 border-primary/50 ps-4 text-sm'
       >
         {
-          linksConf.applyTip.map(({ name, val }) => {
+          linksConf.applyTip.map(({ name, val }: { name: string; val: string }) => {
             const script = `navigator.clipboard.writeText('${val.replace(/'/g, "\\'")}');document.dispatchEvent(new CustomEvent('toast',{detail:{message:'کپی شد!'}}))`
             return (
               <>

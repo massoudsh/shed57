@@ -176,7 +176,9 @@ const portraits = [
     <div class='relative flex max-h-full max-w-3xl flex-col items-center'>
       <div class='relative aspect-[4/5] max-h-[75vh] w-full max-w-md rounded-xl bg-muted/20 overflow-hidden flex items-center justify-center'>
         <img id='lightbox-img' src='' alt='' class='h-full w-full object-cover hidden' />
-        <Icon name='document' class='size-20 text-white/20' id='lightbox-placeholder' />
+        <span id='lightbox-placeholder' class='contents'>
+          <Icon name='document' class='size-20 text-white/20' />
+        </span>
       </div>
       <div class='mt-4 text-center text-white'>
         <h3 id='lightbox-title' class='text-lg font-semibold'></h3>

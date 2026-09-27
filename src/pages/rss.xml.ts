@@ -8,9 +8,8 @@ import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
 import { unified } from 'unified'
 import { visit } from 'unist-util-visit'
-import config from 'virtual:config'
-
 import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
+import siteConfig from '@/site-config'
 
 // Get dynamic import of images as a map collection
 const imagesGlob = import.meta.glob<{ default: ImageMetadata }>(
@@ -64,8 +63,8 @@ const GET = async (context: AstroGlobal) => {
     stylesheet: '/scripts/pretty-feed-v3.xsl',
 
     // Contents
-    title: config.title,
-    description: config.description,
+    title: siteConfig.title ?? 'Shed57',
+    description: siteConfig.description ?? '',
     site: import.meta.env.SITE,
     items: await Promise.all(
       allPostsByDate.map(async (post) => ({

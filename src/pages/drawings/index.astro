@@ -1,5 +1,5 @@
 ---
-import type { iconsType } from 'astro-pure/types'
+import type { IconsType } from 'astro-pure/types'
 import { Icon } from 'astro-pure/user'
 import PageLayout from '@/layouts/CommonPage.astro'
 
@@ -111,7 +111,7 @@ const drawings = [
               class='drawing-filter-btn card-surface group flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
               data-active={cat.id === 'all' ? 'true' : 'false'}
             >
-              <Icon name={cat.icon as iconsType} class='size-4' />
+              <Icon name={cat.icon as IconsType} class='size-4' />
               <span>{cat.label}</span>
             </button>
           ))

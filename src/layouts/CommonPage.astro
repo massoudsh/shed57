@@ -16,7 +16,10 @@ interface Props {
       }
 }
 
-const { title, headings, info, ...props } = Astro.props
+// `info` is accepted for caller compatibility (theme pages pass slug/hideComment)
+// but ContentLayout does not consume it yet.
+const { title, headings, info: _info, ...props } = Astro.props
+void _info
 ---
 
 <PageLayout meta={{ title }} {...props}>

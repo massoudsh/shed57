@@ -1,5 +1,5 @@
 ---
-import type { iconsType } from 'astro-pure/types'
+import type { IconsType } from 'astro-pure/types'
 import { Icon } from 'astro-pure/user'
 import PageLayout from '@/layouts/CommonPage.astro'
 
@@ -19,7 +19,7 @@ interface GhRepo {
 interface ProjectLink {
   label: string
   href: string
-  icon?: iconsType
+  icon?: IconsType
 }
 
 const GITHUB_USERNAME = 'massoudsh'
@@ -89,9 +89,9 @@ try {
         forks: repo.forks_count,
         updated: repo.updated_at,
         links: [
-          { label: 'GitHub', href: repo.html_url, icon: 'github' as iconsType },
+          { label: 'GitHub', href: repo.html_url, icon: 'github' as IconsType },
           ...(repo.homepage
-            ? [{ label: 'Website', href: repo.homepage, icon: 'external-link' as iconsType }]
+            ? [{ label: 'Website', href: repo.homepage, icon: 'external-link' as IconsType }]
             : [])
         ]
       }))

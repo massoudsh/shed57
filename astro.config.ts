@@ -92,7 +92,8 @@ export default defineConfig({
     headers: getSecurityHeaders() // Use helper for security headers
   },
 
-  markdown: getMarkdownPlugins(), // Use helper function for structured plugin loading
+  // Cast: plugin tuple shapes from remark/rehype are wider than Astro's typed Plugin list.
+  markdown: getMarkdownPlugins() as Record<string, unknown>,
 
   experimental: {
     contentIntellisense: true

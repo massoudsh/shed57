@@ -25,12 +25,15 @@ export const loadConfig = () => {
   const rawEnv = process.env
   try {
     // Validate environment variables and cast them to the final type structure
-    return envSchema.required({ message: 'Missing required environment variable.' }).parse(rawEnv)
+    return envSchema.parse(rawEnv)
   } catch (error) {
-    console.error(
-      '❌ Configuration Error:',
-      error.errors[0]?.message || 'Unknown configuration validation error.'
-    )
+    const message =
+      error instanceof z.ZodError
+        ? error.issues[0]?.message
+        : error instanceof Error
+          ? error.message
+          : 'Unknown configuration validation error.'
+    console.error('❌ Configuration Error:', message)
     process.exit(1) // Exit if critical variables are missing or invalid
   }
 }

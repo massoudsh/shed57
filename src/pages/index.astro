@@ -3,7 +3,7 @@ import { Image } from 'astro:assets'
 
 import { PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
-import { Button, Icon, Label } from 'astro-pure/user'
+import { Button } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import Section from '@/components/home/Section.astro'
 import { getLanguageFromPath, getTranslations } from '@/utils/translations'
@@ -134,7 +134,6 @@ const aboutText =
           {
             callsToAction.map((item) => (
               <Button
-                key={item.title}
                 href={item.href}
                 title={item.title}
                 style='ahead'

@@ -89,7 +89,7 @@ const isTrackingExcluded =
           </div>
         </div>
         <nav aria-label={isRTL ? 'ناوبری اصلی' : 'Main navigation'} class='editorial-nav'>
-          {config.header.menu.map((item) => (
+          {(config.header.menu ?? []).map((item) => (
             <a href={item.link} aria-current={Astro.url.pathname === item.link || Astro.url.pathname.startsWith(`${item.link}/`) ? 'page' : undefined}>
               {item.title}
             </a>

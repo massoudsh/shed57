@@ -34,6 +34,34 @@ jobs:
       env:
         NODE_ENV: production
 
+  # Next.js preview app under web/ (independent package; not typechecked by Astro)
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: 'npm'
+        cache-dependency-path: web/package-lock.json
+
+    - name: Install web dependencies
+      run: npm ci
+
+    - name: Lint web
+      run: npm run lint
+
+    - name: Build web
+      run: npm run build
+      env:
+        NODE_ENV: production
+
   # NOTE: The previous "deploy" job pushed to Vercel and has been removed
   # (Vercel is no longer used). Add a self-hosted deploy job here (e.g. SSH
   # into the server, git pull, npm ci, npm run build, restart the process

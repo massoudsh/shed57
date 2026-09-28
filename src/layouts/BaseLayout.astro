@@ -13,6 +13,7 @@ import config from '@/site-config'
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseLayout /> component.
 import '@/assets/styles/app.css'
+import '@/assets/styles/vibefarsi.css'
 
 interface Props {
   meta: SiteMeta
@@ -81,9 +82,9 @@ const isTrackingExcluded =
             <span>{isRTL ? config.title : 'Shed 57'}<small>{isRTL ? 'فکر، تصویر و صدا' : 'Thought, image & sound'}</small></span>
           </a>
           <div class='editorial-actions'>
-            <a href='/search' class='shell-control'>{isRTL ? 'جست‌وجو' : 'Search'}</a>
+            <a href='/search' class='vf-btn vf-btn--outline vf-btn--sm'>{isRTL ? 'جست‌وجو' : 'Search'}</a>
             <LanguageSwitcher currentLang={currentLang} currentPath={Astro.url.pathname} />
-            <button type='button' id='site-theme-toggle' class='shell-control' aria-pressed='false'>
+            <button type='button' id='site-theme-toggle' class='vf-btn vf-btn--ghost vf-btn--sm' aria-pressed='false'>
               {isRTL ? 'حالت تیره' : 'Dark mode'}
             </button>
           </div>

@@ -1,5 +1,6 @@
 ---
 import PageLayout from '@/layouts/CommonPage.astro'
+import Button from '@/components/ui/Button.astro'
 
 const portraitSrc = '/images/portrait/massoud.jpg'
 ---
@@ -29,19 +30,25 @@ const portraitSrc = '/images/portrait/massoud.jpg'
         اگر این مسیر برایتان آشناست یا روایت مشابهی دارید، در هذیان بمانید و یادداشت‌ها و صداهای تازه
         را دنبال کنید.
       </p>
+
+      <div class='about-face-hero__actions flex flex-wrap gap-3 pt-2'>
+        <Button href='/blog' variant='default' size='md'>هذیان</Button>
+        <Button href='/portrait' variant='outline' size='md'>پرتره</Button>
+        <Button href='/voice' variant='ghost' size='md'>صدا</Button>
+      </div>
     </div>
   </section>
 
   <section class='mt-8 grid gap-4 md:grid-cols-3'>
-    <article class='card-surface p-5'>
+    <article class='vf-card'>
       <h2 class='mb-2 font-bold text-foreground'>فکر</h2>
       <p class='text-sm leading-7 text-muted-foreground'>یادداشت‌هایی درباره آگاهی، فناوری و تجربه زیسته.</p>
     </article>
-    <article class='card-surface p-5'>
+    <article class='vf-card'>
       <h2 class='mb-2 font-bold text-foreground'>تصویر</h2>
       <p class='text-sm leading-7 text-muted-foreground'>پرتره‌هایی از مسیر، شهر، طبیعت و لحظه‌های گذرا.</p>
     </article>
-    <article class='card-surface p-5'>
+    <article class='vf-card'>
       <h2 class='mb-2 font-bold text-foreground'>صدا</h2>
       <p class='text-sm leading-7 text-muted-foreground'>روایت‌های صوتی برای شنیدن مکث‌ها و لایه‌های درونی متن.</p>
     </article>

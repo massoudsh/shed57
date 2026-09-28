@@ -19,11 +19,11 @@ html {
   font-family: 'Satoshi', sans-serif;
 }
 
-/* Persian / RTL font override */
+/* Persian / RTL font override — VibeFarsi Vazirmatn (see vibefarsi.css) */
 html[dir='rtl'],
 html[lang='fa-IR'],
 html[lang='fa'] {
-  font-family: 'Vazir', 'Tahoma', 'Arial', sans-serif;
+  font-family: 'Vazirmatn', 'Vazir', 'Tahoma', 'Arial', sans-serif;
 }
 
 /* Theme */
@@ -181,7 +181,7 @@ section[id] {
 
 /* Font class utility */
 .font-persian {
-  font-family: 'Vazir', 'Tahoma', 'Arial', sans-serif;
+  font-family: 'Vazirmatn', 'Vazir', 'Tahoma', 'Arial', sans-serif;
 }
 
 /* ===== Accessibility ===== */

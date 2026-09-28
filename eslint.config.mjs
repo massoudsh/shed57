@@ -10,13 +10,6 @@ export default [
   ...eslintPluginAstro.configs.recommended,
   // Ignore files
   {
-    ignores: [
-      'public/scripts/*',
-      'scripts/*',
-      '.astro/',
-      'src/env.d.ts',
-      // Next.js app has its own eslint config + node_modules
-      'web/**'
-    ]
+    ignores: ['public/scripts/*', 'scripts/*', '.astro/', 'src/env.d.ts']
   }
 ]

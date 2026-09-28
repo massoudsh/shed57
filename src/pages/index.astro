@@ -1,13 +1,10 @@
 ---
-import { Image } from 'astro:assets'
-
 import { PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
-import { Button } from 'astro-pure/user'
+import Button from '@/components/ui/Button.astro'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import Section from '@/components/home/Section.astro'
 import { getLanguageFromPath, getTranslations } from '@/utils/translations'
-import avatar from '@/assets/avatar.png'
 
 const MAX_POSTS = 8
 const allPosts = await getBlogCollection()
@@ -17,61 +14,47 @@ const currentLang = getLanguageFromPath(Astro.url.pathname)
 const t = getTranslations(currentLang)
 const isRTL = currentLang === 'fa'
 
+const headline =
+  currentLang === 'fa' ? 'کارگاه شخصیِ فکر، تصویر و صدا' : 'A personal workshop of thought, image, and sound'
+
 const focusAreas =
   currentLang === 'fa'
     ? [
         {
           title: 'سوله ۵۷',
           description: 'یادداشت‌های ذهنی، سوره‌های شخصی و روایت‌های یک ذهن بی‌قرار.',
-          icon: '📝',
-          gradient: 'from-emerald-500/10 to-teal-500/10',
-          borderColor: 'border-emerald-500/20'
+          accent: 'emerald'
         },
         {
           title: 'هوش و بدن',
           description: 'کاوش در پیوند آگاهی، علوم اعصاب، هوش مصنوعی و بدن انسان.',
-          icon: '🧠',
-          gradient: 'from-blue-500/10 to-indigo-500/10',
-          borderColor: 'border-blue-500/20'
+          accent: 'teal'
         },
         {
           title: 'سفر و مشاهده',
           description: 'خاطرات سفر، مواجهه با شهرها و تماشای جهان از قاب ذهن.',
-          icon: '✈️',
-          gradient: 'from-purple-500/10 to-pink-500/10',
-          borderColor: 'border-purple-500/20'
+          accent: 'cyan'
         }
       ]
     : [
         {
           title: 'Shed 57',
           description: 'Mental notes, personal narratives, and stories of a restless mind.',
-          icon: '📝',
-          gradient: 'from-emerald-500/10 to-teal-500/10',
-          borderColor: 'border-emerald-500/20'
+          accent: 'emerald'
         },
         {
           title: 'Mind & Body',
           description:
             'Exploring the connection between consciousness, neuroscience, AI, and the human body.',
-          icon: '🧠',
-          gradient: 'from-blue-500/10 to-indigo-500/10',
-          borderColor: 'border-blue-500/20'
+          accent: 'teal'
         },
         {
           title: 'Travel & Observation',
           description:
             'Travel memories, encounters with cities, and viewing the world through the lens of the mind.',
-          icon: '✈️',
-          gradient: 'from-purple-500/10 to-pink-500/10',
-          borderColor: 'border-purple-500/20'
+          accent: 'cyan'
         }
       ]
-
-const callsToAction = [
-  { title: t.home.readBlog, href: currentLang === 'en' ? '/en/blog' : '/blog' },
-  { title: t.home.viewProjects, href: currentLang === 'en' ? '/en/projects' : '/projects' }
-]
 
 const featuredSound = {
   title: currentLang === 'fa' ? 'رستگاری در سوئه چاله' : 'Redemption in Sueh Chaleh',
@@ -83,11 +66,8 @@ const featuredSound = {
   audioUrl: '/audio/rastegari.mp3'
 }
 
-const visualMoments = [
-  { title: 'مسیر مزودار', image: '/images/portrait/MazoodarTrack.jpg' },
-  { title: 'سکوت جنگل', image: '/images/portrait/forest.jpg' },
-  { title: 'کلوت', image: '/images/portrait/kalut.jpg' }
-]
+const heroImage = '/images/portrait/MazoodarTrack.jpg'
+const heroImageAlt = isRTL ? 'مسیر مزودار — چشم‌انداز سوله ۵۷' : 'Mazoodar track — Shed 57 landscape'
 
 const aboutText =
   currentLang === 'fa'
@@ -99,82 +79,76 @@ const aboutText =
         'This is my personal workshop; a place to record encounters, mental narratives, and the search for awareness. Shed 57 contains notes about life, science, travel, and voices that echo in silence.',
         'Each version is a continuation of the previous ones; a constant rewriting of inner worlds. If this path resonates with you, stay with me in the blog.'
       ]
+
+const blogHref = currentLang === 'en' ? '/en/blog' : '/blog'
+const projectsHref = currentLang === 'en' ? '/en/projects' : '/projects'
+const aboutHref = currentLang === 'en' ? '/en/about' : '/about'
 ---
 
-<PageLayout meta={{ title: 'خانه' }} highlightColor='#047857' showBg={true}>
-  <main class='home-page flex w-full flex-col items-center' dir={isRTL ? 'rtl' : 'ltr'}>
+<PageLayout meta={{ title: isRTL ? 'خانه' : 'Home' }} highlightColor='#047857' showBg={true}>
+  <main class='home-page landing-page flex w-full flex-col items-center' dir={isRTL ? 'rtl' : 'ltr'}>
+    <!-- Hero: one composition — brand, headline, lede, CTAs, dominant visual -->
     <section
-      class={`home-hero trippy-liquid animate mb-14 grid w-full gap-8 relative lg:grid-cols-[1.05fr_0.95fr] lg:items-center ${isRTL ? 'text-right' : 'text-left'}`}
+      class='landing-hero trippy-liquid'
       id='content-header'
+      data-landing-hero='beautiful'
+      aria-label={isRTL ? 'معرفی سوله ۵۷' : 'Shed 57 introduction'}
     >
-      <div class='absolute inset-0 -z-10 rounded-3xl bg-gradient-to-br from-emerald-500/10 via-teal-500/10 to-cyan-500/10 blur-3xl' />
-
-      <div class='home-hero-copy flex flex-col items-center gap-y-6 text-center lg:items-start lg:text-start'>
-        <p class='home-eyebrow'>
-          {isRTL ? 'کارگاه شخصیِ فکر، تصویر و صدا' : 'A personal workshop of thought, image, and sound'}
-        </p>
-        <div class='relative'>
-          <Image
-            src={avatar}
-            alt={isRTL ? 'تصویر مسعود شمیرانی' : 'Massoud Shemirani portrait'}
-            class='home-avatar h-28 w-auto rounded-full border-2 border-primary/20 p-1 shadow-lg transition-transform duration-300 hover:scale-105'
-            loading='eager'
-          />
-          <div class='absolute -inset-1 -z-10 rounded-full bg-gradient-to-r from-emerald-500/30 via-cyan-500/25 to-amber-400/20 opacity-80 blur animate-pulse' />
-        </div>
-        <div class='relative z-10 flex flex-col items-center gap-y-3 lg:items-start'>
-          <h1 class='home-title trippy-title text-3xl font-bold md:text-5xl'>
-            {t.home.title}
-          </h1>
-          <p class={`home-lede max-w-2xl text-balance text-muted-foreground md:text-lg ${isRTL ? 'leading-9' : ''}`}>
-            {t.home.description}
-          </p>
-        </div>
-        <div class='flex flex-wrap justify-center gap-3 lg:justify-start'>
-          {
-            callsToAction.map((item) => (
-              <Button
-                href={item.href}
-                title={item.title}
-                style='ahead'
-                class='min-w-40 justify-center'
-              />
-            ))
-          }
-        </div>
+      <div class='landing-hero__visual' aria-hidden='false'>
+        <img
+          class='landing-hero__image'
+          src={heroImage}
+          alt={heroImageAlt}
+          width='1600'
+          height='1067'
+          loading='eager'
+          decoding='async'
+          fetchpriority='high'
+        />
+        <div class='landing-hero__wash' aria-hidden='true'></div>
       </div>
 
-      <aside class='personal-media-card card-surface trippy-liquid'>
-        <div class='media-collage' aria-label={isRTL ? 'تصاویر منتخب مسعود' : 'Selected personal images'}>
-          <img src='/logo.jpeg' alt={isRTL ? 'تصویر شخصی' : 'Personal portrait'} loading='eager' />
-          {visualMoments.map((moment) => <img src={moment.image} alt={moment.title} loading='lazy' />)}
+      <div class={`landing-hero__copy ${isRTL ? 'text-right' : 'text-left'}`}>
+        <h1 class='landing-brand home-title trippy-title landing-reveal' data-reveal='1'>
+          {t.home.title}
+        </h1>
+        <p class='landing-headline landing-reveal' data-reveal='2'>{headline}</p>
+        <p class={`landing-lede home-lede landing-reveal ${isRTL ? 'leading-9' : ''}`} data-reveal='3'>
+          {t.home.description}
+        </p>
+        <div class='landing-ctas landing-reveal' data-reveal='4'>
+          <Button href={blogHref} variant='default' size='md'>{t.home.readBlog}</Button>
+          <Button href={projectsHref} variant='outline' size='md'>{t.home.viewProjects}</Button>
         </div>
-        <div class='sound-card'>
-          <p class='sound-label'>{isRTL ? 'صدای منتخب' : 'Featured sound'}</p>
-          <h2>{featuredSound.title}</h2>
-          <p>{featuredSound.description}</p>
-          <audio controls preload='metadata' src={featuredSound.audioUrl} dir='ltr'>
-            {isRTL ? 'مرورگر شما از پخش صوت پشتیبانی نمی‌کند.' : 'Your browser does not support audio playback.'}
-          </audio>
-          <a href={featuredSound.href}>{isRTL ? 'شنیدن صداهای بیشتر' : 'Hear more sounds'}</a>
-        </div>
-      </aside>
+      </div>
     </section>
 
     <div
       id='content'
-      class={`home-content animate flex w-full max-w-[64rem] flex-col gap-y-10 ${isRTL ? 'items-start text-right' : ''}`}
+      class={`home-content landing-body animate flex w-full max-w-[64rem] flex-col gap-y-12 ${isRTL ? 'items-start text-right' : ''}`}
     >
+      <!-- Interactive sound — card OK for playback controls -->
+      <section class='landing-sound trippy-liquid' aria-label={isRTL ? 'صدای منتخب' : 'Featured sound'}>
+        <div class='landing-sound__meta'>
+          <p class='sound-label'>{isRTL ? 'صدای منتخب' : 'Featured sound'}</p>
+          <h2>{featuredSound.title}</h2>
+          <p>{featuredSound.description}</p>
+          <a class='vf-btn vf-btn--ghost vf-btn--sm' href={featuredSound.href}>
+            {isRTL ? 'شنیدن صداهای بیشتر' : 'Hear more sounds'}
+          </a>
+        </div>
+        <audio class='landing-sound__player' controls preload='metadata' src={featuredSound.audioUrl} dir='ltr'>
+          {isRTL ? 'مرورگر شما از پخش صوت پشتیبانی نمی‌کند.' : 'Your browser does not support audio playback.'}
+        </audio>
+      </section>
+
       <Section title={t.home.aboutShed}>
         <div class='space-y-3 text-muted-foreground'>
           {aboutText.map((text) => <p>{text}</p>)}
         </div>
-        <Button
-          title={currentLang === 'fa' ? 'درباره من' : 'About Me'}
-          class={`${isRTL ? 'self-start' : 'self-end'} w-fit`}
-          href={currentLang === 'en' ? '/en/about' : '/about'}
-          style='ghost'
-        />
+        <Button href={aboutHref} variant='ghost' size='md' class={isRTL ? 'self-start' : 'self-end'}>
+          {isRTL ? 'درباره من' : 'About Me'}
+        </Button>
       </Section>
 
       {
@@ -187,29 +161,20 @@ const aboutText =
                 <PostPreview post={post} />
               ))}
             </ul>
-            <Button
-              title={t.home.viewArchive}
-              class={`${isRTL ? 'self-start' : 'self-end'} w-fit mt-4`}
-              href={currentLang === 'en' ? '/en/blog' : '/blog'}
-              style='ahead'
-            />
+            <Button href={blogHref} variant='default' size='md' class={`${isRTL ? 'self-start' : 'self-end'} mt-4`}>
+              {t.home.viewArchive}
+            </Button>
           </Section>
         )
       }
 
       <Section title={t.home.focusAreas}>
-        <div class={`grid grid-cols-1 gap-4 md:grid-cols-3 ${isRTL ? 'text-right' : ''}`}>
+        <div class={`landing-focus grid grid-cols-1 gap-5 md:grid-cols-3 ${isRTL ? 'text-right' : ''}`}>
           {
             focusAreas.map((item) => (
-              <div
-                class={`group relative overflow-hidden rounded-xl border transition-all duration-300 hover:scale-[1.02] hover:shadow-lg ${item.borderColor} bg-gradient-to-br ${item.gradient} p-6 ${
-                  isRTL ? 'text-right' : 'text-left'
-                }`}
-              >
-                <div class='mb-3 text-3xl'>{item.icon}</div>
-                <h3 class='text-lg font-semibold text-foreground mb-2'>{item.title}</h3>
-                <p class='text-sm text-muted-foreground leading-relaxed'>{item.description}</p>
-                <div class='absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300' />
+              <div class={`landing-focus__item landing-focus__item--${item.accent}`}>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
               </div>
             ))
           }

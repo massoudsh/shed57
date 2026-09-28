@@ -32,6 +32,8 @@
     "dist",
     "public/scripts/*",
     "test/*",
-    "packages/**"
+    "packages/**",
+    "web",
+    "web/**"
   ]
 }

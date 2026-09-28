@@ -2,7 +2,9 @@
 
 وبلاگ شخصی [Massoud Shemirani](https://massoud.dev) — کارگاه ذهنی برای ثبت مواجهه‌ها، روایت‌های درونی و جست‌وجوی آگاهی.
 
-> **Live site:** [massoud.dev](https://massoud.dev)
+> **Live site:** [massoud.dev](https://massoud.dev) · Arvan preview: http://85.198.50.188/
+
+> **Next.js migration preview:** greenfield App Router app in [`web/`](./web/) (Astro at repo root stays live until explicit cutover). Run `cd web && npm install && npm run dev`.
 
 ---
 
@@ -10,7 +12,7 @@
 
 | لایه | ابزار |
 |---|---|
-| Framework | [Astro 7](https://astro.build) + [astro-pure](https://astro-pure.js.org) 1.4.x |
+| Framework | [Astro 7](https://astro.build) + [astro-pure](https://astro-pure.js.org) 1.4.x · **Next.js preview in `web/`** |
 | Adapter | `@astrojs/node` (SSR, standalone) |
 | Styling | UnoCSS + custom CSS |
 | Fonts | Satoshi (en) / Vazir woff2 (fa) |

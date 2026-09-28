@@ -16,7 +16,7 @@
 | Fonts | Satoshi (en) / Vazir woff2 (fa) |
 | Database | Prisma 6.x + Supabase (PostgreSQL) |
 | Auth | JWT + bcryptjs (admin-only) |
-| Deploy | Self-hosted (Node) + Raspberry Pi 400 (static assets, optional) |
+| Deploy | Self-hosted / ArvanCloud Cloud Server (Node) + Raspberry Pi 400 (static assets, optional) |
 | Language | TypeScript + Astro |
 
 ---
@@ -203,16 +203,17 @@ npm run smoke          # اجرای smoke test
 
 ## استقرار
 
-### خودمیزبان (Self-hosted, Node)
+### خودمیزبان (Self-hosted, Node) / ArvanCloud
 
-پروژه با آداپتور `@astrojs/node` (حالت standalone) build می‌شود:
+پروژه با آداپتور `@astrojs/node` (حالت standalone) build می‌شود. مسیر پیشنهادی روی آروان: **Cloud Server** + nginx (نمونه‌ها در `deploy/arvan/`).
 
 ```bash
+npm ci
 npm run build
 npm run start   # اجرای سرور تولیدشده روی dist/server/entry.mjs
 ```
 
-متغیرهای محیطی را در فایل `.env` روی سرور تنظیم کنید و فرآیند را با یک process manager (مثل `pm2` یا `systemd`) نگه دارید.
+متغیرهای محیطی را در فایل `.env` روی سرور تنظیم کنید و فرآیند را با یک process manager (مثل `pm2` یا `systemd`) نگه دارید. برای Docker/PaaS از `Dockerfile` ریشه استفاده کنید (`HOST=0.0.0.0`).
 
 برای راهنمای کامل استقرار، فایل [`DEPLOYMENT.md`](./DEPLOYMENT.md) را ببینید.
 

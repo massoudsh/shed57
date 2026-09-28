@@ -81,6 +81,19 @@ The project builds a standalone Node server via `@astrojs/node`.
 4. **Deploy on push**
    - Set up a CI job (or a simple `git pull` webhook/cron on the server) to rebuild and restart the process manager after each push to `main`.
 
+### ArvanCloud (recommended for Iran-friendly hosting)
+
+Shed57 is **Astro SSR** (`@astrojs/node` standalone). Prefer an Arvan **Cloud Server** running Node 22 + nginx/Caddy, not Object Storage alone.
+
+1. Provision a Cloud Server; open ports 22/80/443; install Node **22**, nginx, and pm2 or systemd.
+2. Clone the repo, copy `env.example` → `.env`, set at least `JWT_SECRET`, `SESSION_SECRET`, `SITE_URL`, and `HOST`/`PORT` (`127.0.0.1` / `4321` behind nginx).
+3. Build and run: `npm ci && npm run build && npm run start` (keep alive with pm2/systemd). Sample unit: `deploy/arvan/shed57.service`.
+4. Point DNS A records at the server IP (Arvan CDN/DNS panel). Terminate HTTPS with Certbot on the VM and/or Arvan CDN certificates. Sample proxy: `deploy/arvan/nginx-shed57.conf`.
+5. Optional Docker/PaaS path: build the root `Dockerfile` (`HOST=0.0.0.0`) and deploy to Arvan Cloud Container.
+6. Postgres/`DATABASE_URL` (e.g. Supabase) is optional for public MDX content; required for `/admin`.
+
+Full recipe and blockers: project store `docs/arvan-deploy.md`. SSH deploy workflow template (needs your secrets): `deploy/arvan/github-deploy-arvan.workflow.yml`.
+
 ### Netlify
 
 1. **Connect your repository**

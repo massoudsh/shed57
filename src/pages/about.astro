@@ -1,11 +1,19 @@
 ---
 import PageLayout from '@/layouts/CommonPage.astro'
+
+const portraitSrc = '/images/portrait/massoud.jpg'
 ---
 
 <PageLayout title='من کیستم؟' info={{ slug: '/about', hideComment: true }}>
-  <section dir='rtl' class='page-media-hero leading-8'>
-    <div class='space-y-4 text-muted-foreground'>
-      <p class='home-eyebrow'>دربارهٔ مسعود و سوله ۵۷</p>
+  <section
+    dir='rtl'
+    class='about-face-hero'
+    style={`--about-face: url('${portraitSrc}')`}
+    aria-label='پرتره مسعود شمیرانی در پس‌زمینه'
+  >
+    <div class='about-face-hero__overlay' aria-hidden='true'></div>
+    <div class='about-face-hero__content space-y-4'>
+      <p class='home-eyebrow about-face-hero__eyebrow'>دربارهٔ مسعود و سوله ۵۷</p>
       <p>
         سوله ۵۷ مرام نامه‌ای دیجیتال برای ثبت مواجهه‌های ذهنی، تجربه‌های بدن و گفت‌وگو میان شهود و علم
         است. اینجا هر نسخه ادامه‌ای از نسخه قبل محسوب می‌شود؛ بازخوانی مداوم مفاهیمی که در سفر، کار و
@@ -22,9 +30,6 @@ import PageLayout from '@/layouts/CommonPage.astro'
         را دنبال کنید.
       </p>
     </div>
-    <figure class='overflow-hidden rounded-2xl border border-border/60 bg-muted'>
-      <img src='/logo.jpeg' alt='تصویر مسعود شمیرانی' class='h-full min-h-72 w-full object-cover' loading='eager' />
-    </figure>
   </section>
 
   <section class='mt-8 grid gap-4 md:grid-cols-3'>

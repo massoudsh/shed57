@@ -431,6 +431,63 @@ body {
     radial-gradient(circle at 0% 0%, hsl(var(--primary) / 0.12), transparent 36%);
 }
 
+.about-face-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(22rem, 58vh, 34rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid hsl(var(--border) / 0.55);
+  background-image: var(--about-face);
+  background-position: center 18%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.about-face-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(
+      105deg,
+      hsl(var(--background) / 0.92) 0%,
+      hsl(var(--background) / 0.78) 42%,
+      hsl(var(--background) / 0.28) 72%,
+      hsl(var(--background) / 0.12) 100%
+    ),
+    linear-gradient(180deg, hsl(var(--background) / 0.2), hsl(var(--background) / 0.55));
+}
+
+.about-face-hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 38rem;
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  color: hsl(var(--foreground) / 0.92);
+  line-height: 1.9;
+  text-shadow: 0 1px 0 hsl(var(--background) / 0.35);
+}
+
+.about-face-hero__eyebrow {
+  color: hsl(var(--foreground));
+}
+
+@media (max-width: 767px) {
+  .about-face-hero {
+    background-position: center 12%;
+    min-height: 26rem;
+  }
+
+  .about-face-hero__overlay {
+    background:
+      linear-gradient(180deg, hsl(var(--background) / 0.88) 0%, hsl(var(--background) / 0.72) 48%, hsl(var(--background) / 0.45) 100%),
+      linear-gradient(90deg, hsl(var(--background) / 0.55), transparent 70%);
+  }
+}
+
 .voice-wave {
   position: relative;
   min-height: 11rem;

@@ -14,6 +14,7 @@ import config from '@/site-config'
 // all pages through the use of the <BaseLayout /> component.
 import '@/assets/styles/app.css'
 import '@/assets/styles/vibefarsi.css'
+import '@/assets/styles/trippy.css'
 
 interface Props {
   meta: SiteMeta
@@ -43,12 +44,18 @@ const isTrackingExcluded =
   </head>
 
   <body
-    class={`flex flex-col items-center text-foreground ${showBg ? 'bg-background' : 'subpage-bg'} ${isRTL ? 'persian-main' : ''}`}
+    class={`trippy-body flex flex-col items-center text-foreground ${showBg ? 'bg-background' : 'subpage-bg'} ${isRTL ? 'persian-main' : ''}`}
+    data-trippy='shed57'
     {...props}
   >
     <a href='#main-content' class='skip-to-content'>
       {isRTL ? 'رفتن به محتوای اصلی' : 'Skip to main content'}
     </a>
+    <div class='trippy-atmosphere' aria-hidden='true'>
+      <div class='trippy-atmosphere__aurora'></div>
+      <div class='trippy-atmosphere__wash'></div>
+      <div class='trippy-atmosphere__grain'></div>
+    </div>
     {showBg && (
       <picture>
         <source srcset='/images/bg.avif' type='image/avif' />

@@ -104,10 +104,10 @@ const aboutText =
 <PageLayout meta={{ title: 'خانه' }} highlightColor='#047857' showBg={true}>
   <main class='home-page flex w-full flex-col items-center' dir={isRTL ? 'rtl' : 'ltr'}>
     <section
-      class={`home-hero animate mb-14 grid w-full gap-8 relative lg:grid-cols-[1.05fr_0.95fr] lg:items-center ${isRTL ? 'text-right' : 'text-left'}`}
+      class={`home-hero trippy-liquid animate mb-14 grid w-full gap-8 relative lg:grid-cols-[1.05fr_0.95fr] lg:items-center ${isRTL ? 'text-right' : 'text-left'}`}
       id='content-header'
     >
-      <div class='absolute inset-0 -z-10 rounded-3xl bg-gradient-to-br from-emerald-500/5 via-teal-500/5 to-blue-500/5 blur-3xl' />
+      <div class='absolute inset-0 -z-10 rounded-3xl bg-gradient-to-br from-emerald-500/10 via-teal-500/10 to-cyan-500/10 blur-3xl' />
 
       <div class='home-hero-copy flex flex-col items-center gap-y-6 text-center lg:items-start lg:text-start'>
         <p class='home-eyebrow'>
@@ -120,10 +120,10 @@ const aboutText =
             class='home-avatar h-28 w-auto rounded-full border-2 border-primary/20 p-1 shadow-lg transition-transform duration-300 hover:scale-105'
             loading='eager'
           />
-          <div class='absolute -inset-1 -z-10 rounded-full bg-gradient-to-r from-emerald-500/20 to-teal-500/20 opacity-75 blur animate-pulse' />
+          <div class='absolute -inset-1 -z-10 rounded-full bg-gradient-to-r from-emerald-500/30 via-cyan-500/25 to-amber-400/20 opacity-80 blur animate-pulse' />
         </div>
         <div class='relative z-10 flex flex-col items-center gap-y-3 lg:items-start'>
-          <h1 class='home-title bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-3xl font-bold text-transparent md:text-5xl'>
+          <h1 class='home-title trippy-title text-3xl font-bold md:text-5xl'>
             {t.home.title}
           </h1>
           <p class={`home-lede max-w-2xl text-balance text-muted-foreground md:text-lg ${isRTL ? 'leading-9' : ''}`}>
@@ -144,7 +144,7 @@ const aboutText =
         </div>
       </div>
 
-      <aside class='personal-media-card card-surface'>
+      <aside class='personal-media-card card-surface trippy-liquid'>
         <div class='media-collage' aria-label={isRTL ? 'تصاویر منتخب مسعود' : 'Selected personal images'}>
           <img src='/logo.jpeg' alt={isRTL ? 'تصویر شخصی' : 'Personal portrait'} loading='eager' />
           {visualMoments.map((moment) => <img src={moment.image} alt={moment.title} loading='lazy' />)}

@@ -1,13 +1,10 @@
 ---
-import { Image } from 'astro:assets'
-
 import { PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
-import { Button, Icon, Label } from 'astro-pure/user'
+import Button from '@/components/ui/Button.astro'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import Section from '@/components/home/Section.astro'
 import { getTranslations } from '@/utils/translations'
-import avatar from '@/assets/avatar.png'
 
 const MAX_POSTS = 8
 const allPosts = await getBlogCollection()
@@ -15,36 +12,37 @@ const latestPosts = sortMDByDate(allPosts).slice(0, MAX_POSTS)
 
 const t = getTranslations('en')
 
+const headline = 'A personal workshop of thought, image, and sound'
+
 const focusAreas = [
   {
     title: 'Shed 57',
     description: 'Mental notes, personal narratives, and stories of a restless mind.',
-    icon: '📝',
-    gradient: 'from-emerald-500/10 to-teal-500/10',
-    borderColor: 'border-emerald-500/20'
+    accent: 'emerald'
   },
   {
     title: 'Mind & Body',
     description:
       'Exploring the connection between consciousness, neuroscience, AI, and the human body.',
-    icon: '🧠',
-    gradient: 'from-blue-500/10 to-indigo-500/10',
-    borderColor: 'border-blue-500/20'
+    accent: 'teal'
   },
   {
     title: 'Travel & Observation',
     description:
       'Travel memories, encounters with cities, and viewing the world through the lens of the mind.',
-    icon: '✈️',
-    gradient: 'from-purple-500/10 to-pink-500/10',
-    borderColor: 'border-purple-500/20'
+    accent: 'cyan'
   }
 ]
 
-const callsToAction = [
-  { title: t.home.readBlog, href: '/en/blog' },
-  { title: t.home.viewProjects, href: '/en/projects' }
-]
+const featuredSound = {
+  title: 'Redemption in Sueh Chaleh',
+  description: 'A personal audio piece for entering Shed 57; voice, pause, and narration.',
+  href: '/en/voice',
+  audioUrl: '/audio/rastegari.mp3'
+}
+
+const heroImage = '/images/portrait/MazoodarTrack.jpg'
+const heroImageAlt = 'Mazoodar track — Shed 57 landscape'
 
 const aboutText = [
   'This is my personal workshop; a place to record encounters, mental narratives, and the search for awareness. Shed 57 contains notes about life, science, travel, and voices that echo in silence.',
@@ -53,103 +51,82 @@ const aboutText = [
 ---
 
 <PageLayout meta={{ title: 'Home' }} highlightColor='#047857' showBg={true}>
-  <main class='flex w-full flex-col items-center' dir='ltr'>
+  <main class='home-page landing-page flex w-full flex-col items-center' dir='ltr'>
     <section
-      class={`animate mb-12 flex flex-col items-center gap-y-6 relative text-center`}
+      class='landing-hero trippy-liquid'
       id='content-header'
+      data-landing-hero='beautiful'
+      aria-label='Shed 57 introduction'
     >
-      <!-- Gradient background -->
-      <div
-        class='absolute inset-0 -z-10 bg-gradient-to-br from-emerald-500/5 via-teal-500/5 to-blue-500/5 rounded-3xl blur-3xl'
-      >
+      <div class='landing-hero__visual'>
+        <img
+          class='landing-hero__image'
+          src={heroImage}
+          alt={heroImageAlt}
+          width='1600'
+          height='1067'
+          loading='eager'
+          decoding='async'
+          fetchpriority='high'
+        />
+        <div class='landing-hero__wash' aria-hidden='true'></div>
       </div>
 
-      <div class='relative'>
-        <Image
-          src={avatar}
-          alt='profile'
-          class='h-28 w-auto rounded-full border-2 border-primary/20 p-1 shadow-lg transition-transform duration-300 hover:scale-110'
-          loading='eager'
-        />
-        <div
-          class='absolute -inset-1 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 rounded-full blur opacity-75 animate-pulse'
-        >
-        </div>
-      </div>
-      <div class='flex flex-col items-center gap-y-3 relative z-10'>
-        <h1
-          class='text-3xl font-bold md:text-4xl bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent'
-        >
+      <div class='landing-hero__copy text-left'>
+        <h1 class='landing-brand home-title trippy-title landing-reveal' data-reveal='1'>
           {t.home.title}
         </h1>
-        <p class={`max-w-2xl text-balance text-muted-foreground md:text-lg`}>
-          {t.home.description}
-        </p>
-        <div class='flex flex-wrap items-center justify-center gap-3'>
-          <Label
-            as='a'
-            href='https://github.com/massoudsh'
-            target='_blank'
-            rel='noopener noreferrer'
-            title='GitHub'
-          >
-            <Icon name='github' class='size-5' slot='icon' />
-          </Label>
+        <p class='landing-headline landing-reveal' data-reveal='2'>{headline}</p>
+        <p class='landing-lede home-lede landing-reveal' data-reveal='3'>{t.home.description}</p>
+        <div class='landing-ctas landing-reveal' data-reveal='4'>
+          <Button href='/en/blog' variant='default' size='md'>{t.home.readBlog}</Button>
+          <Button href='/en/projects' variant='outline' size='md'>{t.home.viewProjects}</Button>
         </div>
-      </div>
-      <div class='flex flex-wrap justify-center gap-3'>
-        {
-          callsToAction.map((item) => (
-            <Button
-              href={item.href}
-              title={item.title}
-              style='ahead'
-              class='min-w-40 justify-center'
-            />
-          ))
-        }
       </div>
     </section>
 
-    <div id='content' class={`animate flex w-full flex-col gap-y-10 md:w-4/5 lg:w-2/3`}>
+    <div id='content' class='home-content landing-body animate flex w-full max-w-[64rem] flex-col gap-y-12'>
+      <section class='landing-sound trippy-liquid' aria-label='Featured sound'>
+        <div class='landing-sound__meta'>
+          <p class='sound-label'>Featured sound</p>
+          <h2>{featuredSound.title}</h2>
+          <p>{featuredSound.description}</p>
+          <a class='vf-btn vf-btn--ghost vf-btn--sm' href={featuredSound.href}>Hear more sounds</a>
+        </div>
+        <audio class='landing-sound__player' controls preload='metadata' src={featuredSound.audioUrl} dir='ltr'>
+          Your browser does not support audio playback.
+        </audio>
+      </section>
+
       <Section title={t.home.aboutShed}>
         <div class='space-y-3 text-muted-foreground'>
           {aboutText.map((text) => <p>{text}</p>)}
         </div>
-        <Button title='About Me' class='self-end w-fit' href='/en/about' style='ghost' />
+        <Button href='/en/about' variant='ghost' size='md' class='self-end'>About Me</Button>
       </Section>
 
       {
         latestPosts.length > 0 && (
           <Section title={t.home.latestPosts}>
-            {/* PostPreview already renders an <li>; nesting another <li>/<div> breaks
-                the document and ejects newsletter/footer from .site-shell. */}
             <ul class='flex flex-col gap-y-3'>
               {latestPosts.map((post) => (
                 <PostPreview post={post} />
               ))}
             </ul>
-            <Button
-              title={t.home.viewArchive}
-              class='self-end w-fit mt-4'
-              href='/en/blog'
-              style='ahead'
-            />
+            <Button href='/en/blog' variant='default' size='md' class='self-end mt-4'>
+              {t.home.viewArchive}
+            </Button>
           </Section>
         )
       }
 
       <Section title={t.home.focusAreas}>
-        <div class='grid grid-cols-1 gap-4 md:grid-cols-3'>
+        <div class='landing-focus grid grid-cols-1 gap-5 md:grid-cols-3'>
           {
             focusAreas.map((item) => (
-              <div
-                class={`group relative overflow-hidden rounded-xl border transition-all duration-300 hover:scale-[1.02] hover:shadow-lg ${item.borderColor} bg-gradient-to-br ${item.gradient} p-6 text-left`}
-              >
-                <div class='mb-3 text-3xl'>{item.icon}</div>
-                <h3 class='text-lg font-semibold text-foreground mb-2'>{item.title}</h3>
-                <p class='text-sm text-muted-foreground leading-relaxed'>{item.description}</p>
-                <div class='absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300' />
+              <div class={`landing-focus__item landing-focus__item--${item.accent}`}>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
               </div>
             ))
           }

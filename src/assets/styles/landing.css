@@ -18,8 +18,9 @@
   max-width: 100vw;
   margin-inline-start: calc(50% - 50vw);
   margin-block-end: clamp(2.5rem, 6vw, 4rem);
-  /* Leave room under editorial header so brand stays in first viewport */
-  min-height: min(92svh, 56rem);
+  /* Fit first viewport under the editorial header so CTAs stay visible */
+  min-height: calc(100svh - 9.5rem);
+  max-height: calc(100svh - 7.5rem);
   display: grid;
   align-items: end;
   border-radius: 0;
@@ -358,15 +359,16 @@ html:not(.dark) .landing-hero__wash {
 
 @media (max-width: 767px) {
   .landing-hero {
-    min-height: min(78vh, 40rem);
+    min-height: calc(100svh - 14rem);
+    max-height: none;
   }
 
   .landing-hero__copy {
-    padding-block-end: 2.25rem;
+    padding-block-end: 1.5rem;
   }
 
   .landing-brand {
-    font-size: clamp(2.4rem, 12vw, 3.4rem);
+    font-size: clamp(2.2rem, 11vw, 3.1rem);
   }
 }
 

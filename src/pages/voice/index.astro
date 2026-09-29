@@ -17,7 +17,7 @@ const categories = [
 ---
 
 <PageLayout title='آوا' info={{ slug: '/voice', hideComment: true }}>
-  <section class='page-media-hero'>
+  <section class='page-media-hero trippy-liquid'>
     <div>
       <p class='home-eyebrow'>آرشیو شنیدنی سوله ۵۷</p>
       <h2>گاهی باید فقط شنید.</h2>
@@ -35,7 +35,7 @@ const categories = [
   </div>
   <div class='voice-list'>
     {episodes.map((episode, index) => (
-      <article class='voice-item card-surface' data-category={episode.category}>
+      <article class='voice-item card-surface trippy-liquid' data-category={episode.category}>
         <p class='home-eyebrow'>روایت صوتی</p>
         <h2 id={`episode-${index}`}>{episode.title}</h2>
         <p>{episode.description}</p>
@@ -47,7 +47,7 @@ const categories = [
       </article>
     ))}
   </div>
-  <p id='voice-empty' class='card-surface' role='status' hidden>هنوز صدایی در این دسته منتشر نشده است.</p>
+  <p id='voice-empty' class='card-surface trippy-liquid' role='status' hidden>هنوز صدایی در این دسته منتشر نشده است.</p>
 </PageLayout>
 
 <script>

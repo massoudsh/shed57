@@ -1,18 +1,24 @@
 /**
  * Psychedelic / trippy atmosphere for Shed57.
  * Emerald–cyan–teal brand base with surreal color washes.
- * CSS-only; respects prefers-reduced-motion.
+ * Amplified for unmistakable aurora/grain/glow/liquid (esp. dark + /voice).
+ * CSS-only; respects prefers-reduced-motion. Persian RTL text stays readable.
  */
 
 :root {
-  --trippy-emerald: 160 70% 42%;
-  --trippy-teal: 174 72% 38%;
-  --trippy-cyan: 189 90% 44%;
-  --trippy-amber: 38 92% 52%;
-  --trippy-coral: 12 85% 58%;
-  --trippy-wash: 280 45% 55%; /* soft surreal wash — never the page base */
-  --trippy-glow: 0 0 40px hsl(var(--trippy-cyan) / 0.22),
-    0 0 80px hsl(var(--trippy-emerald) / 0.12);
+  --trippy-emerald: 160 78% 46%;
+  --trippy-teal: 174 80% 42%;
+  --trippy-cyan: 189 95% 48%;
+  --trippy-amber: 38 96% 56%;
+  --trippy-coral: 12 90% 60%;
+  --trippy-wash: 280 55% 58%; /* soft surreal wash — never the page base */
+  --trippy-magenta: 310 70% 55%;
+  --trippy-glow: 0 0 28px hsl(var(--trippy-cyan) / 0.45),
+    0 0 64px hsl(var(--trippy-emerald) / 0.32),
+    0 0 120px hsl(var(--trippy-amber) / 0.18);
+  --trippy-glow-hot: 0 0 36px hsl(var(--trippy-cyan) / 0.55),
+    0 0 80px hsl(var(--trippy-emerald) / 0.4),
+    0 0 140px hsl(var(--trippy-coral) / 0.22);
 }
 
 /* ── Global dreamy field ── */
@@ -38,89 +44,93 @@ body.trippy-body {
 
 .trippy-atmosphere__aurora {
   position: absolute;
-  inset: -20%;
+  inset: -28%;
   background:
-    radial-gradient(ellipse 42% 36% at 18% 22%, hsl(var(--trippy-emerald) / 0.42), transparent 58%),
-    radial-gradient(ellipse 38% 42% at 82% 18%, hsl(var(--trippy-cyan) / 0.38), transparent 55%),
-    radial-gradient(ellipse 48% 40% at 72% 78%, hsl(var(--trippy-teal) / 0.32), transparent 60%),
-    radial-gradient(ellipse 36% 34% at 22% 82%, hsl(var(--trippy-amber) / 0.26), transparent 55%),
-    radial-gradient(ellipse 30% 28% at 50% 48%, hsl(var(--trippy-coral) / 0.18), transparent 50%);
-  filter: blur(28px) saturate(1.35);
-  opacity: 0.9;
-  animation: trippy-aurora-drift 28s ease-in-out infinite alternate;
+    radial-gradient(ellipse 48% 42% at 14% 18%, hsl(var(--trippy-emerald) / 0.62), transparent 58%),
+    radial-gradient(ellipse 44% 48% at 86% 12%, hsl(var(--trippy-cyan) / 0.58), transparent 55%),
+    radial-gradient(ellipse 52% 44% at 74% 82%, hsl(var(--trippy-teal) / 0.48), transparent 60%),
+    radial-gradient(ellipse 40% 38% at 18% 86%, hsl(var(--trippy-amber) / 0.42), transparent 55%),
+    radial-gradient(ellipse 34% 32% at 50% 48%, hsl(var(--trippy-coral) / 0.32), transparent 50%),
+    radial-gradient(ellipse 30% 26% at 42% 28%, hsl(var(--trippy-magenta) / 0.22), transparent 48%);
+  filter: blur(24px) saturate(1.55) brightness(1.08);
+  opacity: 1;
+  animation: trippy-aurora-drift 18s ease-in-out infinite alternate;
   will-change: transform;
 }
 
 .trippy-atmosphere__wash {
   position: absolute;
-  inset: 0;
+  inset: -10%;
   background:
     conic-gradient(
       from 120deg at 50% 40%,
-      hsl(var(--trippy-emerald) / 0.14),
-      hsl(var(--trippy-cyan) / 0.16),
-      hsl(var(--trippy-amber) / 0.12),
-      hsl(var(--trippy-wash) / 0.1),
-      hsl(var(--trippy-teal) / 0.14),
-      hsl(var(--trippy-emerald) / 0.14)
+      hsl(var(--trippy-emerald) / 0.28),
+      hsl(var(--trippy-cyan) / 0.32),
+      hsl(var(--trippy-amber) / 0.24),
+      hsl(var(--trippy-wash) / 0.22),
+      hsl(var(--trippy-magenta) / 0.18),
+      hsl(var(--trippy-teal) / 0.28),
+      hsl(var(--trippy-emerald) / 0.28)
     );
   mix-blend-mode: soft-light;
-  opacity: 0.85;
-  animation: trippy-wash-spin 48s linear infinite;
+  opacity: 0.95;
+  animation: trippy-wash-spin 32s linear infinite;
   will-change: transform;
 }
 
 .trippy-atmosphere__grain {
   position: absolute;
   inset: 0;
-  opacity: 0.22;
+  opacity: 0.38;
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  animation: trippy-grain-pulse 6s ease-in-out infinite;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  animation: trippy-grain-pulse 4.5s ease-in-out infinite;
 }
 
-/* Dark theme: soft-light washes vanish on near-black — switch to screen + hotter stops */
+/* Dark theme: soft-light washes vanish on near-black — screen + hotter stops */
 html.dark .trippy-atmosphere__aurora {
   background:
-    radial-gradient(ellipse 48% 40% at 16% 18%, hsl(var(--trippy-emerald) / 0.55), transparent 58%),
-    radial-gradient(ellipse 44% 46% at 84% 14%, hsl(var(--trippy-cyan) / 0.5), transparent 55%),
-    radial-gradient(ellipse 52% 44% at 74% 82%, hsl(var(--trippy-teal) / 0.42), transparent 60%),
-    radial-gradient(ellipse 40% 36% at 20% 86%, hsl(var(--trippy-amber) / 0.36), transparent 55%),
-    radial-gradient(ellipse 34% 30% at 50% 48%, hsl(var(--trippy-coral) / 0.28), transparent 50%),
-    radial-gradient(ellipse 28% 24% at 48% 30%, hsl(var(--trippy-wash) / 0.22), transparent 48%);
+    radial-gradient(ellipse 52% 44% at 12% 14%, hsl(var(--trippy-emerald) / 0.78), transparent 56%),
+    radial-gradient(ellipse 48% 50% at 88% 10%, hsl(var(--trippy-cyan) / 0.72), transparent 54%),
+    radial-gradient(ellipse 56% 48% at 76% 86%, hsl(var(--trippy-teal) / 0.62), transparent 58%),
+    radial-gradient(ellipse 44% 40% at 16% 88%, hsl(var(--trippy-amber) / 0.55), transparent 54%),
+    radial-gradient(ellipse 38% 34% at 50% 48%, hsl(var(--trippy-coral) / 0.45), transparent 48%),
+    radial-gradient(ellipse 32% 28% at 48% 28%, hsl(var(--trippy-wash) / 0.38), transparent 46%),
+    radial-gradient(ellipse 28% 24% at 62% 62%, hsl(var(--trippy-magenta) / 0.32), transparent 44%);
   opacity: 1;
-  filter: blur(26px) saturate(1.55) brightness(1.12);
+  filter: blur(22px) saturate(1.75) brightness(1.22);
 }
 
 html.dark .trippy-atmosphere__wash {
   mix-blend-mode: screen;
-  opacity: 0.55;
+  opacity: 0.78;
   background:
     conic-gradient(
       from 120deg at 50% 40%,
-      hsl(var(--trippy-emerald) / 0.28),
-      hsl(var(--trippy-cyan) / 0.32),
-      hsl(var(--trippy-amber) / 0.22),
-      hsl(var(--trippy-wash) / 0.2),
-      hsl(var(--trippy-teal) / 0.26),
-      hsl(var(--trippy-emerald) / 0.28)
+      hsl(var(--trippy-emerald) / 0.42),
+      hsl(var(--trippy-cyan) / 0.48),
+      hsl(var(--trippy-amber) / 0.36),
+      hsl(var(--trippy-wash) / 0.34),
+      hsl(var(--trippy-magenta) / 0.28),
+      hsl(var(--trippy-teal) / 0.4),
+      hsl(var(--trippy-emerald) / 0.42)
     );
 }
 
 html.dark .trippy-atmosphere__grain {
-  opacity: 0.32;
+  opacity: 0.48;
   mix-blend-mode: soft-light;
 }
 
 /* Soften stock bg photo so aurora reads */
 body.trippy-body picture img[aria-hidden='true'] {
-  opacity: 0.12;
+  opacity: 0.08;
   mix-blend-mode: soft-light;
 }
 
 html.dark body.trippy-body picture img[aria-hidden='true'] {
-  opacity: 0.08;
+  opacity: 0.05;
   mix-blend-mode: luminosity;
 }
 
@@ -128,23 +138,26 @@ html.dark body.trippy-body picture img[aria-hidden='true'] {
 body.trippy-body.subpage-bg {
   background-color: transparent;
   background-image:
-    radial-gradient(ellipse 56% 38% at 100% 0%, hsl(var(--trippy-cyan) / 0.22), transparent 70%),
-    radial-gradient(ellipse 48% 35% at 0% 80%, hsl(var(--trippy-emerald) / 0.2), transparent 72%),
-    radial-gradient(ellipse 40% 30% at 50% 100%, hsl(var(--trippy-amber) / 0.14), transparent 65%);
+    radial-gradient(ellipse 60% 42% at 100% 0%, hsl(var(--trippy-cyan) / 0.38), transparent 68%),
+    radial-gradient(ellipse 52% 40% at 0% 80%, hsl(var(--trippy-emerald) / 0.34), transparent 70%),
+    radial-gradient(ellipse 44% 34% at 50% 100%, hsl(var(--trippy-amber) / 0.26), transparent 62%),
+    radial-gradient(ellipse 36% 30% at 50% 40%, hsl(var(--trippy-wash) / 0.16), transparent 55%);
 }
 
 html.dark body.trippy-body.subpage-bg {
   background-image:
-    radial-gradient(ellipse 60% 42% at 100% 0%, hsl(var(--trippy-cyan) / 0.35), transparent 68%),
-    radial-gradient(ellipse 52% 40% at 0% 80%, hsl(var(--trippy-emerald) / 0.32), transparent 70%),
-    radial-gradient(ellipse 44% 34% at 50% 100%, hsl(var(--trippy-amber) / 0.24), transparent 62%),
-    radial-gradient(ellipse 36% 28% at 50% 40%, hsl(var(--trippy-wash) / 0.16), transparent 55%);
+    radial-gradient(ellipse 64% 46% at 100% 0%, hsl(var(--trippy-cyan) / 0.52), transparent 66%),
+    radial-gradient(ellipse 56% 44% at 0% 80%, hsl(var(--trippy-emerald) / 0.48), transparent 68%),
+    radial-gradient(ellipse 48% 38% at 50% 100%, hsl(var(--trippy-amber) / 0.38), transparent 60%),
+    radial-gradient(ellipse 40% 32% at 50% 40%, hsl(var(--trippy-wash) / 0.28), transparent 52%),
+    radial-gradient(ellipse 30% 26% at 70% 55%, hsl(var(--trippy-magenta) / 0.2), transparent 50%);
 }
 
 html.dark body.trippy-body.bg-background {
   background-image:
-    radial-gradient(ellipse 55% 40% at 90% 8%, hsl(var(--trippy-cyan) / 0.28), transparent 65%),
-    radial-gradient(ellipse 45% 35% at 8% 90%, hsl(var(--trippy-emerald) / 0.24), transparent 68%);
+    radial-gradient(ellipse 58% 44% at 90% 8%, hsl(var(--trippy-cyan) / 0.42), transparent 62%),
+    radial-gradient(ellipse 48% 38% at 8% 90%, hsl(var(--trippy-emerald) / 0.36), transparent 65%),
+    radial-gradient(ellipse 36% 28% at 50% 50%, hsl(var(--trippy-amber) / 0.18), transparent 55%);
 }
 
 /* ── Liquid border glow (home + cards) ── */
@@ -156,22 +169,23 @@ html.dark body.trippy-body.bg-background {
 .trippy-liquid::before {
   content: '';
   position: absolute;
-  inset: -1.5px;
+  inset: -2.5px;
   z-index: -1;
   border-radius: inherit;
-  padding: 1.5px;
+  padding: 2.5px;
   background: conic-gradient(
     from var(--trippy-angle, 0deg),
     hsl(var(--trippy-emerald)),
     hsl(var(--trippy-cyan)),
     hsl(var(--trippy-amber)),
     hsl(var(--trippy-coral)),
+    hsl(var(--trippy-magenta)),
     hsl(var(--trippy-teal)),
     hsl(var(--trippy-emerald))
   );
-  opacity: 0.55;
-  filter: blur(0.5px);
-  animation: trippy-liquid-spin 10s linear infinite;
+  opacity: 0.82;
+  filter: blur(0.8px) saturate(1.25);
+  animation: trippy-liquid-spin 7s linear infinite;
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
@@ -189,20 +203,20 @@ html.dark body.trippy-body.bg-background {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  box-shadow: var(--trippy-glow);
-  opacity: 0.65;
-  animation: trippy-glow-breathe 5.5s ease-in-out infinite;
+  box-shadow: var(--trippy-glow-hot);
+  opacity: 0.85;
+  animation: trippy-glow-breathe 4s ease-in-out infinite;
   pointer-events: none;
 }
 
 /* Home hero — dreamier surface */
 .home-hero.trippy-liquid {
   background:
-    linear-gradient(145deg, hsl(var(--card) / 0.88), hsl(var(--card) / 0.55)),
-    radial-gradient(circle at 88% 12%, hsl(var(--trippy-cyan) / 0.18), transparent 34%),
-    radial-gradient(circle at 12% 88%, hsl(var(--trippy-emerald) / 0.16), transparent 38%),
-    radial-gradient(circle at 55% 45%, hsl(var(--trippy-amber) / 0.08), transparent 42%);
-  backdrop-filter: blur(10px) saturate(1.15);
+    linear-gradient(145deg, hsl(var(--card) / 0.9), hsl(var(--card) / 0.5)),
+    radial-gradient(circle at 88% 12%, hsl(var(--trippy-cyan) / 0.32), transparent 34%),
+    radial-gradient(circle at 12% 88%, hsl(var(--trippy-emerald) / 0.28), transparent 38%),
+    radial-gradient(circle at 55% 45%, hsl(var(--trippy-amber) / 0.16), transparent 42%);
+  backdrop-filter: blur(12px) saturate(1.3);
 }
 
 .home-title.trippy-title {
@@ -211,54 +225,57 @@ html.dark body.trippy-body.bg-background {
     hsl(var(--trippy-emerald)),
     hsl(var(--trippy-teal)),
     hsl(var(--trippy-cyan)),
-    hsl(var(--trippy-amber))
+    hsl(var(--trippy-amber)),
+    hsl(var(--trippy-coral))
   );
-  background-size: 220% 220%;
+  background-size: 260% 260%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  animation: trippy-title-shift 12s ease-in-out infinite;
+  animation: trippy-title-shift 9s ease-in-out infinite;
+  filter: saturate(1.15) brightness(1.08);
 }
 
 .home-avatar {
-  box-shadow: 0 0 0 2px hsl(var(--trippy-cyan) / 0.25), var(--trippy-glow);
+  box-shadow: 0 0 0 3px hsl(var(--trippy-cyan) / 0.4), var(--trippy-glow-hot);
 }
 
 .home-eyebrow {
-  text-shadow: 0 0 18px hsl(var(--trippy-cyan) / 0.35);
+  text-shadow: 0 0 22px hsl(var(--trippy-cyan) / 0.55);
+  color: hsl(var(--trippy-cyan));
 }
 
 .sound-card {
   background:
-    linear-gradient(135deg, hsl(var(--trippy-emerald) / 0.16), hsl(var(--trippy-cyan) / 0.12)),
-    radial-gradient(circle at 100% 0%, hsl(var(--trippy-amber) / 0.12), transparent 45%);
+    linear-gradient(135deg, hsl(var(--trippy-emerald) / 0.28), hsl(var(--trippy-cyan) / 0.22)),
+    radial-gradient(circle at 100% 0%, hsl(var(--trippy-amber) / 0.22), transparent 45%);
 }
 
 /* About face — surreal overlay washes; keep face readable */
 .about-face-hero.trippy-liquid {
-  box-shadow: var(--trippy-glow);
+  box-shadow: var(--trippy-glow-hot);
 }
 
 .about-face-hero__overlay {
   background:
     linear-gradient(
       105deg,
-      hsl(var(--background) / 0.93) 0%,
-      hsl(var(--background) / 0.8) 38%,
-      hsl(160 50% 20% / 0.35) 62%,
-      hsl(189 80% 30% / 0.22) 82%,
-      hsl(var(--background) / 0.1) 100%
+      hsl(var(--background) / 0.94) 0%,
+      hsl(var(--background) / 0.82) 38%,
+      hsl(160 50% 20% / 0.4) 62%,
+      hsl(189 80% 30% / 0.28) 82%,
+      hsl(var(--background) / 0.12) 100%
     ),
-    radial-gradient(ellipse 50% 60% at 85% 40%, hsl(var(--trippy-cyan) / 0.28), transparent 55%),
-    radial-gradient(ellipse 40% 50% at 10% 90%, hsl(var(--trippy-amber) / 0.18), transparent 50%),
+    radial-gradient(ellipse 50% 60% at 85% 40%, hsl(var(--trippy-cyan) / 0.38), transparent 55%),
+    radial-gradient(ellipse 40% 50% at 10% 90%, hsl(var(--trippy-amber) / 0.26), transparent 50%),
     linear-gradient(180deg, hsl(var(--background) / 0.15), hsl(var(--background) / 0.55));
 }
 
 .about-face-hero__content {
   text-shadow:
-    0 1px 0 hsl(var(--background) / 0.4),
-    0 0 24px hsl(var(--trippy-cyan) / 0.2);
+    0 1px 0 hsl(var(--background) / 0.5),
+    0 0 28px hsl(var(--trippy-cyan) / 0.28);
 }
 
 /* Subpage titles (voice, blog, drawings, …) — gradient without harming RTL glyphs */
@@ -270,20 +287,40 @@ body.trippy-body #content-header h1,
     hsl(var(--trippy-emerald)),
     hsl(var(--trippy-cyan)),
     hsl(var(--trippy-teal)),
-    hsl(var(--trippy-amber))
+    hsl(var(--trippy-amber)),
+    hsl(var(--trippy-coral))
   );
-  background-size: 180% 180%;
+  background-size: 200% 200%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  animation: trippy-title-shift 14s ease-in-out infinite;
+  animation: trippy-title-shift 10s ease-in-out infinite;
+  /* Soft halo helps Persian glyphs stay legible on vivid gradients */
+  filter: drop-shadow(0 0 12px hsl(var(--trippy-cyan) / 0.35)) saturate(1.1) brightness(1.1);
 }
 
 html.dark .blog-trippy #content-header h1,
 html.dark body.trippy-body #content-header h1,
 html.dark .page-media-hero h2 {
-  filter: saturate(1.2) brightness(1.15);
+  filter: drop-shadow(0 0 16px hsl(var(--trippy-cyan) / 0.45)) saturate(1.35) brightness(1.28);
+}
+
+/* Body / description copy — no gradient clip; keep solid contrast */
+body.trippy-body .page-media-hero p,
+body.trippy-body .voice-item p,
+body.trippy-body .voice-item h2,
+body.trippy-body #content p,
+body.trippy-body .card-surface p {
+  -webkit-text-fill-color: unset;
+  color: hsl(var(--foreground));
+  background: none;
+  filter: none;
+}
+
+body.trippy-body .voice-item h2 {
+  color: hsl(var(--foreground));
+  text-shadow: 0 0 20px hsl(var(--trippy-cyan) / 0.25);
 }
 
 /* Section heroes + list cards site-wide */
@@ -291,24 +328,28 @@ html.dark .page-media-hero h2 {
 body.trippy-body .page-media-hero {
   position: relative;
   isolation: isolate;
-  border-color: hsl(var(--trippy-cyan) / 0.4);
+  border-color: hsl(var(--trippy-cyan) / 0.55);
   background:
-    linear-gradient(135deg, hsl(var(--surface-raised) / 0.78), hsl(var(--surface-raised) / 0.42)),
-    radial-gradient(circle at 0% 0%, hsl(var(--trippy-cyan) / 0.22), transparent 40%),
-    radial-gradient(circle at 100% 100%, hsl(var(--trippy-emerald) / 0.18), transparent 42%),
-    radial-gradient(circle at 70% 20%, hsl(var(--trippy-amber) / 0.12), transparent 38%);
-  box-shadow: var(--trippy-glow);
+    linear-gradient(135deg, hsl(var(--surface-raised) / 0.82), hsl(var(--surface-raised) / 0.38)),
+    radial-gradient(circle at 0% 0%, hsl(var(--trippy-cyan) / 0.38), transparent 40%),
+    radial-gradient(circle at 100% 100%, hsl(var(--trippy-emerald) / 0.32), transparent 42%),
+    radial-gradient(circle at 70% 20%, hsl(var(--trippy-amber) / 0.24), transparent 38%),
+    radial-gradient(circle at 40% 80%, hsl(var(--trippy-magenta) / 0.14), transparent 40%);
+  box-shadow: var(--trippy-glow-hot);
 }
 
 html.dark body.trippy-body .page-media-hero {
   background:
-    linear-gradient(135deg, hsl(var(--surface-raised) / 0.72), hsl(var(--surface-raised) / 0.38)),
-    radial-gradient(circle at 0% 0%, hsl(var(--trippy-cyan) / 0.32), transparent 42%),
-    radial-gradient(circle at 100% 100%, hsl(var(--trippy-emerald) / 0.28), transparent 44%),
-    radial-gradient(circle at 70% 20%, hsl(var(--trippy-amber) / 0.2), transparent 40%);
+    linear-gradient(135deg, hsl(var(--surface-raised) / 0.75), hsl(var(--surface-raised) / 0.32)),
+    radial-gradient(circle at 0% 0%, hsl(var(--trippy-cyan) / 0.5), transparent 42%),
+    radial-gradient(circle at 100% 100%, hsl(var(--trippy-emerald) / 0.44), transparent 44%),
+    radial-gradient(circle at 70% 20%, hsl(var(--trippy-amber) / 0.34), transparent 40%),
+    radial-gradient(circle at 40% 80%, hsl(var(--trippy-magenta) / 0.22), transparent 42%);
   box-shadow:
-    0 0 40px hsl(var(--trippy-cyan) / 0.28),
-    0 0 80px hsl(var(--trippy-emerald) / 0.16);
+    0 0 48px hsl(var(--trippy-cyan) / 0.42),
+    0 0 96px hsl(var(--trippy-emerald) / 0.28),
+    0 0 140px hsl(var(--trippy-amber) / 0.16);
+  border-color: hsl(var(--trippy-cyan) / 0.65);
 }
 
 .blog-trippy #content ul > li,
@@ -319,17 +360,18 @@ html.dark body.trippy-body .page-media-hero {
 .blog-trippy #sidebar {
   border-radius: var(--radius-md);
   background:
-    linear-gradient(160deg, hsl(var(--surface-raised) / 0.78), hsl(var(--surface-raised) / 0.5)),
-    radial-gradient(circle at 0% 0%, hsl(var(--trippy-cyan) / 0.12), transparent 50%);
-  box-shadow: 0 0 28px hsl(var(--trippy-emerald) / 0.08);
+    linear-gradient(160deg, hsl(var(--surface-raised) / 0.82), hsl(var(--surface-raised) / 0.48)),
+    radial-gradient(circle at 0% 0%, hsl(var(--trippy-cyan) / 0.22), transparent 50%);
+  box-shadow: 0 0 36px hsl(var(--trippy-emerald) / 0.18);
+  border-color: hsl(var(--trippy-cyan) / 0.35);
 }
 
 /* VibeFarsi cards — soft liquid edge without breaking Button */
 .vf-card.trippy-liquid,
 .vf-card {
   background:
-    linear-gradient(145deg, hsl(var(--card) / 0.9), hsl(var(--card) / 0.65)),
-    radial-gradient(circle at 100% 0%, hsl(var(--trippy-cyan) / 0.1), transparent 45%);
+    linear-gradient(145deg, hsl(var(--card) / 0.92), hsl(var(--card) / 0.62)),
+    radial-gradient(circle at 100% 0%, hsl(var(--trippy-cyan) / 0.2), transparent 45%);
   backdrop-filter: blur(8px);
   transition:
     box-shadow var(--motion, 200ms) ease,
@@ -338,17 +380,18 @@ html.dark body.trippy-body .page-media-hero {
 }
 
 .vf-card:hover {
-  box-shadow: var(--trippy-glow);
-  border-color: hsl(var(--trippy-cyan) / 0.45);
+  box-shadow: var(--trippy-glow-hot);
+  border-color: hsl(var(--trippy-cyan) / 0.6);
 }
 
-/* Editorial header — keep usable, add faint glow */
+/* Editorial header — keep usable, add glow */
 .site-shell > .editorial-header,
 .site-shell > header.editorial-header {
-  border-color: hsl(var(--trippy-cyan) / 0.28);
+  border-color: hsl(var(--trippy-cyan) / 0.4);
   box-shadow:
     0 12px 32px hsl(var(--shadow-soft) / 0.08),
-    0 0 36px hsl(var(--trippy-emerald) / 0.08);
+    0 0 48px hsl(var(--trippy-emerald) / 0.18),
+    0 0 72px hsl(var(--trippy-cyan) / 0.1);
 }
 
 .brand-number {
@@ -356,9 +399,12 @@ html.dark body.trippy-body .page-media-hero {
     135deg,
     hsl(var(--trippy-emerald)),
     hsl(var(--trippy-teal)),
-    hsl(var(--trippy-cyan))
+    hsl(var(--trippy-cyan)),
+    hsl(var(--trippy-amber))
   );
-  box-shadow: 0 0 20px hsl(var(--trippy-cyan) / 0.35);
+  background-size: 200% 200%;
+  animation: trippy-title-shift 8s ease-in-out infinite;
+  box-shadow: 0 0 28px hsl(var(--trippy-cyan) / 0.55);
 }
 
 /* Focus areas / card-surface soft glow — liquid via .trippy-liquid class */
@@ -367,21 +413,63 @@ body.trippy-body :where(.card-surface),
 body.trippy-body :where(.voice-item) {
   position: relative;
   isolation: isolate;
-  backdrop-filter: blur(6px);
-  border-color: hsl(var(--trippy-cyan) / 0.28);
-  box-shadow: 0 0 28px hsl(var(--trippy-emerald) / 0.08);
+  backdrop-filter: blur(8px) saturate(1.2);
+  border-color: hsl(var(--trippy-cyan) / 0.42);
+  box-shadow:
+    0 0 36px hsl(var(--trippy-emerald) / 0.18),
+    0 0 64px hsl(var(--trippy-cyan) / 0.1);
+  background:
+    linear-gradient(150deg, hsl(var(--surface-raised) / 0.88), hsl(var(--surface-raised) / 0.55)),
+    radial-gradient(circle at 100% 0%, hsl(var(--trippy-cyan) / 0.2), transparent 45%),
+    radial-gradient(circle at 0% 100%, hsl(var(--trippy-emerald) / 0.16), transparent 48%);
 }
 
 html.dark body.trippy-body :where(.card-surface),
 html.dark body.trippy-body :where(.voice-item) {
-  border-color: hsl(var(--trippy-cyan) / 0.42);
+  border-color: hsl(var(--trippy-cyan) / 0.58);
   box-shadow:
-    0 0 36px hsl(var(--trippy-cyan) / 0.18),
-    0 0 64px hsl(var(--trippy-emerald) / 0.12);
+    0 0 44px hsl(var(--trippy-cyan) / 0.32),
+    0 0 88px hsl(var(--trippy-emerald) / 0.22),
+    0 0 120px hsl(var(--trippy-amber) / 0.1);
+  background:
+    linear-gradient(150deg, hsl(var(--surface-raised) / 0.8), hsl(var(--surface-raised) / 0.42)),
+    radial-gradient(circle at 100% 0%, hsl(var(--trippy-cyan) / 0.32), transparent 45%),
+    radial-gradient(circle at 0% 100%, hsl(var(--trippy-emerald) / 0.26), transparent 48%),
+    radial-gradient(circle at 50% 50%, hsl(var(--trippy-amber) / 0.1), transparent 55%);
 }
 
 html.dark .trippy-liquid::before {
-  opacity: 0.78;
+  opacity: 0.95;
+  filter: blur(1px) saturate(1.4) brightness(1.15);
+}
+
+html.dark .trippy-liquid::after {
+  box-shadow: var(--trippy-glow-hot);
+  opacity: 1;
+}
+
+/* /voice — unmistakable liquid field around hero + episodes */
+body.trippy-body .voice-list .voice-item.trippy-liquid {
+  border-width: 1px;
+}
+
+body.trippy-body .voice-list .voice-item.trippy-liquid::before {
+  opacity: 0.9;
+}
+
+html.dark body.trippy-body .voice-list .voice-item.trippy-liquid::before {
+  opacity: 1;
+}
+
+body.trippy-body .audio-cover {
+  box-shadow:
+    0 0 0 3px hsl(var(--trippy-cyan) / 0.35),
+    var(--trippy-glow);
+  border-radius: var(--radius-md, 12px);
+}
+
+body.trippy-body .voice-filters .shell-control[aria-pressed='true'] {
+  box-shadow: 0 0 24px hsl(var(--trippy-cyan) / 0.45);
 }
 
 /* ── Keyframes ── */
@@ -393,32 +481,32 @@ html.dark .trippy-liquid::before {
 
 @keyframes trippy-aurora-drift {
   0% {
-    transform: translate3d(-2%, -1%, 0) scale(1) rotate(0deg);
+    transform: translate3d(-4%, -2%, 0) scale(1) rotate(0deg);
   }
   50% {
-    transform: translate3d(3%, 2%, 0) scale(1.06) rotate(4deg);
+    transform: translate3d(5%, 3%, 0) scale(1.1) rotate(6deg);
   }
   100% {
-    transform: translate3d(-1%, 3%, 0) scale(1.03) rotate(-3deg);
+    transform: translate3d(-2%, 5%, 0) scale(1.05) rotate(-5deg);
   }
 }
 
 @keyframes trippy-wash-spin {
   from {
-    transform: rotate(0deg) scale(1.2);
+    transform: rotate(0deg) scale(1.35);
   }
   to {
-    transform: rotate(360deg) scale(1.2);
+    transform: rotate(360deg) scale(1.35);
   }
 }
 
 @keyframes trippy-grain-pulse {
   0%,
   100% {
-    opacity: 0.14;
+    opacity: 0.28;
   }
   50% {
-    opacity: 0.24;
+    opacity: 0.48;
   }
 }
 
@@ -431,10 +519,10 @@ html.dark .trippy-liquid::before {
 @keyframes trippy-glow-breathe {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 0.55;
   }
   50% {
-    opacity: 0.85;
+    opacity: 1;
   }
 }
 
@@ -457,11 +545,17 @@ html.dark .trippy-liquid::before {
   .home-title.trippy-title,
   .blog-trippy #content-header h1,
   body.trippy-body #content-header h1,
-  .page-media-hero h2 {
+  .page-media-hero h2,
+  .brand-number {
     animation: none !important;
   }
 
   .trippy-atmosphere__aurora {
     transform: none;
+  }
+
+  html.dark .trippy-atmosphere__grain,
+  .trippy-atmosphere__grain {
+    opacity: 0.32;
   }
 }

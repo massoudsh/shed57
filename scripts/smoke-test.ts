@@ -6,13 +6,13 @@
  *   npx tsx scripts/smoke-test.ts [base-url]
  *
  * مثال (لوکال):
- *   npx tsx scripts/smoke-test.ts http://localhost:3000
+ *   npx tsx scripts/smoke-test.ts http://localhost:4321
  *
  * مثال (Pi روی شبکه):
  *   npx tsx scripts/smoke-test.ts http://192.168.1.x:4321
  */
 
-const BASE_URL = process.argv[2]?.replace(/\/$/, '') || 'http://localhost:3000'
+const BASE_URL = process.argv[2]?.replace(/\/$/, '') || 'http://localhost:4321'
 
 interface TestCase {
   name: string

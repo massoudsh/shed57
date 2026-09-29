@@ -1,0 +1,142 @@
+---
+import config from 'virtual:config'
+
+import { Icon } from '../user'
+
+const footerConf = config.footer
+let social = footerConf.social || {}
+
+// If the list does not contain rss, add it
+social.rss = {
+  label: 'RSS',
+  url: '/rss.xml'
+}
+
+const footerLink1 = footerConf.links?.filter(({ pos }) => pos === 1) || []
+---
+
+<footer class={`mx-auto mb-5 mt-16 ${config.locale.lang.startsWith('fa') ? 'persian-footer' : ''}`}>
+  <div class='border-t pt-5'>
+    {/* Nav links row */}
+    {
+      config.header?.menu && config.header.menu.length > 0 && (
+        <nav class='mb-5 flex flex-wrap justify-center gap-x-5 gap-y-2'>
+          {config.header.menu.map(({ title, link }: { title: string; link: string }) => (
+            <a
+              href={link}
+              class='text-sm text-muted-foreground transition-colors hover:text-foreground'
+            >
+              {title}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+    {
+      footerConf.newsletter && (
+        <div class='mb-6'>
+          <p class='mb-2 text-sm font-medium text-foreground'>{footerConf.newsletter.title}</p>
+          <form
+            class='flex max-w-md gap-2'
+            action={footerConf.newsletter.action || '#'}
+            method='post'
+            target='_blank'
+          >
+            <input
+              type='email'
+              name='email'
+              placeholder={footerConf.newsletter.placeholder}
+              class='min-w-0 flex-1 rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary'
+              required
+            />
+            <button
+              type='submit'
+              class='rounded-lg border border-primary bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90'
+            >
+              {footerConf.newsletter.buttonLabel}
+            </button>
+          </form>
+          {!footerConf.newsletter.action && (
+            <p class='mt-1 text-xs text-muted-foreground'>به زودی فعال می‌شود.</p>
+          )}
+        </div>
+      )
+    }
+    <div
+      class={`flex items-center gap-y-3 max-sm:flex-col sm:justify-between sm:gap-y-0 ${config.locale.lang.startsWith('fa') ? 'persian-footer-content' : ''}`}
+    >
+      <div
+        class='flex items-center gap-x-4 gap-y-2 text-muted-foreground max-sm:flex-col [&_a]:text-foreground'
+      >
+        {/* Position 1 */}
+        {
+          footerLink1.length > 0 && (
+            <div>
+              {footerLink1.map(({ title, link, style }, index) => (
+                <span>
+                  <a href={link} target='_blank' class={style}>
+                    {title}
+                  </a>
+                  {index < footerLink1.length - 1 && ' • '}
+                </span>
+              ))}
+            </div>
+          )
+        }
+        {/* Position 2 */}
+        <div>
+          {config.footer.year}
+          {config.author}
+          {
+            footerConf.links && footerConf.links.length > 0 && (
+              <>
+                &
+                <span>
+                  {footerConf.links
+                    .filter(({ pos }) => pos === 2)
+                    .map(({ title, link, style }) => (
+                      <span>
+                        <a href={link} target='_blank' class={style}>
+                          {title}
+                        </a>
+                      </span>
+                    ))}
+                </span>
+              </>
+            )
+          }
+        </div>
+        {
+          footerConf.credits && (
+            <span>
+              <a href='https://github.com/withastro/astro' target='_blank'>
+                Astro
+              </a>
+              &
+              <a href='https://github.com/cworld1/astro-theme-pure' target='_blank'>
+                Pure
+              </a>
+              theme powered
+            </span>
+          )
+        }
+      </div>
+
+      {/* Social Brands */}
+      <div class='flex items-center gap-x-4'>
+        {
+          footerConf.social &&
+            Object.entries(footerConf.social).map(([platform, { label, url }]) => (
+              <a
+                class='inline-block text-muted-foreground transition-all hover:text-muted-foreground/75'
+                href={url}
+                aria-label={label}
+              >
+                <Icon name={platform as keyof typeof footerConf.social} />
+              </a>
+            ))
+        }
+      </div>
+    </div>
+  </div>
+</footer>

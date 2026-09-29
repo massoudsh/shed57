@@ -1,0 +1,226 @@
+---
+import type { IconsType } from 'astro-pure/types'
+import { Icon } from 'astro-pure/user'
+import PageLayout from '@/layouts/CommonPage.astro'
+
+type Mood = 'all' | 'casual' | 'formal' | 'creative' | 'minimal' | 'vintage' | 'street'
+
+const moods: { id: Mood; label: string; icon: string; description: string }[] = [
+  { id: 'all', label: 'همه', icon: 'list', description: 'نمایش تمام استایل‌ها' },
+  { id: 'casual', label: 'راحت', icon: 'sun', description: 'استایل روزمره و راحت' },
+  { id: 'formal', label: 'رسمی', icon: 'document', description: 'لباس‌های رسمی و حرفه‌ای' },
+  { id: 'creative', label: 'خلاقانه', icon: 'bulb', description: 'ترکیبات خلاقانه و منحصر به فرد' },
+  { id: 'minimal', label: 'مینیمال', icon: 'list', description: 'ساده و مینیمال' },
+  { id: 'vintage', label: 'کلاسیک', icon: 'time', description: 'استایل کلاسیک و وینتیج' },
+  { id: 'street', label: 'خیابانی', icon: 'location', description: 'استایل خیابانی و مدرن' }
+]
+
+const fashionItems = [
+  {
+    id: 1,
+    title: 'استایل روزمره',
+    description: 'نگاهی به انتخاب‌های روزمره و استایل شخصی',
+    image: '/images/fashion/casual.jpg',
+    date: '۱۴۰۳/۰۱/۲۰',
+    mood: 'casual' as Mood,
+    tags: ['راحت', 'روزمره'],
+    colorPalette: ['#E8F5E9', '#A5D6A7', '#66BB6A']
+  },
+  {
+    id: 2,
+    title: 'لباس‌های رسمی',
+    description: 'انتخاب‌های مناسب برای مناسبات رسمی',
+    image: '/images/fashion/formal.jpg',
+    date: '۱۴۰۳/۰۱/۱۸',
+    mood: 'formal' as Mood,
+    tags: ['رسمی', 'حرفه‌ای'],
+    colorPalette: ['#E3F2FD', '#90CAF9', '#42A5F5']
+  },
+  {
+    id: 3,
+    title: 'اکسسوری‌ها',
+    description: 'تکمیل کننده‌های استایل و انتخاب‌های شخصی',
+    image: '/images/fashion/accessories.jpg',
+    date: '۱۴۰۳/۰۱/۱۵',
+    mood: 'creative' as Mood,
+    tags: ['اکسسوری', 'تکمیل‌کننده'],
+    colorPalette: ['#FFF3E0', '#FFCC80', '#FF9800']
+  },
+  {
+    id: 4,
+    title: 'مینیمالیسم در پوشش',
+    description: 'کمتر بیشتر است؛ استایل ساده و مؤثر',
+    image: '/images/fashion/minimal.jpg',
+    date: '۱۴۰۳/۰۱/۱۲',
+    mood: 'minimal' as Mood,
+    tags: ['مینیمال', 'ساده'],
+    colorPalette: ['#FAFAFA', '#E0E0E0', '#9E9E9E']
+  },
+  {
+    id: 5,
+    title: 'استایل وینتیج',
+    description: 'بازگشت به کلاسیک‌ها با نگاهی مدرن',
+    image: '/images/fashion/vintage.jpg',
+    date: '۱۴۰۳/۰۱/۱۰',
+    mood: 'vintage' as Mood,
+    tags: ['کلاسیک', 'وینتیج'],
+    colorPalette: ['#F3E5F5', '#CE93D8', '#AB47BC']
+  },
+  {
+    id: 6,
+    title: 'استایل خیابانی',
+    description: 'ترکیب راحتی و استایل در زندگی روزمره',
+    image: '/images/fashion/street.jpg',
+    date: '۱۴۰۳/۰۱/۰۸',
+    mood: 'street' as Mood,
+    tags: ['خیابانی', 'مدرن'],
+    colorPalette: ['#ECEFF1', '#B0BEC5', '#607D8B']
+  }
+]
+---
+
+<PageLayout
+  title='مد و فشن من'
+  info={{
+    slug: '/fashion',
+    hideComment: true
+  }}
+>
+  <div class='space-y-8'>
+    <section>
+      <h2 class='mb-4 text-xl font-semibold'>درباره استایل من</h2>
+      <p class='text-muted-foreground leading-relaxed'>
+        این بخش شامل انتخاب‌های شخصی من در زمینه مد و فشن است. از استایل روزمره تا انتخاب‌های خاص،
+        سعی می‌کنم تجربه‌هایم را در این زمینه به اشتراک بگذارم. هر استایل با توجه به حال و هوای روز
+        و موقعیت انتخاب می‌شود.
+      </p>
+    </section>
+
+    <!-- Mood Filter -->
+    <section>
+      <h2 class='mb-4 text-xl font-semibold'>فیلتر بر اساس حال و هوا</h2>
+      <div class='flex flex-wrap gap-3 mb-6'>
+        {
+          moods.map((mood) => (
+            <button
+              data-mood={mood.id}
+              class='fashion-filter-btn card-surface group flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-all hover:border-primary hover:bg-primary/10 hover:text-primary'
+              data-active={mood.id === 'all' ? 'true' : 'false'}
+            >
+              <Icon name={mood.icon as IconsType} class='size-4' />
+              <span>{mood.label}</span>
+            </button>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Fashion Items Grid -->
+    <section>
+      <h2 class='mb-6 text-xl font-semibold'>آخرین پست‌ها</h2>
+      <div id='fashion-grid' class='grid gap-6 md:grid-cols-2 lg:grid-cols-3'>
+        {
+          fashionItems.map((item) => (
+            <article
+              data-mood={item.mood}
+              class='fashion-item card-surface group relative overflow-hidden rounded-xl shadow-sm transition-all hover:border-primary/50 hover:shadow-md'
+            >
+              <div class='relative h-64 w-full overflow-hidden bg-muted'>
+                <div
+                  class='h-full w-full bg-gradient-to-br opacity-60 transition-opacity group-hover:opacity-80'
+                  style={`background: linear-gradient(135deg, ${item.colorPalette[0]} 0%, ${item.colorPalette[1]} 50%, ${item.colorPalette[2]} 100%);`}
+                />
+                <div class='absolute inset-0 flex items-center justify-center'>
+                  <Icon name='document' class='size-16 text-muted-foreground/30' />
+                </div>
+              </div>
+              <div class='p-6'>
+                <div class='mb-2 flex flex-wrap gap-2'>
+                  {item.tags.map((tag) => (
+                    <span class='rounded-full bg-primary/10 px-2 py-1 text-xs text-primary'>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h3 class='mb-2 text-lg font-semibold'>{item.title}</h3>
+                <p class='mb-4 text-sm text-muted-foreground leading-relaxed'>{item.description}</p>
+                <div class='flex items-center justify-between'>
+                  <span class='text-xs text-muted-foreground'>{item.date}</span>
+                  <a
+                    href={`/fashion/${item.id}`}
+                    class='text-sm font-medium text-primary transition-colors hover:underline'
+                  >
+                    ادامه مطلب →
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class='card-surface rounded-xl p-6'>
+      <h3 class='mb-3 text-lg font-semibold'>درباره این بخش</h3>
+      <p class='text-sm text-muted-foreground leading-relaxed'>
+        این بخش در حال توسعه است و به زودی با محتوای بیشتری تکمیل خواهد شد. شامل عکس‌ها، توضیحات و
+        تجربه‌های شخصی در زمینه مد و فشن خواهد بود.
+      </p>
+    </section>
+  </div>
+</PageLayout>
+
+<script>
+  // Mood filtering functionality
+  const filterButtons = document.querySelectorAll('.fashion-filter-btn')
+  const fashionItems = document.querySelectorAll('.fashion-item')
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selectedMood = (btn as HTMLElement).dataset.mood
+
+      // Update active state
+      filterButtons.forEach((b) => {
+        ;(b as HTMLElement).dataset.active = 'false'
+        b.classList.remove('border-primary', 'bg-primary/10', 'text-primary')
+        b.classList.add('border-border/60')
+      })
+      ;(btn as HTMLElement).dataset.active = 'true'
+      btn.classList.add('border-primary', 'bg-primary/10', 'text-primary')
+      btn.classList.remove('border-border/60')
+
+      // Filter items
+      fashionItems.forEach((item) => {
+        const itemMood = (item as HTMLElement).dataset.mood
+        if (selectedMood === 'all' || itemMood === selectedMood) {
+          ;(item as HTMLElement).style.display = 'block'
+          setTimeout(() => {
+            ;(item as HTMLElement).style.opacity = '1'
+            ;(item as HTMLElement).style.transform = 'scale(1)'
+          }, 10)
+        } else {
+          ;(item as HTMLElement).style.opacity = '0'
+          ;(item as HTMLElement).style.transform = 'scale(0.95)'
+          setTimeout(() => {
+            ;(item as HTMLElement).style.display = 'none'
+          }, 200)
+        }
+      })
+    })
+  })
+
+  // Initialize all items as visible
+  fashionItems.forEach((item) => {
+    ;(item as HTMLElement).style.transition = 'opacity 0.2s ease, transform 0.2s ease'
+    ;(item as HTMLElement).style.opacity = '1'
+    ;(item as HTMLElement).style.transform = 'scale(1)'
+  })
+</script>
+
+<style>
+  .fashion-filter-btn[data-active='true'] {
+    border-color: hsl(var(--primary));
+    background-color: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+
+---
+
+<div id='reading-progress' class='fixed top-0 left-0 right-0 h-1 bg-muted z-50'>
+  <div
+    id='reading-progress-bar'
+    class='h-full bg-primary transition-all duration-150'
+    style='width: 0%'
+  >
+  </div>
+</div>
+
+<script>
+  function updateReadingProgress() {
+    const windowHeight = window.innerHeight
+    const documentHeight = document.documentElement.scrollHeight - windowHeight
+    const scrolled = window.scrollY
+    const progress = (scrolled / documentHeight) * 100
+
+    const progressBar = document.getElementById('reading-progress-bar')
+    if (progressBar) {
+      progressBar.style.width = `${Math.min(progress, 100)}%`
+    }
+  }
+
+  window.addEventListener('scroll', updateReadingProgress)
+  window.addEventListener('resize', updateReadingProgress)
+</script>

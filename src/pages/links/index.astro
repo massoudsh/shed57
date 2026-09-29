@@ -1,0 +1,73 @@
+---
+import links from 'public/links.json'
+import config from 'virtual:config'
+
+import { Collapse, Timeline } from 'astro-pure/user'
+import PageLayout from '@/layouts/CommonPage.astro'
+import FriendList from '@/components/links/FriendList.astro'
+
+const headings = [
+  { depth: 2, slug: 'friends-links', text: 'لینک‌های دوستان' },
+  { depth: 2, slug: 'site-info', text: 'اطلاعات سایت' },
+  { depth: 2, slug: 'history', text: 'تاریخچه' }
+]
+
+const { friends } = links
+const linksConf = config.integ.links
+---
+
+<PageLayout title='لینک‌ها' {headings} info={{ slug: '/links', hideComment: true }}>
+  <div class='space-y-8'>
+    <section>
+      <h2 id='friends-links' class='mb-4 text-xl font-semibold'>لینک‌های دوستان</h2>
+      <p class='mb-4 text-muted-foreground'>
+        مجموعه‌ای از وب‌سایت‌ها و وبلاگ‌هایی که با این سوله پیوند دارند.
+      </p>
+      <FriendList list={friends[0]} />
+      {
+        friends[1]?.link_list?.length > 0 && (
+          <Collapse title='لینک‌های غیرفعال'>
+            <FriendList list={friends[1]} />
+          </Collapse>
+        )
+      }
+      {
+        friends[2]?.link_list?.length > 0 && (
+          <>
+            <h3 class='mt-6 text-lg font-medium'>سایر پیوندها</h3>
+            <FriendList list={friends[2]} />
+          </>
+        )
+      }
+    </section>
+
+    <section>
+      <h2 id='site-info' class='mb-4 text-xl font-semibold'>اطلاعات سایت</h2>
+      <p class='mb-4 text-muted-foreground'>
+        اطلاعات «سوله ۵۷» برای درج در لینک‌ها یا درخواست تبادل لینک (کلیک برای کپی):
+      </p>
+      <blockquote
+        class='not-prose grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 break-words border-s-4 border-primary/50 ps-4 text-sm'
+      >
+        {
+          linksConf.applyTip.map(({ name, val }: { name: string; val: string }) => {
+            const script = `navigator.clipboard.writeText('${val.replace(/'/g, "\\'")}');document.dispatchEvent(new CustomEvent('toast',{detail:{message:'کپی شد!'}}))`
+            return (
+              <>
+                <span class='text-end font-medium'>{name}:</span>
+                <samp class='cursor-pointer hover:text-primary' onclick={script}>
+                  {val}
+                </samp>
+              </>
+            )
+          })
+        }
+      </blockquote>
+    </section>
+
+    <section>
+      <h2 id='history' class='mb-4 text-xl font-semibold'>تاریخچه</h2>
+      <Timeline events={linksConf.logbook} />
+    </section>
+  </div>
+</PageLayout>

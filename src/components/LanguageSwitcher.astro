@@ -1,0 +1,21 @@
+---
+import type { Language } from '@/utils/translations'
+
+interface Props {
+  currentLang: Language
+  currentPath: string
+}
+
+const { currentLang } = Astro.props
+const otherLang = currentLang === 'fa' ? 'en' : 'fa'
+---
+
+<a
+  class='language-switcher vf-btn vf-btn--outline vf-btn--sm'
+  href={otherLang === 'en' ? '/en' : '/'}
+  lang={otherLang}
+  hreflang={otherLang}
+  aria-label={otherLang === 'en' ? 'English homepage' : 'صفحهٔ اصلی فارسی'}
+>
+  {otherLang === 'en' ? 'English' : 'فارسی'}
+</a>

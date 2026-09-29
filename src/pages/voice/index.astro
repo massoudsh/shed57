@@ -1,0 +1,85 @@
+---
+import PageLayout from '@/layouts/CommonPage.astro'
+
+const episodes = [
+  {
+    title: 'پادکست رستگاری در سوئه چاله',
+    description: 'یک روایت صوتی شخصی درباره مکث، مسیر و جست‌وجوی رستگاری.',
+    audio: '/audio/rastegari.mp3',
+    category: 'podcast'
+  }
+]
+const categories = [
+  { id: 'all', label: 'همه' },
+  { id: 'podcast', label: 'پادکست' },
+  { id: 'narration', label: 'روایت صوتی' }
+]
+---
+
+<PageLayout title='آوا' info={{ slug: '/voice', hideComment: true }}>
+  <section class='page-media-hero trippy-liquid'>
+    <div>
+      <p class='home-eyebrow'>آرشیو شنیدنی سوله ۵۷</p>
+      <h2>گاهی باید فقط شنید.</h2>
+      <p>پادکست‌ها و روایت‌های صوتی؛ مکث‌ها، مسیرها و فکرهایی که با صدا کامل‌تر می‌شوند.</p>
+    </div>
+    <img src='/logo.jpeg' alt='نشان سوله ۵۷' width='150' height='150' class='audio-cover' />
+  </section>
+
+  <div class='voice-filters' role='group' aria-label='دسته‌بندی صداها'>
+    {categories.map((category) => (
+      <button type='button' class='shell-control' data-voice-filter={category.id} aria-pressed={category.id === 'all'}>
+        {category.label}
+      </button>
+    ))}
+  </div>
+  <div class='voice-list'>
+    {episodes.map((episode, index) => (
+      <article class='voice-item card-surface trippy-liquid' data-category={episode.category}>
+        <p class='home-eyebrow'>روایت صوتی</p>
+        <h2 id={`episode-${index}`}>{episode.title}</h2>
+        <p>{episode.description}</p>
+        <audio controls preload='metadata' src={episode.audio} dir='ltr' aria-labelledby={`episode-${index}`}>
+          مرورگر شما از پخش صوت پشتیبانی نمی‌کند.
+        </audio>
+        <p class='audio-error' role='status' hidden>بارگذاری صدا ممکن نشد؛ دوباره تلاش کنید یا فایل را دریافت کنید.</p>
+        <a href={episode.audio} download>دریافت فایل صوتی</a>
+      </article>
+    ))}
+  </div>
+  <p id='voice-empty' class='card-surface trippy-liquid' role='status' hidden>هنوز صدایی در این دسته منتشر نشده است.</p>
+</PageLayout>
+
+<script>
+  const players = document.querySelectorAll<HTMLAudioElement>('.voice-list audio')
+  players.forEach((player) => {
+    player.addEventListener('play', () => players.forEach((other) => {
+      if (other !== player) other.pause()
+    }))
+    const error = player.parentElement?.querySelector<HTMLElement>('.audio-error')
+    player.addEventListener('error', () => { if (error) error.hidden = false })
+    player.addEventListener('canplay', () => { if (error) error.hidden = true })
+  })
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-voice-filter]')
+  const items = document.querySelectorAll<HTMLElement>('.voice-item')
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)))
+    let visible = 0
+    items.forEach((item) => {
+      item.hidden = button.dataset.voiceFilter !== 'all' && item.dataset.category !== button.dataset.voiceFilter
+      if (item.hidden) item.querySelector('audio')?.pause()
+      else visible++
+    })
+    const empty = document.getElementById('voice-empty')
+    if (empty) empty.hidden = visible !== 0
+  }))
+</script>
+
+<style>
+  .voice-filters { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block: 2rem; }
+  .voice-filters [aria-pressed='true'] { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+  .voice-item, #voice-empty { padding: clamp(1rem, 4vw, 2rem); }
+  .voice-item audio { display: block; width: 100%; margin-block: 1.5rem; }
+  .audio-cover { border-radius: 50%; margin-inline: auto; }
+  [hidden] { display: none !important; }
+</style>

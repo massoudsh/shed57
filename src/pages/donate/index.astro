@@ -1,0 +1,125 @@
+---
+import PageLayout from '@/layouts/CommonPage.astro'
+
+const cryptoWallets = [
+  {
+    name: 'Bitcoin',
+    symbol: 'BTC',
+    address: 'YOUR_BTC_ADDRESS',
+    color: 'amber',
+    icon: '₿'
+  },
+  {
+    name: 'Ethereum',
+    symbol: 'ETH',
+    address: 'YOUR_ETH_ADDRESS',
+    color: 'blue',
+    icon: 'Ξ'
+  },
+  {
+    name: 'Tether (TRC20)',
+    symbol: 'USDT',
+    address: 'YOUR_TRC20_ADDRESS',
+    color: 'green',
+    icon: '₮'
+  }
+]
+
+const iranianMethods = [
+  {
+    name: 'کارت بانکی',
+    detail: 'XXXX-XXXX-XXXX-XXXX',
+    bank: 'بانک ...',
+    color: 'purple'
+  },
+  {
+    name: 'شماره شبا',
+    detail: 'IR00 0000 0000 0000 0000 0000 00',
+    bank: 'بانک ...',
+    color: 'cyan'
+  }
+]
+---
+
+<PageLayout
+  title='دونیت'
+  info={{
+    slug: '/donate',
+    hideComment: true
+  }}
+>
+  <div class='space-y-10'>
+
+    <!-- Hero -->
+    <section class='card-surface rounded-2xl p-8 text-center backdrop-blur-sm'>
+      <div class='mb-4 text-5xl'>☕</div>
+      <h2 class='mb-3 text-2xl font-bold text-foreground'>یه قهوه برام بریز</h2>
+      <p class='text-muted-foreground leading-relaxed max-w-xl mx-auto'>
+        «سوله ۵۷» رایگان است و بی‌تبلیغ. اگر نوشته‌ها یا پروژه‌هایم ذره‌ای برایت مفید بوده،
+        حمایتت انگیزه‌ام را برای ادامه دادن بیشتر می‌کند.
+      </p>
+    </section>
+
+    <!-- Iranian Payment Methods -->
+    <section>
+      <h2 class='mb-5 text-xl font-semibold text-foreground flex items-center gap-2'>
+        <span class='inline-block h-1 w-6 rounded bg-primary'></span>
+        روش‌های داخلی
+      </h2>
+      <div class='grid gap-4 sm:grid-cols-2'>
+        {iranianMethods.map((method) => (
+          <div class={`relative overflow-hidden rounded-2xl border border-${method.color}-500/30 bg-${method.color}-500/5 p-6`}>
+            <div class={`mb-1 text-xs font-medium text-${method.color}-400 uppercase tracking-wider`}>
+              {method.bank}
+            </div>
+            <div class='mb-2 text-lg font-semibold text-foreground'>{method.name}</div>
+            <div class='font-mono text-sm text-muted-foreground bg-background/50 rounded-lg px-3 py-2 select-all ltr'>
+              {method.detail}
+            </div>
+            <p class='mt-3 text-xs text-muted-foreground/70'>
+              برای کارت به کارت، نام صاحب حساب را هم وارد کنید
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Crypto -->
+    <section>
+      <h2 class='mb-5 text-xl font-semibold text-foreground flex items-center gap-2'>
+        <span class='inline-block h-1 w-6 rounded bg-primary'></span>
+        رمزارز
+      </h2>
+      <div class='grid gap-4 sm:grid-cols-3'>
+        {cryptoWallets.map((wallet) => (
+          <div class={`rounded-2xl border border-${wallet.color}-500/30 bg-${wallet.color}-500/5 p-6`}>
+            <div class={`mb-3 text-3xl font-bold text-${wallet.color}-400`}>{wallet.icon}</div>
+            <div class='mb-1 text-sm font-semibold text-foreground'>{wallet.name}</div>
+            <div class='font-mono text-xs text-muted-foreground bg-background/50 rounded-lg px-3 py-2 break-all select-all ltr leading-relaxed'>
+              {wallet.address}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Note -->
+    <section class='rounded-xl border border-border/40 bg-card/20 px-6 py-5 text-sm text-muted-foreground'>
+      <ul class='space-y-2'>
+        <li class='flex items-start gap-2'>
+          <span class='mt-0.5 text-primary'>•</span>
+          حمایت کاملاً اختیاری است — هیچ محتوایی پشت paywall نیست و نخواهد بود.
+        </li>
+        <li class='flex items-start gap-2'>
+          <span class='mt-0.5 text-primary'>•</span>
+          برای رمزارز، شبکه انتقال را حتماً چک کنید تا از دست نرود.
+        </li>
+        <li class='flex items-start gap-2'>
+          <span class='mt-0.5 text-primary'>•</span>
+          ممنونم که وقت گذاشتی و اینجایی — همین هم برام کافیه.
+        </li>
+      </ul>
+    </section>
+
+  </div>
+</PageLayout>

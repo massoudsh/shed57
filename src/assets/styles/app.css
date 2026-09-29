@@ -607,23 +607,37 @@ body {
 }
 
 :root {
-  --background: 45 25% 97%;
-  --foreground: 180 12% 13%;
-  --primary: 164 44% 25%;
+  --background: 46 28% 97%;
+  --foreground: 247 20% 14%;
+  --olive: 73 45% 28%;
+  --purple: 275 62% 40%;
+  --acid-blue: 202 100% 42%;
+  --primary: var(--olive);
   --primary-foreground: 0 0% 100%;
-  --border: 40 14% 82%;
-  --ring: 164 44% 25%;
+  --brand-link: var(--acid-blue);
+  --brand-link-text: 202 100% 28%;
+  --accent: 275 55% 94%;
+  --accent-foreground: var(--purple);
+  --border: 66 18% 80%;
+  --ring: var(--acid-blue);
 }
 
 html.dark {
-  --background: 180 8% 10%;
-  --foreground: 40 20% 94%;
-  --primary: 160 45% 70%;
-  --primary-foreground: 180 20% 10%;
-  --border: 180 8% 26%;
-  --ring: 160 45% 70%;
-  --card: 180 8% 13%;
-  --surface-raised: 180 8% 13%;
+  --background: 248 19% 9%;
+  --foreground: 48 25% 94%;
+  --olive: 74 48% 62%;
+  --purple: 275 80% 72%;
+  --acid-blue: 202 100% 64%;
+  --primary: var(--olive);
+  --primary-foreground: 73 45% 12%;
+  --brand-link: var(--acid-blue);
+  --brand-link-text: var(--acid-blue);
+  --accent: 275 30% 20%;
+  --accent-foreground: var(--purple);
+  --border: 265 17% 25%;
+  --ring: var(--acid-blue);
+  --card: 248 17% 12%;
+  --surface-raised: 248 17% 12%;
 }
 
 .editorial-toolbar, .editorial-actions, .editorial-brand {
@@ -644,10 +658,9 @@ html.dark {
 .home-title.trippy-title {
   background-image: linear-gradient(
     115deg,
-    hsl(160 70% 42%),
-    hsl(174 72% 38%),
-    hsl(189 90% 44%),
-    hsl(38 92% 52%)
+    hsl(var(--olive)),
+    hsl(var(--purple)),
+    hsl(var(--acid-blue))
   );
   background-size: 220% 220%;
   -webkit-background-clip: text;
@@ -659,9 +672,9 @@ html.dark {
 .home-hero.trippy-liquid {
   background:
     linear-gradient(145deg, hsl(var(--card) / 0.88), hsl(var(--card) / 0.55)),
-    radial-gradient(circle at 88% 12%, hsl(189 90% 44% / 0.18), transparent 34%),
-    radial-gradient(circle at 12% 88%, hsl(160 70% 42% / 0.16), transparent 38%),
-    radial-gradient(circle at 55% 45%, hsl(38 92% 52% / 0.08), transparent 42%);
+    radial-gradient(circle at 88% 12%, hsl(var(--acid-blue) / 0.18), transparent 34%),
+    radial-gradient(circle at 12% 88%, hsl(var(--olive) / 0.16), transparent 38%),
+    radial-gradient(circle at 55% 45%, hsl(var(--purple) / 0.1), transparent 42%);
 }
 .home-hero-copy, .personal-media-card { min-width: 0; }
 .media-collage img:last-child { grid-column: 1 / -1; }

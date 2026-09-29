@@ -1,6 +1,6 @@
 # Shed 57 — Next.js application (`web/`)
 
-Production site for [massoud.dev](https://massoud.dev): **Next.js 15 App Router** with the trippy visual system.
+Production site for [massoud.dev](https://massoud.dev).
 
 ## Commands
 
@@ -18,7 +18,7 @@ npm run start
 
 | Resource | Path |
 |----------|------|
-| Blog (Markdown) | `content/blog/` or `src/content/blog/` (see `web/lib/blog.ts`) |
-| Legal / terms MD | `content/terms/` |
+| Blog (Markdown) | `src/content/blog/` |
+| Legal pages | `content/terms/` |
 | Trippy CSS | `src/assets/styles/` |
 | Static files | `public/` |

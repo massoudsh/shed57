@@ -95,35 +95,20 @@ Shed57 is **Next.js** (standalone Node). Prefer an Arvan **Cloud Server** runnin
 
 Full recipe and blockers: project store `docs/arvan-deploy.md`. SSH deploy workflow template (needs your secrets): `deploy/arvan/github-deploy-arvan.workflow.yml`.
 
-### Netlify
+### Docker
 
-1. **Connect your repository**
-   - Go to [netlify.com](https://netlify.com)
-   - Connect your GitHub repository
-   - Use the following build settings:
-     - Build command: `npm run build`
-     - Publish directory: `dist`
+Build and run the root `Dockerfile` (Next standalone):
 
-2. **Configure environment variables**
-   - In Netlify dashboard, go to Site settings > Environment variables
-   - Add all required environment variables
+```bash
+docker build -t shed57 .
+docker run -p 3000:3000 --env-file .env shed57
+```
 
-3. **Deploy**
-   - Push to your main branch
-   - Netlify will automatically build and deploy
+### Vercel / Railway / Netlify
 
-### Railway
-
-1. **Connect your repository**
-   - Go to [railway.app](https://railway.app)
-   - Create a new project from GitHub repository
-
-2. **Add database**
-   - Add PostgreSQL service
-   - Copy the database URL to your environment variables
-
-3. **Deploy**
-   - Railway will automatically detect and deploy your Astro app
+Use the **`web/`** directory as the app root (or monorepo command
+`cd web && npm run build` with output `.next`). Set `PORT=3000` on
+Node hosts; configure env vars in the provider dashboard.
 
 ## Environment Variables
 
@@ -226,10 +211,9 @@ npm audit
 
 ### Runtime Optimization
 
-- Enable image optimization in `astro.config.ts`
-- Use CDN for static assets
-- Configure caching headers
-- Enable compression
+- Use Next.js `next/image` for hero and gallery images
+- Serve `public/` via CDN or Pi asset mirror (`PUBLIC_ASSET_BASE`)
+- Configure caching headers at nginx/CDN
 
 ## Monitoring and Analytics
 
@@ -243,17 +227,7 @@ Consider integrating:
 
 ### Health Checks
 
-Create a health check endpoint:
-
-```typescript
-// src/pages/api/health.ts
-export async function GET() {
-  return new Response(JSON.stringify({ status: 'ok', timestamp: new Date().toISOString() }), {
-    status: 200,
-    headers: { 'Content-Type': 'application/json' }
-  })
-}
-```
+Health check: `GET /` or `GET /api/site` (JSON site metadata).
 
 ## Troubleshooting
 
@@ -276,9 +250,9 @@ export async function GET() {
 
 ### Getting Help
 
-- Check the [Astro documentation](https://docs.astro.build)
-- Review [Prisma documentation](https://www.prisma.io/docs)
-- Open an issue on the repository
+- [Next.js docs](https://nextjs.org/docs)
+- [Prisma docs](https://www.prisma.io/docs)
+- [GitHub Issues](https://github.com/massoudsh/shed57/issues)
 
 ## Maintenance
 
@@ -293,20 +267,12 @@ export async function GET() {
 ### Updates
 
 ```bash
-# Update dependencies
 npm update
-
-# Update Astro
-npm install astro@latest
-
-# Update Prisma
+cd web && npm update && cd ..
 npm install prisma@latest @prisma/client@latest
 ```
 
 ## Support
 
-For additional support:
-
-- GitHub Issues: [Create an issue](https://github.com/cworld1/astro-theme-pure/issues)
-- Documentation: [Astro Theme Pure Docs](https://astro-pure.js.org/docs)
-- Community: [Astro Discord](https://astro.build/chat)
+- [massoud.dev](https://massoud.dev)
+- [GitHub Issues](https://github.com/massoudsh/shed57/issues)

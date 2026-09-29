@@ -26,10 +26,10 @@ If you have PostgreSQL installed locally:
 
 ```bash
 # Create database
-createdb astro_blog
+createdb shed57
 
 # Update .env
-DATABASE_URL="postgresql://localhost:5432/astro_blog"
+DATABASE_URL="postgresql://localhost:5432/shed57"
 ```
 
 ## 🔧 Database Setup Commands

@@ -9,4 +9,4 @@
 # - github-deploy-arvan.workflow.yml — SSH deploy template (needs secrets)
 #
 # Preferred product: Cloud Server (Node process) + optional CDN/DNS for TLS.
-# Object Storage alone cannot host Astro SSR standalone.
+# Object Storage alone cannot host the Next.js Node server.

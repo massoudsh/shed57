@@ -40,7 +40,7 @@ async function main() {
       slug: 'web-development',
       description: 'Posts about web development'
     },
-    { name: 'Astro', slug: 'astro', description: 'Posts about Astro framework' },
+    { name: 'Next.js', slug: 'nextjs', description: 'Posts about Next.js' },
     { name: 'Tutorial', slug: 'tutorial', description: 'Tutorial posts' },
     { name: 'News', slug: 'news', description: 'News and updates' }
   ]
@@ -74,19 +74,18 @@ async function main() {
 
   // Create sample post
   const samplePost = await prisma.post.upsert({
-    where: { slug: 'welcome-to-astro-theme-pure' },
+    where: { slug: 'welcome-to-shed57' },
     update: {},
     create: {
-      title: 'Welcome to Astro Theme Pure',
-      slug: 'welcome-to-astro-theme-pure',
-      content: `# Welcome to Astro Theme Pure
+      title: 'Welcome to Shed57',
+      slug: 'welcome-to-shed57',
+      content: `# Welcome to Shed57
 
-This is a sample post to demonstrate the capabilities of Astro Theme Pure. This theme provides:
+Sample CMS post (Prisma). Public blog content is served from Markdown in \`src/content/blog/\`.
 
-- **Fast Performance**: Built with Astro for optimal speed
-- **Modern Design**: Clean and responsive design
-- **Rich Features**: Comments, search, and more
-- **Easy Customization**: Flexible configuration options
+- **Next.js** App Router in \`web/\`
+- **Trippy** visual design
+- Newsletter, admin, and APIs via Prisma
 
 ## Getting Started
 

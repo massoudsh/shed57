@@ -27,7 +27,6 @@ tar \
   --exclude='*/dist' \
   --exclude='*/build' \
   --exclude='*/.output' \
-  --exclude='*/.astro' \
   --exclude='*/.cache' \
   --exclude='*.log' \
   -czf "$BACKUP_DEST" \
@@ -64,7 +63,7 @@ fi
 # ── ۴. پاک‌سازی build artifacts ────────────────────
 echo ""
 echo "▶ حذف build artifacts..."
-BUILD_DIRS=("dist" "build" ".output" ".astro" ".vercel/output" ".cache" ".turbo")
+BUILD_DIRS=("dist" "build" ".output" "web/.next" ".vercel/output" ".cache" ".turbo")
 FOUND_BUILD=0
 for dir_name in "${BUILD_DIRS[@]}"; do
   while IFS= read -r -d '' dir; do

@@ -41,8 +41,8 @@ const featuredSound = {
   audioUrl: '/audio/rastegari.mp3'
 }
 
-const heroImage = '/images/portrait/MazoodarTrack.jpg'
-const heroImageAlt = 'Mazoodar track — Shed 57 landscape'
+const featureImage = '/images/portrait/MazoodarTrack.jpg'
+const featureImageAlt = 'Mazoodar track — Shed 57 landscape'
 
 const aboutText = [
   'This is my personal workshop; a place to record encounters, mental narratives, and the search for awareness. Shed 57 contains notes about life, science, travel, and voices that echo in silence.',
@@ -50,7 +50,7 @@ const aboutText = [
 ]
 ---
 
-<PageLayout meta={{ title: 'Home' }} highlightColor='#047857' showBg={true}>
+<PageLayout meta={{ title: 'Home' }} highlightColor='#047857' showBg={false}>
   <main class='home-page landing-page flex w-full flex-col items-center' dir='ltr'>
     <section
       class='landing-hero trippy-liquid'
@@ -58,18 +58,9 @@ const aboutText = [
       data-landing-hero='beautiful'
       aria-label='Shed 57 introduction'
     >
-      <div class='landing-hero__visual'>
-        <img
-          class='landing-hero__image'
-          src={heroImage}
-          alt={heroImageAlt}
-          width='1600'
-          height='1067'
-          loading='eager'
-          decoding='async'
-          fetchpriority='high'
-        />
-        <div class='landing-hero__wash' aria-hidden='true'></div>
+      <div class='landing-hero__visual' aria-hidden='true'>
+        <div class='landing-hero__cells'></div>
+        <div class='landing-hero__wash'></div>
       </div>
 
       <div class='landing-hero__copy text-left'>
@@ -86,6 +77,20 @@ const aboutText = [
     </section>
 
     <div id='content' class='home-content landing-body animate flex w-full max-w-[64rem] flex-col gap-y-12'>
+      <Section title='Image'>
+        <figure class='landing-photo trippy-liquid'>
+          <img
+            src={featureImage}
+            alt={featureImageAlt}
+            width='1600'
+            height='1067'
+            loading='lazy'
+            decoding='async'
+          />
+          <figcaption>{featureImageAlt}</figcaption>
+        </figure>
+      </Section>
+
       <section class='landing-sound trippy-liquid' aria-label='Featured sound'>
         <div class='landing-sound__meta'>
           <p class='sound-label'>Featured sound</p>

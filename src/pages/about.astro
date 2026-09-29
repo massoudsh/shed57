@@ -17,20 +17,29 @@ const heroSrc = '/images/about/who-am-i-rainbow-mountains.jpg'
       <p class='home-eyebrow about-face-hero__eyebrow'>من کیستم؟</p>
       <h2 class='about-face-hero__title'>سلام — من مسعودم</h2>
       <p>
-        سوله ۵۷ میز کار شخصی‌ام است؛ جایی که ذهنم را باز می‌گذارم. اینجا یادداشت‌هایی از مواجهه‌های ذهنی،
-        تجربه‌های بدن، و گفت‌وگوی خودمانی میان شهود و علم جمع می‌شود.
+        سوله ۵۷ انتهای دنیاست؛ جایی که بهش عادت می‌کنی. از اینجا از فکرها، سفرها، تجربه‌ها و هر چیزی که
+        از سر گذرانده‌ام حرف می‌زنم.
       </p>
 
       <p>
-        هر نسخه کمی جلوتر از قبلی است — مثل بازخوانی چیزهایی که در سفر، کار و سکوت ساخته شده‌اند. بیشتر
-        وقتم دور ترکیب فناوری، آگاهی و زندگی روزمره می‌چرخد؛ از ساخت چیزهای داده‌محور تا آزمایش‌های کوچک
-        درباره تغذیه، حرکت، و هم‌نشینی انسان و ماشین.
+        می‌دوم، یوگا می‌کنم، گاهی موسیقی. می‌خوانم و می‌نویسم — و آنچه می‌نویسم را گاهی با صدا
+        می‌خوانم. فناوری، هوش مصنوعی و مالی را دوست دارم؛ و کار توسعه هم می‌کنم.
       </p>
 
-      <p>
-        اگر این مسیر برایتان آشناست یا فقط کنجکاوید، خوشحال می‌شوم در هذیان بمانید و همراه یادداشت‌ها و
-        صداهای تازه باشید.
-      </p>
+      <p>ولی خب — این‌ایم. مهم هم نیست.</p>
+
+      <div class='about-bio-en space-y-3' dir='ltr' lang='en'>
+        <p class='home-eyebrow about-face-hero__eyebrow'>Who am I?</p>
+        <p>
+          Shed 57 is the end of the world — the place you get used to it. I speak from thoughts,
+          traveling, experiences, and whatever I’ve been through.
+        </p>
+        <p>
+          I run, do yoga, make music sometimes. I read and write — and I sing what I write. I like
+          technology, AI, and finance, and I do developer work.
+        </p>
+        <p>But here’s who we are. It doesn’t matter.</p>
+      </div>
 
       <div class='about-face-hero__actions flex flex-wrap gap-3 pt-2'>
         <Button href='/blog' variant='default' size='md'>هذیان</Button>
@@ -44,7 +53,7 @@ const heroSrc = '/images/about/who-am-i-rainbow-mountains.jpg'
     <article class='vf-card trippy-liquid'>
       <h2 class='mb-2 font-bold text-foreground'>فکر</h2>
       <p class='text-sm leading-7 text-muted-foreground'>
-        یادداشت‌های خودمانی درباره آگاهی، فناوری و چیزهایی که در زندگی واقعی لمس می‌شوند.
+        یادداشت‌هایی از ذهن، سفر، تجربه — و چیزهایی که در زندگی لمس می‌شوند.
       </p>
     </article>
     <article class='vf-card trippy-liquid'>
@@ -56,8 +65,23 @@ const heroSrc = '/images/about/who-am-i-rainbow-mountains.jpg'
     <article class='vf-card trippy-liquid'>
       <h2 class='mb-2 font-bold text-foreground'>صدا</h2>
       <p class='text-sm leading-7 text-muted-foreground'>
-        روایت‌های صوتی برای شنیدن مکث‌ها و لایه‌های نرم‌تر متن.
+        روایت‌های صوتی — خواندن نوشته‌ها، مکث‌ها، و لایه‌های نرم‌تر متن.
       </p>
     </article>
   </section>
 </PageLayout>
+
+<style>
+  .about-bio-en {
+    margin-top: 0.75rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid hsl(var(--border) / 0.45);
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: hsl(var(--foreground) / 0.84);
+  }
+
+  .about-bio-en p {
+    margin: 0;
+  }
+</style>

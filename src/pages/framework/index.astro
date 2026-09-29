@@ -244,7 +244,7 @@ const frameworkItems = [
         <h1 class='mb-4 text-3xl font-bold leading-tight md:text-4xl'>
           چارچوب عملیاتی ۱۸ ساعته
         </h1>
-        <p class='max-w-2xl text-base leading-relaxed opacity-80'>
+        <p class='max-w-2xl text-base leading-relaxed'>
           ساختاری برای بهینه‌سازی ۱۸ ساعت بیداری روزانه — تعادل بین کار عمیق،
           یادگیری، خلاقیت و استراحت با هدف بهره‌وری پایدار.
         </p>
@@ -481,18 +481,26 @@ const frameworkItems = [
 <style>
   /* ── root vars ── */
   .fw-root {
-    --glass-bg: rgba(255,255,255,0.07);
-    --glass-border: rgba(255,255,255,0.18);
+    --glass-bg: hsl(var(--card) / 0.78);
+    --glass-border: hsl(var(--border) / 0.7);
     --glass-blur: 16px;
-    --glass-shadow: 0 4px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08);
+    --glass-shadow: 0 4px 24px hsl(var(--foreground) / 0.08), inset 0 1px 0 hsl(var(--foreground) / 0.04);
+    color: hsl(var(--foreground) / 0.92);
   }
 
   /* ── Hero ── */
   .fw-hero {
-    background: linear-gradient(135deg, rgba(245,158,11,.22) 0%, rgba(99,102,241,.16) 50%, rgba(6,182,212,.12) 100%);
-    border: 1px solid rgba(255,255,255,0.22);
+    background:
+      linear-gradient(135deg, rgba(245,158,11,.18) 0%, rgba(99,102,241,.12) 50%, rgba(6,182,212,.1) 100%),
+      hsl(var(--card) / 0.88);
+    border: 1px solid var(--glass-border);
     backdrop-filter: blur(var(--glass-blur));
     box-shadow: var(--glass-shadow);
+    color: hsl(var(--foreground));
+  }
+  .fw-hero p {
+    color: hsl(var(--foreground) / 0.84);
+    opacity: 1;
   }
   .fw-hero-orb {
     position: absolute;
@@ -620,18 +628,17 @@ const frameworkItems = [
 
   /* ── Cards ── */
   .fw-card {
-    background: linear-gradient(145deg,
-      rgba(255,255,255,0.09) 0%,
-      rgba(255,255,255,0.04) 100%);
-    border: 1px solid rgba(255,255,255,0.18);
+    background: linear-gradient(145deg, hsl(var(--card) / 0.92), hsl(var(--card) / 0.72));
+    border: 1px solid var(--glass-border);
     backdrop-filter: blur(var(--glass-blur));
-    box-shadow: 0 4px 20px rgba(0,0,0,0.25),
-                inset 0 1px 0 rgba(255,255,255,0.10);
+    box-shadow: 0 4px 20px hsl(var(--foreground) / 0.07),
+                inset 0 1px 0 hsl(var(--foreground) / 0.04);
     border-radius: 1rem;
     overflow: hidden;
     cursor: pointer;
     transition: border-color .25s, box-shadow .25s, transform .2s;
     position: relative;
+    color: hsl(var(--foreground) / 0.92);
   }
   .fw-card::before {
     content: '';
@@ -683,9 +690,10 @@ const frameworkItems = [
     line-height: 1.4;
   }
   .fw-card-desc {
-    font-size: .875rem;
-    opacity: .65;
-    line-height: 1.5;
+    font-size: .9rem;
+    color: hsl(var(--foreground) / 0.78);
+    opacity: 1;
+    line-height: 1.7;
   }
 
   /* chevron */
@@ -724,17 +732,17 @@ const frameworkItems = [
 
   /* full detail content */
   .fw-detail {
-    font-size: .9rem;
-    line-height: 1.75;
-    color: inherit;
-    opacity: .88;
+    font-size: .95rem;
+    line-height: 1.9;
+    color: hsl(var(--foreground) / 0.88);
+    opacity: 1;
     margin-bottom: .9rem;
   }
   .fw-detail h3 {
-    font-size: .95rem;
-    font-weight: 700;
+    font-size: 1rem;
+    font-weight: 750;
     color: var(--card-color);
-    margin: 1rem 0 .4rem;
+    margin: 1rem 0 .45rem;
   }
   .fw-detail h3:first-child { margin-top: 0; }
   .fw-detail ul {
@@ -743,12 +751,13 @@ const frameworkItems = [
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: .3rem;
+    gap: .4rem;
   }
   .fw-detail ul li {
     padding-right: 1rem;
     position: relative;
-    opacity: .75;
+    color: hsl(var(--foreground) / 0.84);
+    opacity: 1;
   }
   .fw-detail ul li::before {
     content: '•';
@@ -758,8 +767,9 @@ const frameworkItems = [
     font-weight: 700;
   }
   .fw-detail p {
-    opacity: .7;
-    margin: .3rem 0 0;
+    color: hsl(var(--foreground) / 0.84);
+    opacity: 1;
+    margin: .35rem 0 0;
   }
 
   /* steps */
@@ -804,19 +814,20 @@ const frameworkItems = [
 
   /* note */
   .fw-card-note {
-    font-size: .85rem;
-    opacity: .65;
-    line-height: 1.6;
-    padding: .7rem;
+    font-size: .88rem;
+    color: hsl(var(--foreground) / 0.82);
+    opacity: 1;
+    line-height: 1.75;
+    padding: .75rem .85rem;
     border-radius: .5rem;
-    background: color-mix(in srgb, var(--card-color) 6%, transparent);
-    border-right: 2px solid color-mix(in srgb, var(--card-color) 40%, transparent);
+    background: color-mix(in srgb, var(--card-color) 10%, hsl(var(--background)));
+    border-right: 2px solid color-mix(in srgb, var(--card-color) 45%, transparent);
   }
 
   /* ── Summary ── */
   .fw-summary-strip {
-    background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
-    border: 1px solid rgba(255,255,255,0.18);
+    background: linear-gradient(145deg, hsl(var(--card) / 0.9), hsl(var(--card) / 0.7));
+    border: 1px solid var(--glass-border);
     backdrop-filter: blur(var(--glass-blur));
     box-shadow: var(--glass-shadow);
   }
@@ -844,14 +855,22 @@ const frameworkItems = [
     margin-bottom: .2rem;
   }
   .fw-summary-sub {
-    font-size: .82rem;
-    opacity: .6;
+    font-size: .84rem;
+    color: hsl(var(--foreground) / 0.72);
+    opacity: 1;
+  }
+
+  .fw-card-title {
+    color: hsl(var(--foreground));
   }
 
   /* ── Responsive tweaks ── */
   @media (max-width: 480px) {
-    .fw-seg-label, .fw-seg-time { display: none; }
-    .fw-seg-emoji { font-size: 1.5rem; }
-    .fw-segments { height: 64px; }
+    .fw-seg-label { font-size: .68rem; }
+    .fw-seg-time { display: none; }
+    .fw-seg-emoji { font-size: 1.35rem; }
+    .fw-segments { height: 72px; gap: 4px; }
+    .fw-hero { padding: 1.35rem 1.2rem; }
+    .fw-card-header { padding: 1rem; gap: .7rem; }
   }
 </style>

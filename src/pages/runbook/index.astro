@@ -10,14 +10,8 @@ const entries = [
     description:
       'ساختار روز به ۱۸ بلوک زمانی — از بیداری تا خواب. الگویی که چند سال آزمون‌وخطا پشتش است.',
     tags: ['زمان', 'روتین', 'تمرکز'],
-    gradient: 'from-amber-500/20 via-orange-400/10 to-transparent',
-    borderGlow: 'hover:border-amber-400/50',
-    badgeColor: 'bg-amber-500/10 text-amber-500 border-amber-500/20',
-    iconBg: 'bg-amber-500/10',
-    iconColor: 'text-amber-500',
-    dotColor: 'bg-amber-400',
     accentColor: '#f59e0b',
-    status: 'active',
+    status: 'active' as const,
     emoji: '⏱',
     stat: '۱۸ بلوک'
   },
@@ -29,14 +23,8 @@ const entries = [
     description:
       '۱۷ اصل برای همکاری‌های بلندمدت — از تعارض تا کرامت، از شفافیت تا تداوم.',
     tags: ['همکاری', 'اصول', 'تیم'],
-    gradient: 'from-violet-500/20 via-purple-400/10 to-transparent',
-    borderGlow: 'hover:border-violet-400/50',
-    badgeColor: 'bg-violet-500/10 text-violet-500 border-violet-500/20',
-    iconBg: 'bg-violet-500/10',
-    iconColor: 'text-violet-500',
-    dotColor: 'bg-violet-400',
     accentColor: '#8b5cf6',
-    status: 'active',
+    status: 'active' as const,
     emoji: '🤝',
     stat: '۱۷ اصل'
   },
@@ -48,14 +36,8 @@ const entries = [
     description:
       'الگوهایی که هنوز در حال آزمون‌اند — نه قانون، نه توصیه. فقط چیزهایی که تا اینجا جواب داده.',
     tags: ['آزمایش', 'ایده', 'الگو'],
-    gradient: 'from-cyan-500/15 via-sky-400/8 to-transparent',
-    borderGlow: 'hover:border-cyan-400/40',
-    badgeColor: 'bg-cyan-500/10 text-cyan-500 border-cyan-500/20',
-    iconBg: 'bg-cyan-500/10',
-    iconColor: 'text-cyan-500',
-    dotColor: 'bg-cyan-400',
     accentColor: '#06b6d4',
-    status: 'soon',
+    status: 'soon' as const,
     emoji: '🧪',
     stat: 'در حال رشد'
   }
@@ -69,138 +51,94 @@ const entries = [
     hideComment: true
   }}
 >
-  <div class='space-y-10'>
-
-    <!-- Intro -->
-    <section class='relative overflow-hidden rounded-2xl border border-border/40 bg-gradient-to-br from-card/80 via-card/40 to-transparent p-6'>
-      <div class='absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/5 blur-3xl'></div>
-      <div class='absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-primary/5 blur-2xl'></div>
-      <div class='relative'>
-        <div class='mb-3 flex items-center gap-2'>
-          <span class='inline-flex items-center rounded-full border border-border/50 bg-card/60 px-3 py-1 text-xs text-muted-foreground backdrop-blur-sm'>
-            <span class='mr-1.5 h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse'></span>
-            سند زنده
-          </span>
-        </div>
-        <p class='text-base leading-loose text-muted-foreground'>
-          نه بهترین روش — بلکه روش‌هایی که بارها تست شده‌اند و به الگوی تکرارشونده تبدیل شده‌اند.
-          اینجا جایی است که تجربه‌های کار، زندگی و همکاری به شکل ساختار درمی‌آیند.
-        </p>
+  <div class='runbook-page'>
+    <section class='runbook-intro trippy-liquid' aria-label='معرفی ران‌بوک'>
+      <div class='runbook-intro__badge'>
+        <span class='runbook-intro__dot' aria-hidden='true'></span>
+        سند زنده
       </div>
+      <p class='runbook-intro__text'>
+        نه بهترین روش — بلکه روش‌هایی که بارها تست شده‌اند و به الگوی تکرارشونده تبدیل شده‌اند. اینجا
+        جایی است که تجربه‌های کار، زندگی و همکاری به شکل ساختار درمی‌آیند.
+      </p>
     </section>
 
-    <!-- Cards Grid -->
-    <section class='grid gap-5 sm:grid-cols-2'>
+    <section class='runbook-grid' aria-label='فهرست الگوها'>
       {
-        entries.map((entry, i) => (
-          <a
-            href={entry.status === 'soon' ? undefined : entry.href}
-            class={`runbook-card group relative overflow-hidden rounded-2xl border transition-all duration-300 ${
-              entry.status === 'soon'
-                ? 'cursor-default border-border/30 opacity-70'
-                : `cursor-pointer border-border/50 ${entry.borderGlow} hover:-translate-y-1 hover:shadow-xl hover:shadow-black/10 dark:hover:shadow-black/30`
-            }`}
-            aria-disabled={entry.status === 'soon'}
-            style={`animation-delay: ${i * 100}ms`}
-          >
-            {/* Gradient background */}
-            <div class={`absolute inset-0 bg-gradient-to-br ${entry.gradient} opacity-0 transition-opacity duration-300 group-hover:opacity-100`}></div>
-
-            {/* Content */}
-            <div class='relative p-6'>
-
-              {/* Top row */}
-              <div class='mb-4 flex items-start justify-between'>
-                <div class={`flex h-12 w-12 items-center justify-center rounded-2xl ${entry.iconBg} text-2xl transition-transform duration-300 group-hover:scale-110`}>
-                  {entry.emoji}
-                </div>
-                <div class='flex items-center gap-2'>
+        entries.map((entry, i) => {
+          const style = `--rb-accent: ${entry.accentColor}; animation-delay: ${i * 80}ms`
+          const body = (
+            <>
+              <div class='runbook-card__wash' aria-hidden='true'></div>
+              <div class='runbook-card__body'>
+                <div class='runbook-card__top'>
+                  <div class='runbook-card__icon' aria-hidden='true'>
+                    {entry.emoji}
+                  </div>
                   {entry.status === 'active' ? (
-                    <span class={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${entry.badgeColor}`}>
-                      <span class={`h-1.5 w-1.5 rounded-full ${entry.dotColor}`}></span>
+                    <span class='runbook-card__badge'>
+                      <span class='runbook-card__badge-dot' aria-hidden='true'></span>
                       فعال
                     </span>
                   ) : (
-                    <span class='inline-flex items-center gap-1.5 rounded-full border border-border/40 bg-muted/40 px-2.5 py-0.5 text-xs text-muted-foreground'>
-                      <span class='h-1.5 w-1.5 rounded-full bg-muted-foreground/50 animate-pulse'></span>
+                    <span class='runbook-card__badge runbook-card__badge--soon'>
+                      <span class='runbook-card__badge-dot' aria-hidden='true'></span>
                       به‌زودی
                     </span>
                   )}
                 </div>
+
+                <h2 class='runbook-card__title'>{entry.title}</h2>
+                <p class='runbook-card__desc'>{entry.description}</p>
+
+                <div class='runbook-card__tags'>
+                  {entry.tags.map((tag) => (
+                    <span class='runbook-card__tag'>{tag}</span>
+                  ))}
+                </div>
+
+                <div class='runbook-card__footer'>
+                  <span class='runbook-card__stat'>{entry.stat}</span>
+                  {entry.status === 'active' && (
+                    <span class='runbook-card__cta'>
+                      مشاهده
+                      <svg fill='none' viewBox='0 0 24 24' stroke='currentColor' aria-hidden='true'>
+                        <path
+                          stroke-linecap='round'
+                          stroke-linejoin='round'
+                          stroke-width='2'
+                          d='M9 5l7 7-7 7'
+                        />
+                      </svg>
+                    </span>
+                  )}
+                </div>
               </div>
+              {entry.status === 'active' && <div class='runbook-card__accent' aria-hidden='true'></div>}
+            </>
+          )
 
-              {/* Title */}
-              <h2 class='mb-2 text-lg font-bold text-foreground'>{entry.title}</h2>
-
-              {/* Description */}
-              <p class='mb-4 text-sm leading-relaxed text-muted-foreground'>{entry.description}</p>
-
-              {/* Tags */}
-              <div class='mb-5 flex flex-wrap gap-1.5'>
-                {entry.tags.map((tag) => (
-                  <span class='rounded-full border border-border/40 bg-background/50 px-2.5 py-0.5 text-xs text-muted-foreground'>
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {/* Footer */}
-              <div class='flex items-center justify-between border-t border-border/30 pt-4'>
-                <span class={`text-xs font-medium ${entry.iconColor}`}>{entry.stat}</span>
-                {entry.status === 'active' && (
-                  <span class={`flex items-center gap-1 text-xs ${entry.iconColor} opacity-0 transition-opacity duration-200 group-hover:opacity-100`}>
-                    مشاهده
-                    <svg class='size-3 rotate-180' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
-                      <path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M9 5l7 7-7 7' />
-                    </svg>
-                  </span>
-                )}
-              </div>
+          return entry.status === 'active' ? (
+            <a href={entry.href} class='runbook-card' style={style}>
+              {body}
+            </a>
+          ) : (
+            <div class='runbook-card runbook-card--soon' style={style} aria-disabled='true'>
+              {body}
             </div>
-
-            {/* Bottom accent line */}
-            {entry.status === 'active' && (
-              <div
-                class='absolute bottom-0 left-0 h-0.5 w-0 bg-gradient-to-r transition-all duration-500 group-hover:w-full'
-                style={`background-color: ${entry.accentColor}`}
-              ></div>
-            )}
-          </a>
-        ))
+          )
+        })
       }
 
-      {/* Coming Soon filler card — only shown when 3 entries (odd count) */}
-      <div class='hidden rounded-2xl border border-dashed border-border/30 bg-card/10 p-6 sm:flex flex-col items-center justify-center text-center gap-3 opacity-40'>
-        <div class='text-3xl'>＋</div>
-        <p class='text-xs text-muted-foreground'>الگوی بعدی در راه است</p>
+      <div class='runbook-filler' aria-hidden='true'>
+        <div style='font-size:1.75rem;line-height:1'>＋</div>
+        <p>الگوی بعدی در راه است</p>
       </div>
-
     </section>
 
-    <!-- Bottom note -->
-    <section class='flex items-start gap-3 rounded-xl border border-border/30 bg-card/20 px-5 py-4'>
-      <span class='mt-0.5 text-base'>📌</span>
-      <p class='text-sm leading-relaxed text-muted-foreground'>
-        این صفحه یک سند زنده است — الگوها تغییر می‌کنند و با تجربه بازنویسی می‌شوند.
-      </p>
+    <section class='runbook-note' aria-label='یادداشت'>
+      <span aria-hidden='true'>📌</span>
+      <p>این صفحه یک سند زنده است — الگوها تغییر می‌کنند و با تجربه بازنویسی می‌شوند.</p>
     </section>
-
   </div>
 </PageLayout>
-
-<style>
-  .runbook-card {
-    animation: fadeInUp 0.4s ease both;
-  }
-
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-</style>

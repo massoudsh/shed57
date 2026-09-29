@@ -47,6 +47,13 @@
   /* Brand accent aligned to vibefarsi "brand" role, mapped onto Shed57 emerald/cyan */
   --vf-brand: var(--primary);
   --vf-brand-foreground: var(--primary-foreground);
+  --vf-psy-gradient: linear-gradient(115deg, hsl(var(--olive)), hsl(var(--purple)) 55%, hsl(202 100% 28%));
+  --vf-psy-shadow: hsl(var(--purple) / 0.23);
+}
+
+html.dark {
+  --vf-psy-gradient: linear-gradient(115deg, hsl(73 45% 25%), hsl(275 62% 33%) 55%, hsl(202 100% 29%));
+  --vf-psy-shadow: hsl(var(--acid-blue) / 0.3);
 }
 
 html[dir='rtl'],
@@ -70,9 +77,9 @@ html[dir='rtl'] body,
   justify-content: center;
   gap: 0.5rem;
   white-space: nowrap;
-  border-radius: var(--shape-control);
+  border-radius: 1.15rem 0.6rem 1.05rem 0.55rem;
   font-family: inherit;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
   border: 1px solid transparent;
@@ -81,9 +88,20 @@ html[dir='rtl'] body,
     background-color var(--motion) var(--motion-ease),
     color var(--motion) var(--motion-ease),
     border-color var(--motion) var(--motion-ease),
+    border-radius var(--motion) var(--motion-ease),
+    box-shadow var(--motion) var(--motion-ease),
     transform var(--motion) var(--motion-ease),
     opacity var(--motion) var(--motion-ease);
   cursor: pointer;
+}
+.vf-btn:hover:not(:disabled):not([aria-disabled='true']) {
+  border-radius: 0.6rem 1.1rem 0.55rem 1.05rem;
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vf-btn:hover:not(:disabled):not([aria-disabled='true']) {
+    transform: none;
+  }
 }
 .vf-btn:focus-visible {
   outline: none;
@@ -128,12 +146,17 @@ html[dir='rtl'] body,
   padding: 0;
 }
 
-.vf-btn--default {
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
+.vf-btn--default,
+.vf-btn--brand {
+  background: var(--vf-psy-gradient);
+  color: #fff;
+  border-color: hsl(var(--acid-blue) / 0.5);
+  box-shadow: 0 4px 0 hsl(var(--olive) / 0.35), 0 9px 22px var(--vf-psy-shadow);
 }
-.vf-btn--default:hover {
-  background: hsl(var(--primary) / 0.9);
+.vf-btn--default:hover,
+.vf-btn--brand:hover {
+  color: #fff;
+  box-shadow: 0 5px 0 hsl(var(--olive) / 0.3), 0 14px 28px var(--vf-psy-shadow);
 }
 
 .vf-btn--secondary {
@@ -146,12 +169,15 @@ html[dir='rtl'] body,
 }
 
 .vf-btn--outline {
-  background: transparent;
+  background: linear-gradient(135deg, hsl(var(--purple) / 0.1), hsl(var(--acid-blue) / 0.08));
   color: hsl(var(--foreground));
-  border-color: hsl(var(--border));
+  border-color: hsl(var(--purple) / 0.55);
+  box-shadow: 0 4px 15px hsl(var(--purple) / 0.12);
 }
 .vf-btn--outline:hover {
-  background: hsl(var(--muted));
+  background: linear-gradient(135deg, hsl(var(--purple) / 0.18), hsl(var(--acid-blue) / 0.15));
+  border-color: hsl(var(--acid-blue));
+  color: hsl(var(--foreground));
 }
 
 .vf-btn--ghost {
@@ -159,15 +185,8 @@ html[dir='rtl'] body,
   color: hsl(var(--foreground));
 }
 .vf-btn--ghost:hover {
-  background: hsl(var(--muted));
-}
-
-.vf-btn--brand {
-  background: hsl(var(--vf-brand));
-  color: hsl(var(--vf-brand-foreground));
-}
-.vf-btn--brand:hover {
-  background: hsl(var(--vf-brand) / 0.9);
+  background: hsl(var(--purple) / 0.13);
+  color: hsl(var(--accent-foreground));
 }
 
 .vf-btn--destructive {

@@ -650,8 +650,23 @@ html.dark {
 .editorial-brand small { display: block; font-size: 0.75rem; font-weight: 400; color: hsl(var(--muted-foreground)); }
 .brand-number { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 1rem; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
 .editorial-actions { flex-wrap: wrap; }
-.shell-control { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.4rem 0.8rem; border: 1px solid hsl(var(--border)); border-radius: 0.75rem; font-size: 0.875rem; cursor: pointer; }
-.shell-control:hover { background: hsl(var(--muted)); }
+.shell-control { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.4rem 0.8rem; border: 1px solid hsl(var(--purple) / 0.55); border-radius: 1.1rem 0.6rem 1rem 0.55rem; background: linear-gradient(135deg, hsl(var(--purple) / 0.12), hsl(var(--acid-blue) / 0.1)); color: hsl(var(--foreground)); box-shadow: 0 4px 14px hsl(var(--purple) / 0.12); font-size: 0.875rem; cursor: pointer; transition: transform 200ms ease, border-radius 200ms ease, background 200ms ease; }
+.shell-control:hover { border-radius: 0.6rem 1.1rem 0.55rem 1rem; background: linear-gradient(135deg, hsl(var(--purple) / 0.2), hsl(var(--acid-blue) / 0.17)); transform: translateY(-2px); }
+.shell-control:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+:is(.portrait-filter-btn, .fashion-filter-btn, .drawing-filter-btn, .project-filter-btn) {
+  border-radius: 1.1rem 0.6rem 1rem 0.55rem;
+  box-shadow: 0 4px 14px hsl(var(--purple) / 0.12);
+  transition: border-radius 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+:is(.portrait-filter-btn, .fashion-filter-btn, .drawing-filter-btn, .project-filter-btn):hover {
+  border-radius: 0.6rem 1.1rem 0.55rem 1rem;
+  box-shadow: 0 8px 22px hsl(var(--acid-blue) / 0.2);
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell-control:hover,
+  :is(.portrait-filter-btn, .fashion-filter-btn, .drawing-filter-btn, .project-filter-btn):hover { transform: none; }
+}
 .editorial-nav { display: flex; flex-wrap: wrap; border-block-start: 1px solid hsl(var(--border)); padding-block-start: 0.5rem; }
 .editorial-nav a { min-height: 44px; display: inline-flex; align-items: center; }
 .home-title { color: hsl(var(--primary)); background: none; -webkit-text-fill-color: currentColor; }

@@ -2,8 +2,9 @@
 import { Image } from 'astro:assets'
 import type { InferEntrySchema } from 'astro:content'
 
-import { PageInfo } from '.'
+import PageInfo from './PageInfo.astro'
 import { FormattedDate, Icon } from '../user'
+import { getWriter, writerDisplayName } from '../../utils/writers'
 
 interface Props {
   data: InferEntrySchema<'blog'>
@@ -20,7 +21,8 @@ const {
     updatedDate,
     comment: enableComment,
     tags,
-    language
+    language,
+    author: authorSlug = 'massoud'
   },
   remarkPluginFrontmatter
 } = Astro.props
@@ -28,6 +30,9 @@ const {
 const dateTimeOptions: Intl.DateTimeFormatOptions = {
   month: 'short'
 }
+
+const writer = await getWriter(authorSlug)
+const authorLabel = writerDisplayName(writer, language === 'en' ? 'en' : 'fa')
 ---
 
 {
@@ -56,6 +61,12 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
 
 <div class='article-info max-lg:mx-auto'>
   <div class='flex flex-wrap gap-x-4 gap-y-2 text-xs leading-6 text-muted-foreground'>
+    {/* Author */}
+    <div class='flex items-center gap-1'>
+      <a class='font-medium text-foreground/85 hover:text-primary' href={`/writers/${authorSlug}`}>
+        {authorLabel}
+      </a>
+    </div>
     {/* Article date */}
     <div class='flex items-center gap-1'>
       <Icon name='calendar' class='size-5' />

@@ -1,6 +1,6 @@
 # سوله ۵۷ – Development Plan
 
-Phased development plan for Shed 57 (Next.js in `web/`). Work is tracked in [GitHub Issues](https://github.com/massoudsh/shed57/issues).
+Phased development plan for the سوله ۵۷ (Shed 57) Astro site. Each phase has a GitHub milestone and issues; work is tracked in the [GitHub Issues](https://github.com/massoudsh/shed57/issues) and optionally a [Project board](https://github.com/massoudsh/shed57/projects).
 
 ---
 
@@ -88,4 +88,5 @@ Phased development plan for Shed 57 (Next.js in `web/`). Work is tracked in [Git
 
 - **Repo:** https://github.com/massoudsh/shed57
 - **Issues:** https://github.com/massoudsh/shed57/issues
-- **CI:** [.github/workflows/ci.yml](../.github/workflows/ci.yml) (lint, build, deploy)
+- **Roadmap (legacy):** [ROADMAP_COMPLETION.md](../ROADMAP_COMPLETION.md)
+- **CI:** [.github/workflows/ci.yml](../.github/workflows/ci.yml) (lint, check, build, deploy)

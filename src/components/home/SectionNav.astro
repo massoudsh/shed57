@@ -1,0 +1,67 @@
+---
+/**
+ * SectionNav.astro
+ * نوار ناوبری کوچک که بخش‌های صفحه را با نقطه نشان می‌دهد.
+ * با اسکرول، بخش فعال را هایلایت می‌کند.
+ */
+interface NavItem {
+  id: string
+  label: string
+}
+
+interface Props {
+  items: NavItem[]
+}
+
+const { items } = Astro.props
+---
+
+<nav
+  id='section-nav'
+  aria-label='ناوبری بخش‌ها'
+  class='fixed end-4 top-1/2 -translate-y-1/2 z-30 hidden md:flex flex-col gap-3'
+>
+  {items.map((item) => (
+    <a
+      href={`#${item.id}`}
+      data-section={item.id}
+      title={item.label}
+      class='group flex items-center gap-2 justify-end'
+    >
+      <span
+        class='text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap'
+      >
+        {item.label}
+      </span>
+      <span
+        class='block w-2 h-2 rounded-full bg-border transition-all duration-300 group-hover:bg-primary group-hover:scale-125 nav-dot'
+        data-dot={item.id}
+      ></span>
+    </a>
+  ))}
+</nav>
+
+<script>
+  const dots = document.querySelectorAll<HTMLElement>('[data-dot]')
+  const sections = document.querySelectorAll<HTMLElement>('section[id]')
+
+  if (sections.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const dot = document.querySelector(`[data-dot="${entry.target.id}"]`)
+          if (!dot) return
+          if (entry.isIntersecting) {
+            dots.forEach((d) => {
+              d.classList.remove('bg-primary', 'scale-150', 'ring-2', 'ring-primary/30')
+            })
+            dot.classList.add('bg-primary', 'scale-150', 'ring-2', 'ring-primary/30')
+          }
+        })
+      },
+      { rootMargin: '-30% 0px -60% 0px', threshold: 0 }
+    )
+
+    sections.forEach((sec) => observer.observe(sec))
+  }
+</script>

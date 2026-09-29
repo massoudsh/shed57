@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+interface Props {
+  currentId: string
+  currentTags: string[]
+  posts: CollectionEntry<'blog'>[]
+  limit?: number
+}
+
+const { currentId, currentTags, posts, limit = 3 } = Astro.props
+
+const withScore = posts
+  .filter((p) => p.id !== currentId)
+  .map((p) => {
+    const shared = (p.data.tags || []).filter((t) => currentTags.includes(t))
+    return { post: p, score: shared.length }
+  })
+
+const byScore = withScore.filter((r) => r.score > 0).sort((a, b) => b.score - a.score)
+const related =
+  byScore.length > 0
+    ? byScore.slice(0, limit).map((r) => r.post)
+    : withScore.slice(0, limit).map((r) => r.post)
+---
+
+{
+  related.length > 0 && (
+    <section class='mt-8 border-t border-border/60 pt-6' aria-label='نوشته‌های مرتبط'>
+      <h2 class='mb-4 text-lg font-semibold'>نوشته‌های مرتبط</h2>
+      <ul class='flex flex-col gap-2'>
+        {related.slice(0, limit).map((p) => (
+          <li>
+            <a
+              href={`/blog/${p.id}`}
+              class='text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline'
+            >
+              {p.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

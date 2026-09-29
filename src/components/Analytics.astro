@@ -1,0 +1,23 @@
+---
+/**
+ * Privacy-first analytics loader.
+ *
+ * Renders nothing unless `PUBLIC_ANALYTICS_PROVIDER` is set AND we're in a
+ * production build — so local development never sends traffic anywhere.
+ * See docs/OBSERVABILITY.md for setup and provider options.
+ */
+const provider = import.meta.env.PUBLIC_ANALYTICS_PROVIDER || ''
+const domain = import.meta.env.PUBLIC_ANALYTICS_DOMAIN || ''
+const scriptSrcOverride = import.meta.env.PUBLIC_ANALYTICS_SCRIPT_SRC || ''
+
+const PROVIDERS: Record<string, { defaultSrc: string; attr: string }> = {
+  plausible: { defaultSrc: 'https://plausible.io/js/script.js', attr: 'data-domain' },
+  umami: { defaultSrc: 'https://analytics.umami.is/script.js', attr: 'data-website-id' }
+}
+
+const cfg = PROVIDERS[provider]
+const enabled = import.meta.env.PROD && !!cfg && !!domain
+const src = scriptSrcOverride || cfg?.defaultSrc
+---
+
+{enabled && <script defer src={src} {...{ [cfg!.attr]: domain }} />}

@@ -1,6 +1,6 @@
-# Deployment Guide for Shed57 (Next.js)
+# Deployment Guide for Astro Theme Pure
 
-This guide covers deploying the Shed57 weblog (`web/` — Next.js standalone) to production.
+This guide will help you deploy your Astro Theme Pure blog to production.
 
 ## Prerequisites
 
@@ -57,14 +57,13 @@ npm run preview
 
 ### Self-hosted (Node, Recommended)
 
-The project builds a **Next.js standalone** server from `web/`.
+The project builds a standalone Node server via `@astrojs/node`.
 
 1. **Build on the server**
 
    ```bash
    git pull
    npm ci
-   cd web && npm ci && cd ..
    npm run build
    ```
 
@@ -74,7 +73,7 @@ The project builds a **Next.js standalone** server from `web/`.
 3. **Run the server**
 
    ```bash
-   npm run start   # Next.js on PORT 3000 (default)
+   npm run start   # runs dist/server/entry.mjs
    ```
 
    Keep it alive with a process manager (`pm2 start npm --name shed57 -- run start`, or a `systemd` unit), and put it behind a reverse proxy (nginx/Caddy) for TLS.
@@ -84,31 +83,46 @@ The project builds a **Next.js standalone** server from `web/`.
 
 ### ArvanCloud (recommended for Iran-friendly hosting)
 
-Shed57 is **Next.js** (standalone Node). Prefer an Arvan **Cloud Server** running Node 22 + nginx/Caddy, not Object Storage alone.
+Shed57 is **Astro SSR** (`@astrojs/node` standalone). Prefer an Arvan **Cloud Server** running Node 22 + nginx/Caddy, not Object Storage alone.
 
 1. Provision a Cloud Server; open ports 22/80/443; install Node **22**, nginx, and pm2 or systemd.
-2. Clone the repo, copy `env.example` → `.env`, set at least `JWT_SECRET`, `SESSION_SECRET`, `SITE_URL`, and proxy to **`127.0.0.1:3000`**.
-3. Build and run: `npm ci && cd web && npm ci && cd .. && npm run build && npm run start` (keep alive with pm2/systemd). Sample unit: `deploy/arvan/shed57.service`.
+2. Clone the repo, copy `env.example` → `.env`, set at least `JWT_SECRET`, `SESSION_SECRET`, `SITE_URL`, and `HOST`/`PORT` (`127.0.0.1` / `4321` behind nginx).
+3. Build and run: `npm ci && npm run build && npm run start` (keep alive with pm2/systemd). Sample unit: `deploy/arvan/shed57.service`.
 4. Point DNS A records at the server IP (Arvan CDN/DNS panel). Terminate HTTPS with Certbot on the VM and/or Arvan CDN certificates. Sample proxy: `deploy/arvan/nginx-shed57.conf`.
 5. Optional Docker/PaaS path: build the root `Dockerfile` (`HOST=0.0.0.0`) and deploy to Arvan Cloud Container.
 6. Postgres/`DATABASE_URL` (e.g. Supabase) is optional for public MDX content; required for `/admin`.
 
 Full recipe and blockers: project store `docs/arvan-deploy.md`. SSH deploy workflow template (needs your secrets): `deploy/arvan/github-deploy-arvan.workflow.yml`.
 
-### Docker
+### Netlify
 
-Build and run the root `Dockerfile` (Next standalone):
+1. **Connect your repository**
+   - Go to [netlify.com](https://netlify.com)
+   - Connect your GitHub repository
+   - Use the following build settings:
+     - Build command: `npm run build`
+     - Publish directory: `dist`
 
-```bash
-docker build -t shed57 .
-docker run -p 3000:3000 --env-file .env shed57
-```
+2. **Configure environment variables**
+   - In Netlify dashboard, go to Site settings > Environment variables
+   - Add all required environment variables
 
-### Vercel / Railway / Netlify
+3. **Deploy**
+   - Push to your main branch
+   - Netlify will automatically build and deploy
 
-Use the **`web/`** directory as the app root (or monorepo command
-`cd web && npm run build` with output `.next`). Set `PORT=3000` on
-Node hosts; configure env vars in the provider dashboard.
+### Railway
+
+1. **Connect your repository**
+   - Go to [railway.app](https://railway.app)
+   - Create a new project from GitHub repository
+
+2. **Add database**
+   - Add PostgreSQL service
+   - Copy the database URL to your environment variables
+
+3. **Deploy**
+   - Railway will automatically detect and deploy your Astro app
 
 ## Environment Variables
 
@@ -211,9 +225,10 @@ npm audit
 
 ### Runtime Optimization
 
-- Use Next.js `next/image` for hero and gallery images
-- Serve `public/` via CDN or Pi asset mirror (`PUBLIC_ASSET_BASE`)
-- Configure caching headers at nginx/CDN
+- Enable image optimization in `astro.config.ts`
+- Use CDN for static assets
+- Configure caching headers
+- Enable compression
 
 ## Monitoring and Analytics
 
@@ -227,7 +242,17 @@ Consider integrating:
 
 ### Health Checks
 
-Health check: `GET /` or `GET /api/site` (JSON site metadata).
+Create a health check endpoint:
+
+```typescript
+// src/pages/api/health.ts
+export async function GET() {
+  return new Response(JSON.stringify({ status: 'ok', timestamp: new Date().toISOString() }), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json' }
+  })
+}
+```
 
 ## Troubleshooting
 
@@ -250,9 +275,9 @@ Health check: `GET /` or `GET /api/site` (JSON site metadata).
 
 ### Getting Help
 
-- [Next.js docs](https://nextjs.org/docs)
-- [Prisma docs](https://www.prisma.io/docs)
-- [GitHub Issues](https://github.com/massoudsh/shed57/issues)
+- Check the [Astro documentation](https://docs.astro.build)
+- Review [Prisma documentation](https://www.prisma.io/docs)
+- Open an issue on the repository
 
 ## Maintenance
 
@@ -267,12 +292,20 @@ Health check: `GET /` or `GET /api/site` (JSON site metadata).
 ### Updates
 
 ```bash
+# Update dependencies
 npm update
-cd web && npm update && cd ..
+
+# Update Astro
+npm install astro@latest
+
+# Update Prisma
 npm install prisma@latest @prisma/client@latest
 ```
 
 ## Support
 
-- [massoud.dev](https://massoud.dev)
-- [GitHub Issues](https://github.com/massoudsh/shed57/issues)
+For additional support:
+
+- GitHub Issues: [Create an issue](https://github.com/cworld1/astro-theme-pure/issues)
+- Documentation: [Astro Theme Pure Docs](https://astro-pure.js.org/docs)
+- Community: [Astro Discord](https://astro.build/chat)

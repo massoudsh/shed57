@@ -4,7 +4,7 @@
 
 > **Live site:** [massoud.dev](https://massoud.dev) · Arvan preview: http://85.198.50.188/
 
-> **Production stack:** Next.js in [`web/`](./web/) with the **trippy** UI. Blog Markdown and assets still live under `src/content` and `public/`. See [`web/MIGRATION.md`](./web/MIGRATION.md).
+> Stack decision: **stay on Astro**. A short Next.js App Router experiment under `web/` was tried and fully reverted.
 
 ---
 
@@ -12,13 +12,14 @@
 
 | لایه | ابزار |
 |---|---|
-| Framework | [Next.js 15](https://nextjs.org) App Router (`web/`) |
-| Styling | Tailwind v4 + trippy / landing CSS |
+| Framework | [Astro 7](https://astro.build) + [astro-pure](https://astro-pure.js.org) 1.4.x |
+| Adapter | `@astrojs/node` (SSR, standalone) |
+| Styling | UnoCSS + custom CSS |
 | Fonts | Satoshi (en) / Vazir woff2 (fa) |
 | Database | Prisma 6.x + Supabase (PostgreSQL) |
 | Auth | JWT + bcryptjs (admin-only) |
 | Deploy | Self-hosted / ArvanCloud Cloud Server (Node) + Raspberry Pi 400 (static assets, optional) |
-| Language | TypeScript |
+| Language | TypeScript + Astro |
 
 ---
 
@@ -84,7 +85,7 @@ npm run db:seed
 
 # ۴. اجرای سرور توسعه
 npm run dev
-# سایت روی http://127.0.0.1:3000/ بالا می‌آید
+# سایت روی http://127.0.0.1:4321/ بالا می‌آید
 ```
 
 ---
@@ -206,16 +207,15 @@ npm run smoke          # اجرای smoke test
 
 ### خودمیزبان (Self-hosted, Node) / ArvanCloud
 
-پروژه با **Next.js standalone** (`web/`) build می‌شود. مسیر پیشنهادی روی آروان: **Cloud Server** + nginx (نمونه‌ها در `deploy/arvan/`).
+پروژه با آداپتور `@astrojs/node` (حالت standalone) build می‌شود. مسیر پیشنهادی روی آروان: **Cloud Server** + nginx (نمونه‌ها در `deploy/arvan/`).
 
 ```bash
 npm ci
-cd web && npm ci && cd ..
 npm run build
-npm run start   # Next.js روی پورت 3000
+npm run start   # اجرای سرور تولیدشده روی dist/server/entry.mjs
 ```
 
-متغیرهای محیطی را در فایل `.env` روی سرور تنظیم کنید و فرآیند را با یک process manager (مثل `pm2` یا `systemd`) نگه دارید. برای Docker/PaaS از `Dockerfile` ریشه استفاده کنید (`PORT=3000`).
+متغیرهای محیطی را در فایل `.env` روی سرور تنظیم کنید و فرآیند را با یک process manager (مثل `pm2` یا `systemd`) نگه دارید. برای Docker/PaaS از `Dockerfile` ریشه استفاده کنید (`HOST=0.0.0.0`).
 
 برای راهنمای کامل استقرار، فایل [`DEPLOYMENT.md`](./DEPLOYMENT.md) را ببینید.
 
@@ -225,15 +225,16 @@ npm run start   # Next.js روی پورت 3000
 
 ```
 /
-├── web/                — Next.js App Router (production app)
 ├── src/
-│   ├── content/blog/   — پست‌های وبلاگ (Markdown)
-│   └── assets/styles/  — CSS (trippy / landing)
-├── content/terms/      — صفحات حقوقی (Markdown)
+│   ├── content/blog/   — پست‌های وبلاگ (Markdown/MDX)
+│   ├── pages/          — صفحات Astro
+│   ├── components/     — کامپوننت‌های قابل‌استفاده مجدد
+│   └── assets/         — فونت‌ها، CSS عمومی
 ├── prisma/             — schema و seed دیتابیس
-├── scripts/            — utility scripts
+├── scripts/            — ابزارهای utility (watermark، smoke-test، Pi server)
 ├── public/             — دارایی‌های استاتیک
-└── env.example         — نمونه متغیرهای محیطی
+├── env.example         — نمونه متغیرهای محیطی
+└── astro.config.ts     — تنظیمات Astro
 ```
 
 ---

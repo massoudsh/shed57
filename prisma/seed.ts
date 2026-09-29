@@ -40,7 +40,7 @@ async function main() {
       slug: 'web-development',
       description: 'Posts about web development'
     },
-    { name: 'Next.js', slug: 'nextjs', description: 'Posts about Next.js' },
+    { name: 'Astro', slug: 'astro', description: 'Posts about Astro framework' },
     { name: 'Tutorial', slug: 'tutorial', description: 'Tutorial posts' },
     { name: 'News', slug: 'news', description: 'News and updates' }
   ]
@@ -74,18 +74,19 @@ async function main() {
 
   // Create sample post
   const samplePost = await prisma.post.upsert({
-    where: { slug: 'welcome-to-shed57' },
+    where: { slug: 'welcome-to-astro-theme-pure' },
     update: {},
     create: {
-      title: 'Welcome to Shed57',
-      slug: 'welcome-to-shed57',
-      content: `# Welcome to Shed57
+      title: 'Welcome to Astro Theme Pure',
+      slug: 'welcome-to-astro-theme-pure',
+      content: `# Welcome to Astro Theme Pure
 
-Sample CMS post (Prisma). Public blog content is served from Markdown in \`src/content/blog/\`.
+This is a sample post to demonstrate the capabilities of Astro Theme Pure. This theme provides:
 
-- **Next.js** App Router in \`web/\`
-- **Trippy** visual design
-- Newsletter, admin, and APIs via Prisma
+- **Fast Performance**: Built with Astro for optimal speed
+- **Modern Design**: Clean and responsive design
+- **Rich Features**: Comments, search, and more
+- **Easy Customization**: Flexible configuration options
 
 ## Getting Started
 
@@ -95,7 +96,7 @@ Sample CMS post (Prisma). Public blog content is served from Markdown in \`src/c
 4. Start writing content!
 
 Happy blogging! 🚀`,
-      excerpt: 'Sample Prisma CMS post for Shed57.',
+      excerpt: 'A sample post to demonstrate the capabilities of Astro Theme Pure.',
       status: 'PUBLISHED',
       publishedAt: new Date(),
       authorId: adminUser.id
@@ -106,10 +107,10 @@ Happy blogging! 🚀`,
 
   // Create site settings
   const settings = [
-    { key: 'site_name', value: 'Shed57', type: 'string' },
+    { key: 'site_name', value: 'Astro Theme Pure', type: 'string' },
     {
       key: 'site_description',
-      value: 'Personal weblog — Next.js and trippy design',
+      value: 'A simple, fast and powerful blog theme built by Astro',
       type: 'string'
     },
     { key: 'posts_per_page', value: '10', type: 'number' },

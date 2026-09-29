@@ -8,7 +8,7 @@ echo "Setting up environment variables..."
 if [ ! -f .env ]; then
     cat > .env << 'EOF'
 # Database Configuration
-DATABASE_URL="postgresql://username:password@localhost:5432/shed57"
+DATABASE_URL="postgresql://username:password@localhost:5432/astro_theme_pure"
 
 # Authentication
 JWT_SECRET="your-super-secret-jwt-key-change-this-in-production"

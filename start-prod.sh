@@ -6,4 +6,4 @@ set -a
 # shellcheck disable=SC1091
 source /var/www/shed57/.env
 set +a
-exec npm run start --prefix web
+exec node ./dist/server/entry.mjs

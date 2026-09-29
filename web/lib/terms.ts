@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const termsDir = path.join(process.cwd(), '..', 'src', 'pages', 'terms')
+const termsDir = path.join(process.cwd(), '..', 'content', 'terms')
 
 export const termPages = [
   { title: 'Privacy Policy', slug: 'privacy-policy', file: 'privacy-policy.md' },

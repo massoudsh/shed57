@@ -13,7 +13,7 @@ RUN cd web && npm ci
 COPY web ./web
 COPY src/content ./src/content
 COPY src/assets/styles ./src/assets/styles
-COPY src/pages/terms ./src/pages/terms
+COPY content/terms ./content/terms
 COPY public ./public
 
 ENV NODE_ENV=production

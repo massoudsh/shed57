@@ -4,7 +4,7 @@
 # follow DEPLOYMENT.md § "ArvanCloud".
 #
 # Files:
-# - nginx-shed57.conf — reverse proxy to HOST=127.0.0.1 PORT=4321
+# - nginx-shed57.conf — reverse proxy to HOST=127.0.0.1 PORT=3000
 # - shed57.service — systemd unit example
 # - github-deploy-arvan.workflow.yml — SSH deploy template (needs secrets)
 #

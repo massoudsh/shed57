@@ -1,6 +1,6 @@
-# Deployment Guide for Astro Theme Pure
+# Deployment Guide for Shed57 (Next.js)
 
-This guide will help you deploy your Astro Theme Pure blog to production.
+This guide covers deploying the Shed57 weblog (`web/` — Next.js standalone) to production.
 
 ## Prerequisites
 
@@ -57,13 +57,14 @@ npm run preview
 
 ### Self-hosted (Node, Recommended)
 
-The project builds a standalone Node server via `@astrojs/node`.
+The project builds a **Next.js standalone** server from `web/`.
 
 1. **Build on the server**
 
    ```bash
    git pull
    npm ci
+   cd web && npm ci && cd ..
    npm run build
    ```
 
@@ -73,7 +74,7 @@ The project builds a standalone Node server via `@astrojs/node`.
 3. **Run the server**
 
    ```bash
-   npm run start   # runs dist/server/entry.mjs
+   npm run start   # Next.js on PORT 3000 (default)
    ```
 
    Keep it alive with a process manager (`pm2 start npm --name shed57 -- run start`, or a `systemd` unit), and put it behind a reverse proxy (nginx/Caddy) for TLS.
@@ -83,11 +84,11 @@ The project builds a standalone Node server via `@astrojs/node`.
 
 ### ArvanCloud (recommended for Iran-friendly hosting)
 
-Shed57 is **Astro SSR** (`@astrojs/node` standalone). Prefer an Arvan **Cloud Server** running Node 22 + nginx/Caddy, not Object Storage alone.
+Shed57 is **Next.js** (standalone Node). Prefer an Arvan **Cloud Server** running Node 22 + nginx/Caddy, not Object Storage alone.
 
 1. Provision a Cloud Server; open ports 22/80/443; install Node **22**, nginx, and pm2 or systemd.
-2. Clone the repo, copy `env.example` → `.env`, set at least `JWT_SECRET`, `SESSION_SECRET`, `SITE_URL`, and `HOST`/`PORT` (`127.0.0.1` / `4321` behind nginx).
-3. Build and run: `npm ci && npm run build && npm run start` (keep alive with pm2/systemd). Sample unit: `deploy/arvan/shed57.service`.
+2. Clone the repo, copy `env.example` → `.env`, set at least `JWT_SECRET`, `SESSION_SECRET`, `SITE_URL`, and proxy to **`127.0.0.1:3000`**.
+3. Build and run: `npm ci && cd web && npm ci && cd .. && npm run build && npm run start` (keep alive with pm2/systemd). Sample unit: `deploy/arvan/shed57.service`.
 4. Point DNS A records at the server IP (Arvan CDN/DNS panel). Terminate HTTPS with Certbot on the VM and/or Arvan CDN certificates. Sample proxy: `deploy/arvan/nginx-shed57.conf`.
 5. Optional Docker/PaaS path: build the root `Dockerfile` (`HOST=0.0.0.0`) and deploy to Arvan Cloud Container.
 6. Postgres/`DATABASE_URL` (e.g. Supabase) is optional for public MDX content; required for `/admin`.

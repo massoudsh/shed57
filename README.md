@@ -13,13 +13,12 @@
 | لایه | ابزار |
 |---|---|
 | Framework | [Next.js 15](https://nextjs.org) App Router (`web/`) |
-| Legacy (optional) | Astro + astro-pure (`npm run dev:astro`) |
 | Styling | Tailwind v4 + trippy / landing CSS |
 | Fonts | Satoshi (en) / Vazir woff2 (fa) |
 | Database | Prisma 6.x + Supabase (PostgreSQL) |
 | Auth | JWT + bcryptjs (admin-only) |
 | Deploy | Self-hosted / ArvanCloud Cloud Server (Node) + Raspberry Pi 400 (static assets, optional) |
-| Language | TypeScript + Astro |
+| Language | TypeScript |
 
 ---
 
@@ -207,15 +206,16 @@ npm run smoke          # اجرای smoke test
 
 ### خودمیزبان (Self-hosted, Node) / ArvanCloud
 
-پروژه با آداپتور `@astrojs/node` (حالت standalone) build می‌شود. مسیر پیشنهادی روی آروان: **Cloud Server** + nginx (نمونه‌ها در `deploy/arvan/`).
+پروژه با **Next.js standalone** (`web/`) build می‌شود. مسیر پیشنهادی روی آروان: **Cloud Server** + nginx (نمونه‌ها در `deploy/arvan/`).
 
 ```bash
 npm ci
+cd web && npm ci && cd ..
 npm run build
-npm run start   # اجرای سرور تولیدشده روی dist/server/entry.mjs
+npm run start   # Next.js روی پورت 3000
 ```
 
-متغیرهای محیطی را در فایل `.env` روی سرور تنظیم کنید و فرآیند را با یک process manager (مثل `pm2` یا `systemd`) نگه دارید. برای Docker/PaaS از `Dockerfile` ریشه استفاده کنید (`HOST=0.0.0.0`).
+متغیرهای محیطی را در فایل `.env` روی سرور تنظیم کنید و فرآیند را با یک process manager (مثل `pm2` یا `systemd`) نگه دارید. برای Docker/PaaS از `Dockerfile` ریشه استفاده کنید (`PORT=3000`).
 
 برای راهنمای کامل استقرار، فایل [`DEPLOYMENT.md`](./DEPLOYMENT.md) را ببینید.
 
@@ -225,16 +225,15 @@ npm run start   # اجرای سرور تولیدشده روی dist/server/entry.
 
 ```
 /
+├── web/                — Next.js App Router (production app)
 ├── src/
-│   ├── content/blog/   — پست‌های وبلاگ (Markdown/MDX)
-│   ├── pages/          — صفحات Astro
-│   ├── components/     — کامپوننت‌های قابل‌استفاده مجدد
-│   └── assets/         — فونت‌ها، CSS عمومی
+│   ├── content/blog/   — پست‌های وبلاگ (Markdown)
+│   └── assets/styles/  — CSS (trippy / landing)
+├── content/terms/      — صفحات حقوقی (Markdown)
 ├── prisma/             — schema و seed دیتابیس
-├── scripts/            — ابزارهای utility (watermark، smoke-test، Pi server)
+├── scripts/            — utility scripts
 ├── public/             — دارایی‌های استاتیک
-├── env.example         — نمونه متغیرهای محیطی
-└── astro.config.ts     — تنظیمات Astro
+└── env.example         — نمونه متغیرهای محیطی
 ```
 
 ---

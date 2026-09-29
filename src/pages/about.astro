@@ -2,33 +2,34 @@
 import PageLayout from '@/layouts/CommonPage.astro'
 import Button from '@/components/ui/Button.astro'
 
-const portraitSrc = '/images/portrait/massoud.jpg'
+const heroSrc = '/images/about/who-am-i-rainbow-mountains.jpg'
 ---
 
 <PageLayout title='من کیستم؟' info={{ slug: '/about', hideComment: true }}>
   <section
     dir='rtl'
-    class='about-face-hero trippy-liquid'
-    style={`--about-face: url('${portraitSrc}')`}
-    aria-label='پرتره مسعود شمیرانی در پس‌زمینه'
+    class='about-face-hero about-face-hero--landscape trippy-liquid'
+    style={`--about-face: url('${heroSrc}')`}
+    aria-label='کوهستان رنگین‌کمانی در پس‌زمینه صفحه من کیستم'
   >
     <div class='about-face-hero__overlay' aria-hidden='true'></div>
     <div class='about-face-hero__content space-y-4'>
-      <p class='home-eyebrow about-face-hero__eyebrow'>دربارهٔ مسعود و سوله ۵۷</p>
+      <p class='home-eyebrow about-face-hero__eyebrow'>من کیستم؟</p>
+      <h2 class='about-face-hero__title'>سلام — من مسعودم</h2>
       <p>
-        سوله ۵۷ مرام نامه‌ای دیجیتال برای ثبت مواجهه‌های ذهنی، تجربه‌های بدن و گفت‌وگو میان شهود و علم
-        است. اینجا هر نسخه ادامه‌ای از نسخه قبل محسوب می‌شود؛ بازخوانی مداوم مفاهیمی که در سفر، کار و
-        سکوت ساخته می‌شوند.
+        سوله ۵۷ میز کار شخصی‌ام است؛ جایی که ذهنم را باز می‌گذارم. اینجا یادداشت‌هایی از مواجهه‌های ذهنی،
+        تجربه‌های بدن، و گفت‌وگوی خودمانی میان شهود و علم جمع می‌شود.
       </p>
 
       <p>
-        تمرکز اصلی این سوله بر ترکیب فناوری، آگاهی و زیست روزمره است؛ از ساخت محصولات داده‌محور گرفته
-        تا آزمایش‌های کوچک درباره تغذیه، حرکت و هم‌نشینی انسان و ماشین.
+        هر نسخه کمی جلوتر از قبلی است — مثل بازخوانی چیزهایی که در سفر، کار و سکوت ساخته شده‌اند. بیشتر
+        وقتم دور ترکیب فناوری، آگاهی و زندگی روزمره می‌چرخد؛ از ساخت چیزهای داده‌محور تا آزمایش‌های کوچک
+        درباره تغذیه، حرکت، و هم‌نشینی انسان و ماشین.
       </p>
 
       <p>
-        اگر این مسیر برایتان آشناست یا روایت مشابهی دارید، در هذیان بمانید و یادداشت‌ها و صداهای تازه
-        را دنبال کنید.
+        اگر این مسیر برایتان آشناست یا فقط کنجکاوید، خوشحال می‌شوم در هذیان بمانید و همراه یادداشت‌ها و
+        صداهای تازه باشید.
       </p>
 
       <div class='about-face-hero__actions flex flex-wrap gap-3 pt-2'>
@@ -42,15 +43,21 @@ const portraitSrc = '/images/portrait/massoud.jpg'
   <section class='mt-8 grid gap-4 md:grid-cols-3'>
     <article class='vf-card trippy-liquid'>
       <h2 class='mb-2 font-bold text-foreground'>فکر</h2>
-      <p class='text-sm leading-7 text-muted-foreground'>یادداشت‌هایی درباره آگاهی، فناوری و تجربه زیسته.</p>
+      <p class='text-sm leading-7 text-muted-foreground'>
+        یادداشت‌های خودمانی درباره آگاهی، فناوری و چیزهایی که در زندگی واقعی لمس می‌شوند.
+      </p>
     </article>
     <article class='vf-card trippy-liquid'>
       <h2 class='mb-2 font-bold text-foreground'>تصویر</h2>
-      <p class='text-sm leading-7 text-muted-foreground'>پرتره‌هایی از مسیر، شهر، طبیعت و لحظه‌های گذرا.</p>
+      <p class='text-sm leading-7 text-muted-foreground'>
+        قاب‌هایی از مسیر، شهر، طبیعت و لحظه‌هایی که دوست دارم نگه دارم.
+      </p>
     </article>
     <article class='vf-card trippy-liquid'>
       <h2 class='mb-2 font-bold text-foreground'>صدا</h2>
-      <p class='text-sm leading-7 text-muted-foreground'>روایت‌های صوتی برای شنیدن مکث‌ها و لایه‌های درونی متن.</p>
+      <p class='text-sm leading-7 text-muted-foreground'>
+        روایت‌های صوتی برای شنیدن مکث‌ها و لایه‌های نرم‌تر متن.
+      </p>
     </article>
   </section>
 </PageLayout>

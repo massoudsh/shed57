@@ -95,7 +95,7 @@ Sample CMS post (Prisma). Public blog content is served from Markdown in \`src/c
 4. Start writing content!
 
 Happy blogging! 🚀`,
-      excerpt: 'A sample post to demonstrate the capabilities of Astro Theme Pure.',
+      excerpt: 'Sample Prisma CMS post for Shed57.',
       status: 'PUBLISHED',
       publishedAt: new Date(),
       authorId: adminUser.id
@@ -106,10 +106,10 @@ Happy blogging! 🚀`,
 
   // Create site settings
   const settings = [
-    { key: 'site_name', value: 'Astro Theme Pure', type: 'string' },
+    { key: 'site_name', value: 'Shed57', type: 'string' },
     {
       key: 'site_description',
-      value: 'A simple, fast and powerful blog theme built by Astro',
+      value: 'Personal weblog — Next.js and trippy design',
       type: 'string'
     },
     { key: 'posts_per_page', value: '10', type: 'number' },

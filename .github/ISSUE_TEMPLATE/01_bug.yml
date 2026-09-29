@@ -8,8 +8,8 @@ body:
         ##  Quick Checklist
         Thank you for taking the time to file a bug report! Please fill out this form as completely as possible.
 
-        ✅ I am using the **latest version of `astro-theme-pure`** and all plugins.
-        ✅ I am using a version of Node that Astro supports (`v18.17.1` or `v20.3.0` or higher.)
+        ✅ I am on the latest `main` branch of [shed57](https://github.com/massoudsh/shed57).
+        ✅ I am using Node 18+ (22 recommended for production).
   - type: textarea
     id: bug-description
     attributes:

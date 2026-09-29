@@ -4,7 +4,7 @@
 
 > **Live site:** [massoud.dev](https://massoud.dev) · Arvan preview: http://85.198.50.188/
 
-> Stack decision: **stay on Astro**. A short Next.js App Router experiment under `web/` was tried and fully reverted.
+> **Migration:** Next.js App Router lives in [`web/`](./web/) (modern **trippy** UI). Astro at the repo root remains until API/admin/search cutover — see [`web/MIGRATION.md`](./web/MIGRATION.md).
 
 ---
 

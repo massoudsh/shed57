@@ -3,6 +3,8 @@
   "type": "module",
   "version": "4.0.6",
   "scripts": {
+    "dev:next": "npm run dev --prefix web",
+    "build:next": "npm run build --prefix web",
     "dev": "astro dev",
     "dev:check": "astro check --watch & astro dev",
     "build": "astro-pure check && astro check && astro build",

@@ -384,14 +384,27 @@ html.dark body.trippy-body .page-media-hero {
   border-color: hsl(var(--trippy-cyan) / 0.6);
 }
 
-/* Editorial header — keep usable, add glow */
+/* Editorial header — translucent + glow (less opaque One-UI bar) */
 .site-shell > .editorial-header,
 .site-shell > header.editorial-header {
-  border-color: hsl(var(--trippy-cyan) / 0.4);
+  border-color: hsl(var(--trippy-cyan) / 0.45);
+  background:
+    linear-gradient(135deg, hsl(var(--surface-raised) / 0.72), hsl(var(--surface-raised) / 0.5)),
+    radial-gradient(ellipse 60% 80% at 100% 0%, hsl(var(--trippy-cyan) / 0.14), transparent 55%),
+    radial-gradient(ellipse 50% 70% at 0% 100%, hsl(var(--trippy-emerald) / 0.12), transparent 55%);
+  backdrop-filter: blur(18px) saturate(1.25);
   box-shadow:
     0 12px 32px hsl(var(--shadow-soft) / 0.08),
-    0 0 48px hsl(var(--trippy-emerald) / 0.18),
-    0 0 72px hsl(var(--trippy-cyan) / 0.1);
+    0 0 48px hsl(var(--trippy-emerald) / 0.22),
+    0 0 80px hsl(var(--trippy-cyan) / 0.14);
+}
+
+html:not(.dark) .site-shell > .editorial-header,
+html:not(.dark) .site-shell > header.editorial-header {
+  background:
+    linear-gradient(135deg, hsl(0 0% 100% / 0.68), hsl(0 0% 100% / 0.42)),
+    radial-gradient(ellipse 60% 80% at 100% 0%, hsl(var(--trippy-cyan) / 0.18), transparent 55%),
+    radial-gradient(ellipse 50% 70% at 0% 100%, hsl(var(--trippy-emerald) / 0.14), transparent 55%);
 }
 
 .brand-number {

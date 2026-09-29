@@ -1,36 +1,34 @@
-# Astro → Next.js migration (Shed 57)
+# Shed 57 — Next.js (production)
 
-This directory is the **Next.js App Router** target for [massoud.dev](https://massoud.dev). It reuses repo-root content and assets while porting the **modern trippy** visual system (aurora atmosphere, liquid borders, landing hero).
+The site runs on **Next.js 15 App Router** in this directory. Astro sources under `/src` remain as **content and legacy reference** (Markdown blog, terms MD, trippy CSS).
 
-## Run locally
+## Commands
 
 ```bash
-cd web
-npm install
-npm run dev
+cd web && npm install
+npm run dev      # from repo root or web/
+npm run build
+npm run start
 ```
 
-Open http://localhost:3000 (Persian home), http://localhost:3000/en (English home).
+## Architecture
 
-## What is migrated
+| Concern | Location |
+|---------|----------|
+| Pages & API | `web/app/` |
+| Blog posts | `../src/content/blog/` |
+| Styles (trippy) | `../src/assets/styles/` via symlink |
+| Static assets | `../public/` via symlink |
+| Prisma schema | `../prisma/` |
+| Terms markdown | `../src/pages/terms/*.md` |
 
-| Area | Status |
-|------|--------|
-| Trippy / landing / VibeFarsi CSS | Reused from `../src/assets/styles/` via symlink |
-| Static assets (`public/`) | Symlink to repo root `public/` |
-| Blog posts | Read from `../src/content/blog/` |
-| Home (FA + EN), blog index/post, about | Implemented |
-| Theme toggle (light/dark) | Client toggle + `localStorage` |
-| Remaining sections (voice, admin, APIs, search, RSS) | Still on Astro at repo root |
+## Legacy Astro
 
-## Cutover plan
+Optional local preview of the old stack:
 
-1. Port API routes (`/api/*`, Prisma, JWT admin) to `web/app/api`.
-2. Move remaining pages from `src/pages/` to App Router segments.
-3. Replace Pagefind search with a Next-compatible static index or server search.
-4. Point production start script to `web` (`next start`) and retire `astro build`.
-5. Update `Dockerfile` / Arvan deploy docs for Next standalone output.
+```bash
+npm run dev:astro
+npm run build:astro
+```
 
-## Design note
-
-“Trippy” here means the existing Shed 57 psychedelic-emerald aesthetic (`trippy.css`, `landing.css`), not a generic template. New UI should extend those tokens (`--trippy-emerald`, `.trippy-liquid`, etc.) rather than replacing them.
+Production Docker and root `npm run start` target Next.js only.

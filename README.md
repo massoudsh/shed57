@@ -4,7 +4,7 @@
 
 > **Live site:** [massoud.dev](https://massoud.dev) · Arvan preview: http://85.198.50.188/
 
-> **Migration:** Next.js App Router lives in [`web/`](./web/) (modern **trippy** UI). Astro at the repo root remains until API/admin/search cutover — see [`web/MIGRATION.md`](./web/MIGRATION.md).
+> **Production stack:** Next.js in [`web/`](./web/) with the **trippy** UI. Blog Markdown and assets still live under `src/content` and `public/`. See [`web/MIGRATION.md`](./web/MIGRATION.md).
 
 ---
 
@@ -12,9 +12,9 @@
 
 | لایه | ابزار |
 |---|---|
-| Framework | [Astro 7](https://astro.build) + [astro-pure](https://astro-pure.js.org) 1.4.x |
-| Adapter | `@astrojs/node` (SSR, standalone) |
-| Styling | UnoCSS + custom CSS |
+| Framework | [Next.js 15](https://nextjs.org) App Router (`web/`) |
+| Legacy (optional) | Astro + astro-pure (`npm run dev:astro`) |
+| Styling | Tailwind v4 + trippy / landing CSS |
 | Fonts | Satoshi (en) / Vazir woff2 (fa) |
 | Database | Prisma 6.x + Supabase (PostgreSQL) |
 | Auth | JWT + bcryptjs (admin-only) |
@@ -85,7 +85,7 @@ npm run db:seed
 
 # ۴. اجرای سرور توسعه
 npm run dev
-# سایت روی http://127.0.0.1:4321/ بالا می‌آید
+# سایت روی http://127.0.0.1:3000/ بالا می‌آید
 ```
 
 ---

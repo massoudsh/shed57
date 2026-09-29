@@ -1,3 +1,4 @@
+import { NewsletterSignup } from '@/components/NewsletterSignup'
 import { siteConfig } from '@/lib/site-config'
 
 interface SiteFooterProps {
@@ -23,9 +24,7 @@ export function SiteFooter({ isRTL }: SiteFooterProps) {
           ))}
         </ul>
       </div>
-      <p className="mt-3 text-xs opacity-70">
-        {isRTL ? 'نسخه Next.js — استایل trippy مدرن' : 'Next.js build — modern trippy style'}
-      </p>
+      <NewsletterSignup />
     </footer>
   )
 }

@@ -1,21 +1,12 @@
-import type { Metadata } from 'next'
-import Link from 'next/link'
+import { ProjectsView } from '@/components/ProjectsView'
 import { SiteShell } from '@/components/SiteShell'
+import { getAllProjects } from '@/lib/projects'
 
-export const metadata: Metadata = {
-  title: 'پروژه‌ها'
-}
-
-export default function ProjectsPlaceholderPage() {
+export default async function ProjectsPage() {
+  const projects = await getAllProjects()
   return (
     <SiteShell lang="fa">
-      <main className="py-16 text-center">
-        <h1 className="trippy-title text-2xl font-bold">پروژه‌ها — مهاجرت در جریان</h1>
-        <p className="mt-4 text-muted-foreground">محتوای این بخش از Astro به Next.js منتقل می‌شود.</p>
-        <Link href="/" className="vf-btn vf-btn--default vf-btn--md mt-8 inline-flex">
-          خانه
-        </Link>
-      </main>
+      <ProjectsView projects={projects} />
     </SiteShell>
   )
 }

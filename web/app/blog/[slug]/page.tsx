@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { BlogListView } from '@/components/BlogListView'
 import { Button } from '@/components/Button'
 import { MarkdownContent } from '@/components/MarkdownContent'
 import { SiteShell } from '@/components/SiteShell'
@@ -11,6 +12,10 @@ interface BlogPostPageProps {
 
 export async function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }))
+}
+
+function isBlogPageNumber(slug: string) {
+  return /^\d+$/.test(slug)
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
@@ -25,6 +30,14 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params
+  if (isBlogPageNumber(slug)) {
+    return (
+      <SiteShell lang="fa">
+        <BlogListView page={Number(slug)} />
+      </SiteShell>
+    )
+  }
+
   const post = getPostBySlug(slug)
   if (!post) notFound()
 

@@ -4,7 +4,7 @@
 
 > **Live site:** [massoud.dev](https://massoud.dev) · Arvan preview: http://85.198.50.188/
 
-> Stack decision: **stay on Astro**. A short Next.js App Router experiment under `web/` was tried and fully reverted.
+> Stack: **Astro** (matches live R1 / Arvan). Focus is modern **trippy** UI polish on this site — not a framework rewrite.
 
 ---
 

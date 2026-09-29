@@ -640,16 +640,62 @@ html.dark {
   --surface-raised: 248 17% 12%;
 }
 
-.editorial-toolbar, .editorial-actions, .editorial-brand {
+.editorial-header {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 40;
+  margin-block: 0.75rem 1.25rem;
+  padding: 0.65rem 0.85rem 0.75rem;
+  border: 1px solid hsl(var(--border) / 0.7);
+  border-radius: 1.25rem;
+  background: hsl(var(--background) / 0.72);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+}
+.editorial-toolbar,
+.editorial-actions,
+.editorial-brand {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
-.editorial-toolbar { justify-content: space-between; flex-wrap: wrap; padding: 0.5rem; }
-.editorial-brand { color: hsl(var(--foreground)); font-size: 1.25rem; }
-.editorial-brand small { display: block; font-size: 0.75rem; font-weight: 400; color: hsl(var(--muted-foreground)); }
-.brand-number { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 1rem; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
-.editorial-actions { flex-wrap: wrap; }
+.editorial-toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0.15rem 0.25rem 0.55rem;
+}
+.editorial-brand {
+  color: hsl(var(--foreground));
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.editorial-brand:hover {
+  color: hsl(var(--foreground));
+}
+.editorial-brand small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: hsl(var(--muted-foreground));
+}
+.brand-number {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.9rem;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.editorial-actions {
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
 .shell-control { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.4rem 0.8rem; border: 1px solid hsl(var(--purple) / 0.55); border-radius: 1.1rem 0.6rem 1rem 0.55rem; background: linear-gradient(135deg, hsl(var(--purple) / 0.12), hsl(var(--acid-blue) / 0.1)); color: hsl(var(--foreground)); box-shadow: 0 4px 14px hsl(var(--purple) / 0.12); font-size: 0.875rem; cursor: pointer; transition: transform 200ms ease, border-radius 200ms ease, background 200ms ease; }
 .shell-control:hover { border-radius: 0.6rem 1.1rem 0.55rem 1rem; background: linear-gradient(135deg, hsl(var(--purple) / 0.2), hsl(var(--acid-blue) / 0.17)); transform: translateY(-2px); }
 .shell-control:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
@@ -667,8 +713,40 @@ html.dark {
   .shell-control:hover,
   :is(.portrait-filter-btn, .fashion-filter-btn, .drawing-filter-btn, .project-filter-btn):hover { transform: none; }
 }
-.editorial-nav { display: flex; flex-wrap: wrap; border-block-start: 1px solid hsl(var(--border)); padding-block-start: 0.5rem; }
-.editorial-nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.editorial-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.15rem;
+  border-block-start: 1px solid hsl(var(--border) / 0.55);
+  padding-block-start: 0.55rem;
+}
+.editorial-nav a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+.editorial-nav a:hover {
+  color: hsl(var(--foreground));
+  background: hsl(var(--trippy-cyan, 189 90% 44%) / 0.1);
+}
+.editorial-nav a[aria-current='page'] {
+  color: hsl(var(--foreground));
+  background: linear-gradient(
+    135deg,
+    hsl(var(--trippy-emerald, 160 70% 42%) / 0.16),
+    hsl(var(--trippy-cyan, 189 90% 44%) / 0.14)
+  );
+  box-shadow: inset 0 0 0 1px hsl(var(--trippy-cyan, 189 90% 44%) / 0.28);
+}
 .home-title { color: hsl(var(--primary)); background: none; -webkit-text-fill-color: currentColor; }
 .home-title.trippy-title {
   background-image: linear-gradient(

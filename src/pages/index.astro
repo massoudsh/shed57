@@ -95,7 +95,11 @@ const aboutHref = currentLang === 'en' ? '/en/about' : '/about'
       aria-label={isRTL ? 'معرفی سوله ۵۷' : 'Shed 57 introduction'}
     >
       <div class='landing-hero__visual' aria-hidden='true'>
+        <div class='landing-hero__aurora'></div>
         <div class='landing-hero__cells'></div>
+        <div class='landing-hero__panels'>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
         <div class='landing-hero__wash'></div>
       </div>
 
@@ -118,8 +122,11 @@ const aboutHref = currentLang === 'en' ? '/en/about' : '/about'
       id='content'
       class={`home-content landing-body animate flex w-full max-w-[64rem] flex-col gap-y-12 ${isRTL ? 'items-start text-right' : ''}`}
     >
-      <Section title={isRTL ? 'تصویر' : 'Image'}>
-        <figure class='landing-photo trippy-liquid'>
+      <Section
+        title={isRTL ? 'مسیر مزودار' : 'Mazoodar track'}
+        subtitle={isRTL ? 'چشم‌انداز سوله ۵۷' : 'Shed 57 landscape'}
+      >
+        <figure class='landing-photo'>
           <img
             src={featureImage}
             alt={featureImageAlt}
@@ -128,7 +135,6 @@ const aboutHref = currentLang === 'en' ? '/en/about' : '/about'
             loading='lazy'
             decoding='async'
           />
-          <figcaption>{featureImageAlt}</figcaption>
         </figure>
       </Section>
 

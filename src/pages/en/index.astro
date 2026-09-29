@@ -59,7 +59,11 @@ const aboutText = [
       aria-label='Shed 57 introduction'
     >
       <div class='landing-hero__visual' aria-hidden='true'>
+        <div class='landing-hero__aurora'></div>
         <div class='landing-hero__cells'></div>
+        <div class='landing-hero__panels'>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
         <div class='landing-hero__wash'></div>
       </div>
 
@@ -77,8 +81,8 @@ const aboutText = [
     </section>
 
     <div id='content' class='home-content landing-body animate flex w-full max-w-[64rem] flex-col gap-y-12'>
-      <Section title='Image'>
-        <figure class='landing-photo trippy-liquid'>
+      <Section title='Mazoodar track' subtitle='Shed 57 landscape'>
+        <figure class='landing-photo'>
           <img
             src={featureImage}
             alt={featureImageAlt}
@@ -87,7 +91,6 @@ const aboutText = [
             loading='lazy'
             decoding='async'
           />
-          <figcaption>{featureImageAlt}</figcaption>
         </figure>
       </Section>
 

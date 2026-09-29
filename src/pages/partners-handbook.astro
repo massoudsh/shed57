@@ -221,7 +221,7 @@ const actionSteps = [
         <h1 class='mb-4 text-3xl font-bold leading-tight md:text-4xl'>
           منشور راهبردی ماندگاری شراکت
         </h1>
-        <p class='max-w-2xl text-base leading-relaxed opacity-80'>
+        <p class='max-w-2xl text-base leading-relaxed'>
           این سند چارچوبی برای شراکت آگاهانه، شفاف و قابل بازبینی است.
           اصول زیر نه قواعد خشک، که معماری یک رابطهٔ زنده‌اند.
         </p>
@@ -413,21 +413,29 @@ const actionSteps = [
 
 <style>
   .ph-root {
-    --glass-bg: rgba(255,255,255,0.07);
-    --glass-border: rgba(255,255,255,0.15);
+    --glass-bg: hsl(var(--card) / 0.78);
+    --glass-border: hsl(var(--border) / 0.7);
     --glass-blur: 16px;
-    --glass-shadow: 0 4px 24px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.07);
+    --glass-shadow: 0 4px 24px hsl(var(--foreground) / 0.08), inset 0 1px 0 hsl(var(--foreground) / 0.04);
+    color: hsl(var(--foreground) / 0.92);
   }
 
   /* ── Hero ── */
   .ph-hero {
-    background: linear-gradient(135deg,
-      rgba(245,158,11,.20) 0%,
-      rgba(99,102,241,.14) 50%,
-      rgba(16,185,129,.10) 100%);
-    border: 1px solid rgba(255,255,255,0.20);
+    background:
+      linear-gradient(135deg,
+        rgba(245,158,11,.16) 0%,
+        rgba(99,102,241,.12) 50%,
+        rgba(16,185,129,.08) 100%),
+      hsl(var(--card) / 0.88);
+    border: 1px solid var(--glass-border);
     backdrop-filter: blur(var(--glass-blur));
     box-shadow: var(--glass-shadow);
+    color: hsl(var(--foreground));
+  }
+  .ph-hero p {
+    color: hsl(var(--foreground) / 0.84);
+    opacity: 1;
   }
   .ph-hero-orb {
     position: absolute;
@@ -483,17 +491,16 @@ const actionSteps = [
 
   /* ── Cards ── */
   .ph-card {
-    background: linear-gradient(145deg,
-      rgba(255,255,255,0.09) 0%,
-      rgba(255,255,255,0.04) 100%);
-    border: 1px solid rgba(255,255,255,0.15);
+    background: linear-gradient(145deg, hsl(var(--card) / 0.94), hsl(var(--card) / 0.74));
+    border: 1px solid var(--glass-border);
     backdrop-filter: blur(var(--glass-blur));
     box-shadow: var(--glass-shadow);
     border-radius: 1rem;
-    padding: 1.4rem 1.5rem;
+    padding: 1.35rem 1.4rem;
     position: relative;
     overflow: hidden;
     transition: border-color .25s, box-shadow .25s, transform .2s;
+    color: hsl(var(--foreground) / 0.92);
   }
   .ph-card::before {
     content: '';
@@ -528,42 +535,47 @@ const actionSteps = [
   }
 
   .ph-card-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    margin-bottom: .6rem;
-    line-height: 1.4;
+    font-size: 1.08rem;
+    font-weight: 750;
+    margin-bottom: .65rem;
+    line-height: 1.45;
     display: flex;
     flex-direction: column;
     gap: .15rem;
+    color: hsl(var(--foreground));
   }
   .ph-card-subtitle {
-    font-size: .78rem;
+    font-size: .8rem;
     font-weight: 500;
-    opacity: .5;
+    color: hsl(var(--foreground) / 0.62);
+    opacity: 1;
     letter-spacing: .03em;
   }
   .ph-card-intro {
-    font-size: .88rem;
-    font-weight: 600;
-    opacity: .75;
-    margin-bottom: .6rem;
-    line-height: 1.6;
+    font-size: .92rem;
+    font-weight: 650;
+    color: hsl(var(--foreground) / 0.86);
+    opacity: 1;
+    margin-bottom: .65rem;
+    line-height: 1.75;
   }
   .ph-card-body-text {
-    font-size: .9rem;
-    line-height: 1.8;
-    opacity: .82;
-    margin-bottom: .5rem;
+    font-size: .95rem;
+    line-height: 1.9;
+    color: hsl(var(--foreground) / 0.88);
+    opacity: 1;
+    margin-bottom: .55rem;
   }
   .ph-card-note {
-    font-size: .84rem;
-    opacity: .6;
-    margin-top: .8rem;
-    padding: .6rem .8rem;
+    font-size: .88rem;
+    color: hsl(var(--foreground) / 0.82);
+    opacity: 1;
+    margin-top: .85rem;
+    padding: .65rem .85rem;
     border-radius: .5rem;
-    background: color-mix(in srgb, var(--card-color) 7%, transparent);
+    background: color-mix(in srgb, var(--card-color) 10%, hsl(var(--background)));
     border-right: 2px solid color-mix(in srgb, var(--card-color) 40%, transparent);
-    line-height: 1.6;
+    line-height: 1.75;
   }
 
   /* list */
@@ -579,9 +591,10 @@ const actionSteps = [
     display: flex;
     align-items: baseline;
     gap: .6rem;
-    font-size: .88rem;
-    line-height: 1.6;
-    opacity: .82;
+    font-size: .92rem;
+    line-height: 1.75;
+    color: hsl(var(--foreground) / 0.88);
+    opacity: 1;
   }
   .ph-list-dot {
     width: .45rem;
@@ -614,9 +627,10 @@ const actionSteps = [
     color: var(--card-color);
   }
   .ph-type-desc {
-    font-size: .84rem;
-    opacity: .75;
-    line-height: 1.6;
+    font-size: .88rem;
+    color: hsl(var(--foreground) / 0.84);
+    opacity: 1;
+    line-height: 1.7;
   }
 
   /* steps (numbered) */
@@ -632,9 +646,10 @@ const actionSteps = [
     display: flex;
     align-items: baseline;
     gap: .75rem;
-    font-size: .88rem;
-    line-height: 1.7;
-    opacity: .85;
+    font-size: .92rem;
+    line-height: 1.8;
+    color: hsl(var(--foreground) / 0.9);
+    opacity: 1;
   }
   .ph-step-num {
     width: 1.5rem;
@@ -668,15 +683,16 @@ const actionSteps = [
   }
   .ph-level-dot { font-size: 1rem; flex-shrink: 0; }
   .ph-level-label { font-weight: 700; white-space: nowrap; min-width: 3.5rem; }
-  .ph-level-desc { opacity: .75; }
+  .ph-level-desc { color: hsl(var(--foreground) / 0.84); opacity: 1; }
 
   /* do/don't boxes (principle 7) */
   .ph-do-box {
-    padding: .65rem .85rem;
+    padding: .7rem .9rem;
     border-radius: .6rem;
-    font-size: .86rem;
-    line-height: 1.7;
+    font-size: .9rem;
+    line-height: 1.8;
     margin-top: .5rem;
+    color: hsl(var(--foreground) / 0.9);
   }
   .ph-forbidden {
     background: rgba(239,68,68,.08);
@@ -726,4 +742,11 @@ const actionSteps = [
   }
 
   .ph-highlight { font-weight: 700; }
+
+  @media (max-width: 640px) {
+    .ph-hero { padding: 1.35rem 1.2rem; }
+    .ph-card { padding: 1.15rem 1.1rem; }
+    .ph-cat-title { font-size: 1rem; }
+    .ph-card-title { font-size: 1.02rem; }
+  }
 </style>

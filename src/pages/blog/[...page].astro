@@ -29,8 +29,8 @@ interface Props {
 const { page, uniqueTags, collectionsCount } = Astro.props
 
 const meta = {
-  description: 'Some posts or archives of my blog',
-  title: 'Blog'
+  description: 'هذیان — یادداشت‌های ذهنی سوله ۵۷ با رنگ‌های جزیره‌ای و سفر',
+  title: 'هذیان'
 }
 
 const paginationProps = {
@@ -50,27 +50,52 @@ const paginationProps = {
 ---
 
 <PageLayout {meta}>
-  <Button title='Back' href='/' style='back' />
-  <main class='blog-trippy mt-6 lg:mt-10'>
-    <div id='content-header' class='animate'>
-      <h1 class='mb-6 mt-6 text-3xl font-medium sm:mt-10'>Blog</h1>
+  <Button title='بازگشت' href='/' style='back' />
+  <main class='blog-trippy blog-hormuz mt-6 lg:mt-10'>
+    <div class='blog-hormuz-atmosphere' aria-hidden='true'>
+      <div
+        class='blog-hormuz-atmosphere__panel blog-hormuz-atmosphere__panel--a'
+        style="background-image:url('/images/blog/ochre-earth.jpg')"
+      >
+      </div>
+      <div
+        class='blog-hormuz-atmosphere__panel blog-hormuz-atmosphere__panel--b'
+        style="background-image:url('/images/blog/color-strata.jpg')"
+      >
+      </div>
+      <div
+        class='blog-hormuz-atmosphere__panel blog-hormuz-atmosphere__panel--c'
+        style="background-image:url('/images/blog/chroma-wash.jpg')"
+      >
+      </div>
+      <div class='blog-hormuz-atmosphere__veil'></div>
+    </div>
+
+    <section class='blog-hormuz-hero page-media-hero trippy-liquid' aria-label='هذیان'>
+      <p class='home-eyebrow'>رنگ خاک، نور جزیره</p>
+      <h1>هذیان</h1>
+      <p>
+        یادداشت‌هایی با حال‌وهوای خاک سرخ و رنگ‌های زنده — دوستانه، کمی سایکدلیک، و هنوز خوانا.
+      </p>
+    </section>
+
+    <div id='content-header' class='animate sr-only'>
+      <h1>هذیان</h1>
     </div>
     {
       page.data.length === 0 ? (
         <p>No posts yet.</p>
       ) : (
-        <div class='grid gap-y-16 sm:grid-cols-[3fr_1fr] sm:gap-x-8'>
+        <div class='blog-hormuz-grid grid gap-y-12 sm:grid-cols-[3fr_1fr] sm:gap-x-8'>
           <section aria-label='Blog posts list' class='animate' id='content'>
-            {/* header */}
-            <div class='mb-3 flex flex-col justify-between text-sm sm:mb-5 sm:flex-row'>
+            <div class='mb-4 flex flex-col justify-between gap-2 text-sm sm:mb-5 sm:flex-row'>
               <span class='text-muted-foreground'>
-                Page {page.currentPage} - Showing {page.data.length} of {collectionsCount} posts
+                صفحه {page.currentPage} — نمایش {page.data.length} از {collectionsCount} نوشته
               </span>
               <a aria-label='View all blog by years' href='/archives' data-astro-prefetch>
-                View all posts by years →
+                مشاهده همه بر اساس سال ←
               </a>
             </div>
-            {/* posts */}
             <ul class='flex flex-col gap-y-4 text-start'>
               {page.data.map((post) => (
                 <PostPreview {post} detailed />
@@ -79,12 +104,11 @@ const paginationProps = {
             <Paginator {...paginationProps} />
           </section>
 
-          {/* sidebar */}
           {!!uniqueTags.length && (
             <aside class='animate' id='sidebar'>
               <h2 class='mb-4 flex items-center text-lg font-semibold'>
                 <Icon name='tag-2' class='me-2' />
-                Tags
+                برچسب‌ها
               </h2>
               <ul class='text-bgColor flex flex-wrap gap-2'>
                 {uniqueTags.map((tag) => (
@@ -95,7 +119,7 @@ const paginationProps = {
               </ul>
               <span class='mt-4 block sm:text-end'>
                 <a aria-label='View all blog categories' href='/tags' data-astro-prefetch>
-                  View all →
+                  مشاهده همه ←
                 </a>
               </span>
             </aside>

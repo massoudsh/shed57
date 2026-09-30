@@ -24,25 +24,25 @@ const hasSidebar = Astro.slots.has('sidebar')
   <main
     class={cn(
       'content-layout mt-6 items-start gap-x-10 md:flex',
-      back === '/blog' && 'blog-trippy blog-hormuz'
+      back === '/blog' && 'blog-trippy blog-chroma'
     )}
   >
     {
       back === '/blog' && (
-        <div class='blog-hormuz-atmosphere blog-hormuz-atmosphere--post' aria-hidden='true'>
+        <div class='blog-chroma-atmosphere blog-chroma-atmosphere--post' aria-hidden='true'>
           <div
-            class='blog-hormuz-atmosphere__panel blog-hormuz-atmosphere__panel--a'
+            class='blog-chroma-atmosphere__panel blog-chroma-atmosphere__panel--a'
             style="background-image:url('/images/blog/ochre-earth.jpg')"
           />
           <div
-            class='blog-hormuz-atmosphere__panel blog-hormuz-atmosphere__panel--b'
+            class='blog-chroma-atmosphere__panel blog-chroma-atmosphere__panel--b'
             style="background-image:url('/images/blog/color-strata.jpg')"
           />
           <div
-            class='blog-hormuz-atmosphere__panel blog-hormuz-atmosphere__panel--c'
+            class='blog-chroma-atmosphere__panel blog-chroma-atmosphere__panel--c'
             style="background-image:url('/images/blog/chroma-wash.jpg')"
           />
-          <div class='blog-hormuz-atmosphere__veil' />
+          <div class='blog-chroma-atmosphere__veil' />
         </div>
       )
     }

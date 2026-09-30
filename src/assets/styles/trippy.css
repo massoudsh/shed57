@@ -371,8 +371,8 @@ html.dark body.trippy-body .page-media-hero {
   backdrop-filter: blur(10px) saturate(1.2);
 }
 
-/* ── Hormuz-inspired blog atmosphere (red ochre / chroma layers) ── */
-.blog-hormuz {
+/* ── Blog colorful image atmosphere (photo layers only) ── */
+.blog-chroma {
   --trippy-coral: 8 88% 58%;
   --trippy-amber: 28 96% 54%;
   --trippy-magenta: 318 68% 56%;
@@ -381,7 +381,7 @@ html.dark body.trippy-body .page-media-hero {
   isolation: isolate;
 }
 
-.blog-hormuz-atmosphere {
+.blog-chroma-atmosphere {
   pointer-events: none;
   position: absolute;
   inset: -1.25rem -0.75rem auto;
@@ -391,13 +391,13 @@ html.dark body.trippy-body .page-media-hero {
   border-radius: var(--radius-lg);
 }
 
-.blog-hormuz-atmosphere--post {
+.blog-chroma-atmosphere--post {
   inset: -1rem -0.5rem auto;
   height: min(42vh, 22rem);
   width: 100%;
 }
 
-.blog-hormuz-atmosphere__panel {
+.blog-chroma-atmosphere__panel {
   position: absolute;
   border-radius: 1.35rem;
   background-size: cover;
@@ -408,32 +408,32 @@ html.dark body.trippy-body .page-media-hero {
   box-shadow: 0 0 48px hsl(var(--trippy-coral) / 0.25);
 }
 
-.blog-hormuz-atmosphere__panel--a {
+.blog-chroma-atmosphere__panel--a {
   inset: 8% auto auto 0;
   width: 46%;
   height: 78%;
   transform: rotate(-3deg);
-  animation: blog-hormuz-float 16s ease-in-out infinite alternate;
+  animation: blog-chroma-float 16s ease-in-out infinite alternate;
 }
 
-.blog-hormuz-atmosphere__panel--b {
+.blog-chroma-atmosphere__panel--b {
   inset: 0 0 auto auto;
   width: 52%;
   height: 70%;
   transform: rotate(2.5deg);
   opacity: 0.4;
-  animation: blog-hormuz-float 20s ease-in-out infinite alternate-reverse;
+  animation: blog-chroma-float 20s ease-in-out infinite alternate-reverse;
 }
 
-.blog-hormuz-atmosphere__panel--c {
+.blog-chroma-atmosphere__panel--c {
   inset: auto 18% 0 auto;
   width: 38%;
   height: 48%;
   opacity: 0.3;
-  animation: blog-hormuz-float 14s ease-in-out infinite alternate;
+  animation: blog-chroma-float 14s ease-in-out infinite alternate;
 }
 
-.blog-hormuz-atmosphere__veil {
+.blog-chroma-atmosphere__veil {
   position: absolute;
   inset: 0;
   background:
@@ -443,13 +443,13 @@ html.dark body.trippy-body .page-media-hero {
     radial-gradient(ellipse 40% 40% at 60% 80%, hsl(var(--trippy-magenta) / 0.18), transparent 55%);
 }
 
-html.dark .blog-hormuz-atmosphere__panel {
+html.dark .blog-chroma-atmosphere__panel {
   opacity: 0.28;
   mix-blend-mode: screen;
   filter: saturate(1.55) contrast(1.08) brightness(0.95);
 }
 
-html.dark .blog-hormuz-atmosphere__veil {
+html.dark .blog-chroma-atmosphere__veil {
   background:
     linear-gradient(180deg, hsl(var(--background) / 0.35), hsl(var(--background) / 0.92) 80%, hsl(var(--background))),
     radial-gradient(ellipse 60% 50% at 20% 30%, hsl(var(--trippy-coral) / 0.38), transparent 60%),
@@ -457,36 +457,20 @@ html.dark .blog-hormuz-atmosphere__veil {
     radial-gradient(ellipse 40% 40% at 60% 80%, hsl(var(--trippy-magenta) / 0.26), transparent 55%);
 }
 
-.blog-hormuz-hero {
+
+.blog-chroma-grid {
   position: relative;
   z-index: 1;
-  margin-bottom: 1.75rem;
-  padding: clamp(1.25rem, 3.5vw, 1.85rem);
 }
 
-.blog-hormuz-hero h1 {
-  margin: 0.35rem 0 0.65rem;
-  font-size: clamp(1.85rem, 4.5vw, 2.6rem);
-  font-weight: 850;
-  line-height: 1.25;
-}
-
-.blog-hormuz-hero p {
-  margin: 0;
-  max-width: 38rem;
-  font-size: 1.02rem;
-  line-height: 1.9;
-  color: hsl(var(--foreground) / 0.88);
-}
-
-.blog-hormuz-grid {
+.blog-chroma #content-header {
   position: relative;
   z-index: 1;
 }
 
 /* Readable glass over colorful atmosphere */
-.blog-hormuz #content ul > li,
-.blog-hormuz .post-preview {
+.blog-chroma #content ul > li,
+.blog-chroma .post-preview {
   background:
     linear-gradient(150deg, hsl(var(--card) / 0.94), hsl(var(--card) / 0.72)),
     radial-gradient(circle at 100% 0%, hsl(var(--trippy-coral) / 0.16), transparent 48%),
@@ -498,45 +482,42 @@ html.dark .blog-hormuz-atmosphere__veil {
     0 0 40px hsl(var(--trippy-coral) / 0.12);
 }
 
-.blog-hormuz #content {
+.blog-chroma #content {
   position: relative;
   z-index: 1;
   color: hsl(var(--foreground));
 }
 
-.blog-hormuz #content p,
-.blog-hormuz #content li {
+.blog-chroma #content p,
+.blog-chroma #content li {
   color: hsl(var(--foreground) / 0.92);
 }
 
-@keyframes blog-hormuz-float {
+@keyframes blog-chroma-float {
   from {
-    transform: translateY(0) rotate(var(--blog-hormuz-rot, 0deg));
+    transform: translateY(0) rotate(var(--blog-chroma-rot, 0deg));
   }
   to {
-    transform: translateY(-10px) rotate(calc(var(--blog-hormuz-rot, 0deg) + 1.2deg));
+    transform: translateY(-10px) rotate(calc(var(--blog-chroma-rot, 0deg) + 1.2deg));
   }
 }
 
-.blog-hormuz-atmosphere__panel--a {
-  --blog-hormuz-rot: -3deg;
+.blog-chroma-atmosphere__panel--a {
+  --blog-chroma-rot: -3deg;
 }
-.blog-hormuz-atmosphere__panel--b {
-  --blog-hormuz-rot: 2.5deg;
+.blog-chroma-atmosphere__panel--b {
+  --blog-chroma-rot: 2.5deg;
 }
-.blog-hormuz-atmosphere__panel--c {
-  --blog-hormuz-rot: 0deg;
+.blog-chroma-atmosphere__panel--c {
+  --blog-chroma-rot: 0deg;
 }
 
 @media (max-width: 639px) {
-  .blog-hormuz-atmosphere {
+  .blog-chroma-atmosphere {
     height: min(38vh, 18rem);
   }
-  .blog-hormuz-atmosphere__panel--c {
+  .blog-chroma-atmosphere__panel--c {
     display: none;
-  }
-  .blog-hormuz-hero p {
-    font-size: 0.95rem;
   }
 }
 
@@ -734,7 +715,7 @@ body.trippy-body .voice-filters .shell-control[aria-pressed='true'] {
   body.trippy-body #content-header h1,
   .page-media-hero h2,
   .brand-number,
-  .blog-hormuz-atmosphere__panel {
+  .blog-chroma-atmosphere__panel {
     animation: none !important;
   }
 

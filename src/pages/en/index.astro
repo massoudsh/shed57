@@ -55,7 +55,7 @@ const aboutText = [
     <section
       class='landing-hero trippy-liquid'
       id='content-header'
-      data-landing-hero='beautiful'
+      data-landing-hero='elevated'
       aria-label='Shed 57 introduction'
     >
       <div class='landing-hero__visual'>
@@ -70,6 +70,8 @@ const aboutText = [
           fetchpriority='high'
         />
         <div class='landing-hero__wash' aria-hidden='true'></div>
+        <div class='landing-hero__aurora' aria-hidden='true'></div>
+        <div class='landing-hero__grain' aria-hidden='true'></div>
       </div>
 
       <div class='landing-hero__copy text-left'>
@@ -79,10 +81,14 @@ const aboutText = [
         <p class='landing-headline landing-reveal' data-reveal='2'>{headline}</p>
         <p class='landing-lede home-lede landing-reveal' data-reveal='3'>{t.home.description}</p>
         <div class='landing-ctas landing-reveal' data-reveal='4'>
-          <Button href='/en/blog' variant='default' size='md'>{t.home.readBlog}</Button>
+          <Button href='/en/blog' variant='default' size='lg'>{t.home.readBlog}</Button>
           <Button href='/en/projects' variant='outline' size='md'>{t.home.viewProjects}</Button>
         </div>
       </div>
+
+      <a class='landing-scroll-cue landing-reveal' data-reveal='4' href='#content' aria-label='Continue down the page'>
+        <span aria-hidden='true'></span>
+      </a>
     </section>
 
     <div id='content' class='home-content landing-body animate flex w-full max-w-[64rem] flex-col gap-y-12'>

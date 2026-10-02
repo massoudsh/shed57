@@ -5,6 +5,7 @@ import config from 'virtual:config'
 import { cn, getFormattedDate } from '../../utils'
 import { QRCode } from '../advanced'
 import { Icon } from '../user'
+import { getWriter, writerDisplayName } from '../../utils/writers'
 
 interface Props<T extends CollectionKey> {
   data: InferEntrySchema<T>
@@ -12,11 +13,14 @@ interface Props<T extends CollectionKey> {
 }
 
 const {
-  data: { heroImage, title, publishDate },
+  data: { heroImage, title, publishDate, author: authorSlug },
   class: className
 } = Astro.props
 
 const image = typeof heroImage?.src === 'string' ? heroImage?.src : (heroImage?.src?.src ?? '')
+const writer = await getWriter(typeof authorSlug === 'string' ? authorSlug : 'massoud')
+const authorLabel = writerDisplayName(writer, 'fa')
+const authorHref = `/writers/${typeof authorSlug === 'string' ? authorSlug : 'massoud'}`
 
 const shares = {
   weibo: {
@@ -49,7 +53,9 @@ const shares = {
   <div class='flex flex-row flex-wrap justify-start gap-x-5 gap-y-1 sm:gap-x-8'>
     <div class='flex gap-x-2 sm:flex-col'>
       <span>Author</span>
-      <span class='text-sm text-foreground max-sm:place-self-center'>{config.author}</span>
+      <a class='text-sm text-foreground max-sm:place-self-center' href={authorHref}>
+        {authorLabel}
+      </a>
     </div>
     {
       publishDate && (

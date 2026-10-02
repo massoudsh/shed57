@@ -40,6 +40,7 @@ export const theme = {
   header: {
     menu: [
       { title: 'هذیان', link: '/blog' },
+      { title: 'نویسنده‌ها', link: '/writers' },
       { title: 'پروژه‌ها', link: '/projects' },
       { title: 'ران‌بوک', link: '/runbook' },
       { title: 'آوا', link: '/voice' },

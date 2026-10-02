@@ -1,0 +1,98 @@
+---
+import PageLayout from '@/layouts/CommonPage.astro'
+import { getAllWriters, writerDisplayName } from '@/utils/writers'
+import { getLanguageFromPath } from '@/utils/translations'
+
+const writers = await getAllWriters()
+const lang = getLanguageFromPath(Astro.url.pathname) === 'en' ? 'en' : 'fa'
+const isRTL = lang === 'fa'
+---
+
+<PageLayout
+  title={isRTL ? 'نویسنده‌ها' : 'Writers'}
+  info={{ slug: '/writers', hideComment: true }}
+>
+  <section class='page-media-hero trippy-liquid'>
+    <div>
+      <p class='home-eyebrow'>{isRTL ? 'صداهای سوله ۵۷' : 'Voices of Shed 57'}</p>
+      <h2>{isRTL ? 'نویسنده‌ها' : 'Writers'}</h2>
+      <p>
+        {
+          isRTL
+            ? 'سوله ۵۷ چند نویسنده دارد؛ هر کدام با لحن و مسیر خود.'
+            : 'Shed 57 has multiple writers — each with their own voice and path.'
+        }
+      </p>
+    </div>
+  </section>
+
+  <ul class='writers-grid' role='list'>
+    {
+      writers.map((writer) => {
+        const display = writerDisplayName(writer, lang)
+        const bio = lang === 'fa' ? writer.data.bioFa || writer.data.bio : writer.data.bio
+        const roleLabel =
+          writer.data.role === 'founder'
+            ? isRTL
+              ? 'بنیان‌گذار'
+              : 'Founder'
+            : isRTL
+              ? 'نویسنده'
+              : 'Writer'
+        return (
+          <li class='writer-card card-surface trippy-liquid'>
+            <a href={`/writers/${writer.id}`} class='writer-card__link'>
+              <p class='home-eyebrow'>{roleLabel}</p>
+              <h2>{display}</h2>
+              {writer.data.pronouns && (
+                <p class='writer-card__pronouns' dir='ltr'>
+                  {writer.data.pronouns}
+                </p>
+              )}
+              {bio && <p>{bio}</p>}
+            </a>
+          </li>
+        )
+      })
+    }
+  </ul>
+</PageLayout>
+
+<style>
+  .writers-grid {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 720px) {
+    .writers-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .writer-card {
+    padding: 1.25rem 1.35rem;
+  }
+  .writer-card__link {
+    display: grid;
+    gap: 0.45rem;
+    text-decoration: none;
+    color: inherit;
+  }
+  .writer-card h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: hsl(var(--foreground));
+  }
+  .writer-card p {
+    margin: 0;
+    color: hsl(var(--muted-foreground));
+    line-height: 1.8;
+  }
+  .writer-card__pronouns {
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+</style>

@@ -8,6 +8,27 @@ function removeDupsAndLowerCase(array: string[]) {
   return Array.from(distinctItems)
 }
 
+const authors = defineCollection({
+  loader: glob({ base: './src/content/authors', pattern: '**/*.{md,mdx}' }),
+  schema: z.object({
+    name: z.string().min(1),
+    nameFa: z.string().optional(),
+    pronouns: z.string().optional(),
+    role: z.enum(['founder', 'writer']).default('writer'),
+    bio: z.string().optional(),
+    bioFa: z.string().optional(),
+    avatar: z.string().optional(),
+    links: z
+      .array(
+        z.object({
+          label: z.string(),
+          href: z.string().url()
+        })
+      )
+      .default([])
+  })
+})
+
 const blog = defineCollection({
   // Load Markdown and MDX files in the `src/content/blog/` directory.
   loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
@@ -20,6 +41,8 @@ const blog = defineCollection({
       publishDate: z.coerce.date(),
       // Optional
       updatedDate: z.coerce.date().optional(),
+      /** Author slug — matches `src/content/authors/<slug>.md` */
+      author: z.string().default('massoud'),
       heroImage: z
         .object({
           src: image(),
@@ -39,4 +62,4 @@ const blog = defineCollection({
     })
 })
 
-export const collections = { blog }
+export const collections = { authors, blog }

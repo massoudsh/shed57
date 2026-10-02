@@ -91,7 +91,7 @@ const aboutHref = currentLang === 'en' ? '/en/about' : '/about'
     <section
       class='landing-hero trippy-liquid'
       id='content-header'
-      data-landing-hero='beautiful'
+      data-landing-hero='elevated'
       aria-label={isRTL ? 'معرفی سوله ۵۷' : 'Shed 57 introduction'}
     >
       <div class='landing-hero__visual' aria-hidden='false'>
@@ -119,10 +119,19 @@ const aboutHref = currentLang === 'en' ? '/en/about' : '/about'
           {t.home.description}
         </p>
         <div class='landing-ctas landing-reveal' data-reveal='4'>
-          <Button href={blogHref} variant='default' size='md'>{t.home.readBlog}</Button>
+          <Button href={blogHref} variant='default' size='lg'>{t.home.readBlog}</Button>
           <Button href={projectsHref} variant='outline' size='md'>{t.home.viewProjects}</Button>
         </div>
       </div>
+
+      <a
+        class='landing-scroll-cue landing-reveal'
+        data-reveal='4'
+        href='#content'
+        aria-label={isRTL ? 'ادامهٔ صفحه' : 'Continue down the page'}
+      >
+        <span aria-hidden='true'></span>
+      </a>
     </section>
 
     <div

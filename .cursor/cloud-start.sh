@@ -5,6 +5,14 @@ set -euo pipefail
 
 cd /workspace
 
+# Match cloud-install.sh: prefer the Node installed into /usr/local/bin.
+export PATH="/usr/local/bin:${PATH}"
+hash -r
+if ! node -e 'const [major, minor] = process.versions.node.split(".").map(Number); process.exit(major > 22 || (major === 22 && minor >= 19) ? 0 : 1)'; then
+  echo "Node $(node -v 2>/dev/null || echo missing) is older than 22.19. Run bash .cursor/cloud-install.sh first." >&2
+  exit 1
+fi
+
 if curl -sf -o /dev/null --max-time 2 http://127.0.0.1:4321/; then
   echo "Astro dev server is already listening on 127.0.0.1:4321"
   exit 0

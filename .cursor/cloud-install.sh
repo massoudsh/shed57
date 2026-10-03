@@ -7,6 +7,33 @@ cd /workspace
 
 export DEBIAN_FRONTEND=noninteractive
 
+# Agent images can shadow `node` with an older binary (currently v22.14 under
+# /exec-daemon). undici in the lockfile requires Node >= 22.19, so install a
+# current Node 22 into /usr/local/bin and prefer it on PATH.
+export PATH="/usr/local/bin:${PATH}"
+hash -r
+node_ok() {
+  node -e 'const [major, minor] = process.versions.node.split(".").map(Number); process.exit(major > 22 || (major === 22 && minor >= 19) ? 0 : 1)'
+}
+if ! node_ok; then
+  node_version=22.22.2
+  tmp="$(mktemp -d)"
+  curl -fsSL "https://nodejs.org/dist/v${node_version}/node-v${node_version}-linux-x64.tar.xz" \
+    | tar -xJ -C "$tmp" --strip-components=1
+  sudo cp -a "$tmp/bin/." /usr/local/bin/
+  sudo cp -a "$tmp/lib/." /usr/local/lib/
+  if [[ -d "$tmp/include" ]]; then
+    sudo cp -a "$tmp/include/." /usr/local/include/
+  fi
+  if [[ -d "$tmp/share" ]]; then
+    sudo cp -a "$tmp/share/." /usr/local/share/
+  fi
+  rm -rf "$tmp"
+  hash -r
+fi
+node_ok
+echo "Using Node $(node -v) at $(command -v node)"
+
 if ! command -v psql >/dev/null 2>&1; then
   sudo apt-get update
   sudo apt-get install -y postgresql postgresql-contrib

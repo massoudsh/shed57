@@ -3,7 +3,7 @@
 # Astro is bound to 127.0.0.1:4321 by astro.config.ts.
 set -euo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")/.."
+cd /workspace
 
 if curl -sf -o /dev/null --max-time 2 http://127.0.0.1:4321/; then
   echo "Astro dev server is already listening on 127.0.0.1:4321"

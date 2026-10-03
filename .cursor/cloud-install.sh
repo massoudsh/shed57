@@ -3,7 +3,7 @@
 # Installs local PostgreSQL, refreshes npm dependencies, and syncs Prisma.
 set -euo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")/.."
+cd /workspace
 
 export DEBIAN_FRONTEND=noninteractive
 

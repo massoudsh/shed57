@@ -1,14 +1,13 @@
 # تغییر در انتظار اعمال: CI workflow (`ci.yml`)
 
-توکن فعلی متصل به این محیط، اسکوپ `workflow` گیت‌هاب را ندارد، بنابراین گیت‌هاب
-push مستقیم تغییرات `.github/workflows/ci.yml` را رد می‌کند. این تغییر بخشی از
-رفع ایشو #13 است و باید به یکی از این دو روش اعمال شود:
+> **به‌روز ۲۰۲۶-۱۰-۰۳:** `.github/workflows/deploy-arvan.yml` روی `main` فعال است.
+> Deploy production هنوز به secrets `DEPLOY_HOST` / `DEPLOY_USER` /
+> `DEPLOY_SSH_KEY` و trigger دستی `workflow_dispatch` (یا SSH مستقیم به
+> `85.198.50.188`) نیاز دارد. توکن این محیط نمی‌تواند secrets را لیست کند و
+> `workflow_dispatch` API را با 403 رد می‌کند.
 
-1. توکن/PAT با اسکوپ `workflow` بسازید و از طریق آن push کنید، یا
-2. دیف زیر را مستقیم در گیت‌هاب (وب یا `gh` روی ماشین لوکال با مجوز کافی) روی
-   `.github/workflows/ci.yml` اعمال کنید.
-
-پس از اعمال، این فایل (`docs/CI-WORKFLOW-PENDING.md`) قابل حذف است.
+دیف `ci.yml` زیر (ایشو #13) اگر هنوز روی ریپو نیست، روی
+`.github/workflows/ci.yml` اعمال شود. پس از اعمال کامل، این فایل قابل حذف است.
 
 ## دیف
 

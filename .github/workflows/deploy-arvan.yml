@@ -1,29 +1,29 @@
-# TEMPLATE ONLY — do not enable until repository secrets exist.
-# Copy to .github/workflows/deploy-arvan.yml when a GitHub token with
-# `workflow` scope can push workflow files (see docs/CI-WORKFLOW-PENDING.md).
-#
-# Required repository secrets (names only — never commit values):
-#   DEPLOY_HOST          — Cloud Server hostname or IP
-#   DEPLOY_USER          — SSH user
-#   DEPLOY_SSH_KEY       — private key for that user
-#   DEPLOY_SSH_KNOWN_HOSTS — optional known_hosts line(s)
-#
-# This workflow SSHes in and rebuilds; it does not call Arvan APIs and
-# does not invent API keys.
+# Arvan Cloud Server SSH deploy.
+# Requires repository secrets: DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY
+# (optional: DEPLOY_SSH_KNOWN_HOSTS). Trigger via Actions → workflow_dispatch.
+# Does not call Arvan APIs and does not invent credentials.
 
 name: Deploy to Arvan Cloud Server
 
 on:
   workflow_dispatch:
-  # Uncomment when ready for continuous deploy:
-  # push:
-  #   branches: [main]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    if: ${{ secrets.DEPLOY_HOST != '' && secrets.DEPLOY_USER != '' && secrets.DEPLOY_SSH_KEY != '' }}
     steps:
+      - name: Check deploy secrets
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          missing=0
+          [ -n "$DEPLOY_HOST" ] || { echo "::error::Missing secret DEPLOY_HOST"; missing=1; }
+          [ -n "$DEPLOY_USER" ] || { echo "::error::Missing secret DEPLOY_USER"; missing=1; }
+          [ -n "$DEPLOY_SSH_KEY" ] || { echo "::error::Missing secret DEPLOY_SSH_KEY"; missing=1; }
+          exit "$missing"
+
       - name: Deploy over SSH
         uses: appleboy/ssh-action@v1.2.0
         with:
@@ -47,3 +47,4 @@ jobs:
               echo "No pm2/systemd unit found; build updated but process not restarted."
               exit 1
             fi
+            git rev-parse HEAD

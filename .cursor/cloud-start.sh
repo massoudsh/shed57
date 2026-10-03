@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Boot script: local PostgreSQL plus the Astro dev server.
-# Astro is bound to 127.0.0.1:4321 by astro.config.ts.
+# Boot script: local PostgreSQL plus the Next.js dev server.
+# Next listens on 127.0.0.1:3000 (web/ package).
 set -euo pipefail
 
 cd /workspace
@@ -13,8 +13,8 @@ if ! node -e 'const [major, minor] = process.versions.node.split(".").map(Number
   exit 1
 fi
 
-if curl -sf -o /dev/null --max-time 2 http://127.0.0.1:4321/; then
-  echo "Astro dev server is already listening on 127.0.0.1:4321"
+if curl -sf -o /dev/null --max-time 2 http://127.0.0.1:3000/; then
+  echo "Next.js dev server is already listening on 127.0.0.1:3000"
   exit 0
 fi
 

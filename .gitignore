@@ -62,6 +62,8 @@ Sessionx.vim
 # build output
 dist/
 .astro/
+.next/
+web/.next/
 .vercel/
 # logs
 npm-debug.log*

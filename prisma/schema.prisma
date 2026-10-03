@@ -5,6 +5,12 @@ generator client {
   provider = "prisma-client-js"
 }
 
+// Next.js app resolves @prisma/client from web/node_modules
+generator client_web {
+  provider = "prisma-client-js"
+  output   = "../web/node_modules/.prisma/client"
+}
+
 datasource db {
   provider = "postgresql" // Using PostgreSQL for production readiness
   url      = env("DATABASE_URL")

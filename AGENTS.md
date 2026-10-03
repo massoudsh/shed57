@@ -47,9 +47,9 @@
 
 ## Cursor Cloud specific instructions
 
-- Node.js 22.12 or newer is required (Astro 6.4). Install with npm and `package-lock.json` (`npm ci`). Do not use `bun.lock` for dependency install.
-- `.cursor/cloud-install.sh` installs local PostgreSQL, writes a gitignored `.env` when missing, runs `npm ci`, then `prisma db push` and `prisma db seed`. `.cursor/cloud-start.sh` starts PostgreSQL and `npm run dev`.
-- The dev server listens on `http://127.0.0.1:4321` (`host` is set in `astro.config.ts`). The local role and database are both named `shed57` and are for this VM only.
+- Node.js 22.12 or newer is required (Next.js 15). Install with npm and `package-lock.json` (`npm ci` at repo root and `npm ci --prefix web`). Do not use `bun.lock` for dependency install.
+- `.cursor/cloud-install.sh` installs local PostgreSQL, writes a gitignored `.env` when missing, runs root + `web/` `npm ci`, then `prisma db push` and seeds with `npx tsx prisma/seed.ts`. `.cursor/cloud-start.sh` starts PostgreSQL and `npm run dev` (Next in `web/`).
+- The Next.js app lives in `web/` and listens on `http://127.0.0.1:3000`. The local role and database are both named `shed57` and are for this VM only.
 - Admin email is `admin@shed57.local`. The password is the `ADMIN_PASSWORD` value created in `.env`.
-- `npm run db:seed` does not run `prisma/seed.ts`: the `prisma.seed` field sits inside `scripts` instead of at the top level of `package.json`. Seed with `npx tsx prisma/seed.ts`.
-- Verify with `npm run lint:ci`, `npm run check`, and `npx tsx scripts/smoke-test.ts http://127.0.0.1:4321`. A newsletter signup `POST /api/subscribe` checks Prisma. Do not use browser automation.
+- Prefer `npm run db:seed` (top-level `prisma.seed`) or `npx tsx prisma/seed.ts`.
+- Verify with `npm run lint:ci`, `npm run check`, and `npx tsx scripts/smoke-test.ts http://127.0.0.1:3000`. A newsletter signup `POST /api/subscribe` checks Prisma. Do not use browser automation.

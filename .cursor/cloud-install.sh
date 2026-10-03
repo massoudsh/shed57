@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Idempotent Cloud Agent install for Shed57.
+# Idempotent Cloud Agent install for Shed57 (Next.js in web/).
 # Installs local PostgreSQL, refreshes npm dependencies, and syncs Prisma.
 set -euo pipefail
 
@@ -72,19 +72,19 @@ JWT_SECRET="${jwt_secret}"
 SESSION_SECRET="${session_secret}"
 ADMIN_EMAIL="admin@shed57.local"
 ADMIN_PASSWORD="${admin_password}"
-SITE_URL="http://127.0.0.1:4321"
+SITE_URL="http://127.0.0.1:3000"
 SITE_NAME="Shed57"
 SITE_DESCRIPTION="Local development"
 NODE_ENV="development"
-PORT="4321"
+PORT="3000"
 PUBLIC_ASSET_BASE=""
 EOF
   chmod 600 .env
 fi
 
 npm ci
+npm ci --prefix web
 npx prisma db push
-# package.json nests "prisma.seed" under "scripts", so `prisma db seed` is a no-op.
 npx tsx prisma/seed.ts
 
 # Data files stay on disk; the server itself must be started on each boot.

@@ -1,0 +1,49 @@
+# TEMPLATE ONLY — do not enable until repository secrets exist.
+# Copy to .github/workflows/deploy-arvan.yml when a GitHub token with
+# `workflow` scope can push workflow files (see docs/CI-WORKFLOW-PENDING.md).
+#
+# Required repository secrets (names only — never commit values):
+#   DEPLOY_HOST          — Cloud Server hostname or IP
+#   DEPLOY_USER          — SSH user
+#   DEPLOY_SSH_KEY       — private key for that user
+#   DEPLOY_SSH_KNOWN_HOSTS — optional known_hosts line(s)
+#
+# This workflow SSHes in and rebuilds; it does not call Arvan APIs and
+# does not invent API keys.
+
+name: Deploy to Arvan Cloud Server
+
+on:
+  workflow_dispatch:
+  # Uncomment when ready for continuous deploy:
+  # push:
+  #   branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.DEPLOY_HOST != '' && secrets.DEPLOY_USER != '' && secrets.DEPLOY_SSH_KEY != '' }}
+    steps:
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script_stop: true
+          script: |
+            set -euo pipefail
+            cd /var/www/shed57
+            git fetch origin main
+            git checkout main
+            git pull --ff-only origin main
+            npm ci
+            npm run build
+            if command -v pm2 >/dev/null 2>&1; then
+              pm2 restart shed57 || pm2 start npm --name shed57 -- run start
+            elif systemctl is-enabled shed57 >/dev/null 2>&1; then
+              sudo systemctl restart shed57
+            else
+              echo "No pm2/systemd unit found; build updated but process not restarted."
+              exit 1
+            fi

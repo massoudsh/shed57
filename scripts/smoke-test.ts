@@ -1,18 +1,15 @@
 /**
  * smoke-test.ts
- * تست سریع سایت روی Raspberry Pi 400 (یا هر host دیگری)
+ * Quick site smoke checks for local/prod hosts.
  *
- * استفاده:
+ * Usage:
  *   npx tsx scripts/smoke-test.ts [base-url]
  *
- * مثال (لوکال):
- *   npx tsx scripts/smoke-test.ts http://localhost:4321
- *
- * مثال (Pi روی شبکه):
- *   npx tsx scripts/smoke-test.ts http://192.168.1.x:4321
+ * Example:
+ *   npx tsx scripts/smoke-test.ts http://localhost:3000
  */
 
-const BASE_URL = process.argv[2]?.replace(/\/$/, '') || 'http://localhost:4321'
+const BASE_URL = process.argv[2]?.replace(/\/$/, '') || 'http://localhost:3000'
 
 interface TestCase {
   name: string
@@ -24,16 +21,17 @@ interface TestCase {
 const TESTS: TestCase[] = [
   { name: 'صفحه اصلی', path: '/', expectedStatus: 200, bodyContains: 'سوله' },
   { name: 'وبلاگ', path: '/blog', expectedStatus: 200 },
-  { name: 'درباره', path: '/about', expectedStatus: 200 },
+  { name: 'نویسنده‌ها', path: '/writers', expectedStatus: 200 },
+  { name: 'درباره', path: '/about', expectedStatus: 200, bodyContains: 'مسعود' },
   { name: 'پروژه‌ها', path: '/projects', expectedStatus: 200 },
   { name: 'ران‌بوک', path: '/runbook', expectedStatus: 200 },
   { name: 'RSS Feed', path: '/rss.xml', expectedStatus: 200, bodyContains: '<rss' },
-  { name: 'Sitemap', path: '/sitemap-index.xml', expectedStatus: 200 },
+  { name: 'Sitemap', path: '/sitemap.xml', expectedStatus: 200 },
   { name: 'Quote API', path: '/api/quote.json', expectedStatus: 200 },
   { name: 'صفحه ۴۰۴', path: '/this-does-not-exist-xyz', expectedStatus: 404 },
-  { name: 'Robots.txt', path: '/robots.txt', expectedStatus: 200, bodyContains: 'User-agent' },
+  { name: 'Robots.txt', path: '/robots.txt', expectedStatus: 200, bodyContains: 'User-Agent' },
   { name: 'فونت Vazir', path: '/fonts/persian/Vazir.ttf', expectedStatus: 200 },
-  { name: 'favicon', path: '/favicon/favicon.ico', expectedStatus: 200 },
+  { name: 'favicon', path: '/favicon/favicon.ico', expectedStatus: 200 }
 ]
 
 async function runTest(test: TestCase): Promise<{ pass: boolean; note: string }> {

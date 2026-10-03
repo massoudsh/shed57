@@ -4,8 +4,8 @@
   "start": "bash .cursor/cloud-start.sh",
   "ports": [
     {
-      "name": "astro",
-      "port": 4321
+      "name": "next",
+      "port": 3000
     }
   ]
 }

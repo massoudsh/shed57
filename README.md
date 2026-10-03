@@ -4,7 +4,7 @@
 
 > **Live site:** [massoud.dev](https://massoud.dev) · Arvan preview: http://85.198.50.188/
 
-> Stack decision: **stay on Astro**. A short Next.js App Router experiment under `web/` was tried and fully reverted.
+> Stack: **Next.js 15 App Router** in `web/` (Astro runtime removed).
 
 ---
 
@@ -12,14 +12,16 @@
 
 | لایه | ابزار |
 |---|---|
-| Framework | [Astro 7](https://astro.build) + [astro-pure](https://astro-pure.js.org) 1.4.x |
-| Adapter | `@astrojs/node` (SSR, standalone) |
-| Styling | UnoCSS + custom CSS |
+| Framework | [Next.js 15](https://nextjs.org) App Router (`web/`) |
+| Runtime | Node standalone (`output: 'standalone'`) |
+| Styling | Tailwind CSS 4 + custom CSS (`src/assets/styles`) |
+| Motion | Framer Motion (landing hero) |
 | Fonts | Satoshi (en) / Vazir woff2 (fa) |
-| Database | Prisma 6.x + Supabase (PostgreSQL) |
+| Database | Prisma 6.x + PostgreSQL |
 | Auth | JWT + bcryptjs (admin-only) |
-| Deploy | Self-hosted / ArvanCloud Cloud Server (Node) + Raspberry Pi 400 (static assets, optional) |
-| Language | TypeScript + Astro |
+| Validation | Zod |
+| Deploy | Self-hosted / ArvanCloud Cloud Server (Node) |
+| Language | TypeScript + React |
 
 ---
 
@@ -27,15 +29,11 @@
 
 - وبلاگ سریع، مینیمال و ریسپانسیو
 - پشتیبانی کامل از RTL و فارسی (`dir="rtl"`)
-- پشتیبانی از زبان انگلیسی با مسیر `/en/`
-- جستجوی full-text در کل سایت
-- RSS feed و sitemap خودکار
-- صفحات SEO-friendly و Open Graph image پویا
-- Table of Contents و lightbox برای تصاویر
-- رندر فرمول‌های ریاضی با KaTeX
-- سیستم کامنت با Waline
-- پنل ادمین محافظت‌شده با JWT
-- سرویس‌دهی دارایی از Raspberry Pi لوکال (اختیاری)
+- صفحه انگلیسی `/en` (homepage)
+- جستجوی نوشته‌ها (`/search` + `/api/search`)
+- RSS feed و sitemap
+- چندنویسنده (`/writers`)
+- پنل ادمین محافظت‌شده با session/JWT
 - Smoke test و watermark script
 
 ---
@@ -45,6 +43,7 @@
 ```
 /             — صفحه اصلی (hero + sections)
 /blog         — لیست پست‌ها
+/writers      — نویسنده‌ها
 /about        — درباره من
 /projects     — پروژه‌ها
 /voice        — صدا
@@ -54,16 +53,16 @@
 /partners-handbook — مرام‌نامه شرکا
 /sponsorship  — حمایت مالی
 /links        — لینک‌ها
-/admin        — پنل مدیریت (JWT-protected)
-/api/quote.json — endpoint نقل‌قول تصادفی
+/admin        — پنل مدیریت
+/api/quote.json — endpoint نقل‌قول
 ```
 
 ---
 
 ## پیش‌نیازها
 
-- **Node.js** 18.0.0 یا بالاتر
-- **PostgreSQL** (یا Supabase)
+- **Node.js** 22.12 یا بالاتر
+- **PostgreSQL**
 - **Git**
 
 ---
@@ -71,174 +70,34 @@
 ## شروع سریع
 
 ```bash
-# ۱. نصب وابستگی‌ها
-npm install
+# ۱. نصب وابستگی‌ها (root + web)
+npm ci
+npm ci --prefix web
 
 # ۲. تنظیم متغیرهای محیطی
 npm run setup:env
 # یا دستی: cp env.example .env
 
-# ۳. راه‌اندازی دیتابیس (اختیاری)
-npm run db:generate
-npm run db:push
-npm run db:seed
+# ۳. دیتابیس
+npx prisma db push
+npx tsx prisma/seed.ts
 
-# ۴. اجرای سرور توسعه
+# ۴. توسعه
 npm run dev
-# سایت روی http://127.0.0.1:4321/ بالا می‌آید
+# → http://localhost:3000
 ```
 
----
+### Scripts
 
-## متغیرهای محیطی
+| Script | توضیح |
+|--------|--------|
+| `npm run dev` | Next.js dev server (`web/`, port 3000) |
+| `npm run build` | Production build |
+| `npm run start` | Production server |
+| `npm run lint` / `lint:ci` | ESLint in `web/` |
+| `npm run check` | TypeScript check |
+| `npm run smoke` | HTTP smoke tests |
 
-فایل `env.example` را به `.env` کپی کنید و مقادیر را تنظیم کنید:
+Content lives in `src/content/{blog,authors}/`; legal pages in `content/terms/`. Shared CSS is in `src/assets/styles/` (symlinked into `web/styles/legacy`).
 
-```bash
-# دیتابیس (ضروری)
-DATABASE_URL="postgresql://username:password@localhost:5432/your_database"
-
-# احراز هویت (ضروری)
-JWT_SECRET="your-secure-jwt-secret"
-SESSION_SECRET="your-secure-session-secret"
-
-# ادمین (ضروری)
-ADMIN_EMAIL="admin@yourdomain.com"
-ADMIN_PASSWORD="your-secure-admin-password"
-
-# آدرس سایت (اختیاری)
-SITE_URL="https://yourdomain.com"
-
-# سرویس دارایی از Raspberry Pi (اختیاری)
-# PUBLIC_ASSET_BASE="http://192.168.1.x:8080"
-# برای سرو از همان سرور اصلی خالی بگذار
-PUBLIC_ASSET_BASE=""
-```
-
-لیست کامل متغیرها در [`env.example`](./env.example) موجود است.
-
----
-
-## مدیریت محتوا
-
-### نوشتن پست جدید
-
-```bash
-npm run new
-```
-
-این دستور یک scaffold تعاملی برای ساختن پست جدید اجرا می‌کند.
-
-### ساختار frontmatter
-
-```yaml
----
-title: "عنوان پست"
-description: "توضیح کوتاه"
-pubDate: "2024-01-01"
-heroImage: "/path/to/image.jpg"
-tags: ["تگ۱", "تگ۲"]
----
-
-محتوای پست...
-```
-
-پست‌ها در `src/content/blog/` به فرمت Markdown یا MDX ذخیره می‌شوند.
-
----
-
-## پنل ادمین
-
-پنل مدیریت در مسیر `/admin` قرار دارد و با JWT محافظت می‌شود.
-برای دسترسی، `ADMIN_EMAIL` و `ADMIN_PASSWORD` را در `.env` تنظیم کنید.
-
----
-
-## معماری دارایی‌ها
-
-| حالت | توضیح |
-|---|---|
-| **حالت پیش‌فرض** | دارایی‌ها از همان سرور اصلی سرو می‌شوند (`PUBLIC_ASSET_BASE=""`) |
-| **Pi mode** | فونت‌ها و تصاویر از Raspberry Pi لوکال سرو می‌شوند (`PUBLIC_ASSET_BASE="http://<Pi-IP>:8080"`) |
-
-برای راه‌اندازی سرور Pi:
-
-```bash
-npm run pi:assets
-```
-
----
-
-## دستورات مفید
-
-```bash
-# توسعه
-npm run dev            # اجرای سرور توسعه
-npm run dev:check      # اجرا با type checking
-
-# ساخت و پیش‌نمایش
-npm run build          # build برای production
-npm run preview        # پیش‌نمایش build
-
-# محتوا
-npm run new            # ساختن پست جدید
-
-# دیتابیس
-npm run db:generate    # generate کردن Prisma client
-npm run db:push        # push کردن schema به دیتابیس
-npm run db:migrate     # ساختن و اجرای migration
-npm run db:studio      # باز کردن Prisma Studio
-npm run db:seed        # seed کردن دیتابیس
-
-# کیفیت کد
-npm run lint           # رفع مشکلات linting
-npm run format         # فرمت‌بندی کد
-npm run check          # type checking
-
-# ابزارهای دیگر
-npm run clean          # پاک کردن فایل‌های build
-npm run watermark      # اجرای watermark script
-npm run smoke          # اجرای smoke test
-```
-
----
-
-## استقرار
-
-### خودمیزبان (Self-hosted, Node) / ArvanCloud
-
-پروژه با آداپتور `@astrojs/node` (حالت standalone) build می‌شود. مسیر پیشنهادی روی آروان: **Cloud Server** + nginx (نمونه‌ها در `deploy/arvan/`).
-
-```bash
-npm ci
-npm run build
-npm run start   # اجرای سرور تولیدشده روی dist/server/entry.mjs
-```
-
-متغیرهای محیطی را در فایل `.env` روی سرور تنظیم کنید و فرآیند را با یک process manager (مثل `pm2` یا `systemd`) نگه دارید. برای Docker/PaaS از `Dockerfile` ریشه استفاده کنید (`HOST=0.0.0.0`).
-
-برای راهنمای کامل استقرار، فایل [`DEPLOYMENT.md`](./DEPLOYMENT.md) را ببینید.
-
----
-
-## ساختار پروژه
-
-```
-/
-├── src/
-│   ├── content/blog/   — پست‌های وبلاگ (Markdown/MDX)
-│   ├── pages/          — صفحات Astro
-│   ├── components/     — کامپوننت‌های قابل‌استفاده مجدد
-│   └── assets/         — فونت‌ها، CSS عمومی
-├── prisma/             — schema و seed دیتابیس
-├── scripts/            — ابزارهای utility (watermark، smoke-test، Pi server)
-├── public/             — دارایی‌های استاتیک
-├── env.example         — نمونه متغیرهای محیطی
-└── astro.config.ts     — تنظیمات Astro
-```
-
----
-
-## License
-
-Apache 2.0. فایل [`LICENSE`](./LICENSE) را ببینید.
+See [`web/MIGRATION.md`](web/MIGRATION.md) for cutover notes.

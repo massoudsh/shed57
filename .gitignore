@@ -90,6 +90,6 @@ bunfig.toml
 
 # Local tooling (not part of project)
 .gh/
-# Ignore leftover Next.js experiment dirs if recreated locally
-web/
+
+# Next.js build output
 web/.next/

@@ -1,0 +1,11 @@
+{
+  "name": "Shed57",
+  "install": "bash .cursor/cloud-install.sh",
+  "start": "bash .cursor/cloud-start.sh",
+  "ports": [
+    {
+      "name": "astro",
+      "port": 4321
+    }
+  ]
+}

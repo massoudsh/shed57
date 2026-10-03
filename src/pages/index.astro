@@ -66,8 +66,8 @@ const featuredSound = {
   audioUrl: '/audio/rastegari.mp3'
 }
 
-const heroImage = '/images/portrait/MazoodarTrack.jpg'
-const heroImageAlt = isRTL ? 'مسیر مزودار — چشم‌انداز سوله ۵۷' : 'Mazoodar track — Shed 57 landscape'
+const featureImage = '/images/portrait/MazoodarTrack.jpg'
+const featureImageAlt = isRTL ? 'مسیر مزودار — چشم‌انداز سوله ۵۷' : 'Mazoodar track — Shed 57 landscape'
 
 const aboutText =
   currentLang === 'fa'
@@ -85,29 +85,22 @@ const projectsHref = currentLang === 'en' ? '/en/projects' : '/projects'
 const aboutHref = currentLang === 'en' ? '/en/about' : '/about'
 ---
 
-<PageLayout meta={{ title: isRTL ? 'خانه' : 'Home' }} highlightColor='#047857' showBg={true}>
+<PageLayout meta={{ title: isRTL ? 'خانه' : 'Home' }} highlightColor='#047857' showBg={false}>
   <main class='home-page landing-page flex w-full flex-col items-center' dir={isRTL ? 'rtl' : 'ltr'}>
-    <!-- Hero: one composition — brand, headline, lede, CTAs, dominant visual -->
+    <!-- Hero: brand + cell-field background (photo lives in image section below) -->
     <section
       class='landing-hero trippy-liquid'
       id='content-header'
-      data-landing-hero='elevated'
+      data-landing-hero='beautiful'
       aria-label={isRTL ? 'معرفی سوله ۵۷' : 'Shed 57 introduction'}
     >
-      <div class='landing-hero__visual' aria-hidden='false'>
-        <img
-          class='landing-hero__image'
-          src={heroImage}
-          alt={heroImageAlt}
-          width='1600'
-          height='1067'
-          loading='eager'
-          decoding='async'
-          fetchpriority='high'
-        />
-        <div class='landing-hero__wash' aria-hidden='true'></div>
-        <div class='landing-hero__aurora' aria-hidden='true'></div>
-        <div class='landing-hero__grain' aria-hidden='true'></div>
+      <div class='landing-hero__visual' aria-hidden='true'>
+        <div class='landing-hero__aurora'></div>
+        <div class='landing-hero__cells'></div>
+        <div class='landing-hero__panels'>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class='landing-hero__wash'></div>
       </div>
 
       <div class={`landing-hero__copy ${isRTL ? 'text-right' : 'text-left'}`}>
@@ -119,25 +112,32 @@ const aboutHref = currentLang === 'en' ? '/en/about' : '/about'
           {t.home.description}
         </p>
         <div class='landing-ctas landing-reveal' data-reveal='4'>
-          <Button href={blogHref} variant='default' size='lg'>{t.home.readBlog}</Button>
+          <Button href={blogHref} variant='default' size='md'>{t.home.readBlog}</Button>
           <Button href={projectsHref} variant='outline' size='md'>{t.home.viewProjects}</Button>
         </div>
       </div>
-
-      <a
-        class='landing-scroll-cue landing-reveal'
-        data-reveal='4'
-        href='#content'
-        aria-label={isRTL ? 'ادامهٔ صفحه' : 'Continue down the page'}
-      >
-        <span aria-hidden='true'></span>
-      </a>
     </section>
 
     <div
       id='content'
       class={`home-content landing-body animate flex w-full max-w-[64rem] flex-col gap-y-12 ${isRTL ? 'items-start text-right' : ''}`}
     >
+      <Section
+        title={isRTL ? 'مسیر مزودار' : 'Mazoodar track'}
+        subtitle={isRTL ? 'چشم‌انداز سوله ۵۷' : 'Shed 57 landscape'}
+      >
+        <figure class='landing-photo'>
+          <img
+            src={featureImage}
+            alt={featureImageAlt}
+            width='1600'
+            height='1067'
+            loading='lazy'
+            decoding='async'
+          />
+        </figure>
+      </Section>
+
       <!-- Interactive sound — card OK for playback controls -->
       <section class='landing-sound trippy-liquid' aria-label={isRTL ? 'صدای منتخب' : 'Featured sound'}>
         <div class='landing-sound__meta'>

@@ -41,8 +41,8 @@ const featuredSound = {
   audioUrl: '/audio/rastegari.mp3'
 }
 
-const heroImage = '/images/portrait/MazoodarTrack.jpg'
-const heroImageAlt = 'Mazoodar track — Shed 57 landscape'
+const featureImage = '/images/portrait/MazoodarTrack.jpg'
+const featureImageAlt = 'Mazoodar track — Shed 57 landscape'
 
 const aboutText = [
   'This is my personal workshop; a place to record encounters, mental narratives, and the search for awareness. Shed 57 contains notes about life, science, travel, and voices that echo in silence.',
@@ -50,28 +50,21 @@ const aboutText = [
 ]
 ---
 
-<PageLayout meta={{ title: 'Home' }} highlightColor='#047857' showBg={true}>
+<PageLayout meta={{ title: 'Home' }} highlightColor='#047857' showBg={false}>
   <main class='home-page landing-page flex w-full flex-col items-center' dir='ltr'>
     <section
       class='landing-hero trippy-liquid'
       id='content-header'
-      data-landing-hero='elevated'
+      data-landing-hero='beautiful'
       aria-label='Shed 57 introduction'
     >
-      <div class='landing-hero__visual'>
-        <img
-          class='landing-hero__image'
-          src={heroImage}
-          alt={heroImageAlt}
-          width='1600'
-          height='1067'
-          loading='eager'
-          decoding='async'
-          fetchpriority='high'
-        />
-        <div class='landing-hero__wash' aria-hidden='true'></div>
-        <div class='landing-hero__aurora' aria-hidden='true'></div>
-        <div class='landing-hero__grain' aria-hidden='true'></div>
+      <div class='landing-hero__visual' aria-hidden='true'>
+        <div class='landing-hero__aurora'></div>
+        <div class='landing-hero__cells'></div>
+        <div class='landing-hero__panels'>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class='landing-hero__wash'></div>
       </div>
 
       <div class='landing-hero__copy text-left'>
@@ -81,17 +74,26 @@ const aboutText = [
         <p class='landing-headline landing-reveal' data-reveal='2'>{headline}</p>
         <p class='landing-lede home-lede landing-reveal' data-reveal='3'>{t.home.description}</p>
         <div class='landing-ctas landing-reveal' data-reveal='4'>
-          <Button href='/en/blog' variant='default' size='lg'>{t.home.readBlog}</Button>
+          <Button href='/en/blog' variant='default' size='md'>{t.home.readBlog}</Button>
           <Button href='/en/projects' variant='outline' size='md'>{t.home.viewProjects}</Button>
         </div>
       </div>
-
-      <a class='landing-scroll-cue landing-reveal' data-reveal='4' href='#content' aria-label='Continue down the page'>
-        <span aria-hidden='true'></span>
-      </a>
     </section>
 
     <div id='content' class='home-content landing-body animate flex w-full max-w-[64rem] flex-col gap-y-12'>
+      <Section title='Mazoodar track' subtitle='Shed 57 landscape'>
+        <figure class='landing-photo'>
+          <img
+            src={featureImage}
+            alt={featureImageAlt}
+            width='1600'
+            height='1067'
+            loading='lazy'
+            decoding='async'
+          />
+        </figure>
+      </Section>
+
       <section class='landing-sound trippy-liquid' aria-label='Featured sound'>
         <div class='landing-sound__meta'>
           <p class='sound-label'>Featured sound</p>

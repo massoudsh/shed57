@@ -258,26 +258,16 @@ html:not(.dark) .landing-hero__wash {
   margin-inline-end: auto;
 }
 
-/* Brand — hero-level signal on cell field */
+/* Brand — solid hero type, no neon gradient */
 .landing-hero .landing-brand.home-title.trippy-title {
-  background-image: linear-gradient(
-    115deg,
-    hsl(40 35% 98%),
-    hsl(160 70% 72%),
-    hsl(189 90% 72%),
-    hsl(38 92% 72%),
-    hsl(40 30% 97%)
-  );
-  background-size: 220% 220%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 18px hsl(180 20% 4% / 0.55)) drop-shadow(0 0 28px hsl(189 90% 44% / 0.35));
-  /* Combine rise + gradient shift — a second `animation` must not wipe opacity:0 forever */
-  animation:
-    landing-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards,
-    trippy-title-shift 12s ease-in-out 1.1s infinite;
+  background: none;
+  background-image: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: hsl(40 35% 98%);
+  -webkit-text-fill-color: currentColor;
+  filter: drop-shadow(0 2px 18px hsl(180 20% 4% / 0.45));
+  animation: landing-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
 }
 
 .landing-brand {

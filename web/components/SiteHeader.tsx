@@ -15,14 +15,8 @@ export function SiteHeader({ isRTL }: SiteHeaderProps) {
   return (
     <header className="editorial-header">
       <div className="editorial-toolbar">
-        <Link className="editorial-brand" href={isRTL ? '/' : '/en'}>
-          <span className="brand-number" aria-hidden="true">
-            ۵۷
-          </span>
-          <span>
-            {isRTL ? siteConfig.title : 'Shed 57'}
-            <small>{isRTL ? 'فکر، تصویر و صدا' : 'Thought, image & sound'}</small>
-          </span>
+        <Link className="editorial-brand" href={isRTL ? '/' : '/en'} aria-label={isRTL ? 'سوله ۵۷' : 'Shed 57'}>
+          <span className="brand-number">{isRTL ? '۵۷' : '57'}</span>
         </Link>
         <div className="editorial-actions">
           <Link href="/search" className="vf-btn vf-btn--outline vf-btn--sm">

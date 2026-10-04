@@ -21,7 +21,7 @@ export function SubpageLayout({
         {backLabel}
       </Button>
       <div id="content-header" className="animate my-6">
-        <h1 className="text-3xl font-medium trippy-title">{title}</h1>
+        <h1 className="text-3xl font-medium text-foreground">{title}</h1>
       </div>
       <div id="content" className="animate">
         {children}

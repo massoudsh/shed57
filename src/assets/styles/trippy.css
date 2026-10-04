@@ -219,22 +219,16 @@ html.dark body.trippy-body.bg-background {
   backdrop-filter: blur(12px) saturate(1.3);
 }
 
-.home-title.trippy-title {
-  background-image: linear-gradient(
-    115deg,
-    hsl(var(--trippy-emerald)),
-    hsl(var(--trippy-teal)),
-    hsl(var(--trippy-cyan)),
-    hsl(var(--trippy-amber)),
-    hsl(var(--trippy-coral))
-  );
-  background-size: 260% 260%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: trippy-title-shift 9s ease-in-out infinite;
-  filter: saturate(1.15) brightness(1.08);
+.home-title.trippy-title,
+.trippy-title {
+  background: none;
+  background-image: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: hsl(var(--foreground));
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+  filter: none;
 }
 
 .home-avatar {
@@ -278,32 +272,24 @@ html.dark body.trippy-body.bg-background {
     0 0 28px hsl(var(--trippy-cyan) / 0.28);
 }
 
-/* Subpage titles (voice, blog, drawings, …) — gradient without harming RTL glyphs */
+/* Subpage titles — solid type, no neon gradient */
 .blog-trippy #content-header h1,
 body.trippy-body #content-header h1,
 .page-media-hero h2 {
-  background-image: linear-gradient(
-    100deg,
-    hsl(var(--trippy-emerald)),
-    hsl(var(--trippy-cyan)),
-    hsl(var(--trippy-teal)),
-    hsl(var(--trippy-amber)),
-    hsl(var(--trippy-coral))
-  );
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: trippy-title-shift 10s ease-in-out infinite;
-  /* Soft halo helps Persian glyphs stay legible on vivid gradients */
-  filter: drop-shadow(0 0 12px hsl(var(--trippy-cyan) / 0.35)) saturate(1.1) brightness(1.1);
+  background: none;
+  background-image: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: hsl(var(--foreground));
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+  filter: none;
 }
 
 html.dark .blog-trippy #content-header h1,
 html.dark body.trippy-body #content-header h1,
 html.dark .page-media-hero h2 {
-  filter: drop-shadow(0 0 16px hsl(var(--trippy-cyan) / 0.45)) saturate(1.35) brightness(1.28);
+  filter: none;
 }
 
 /* Body / description copy — no gradient clip; keep solid contrast */
@@ -563,16 +549,11 @@ html:not(.dark) .site-shell > header.editorial-header {
 }
 
 .brand-number {
-  background: linear-gradient(
-    135deg,
-    hsl(var(--trippy-emerald)),
-    hsl(var(--trippy-teal)),
-    hsl(var(--trippy-cyan)),
-    hsl(var(--trippy-amber))
-  );
-  background-size: 200% 200%;
-  animation: trippy-title-shift 8s ease-in-out infinite;
-  box-shadow: 0 0 28px hsl(var(--trippy-cyan) / 0.55);
+  background: none;
+  background-image: none;
+  animation: none;
+  box-shadow: none;
+  color: hsl(var(--foreground));
 }
 
 /* Focus areas / card-surface soft glow — liquid via .trippy-liquid class */

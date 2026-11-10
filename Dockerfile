@@ -15,6 +15,7 @@ COPY src/content ./src/content
 COPY src/assets/styles ./src/assets/styles
 COPY content/terms ./content/terms
 COPY public ./public
+COPY tsconfig.json ./tsconfig.json
 
 ENV NODE_ENV=production
 RUN cd web && npm run build

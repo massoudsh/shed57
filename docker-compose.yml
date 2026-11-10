@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-shed57}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shed57}
+      POSTGRES_DB: ${POSTGRES_DB:-shed57}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-shed57} -d ${POSTGRES_DB:-shed57}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    ports:
+      - '5432:5432'
+
+  migrate:
+    build:
+      context: .
+      target: build
+    command: >
+      sh -c "npx prisma db push --schema=prisma/schema.prisma &&
+             npx tsx prisma/seed.ts"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-shed57}:${POSTGRES_PASSWORD:-shed57}@db:5432/${POSTGRES_DB:-shed57}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+
+  web:
+    build:
+      context: .
+      target: runtime
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-shed57}:${POSTGRES_PASSWORD:-shed57}@db:5432/${POSTGRES_DB:-shed57}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET is required}
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+      SITE_NAME: ${SITE_NAME:-سوله ۵۷}
+      SITE_DESCRIPTION: ${SITE_DESCRIPTION:-یادداشت‌هایی درباره ذهن، آگاهی و سفرهای درونی.}
+      NODE_ENV: production
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - '3000:3000'
+
+volumes:
+  db-data:

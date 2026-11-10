@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion, type Variants } from 'framer-motion'
 import { Button } from '@/components/Button'
+import { BulbIcon, type BulbIconName } from '@/components/BulbIcon'
 import { formatPostDate, type BlogPostMeta } from '@/lib/blog-shared'
 import { getTranslations, type Language } from '@/lib/translations'
 
@@ -30,42 +31,48 @@ export function HomePageContent({ lang, latestPosts }: HomePageContentProps) {
       ? 'کارگاه شخصیِ فکر، تصویر و صدا'
       : 'A personal workshop of thought, image, and sound'
 
-  const focusAreas =
+  const focusAreas: { title: string; description: string; accent: string; icon: BulbIconName }[] =
     lang === 'fa'
       ? [
           {
             title: 'سوله ۵۷',
             description: 'یادداشت‌های ذهنی، سوره‌های شخصی و روایت‌های یک ذهن بی‌قرار.',
-            accent: 'emerald'
+            accent: 'emerald',
+            icon: 'bulb-idea'
           },
           {
             title: 'هوش و بدن',
             description: 'کاوش در پیوند آگاهی، علوم اعصاب، هوش مصنوعی و بدن انسان.',
-            accent: 'teal'
+            accent: 'teal',
+            icon: 'bulb-spark'
           },
           {
             title: 'سفر و مشاهده',
             description: 'خاطرات سفر، مواجهه با شهرها و تماشای جهان از قاب ذهن.',
-            accent: 'cyan'
+            accent: 'cyan',
+            icon: 'bulb-route'
           }
         ]
       : [
           {
             title: 'Shed 57',
             description: 'Mental notes, personal narratives, and stories of a restless mind.',
-            accent: 'emerald'
+            accent: 'emerald',
+            icon: 'bulb-idea'
           },
           {
             title: 'Mind & Body',
             description:
               'Exploring the connection between consciousness, neuroscience, AI, and the human body.',
-            accent: 'teal'
+            accent: 'teal',
+            icon: 'bulb-spark'
           },
           {
             title: 'Travel & Observation',
             description:
               'Travel memories, encounters with cities, and viewing the world through the lens of the mind.',
-            accent: 'cyan'
+            accent: 'cyan',
+            icon: 'bulb-route'
           }
         ]
 
@@ -159,9 +166,11 @@ export function HomePageContent({ lang, latestPosts }: HomePageContentProps) {
             animate="show"
           >
             <Button href={blogHref} variant="default" size="md">
+              <BulbIcon name="bulb-book" size={16} />
               {t.home.readBlog}
             </Button>
             <Button href={projectsHref} variant="outline" size="md">
+              <BulbIcon name="bulb-idea" size={16} />
               {t.home.viewProjects}
             </Button>
           </motion.div>
@@ -196,6 +205,7 @@ export function HomePageContent({ lang, latestPosts }: HomePageContentProps) {
             <h2>{featuredSound.title}</h2>
             <p>{featuredSound.description}</p>
             <Link className="vf-btn vf-btn--ghost vf-btn--sm" href={featuredSound.href}>
+              <BulbIcon name="bulb-sound" size={15} />
               {isRTL ? 'شنیدن صداهای بیشتر' : 'Hear more sounds'}
             </Link>
           </div>
@@ -220,6 +230,7 @@ export function HomePageContent({ lang, latestPosts }: HomePageContentProps) {
             ))}
           </div>
           <Button href={aboutHref} variant="ghost" size="md" className={isRTL ? 'self-start' : 'self-end'}>
+            <BulbIcon name="bulb-user" size={16} />
             {isRTL ? 'درباره من' : 'About Me'}
           </Button>
         </section>
@@ -249,6 +260,7 @@ export function HomePageContent({ lang, latestPosts }: HomePageContentProps) {
               size="md"
               className={`${isRTL ? 'self-start' : 'self-end'} mt-4`}
             >
+              <BulbIcon name="bulb-book" size={16} />
               {t.home.viewArchive}
             </Button>
           </section>
@@ -264,6 +276,7 @@ export function HomePageContent({ lang, latestPosts }: HomePageContentProps) {
                 key={item.title}
                 className={`landing-focus__item landing-focus__item--${item.accent}`}
               >
+                <BulbIcon name={item.icon} size={22} className="mb-2" />
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </div>

@@ -1,0 +1,277 @@
+/**
+ * Minimal modern layer — lightbulb language.
+ * Loaded last so it refines the trippy/editorial base into a calm,
+ * high-contrast, low-noise surface. Scoped to body.trippy-body.
+ */
+
+:root {
+  --minimal-radius: 0.9rem;
+  --minimal-radius-lg: 1.25rem;
+  --minimal-line: hsl(var(--border) / 0.55);
+  --minimal-surface: hsl(var(--card) / 0.72);
+  --minimal-glow: 0 0 0 1px hsl(var(--trippy-cyan) / 0.18), 0 10px 30px hsl(var(--shadow-soft) / 0.08);
+  --minimal-glow-hover: 0 0 0 1px hsl(var(--trippy-cyan) / 0.4), 0 14px 38px hsl(var(--shadow-soft) / 0.12);
+}
+
+/* ── Calm the atmosphere: keep a hint of color, drop the noise ── */
+body.trippy-body .trippy-atmosphere__aurora {
+  opacity: 0.28;
+  filter: blur(40px) saturate(1.1);
+  animation-duration: 40s;
+}
+
+body.trippy-body .trippy-atmosphere__grain {
+  opacity: 0.12;
+}
+
+body.trippy-body .trippy-atmosphere__wash {
+  opacity: 0.35;
+}
+
+/* ── Header: flat, quiet, one line ── */
+body.trippy-body .site-shell > .editorial-header,
+body.trippy-body .site-shell > header.editorial-header {
+  border-color: var(--minimal-line);
+  background: hsl(var(--background) / 0.82);
+  box-shadow: 0 1px 0 hsl(var(--border) / 0.4);
+  backdrop-filter: blur(20px) saturate(1.1);
+}
+
+body.trippy-body .editorial-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+body.trippy-body .editorial-brand .bulb-icon {
+  color: hsl(var(--trippy-cyan));
+}
+
+body.trippy-body .editorial-nav a::after {
+  height: 2px;
+  border-radius: 2px;
+  background: hsl(var(--trippy-cyan));
+}
+
+body.trippy-body .editorial-nav a[aria-current='page'] {
+  color: hsl(var(--foreground));
+}
+
+/* ── Buttons: pill, flat, no liquid wobble ── */
+body.trippy-body .vf-btn {
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: none;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+body.trippy-body .vf-btn:hover:not(:disabled):not([aria-disabled='true']) {
+  border-radius: 999px;
+  transform: translateY(-1px);
+}
+
+body.trippy-body .vf-btn--default,
+body.trippy-body .vf-btn--brand {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  border-color: transparent;
+  box-shadow: none;
+}
+
+body.trippy-body .vf-btn--default:hover,
+body.trippy-body .vf-btn--brand:hover {
+  background: hsl(var(--foreground) / 0.88);
+  color: hsl(var(--background));
+  box-shadow: none;
+}
+
+body.trippy-body .vf-btn--outline {
+  background: transparent;
+  border-color: var(--minimal-line);
+  color: hsl(var(--foreground));
+  box-shadow: none;
+}
+
+body.trippy-body .vf-btn--outline:hover {
+  background: hsl(var(--muted) / 0.6);
+  border-color: hsl(var(--trippy-cyan) / 0.6);
+  color: hsl(var(--foreground));
+}
+
+body.trippy-body .vf-btn--ghost:hover {
+  background: hsl(var(--muted) / 0.6);
+  color: hsl(var(--foreground));
+}
+
+/* ── Cards: flat surface, hairline border, soft lift on hover ── */
+body.trippy-body :where(.vf-card, .card-surface, .voice-item, .landing-focus__item) {
+  border: 1px solid var(--minimal-line);
+  border-radius: var(--minimal-radius-lg);
+  background: var(--minimal-surface);
+  box-shadow: none;
+  backdrop-filter: blur(10px);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+body.trippy-body :where(.vf-card, .card-surface, .voice-item, .landing-focus__item):hover {
+  border-color: hsl(var(--trippy-cyan) / 0.45);
+  box-shadow: var(--minimal-glow-hover);
+  transform: translateY(-2px);
+}
+
+html.dark body.trippy-body :where(.vf-card, .card-surface, .voice-item, .landing-focus__item) {
+  border-color: hsl(var(--border) / 0.7);
+  background: hsl(var(--card) / 0.6);
+  box-shadow: none;
+}
+
+/* ── Hero: calm gradient, no floating glass panels ── */
+body.trippy-body .landing-hero__panels,
+body.trippy-body .landing-hero__cells {
+  display: none;
+}
+
+body.trippy-body .landing-hero__visual {
+  background: linear-gradient(165deg, hsl(200 20% 9%) 0%, hsl(180 18% 12%) 55%, hsl(160 16% 9%) 100%);
+}
+
+body.trippy-body .landing-hero__aurora {
+  opacity: 0.55;
+  filter: blur(30px);
+  animation-duration: 30s;
+}
+
+body.trippy-body .landing-hero.trippy-liquid::before {
+  height: 2px;
+  opacity: 0.5;
+}
+
+body.trippy-body .landing-hero__copy {
+  gap: 0.75rem;
+}
+
+body.trippy-body .landing-brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+body.trippy-body .landing-headline {
+  font-weight: 500;
+  text-shadow: none;
+}
+
+body.trippy-body .landing-ctas .vf-btn--default {
+  background: hsl(40 30% 97%);
+  color: hsl(200 20% 10%);
+  box-shadow: none;
+}
+
+body.trippy-body .landing-ctas .vf-btn--default:hover {
+  background: hsl(40 30% 100%);
+  color: hsl(200 20% 10%);
+}
+
+body.trippy-body .landing-ctas .vf-btn--outline {
+  border-color: hsl(40 20% 96% / 0.35);
+  background: transparent;
+  color: hsl(40 20% 96%);
+}
+
+body.trippy-body .landing-ctas .vf-btn--outline:hover {
+  border-color: hsl(40 20% 96% / 0.7);
+  background: hsl(40 20% 96% / 0.08);
+  color: hsl(40 20% 98%);
+}
+
+/* ── Section headings: small bulb marker ── */
+body.trippy-body .home-content h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+body.trippy-body .home-content h2::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: hsl(var(--trippy-cyan));
+  box-shadow: 0 0 0 4px hsl(var(--trippy-cyan) / 0.14);
+  flex-shrink: 0;
+}
+
+/* ── Photo: soft radius, no hard frame ── */
+body.trippy-body .landing-photo {
+  border-radius: var(--minimal-radius-lg);
+  overflow: hidden;
+}
+
+/* ── Sound block: quiet surface ── */
+body.trippy-body .landing-sound {
+  border: 1px solid var(--minimal-line);
+  border-radius: var(--minimal-radius-lg);
+  background: var(--minimal-surface);
+}
+
+/* ── Focus tiles: accent only on the dot ── */
+body.trippy-body .landing-focus__item--emerald,
+body.trippy-body .landing-focus__item--teal,
+body.trippy-body .landing-focus__item--cyan {
+  background: var(--minimal-surface);
+  border-color: var(--minimal-line);
+}
+
+body.trippy-body .landing-focus__item h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+body.trippy-body .landing-focus__item h3::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+body.trippy-body .landing-focus__item--emerald h3::before {
+  background: hsl(var(--trippy-emerald));
+}
+
+body.trippy-body .landing-focus__item--teal h3::before {
+  background: hsl(var(--trippy-teal));
+}
+
+body.trippy-body .landing-focus__item--cyan h3::before {
+  background: hsl(var(--trippy-cyan));
+}
+
+/* ── Subpage titles ── */
+body.trippy-body #content-header h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ── Bulb icon baseline ── */
+.bulb-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.trippy-body :where(.vf-card, .card-surface, .voice-item, .landing-focus__item):hover,
+  body.trippy-body .vf-btn:hover:not(:disabled):not([aria-disabled='true']) {
+    transform: none;
+  }
+}

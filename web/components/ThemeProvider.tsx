@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { BulbIcon } from '@/components/BulbIcon'
 
 const STORAGE_KEY = 'theme'
 
@@ -53,6 +54,7 @@ export function ThemeToggle({ isRTL }: { isRTL: boolean }) {
         setPressed(dark)
       }}
     >
+      <BulbIcon name={pressed ? 'bulb' : 'bulb-off'} size={15} />
       {isRTL ? 'حالت تیره' : 'Dark mode'}
     </button>
   )

@@ -6,6 +6,7 @@ import { motion, type Variants } from 'framer-motion'
 import { Button } from '@/components/Button'
 import { BulbIcon, type BulbIconName } from '@/components/BulbIcon'
 import { formatPostDate, type BlogPostMeta } from '@/lib/blog-shared'
+import { formatReadingTime } from '@/lib/reading'
 import { getTranslations, type Language } from '@/lib/translations'
 
 interface HomePageContentProps {
@@ -244,12 +245,13 @@ export function HomePageContent({ lang, latestPosts }: HomePageContentProps) {
                   <Link href={`/blog/${post.slug}`} className="block space-y-1">
                     <h3 className="font-semibold text-foreground">{post.title}</h3>
                     <p className="text-sm text-muted-foreground">{post.description}</p>
-                    <time
-                      className="text-xs text-muted-foreground"
-                      dateTime={post.publishDate.toISOString()}
-                    >
-                      {formatPostDate(post.publishDate, lang)}
-                    </time>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                      <time dateTime={post.publishDate.toISOString()}>
+                        {formatPostDate(post.publishDate, lang)}
+                      </time>
+                      <span aria-hidden>·</span>
+                      <span>{formatReadingTime(post.readingMinutes ?? 1, lang)}</span>
+                    </div>
                   </Link>
                 </li>
               ))}

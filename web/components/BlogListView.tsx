@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getAllPosts, getUniqueTags } from '@/lib/blog'
 import { formatPostDate, paginatePosts, type BlogPostMeta } from '@/lib/blog-shared'
+import { formatReadingTime } from '@/lib/reading'
 import { siteConfig } from '@/lib/site-config'
 
 interface BlogListViewProps {
@@ -87,9 +88,13 @@ function PostPreviewCard({ post, detailed }: { post: BlogPostMeta; detailed?: bo
           {post.title}
         </h2>
         <p className="text-muted-foreground">{post.description}</p>
-        <time className="text-xs text-muted-foreground" dateTime={post.publishDate.toISOString()}>
-          {formatPostDate(post.publishDate, 'fa')}
-        </time>
+        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          <time dateTime={post.publishDate.toISOString()}>
+            {formatPostDate(post.publishDate, 'fa')}
+          </time>
+          <span aria-hidden>·</span>
+          <span>{formatReadingTime(post.readingMinutes ?? 1, 'fa')}</span>
+        </div>
       </Link>
     </li>
   )

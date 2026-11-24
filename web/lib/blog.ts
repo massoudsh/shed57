@@ -8,6 +8,7 @@ import {
   type BlogPost,
   type BlogPostMeta
 } from '@/lib/blog-shared'
+import { rankRelatedPosts, readingTimeMinutes } from '@/lib/reading'
 
 export type { BlogPost, BlogPostMeta }
 export { formatPostDate, paginatePosts }
@@ -22,17 +23,22 @@ function listMarkdownFiles(): string[] {
 }
 
 export function getAllPosts(includeDrafts = false): BlogPostMeta[] {
-  return listMarkdownFiles()
-    .map((filename) => {
-      const slug = filename.replace(/\.(md|mdx)$/, '')
-      const raw = fs.readFileSync(path.join(blogDir, filename), 'utf8')
-      const { data } = matter(raw)
-      const parsed = postSchema.parse(data)
-      if (parsed.draft && !includeDrafts) return null
-      return { ...parsed, slug }
+  const posts: BlogPostMeta[] = []
+
+  for (const filename of listMarkdownFiles()) {
+    const slug = filename.replace(/\.(md|mdx)$/, '')
+    const raw = fs.readFileSync(path.join(blogDir, filename), 'utf8')
+    const { data, content } = matter(raw)
+    const parsed = postSchema.parse(data)
+    if (parsed.draft && !includeDrafts) continue
+    posts.push({
+      ...parsed,
+      slug,
+      readingMinutes: readingTimeMinutes(content)
     })
-    .filter((post): post is BlogPostMeta => post !== null)
-    .sort((a, b) => b.publishDate.getTime() - a.publishDate.getTime())
+  }
+
+  return posts.sort((a, b) => b.publishDate.getTime() - a.publishDate.getTime())
 }
 
 export function getPostBySlug(slug: string): BlogPost | null {
@@ -45,7 +51,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
   const parsed = postSchema.parse(data)
   if (parsed.draft) return null
 
-  return { ...parsed, slug, content }
+  return { ...parsed, slug, content, readingMinutes: readingTimeMinutes(content) }
 }
 
 export function getPostSlugs(): string[] {
@@ -72,6 +78,14 @@ export function getPostsByTag(tag: string): BlogPostMeta[] {
 
 export function getPostsByAuthor(authorSlug: string): BlogPostMeta[] {
   return getAllPosts().filter((post) => (post.author || 'massoud') === authorSlug)
+}
+
+/** Related posts ranked by shared tags, so recommendations beat plain recency. */
+export function getRelatedPosts(slug: string, limit = 3): BlogPostMeta[] {
+  const all = getAllPosts()
+  const current = all.find((post) => post.slug === slug)
+  if (!current) return []
+  return rankRelatedPosts(current, all, limit)
 }
 
 export function searchPosts(query: string): BlogPostMeta[] {

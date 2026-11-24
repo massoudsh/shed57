@@ -9,7 +9,9 @@ export const postSchema = z.object({
   tags: z.array(z.string()).default([]),
   language: z.string().optional(),
   draft: z.boolean().default(false),
-  comment: z.boolean().default(true)
+  comment: z.boolean().default(true),
+  /** Attached at read time from the post body, never authored in frontmatter. */
+  readingMinutes: z.number().int().positive().optional()
 })
 
 export type BlogPostMeta = z.infer<typeof postSchema> & {

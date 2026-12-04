@@ -5,6 +5,8 @@ import { usePathname } from 'next/navigation'
 import { siteConfig } from '@/lib/site-config'
 import { ThemeToggle } from '@/components/ThemeProvider'
 import { BulbIcon } from '@/components/BulbIcon'
+import { CommandPalette, openCommandPalette } from '@/components/CommandPalette'
+import { ReaderControls } from '@/components/ReaderControls'
 
 interface SiteHeaderProps {
   isRTL: boolean
@@ -21,13 +23,20 @@ export function SiteHeader({ isRTL }: SiteHeaderProps) {
           <span className="brand-number">{isRTL ? '۵۷' : '57'}</span>
         </Link>
         <div className="editorial-actions">
-          <Link href="/search" className="vf-btn vf-btn--outline vf-btn--sm">
+          <button
+            type="button"
+            className="vf-btn vf-btn--outline vf-btn--sm palette-trigger"
+            onClick={openCommandPalette}
+            aria-keyshortcuts="Meta+K Control+K"
+          >
             <BulbIcon name="bulb-search" size={15} />
-            {isRTL ? 'جست‌وجو' : 'Search'}
-          </Link>
+            <span className="palette-trigger__label">{isRTL ? 'جست‌وجو' : 'Search'}</span>
+            <kbd className="palette-trigger__kbd">⌘K</kbd>
+          </button>
           <Link href={isRTL ? '/en' : '/'} className="vf-btn vf-btn--ghost vf-btn--sm">
             {isRTL ? 'EN' : 'FA'}
           </Link>
+          <ReaderControls isRTL={isRTL} />
           <ThemeToggle isRTL={isRTL} />
         </div>
       </div>
@@ -42,6 +51,7 @@ export function SiteHeader({ isRTL }: SiteHeaderProps) {
           )
         })}
       </nav>
+      <CommandPalette isRTL={isRTL} />
     </header>
   )
 }

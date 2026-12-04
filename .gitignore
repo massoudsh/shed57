@@ -93,3 +93,6 @@ bunfig.toml
 
 # Next.js build output
 web/.next/
+
+# Scratch screenshot pasted into chat; never commit
+uploads/Screenshot-1405-08-06-at-13.51.09.webp

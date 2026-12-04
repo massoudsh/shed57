@@ -1,0 +1,22 @@
+❯ npm ls astro-pure
+find node_modules/astro-pure -iname "*pageinfo*" -o -iname "*hero*" | grep -i pages
+cat node_modules/astro-pure/components/pages/index.* 2>/dev/null | grep -i export
+astro-theme-pure@4.0.6 /Users/massoudshemirani/MyProjects/shed57
+└── astro-pure@1.4.6
+
+error: unexpected argument '-n' found
+
+  tip: to pass '-n' as a value, use '-- -n'
+
+Usage: fd [OPTIONS] [pattern] [path]...
+
+For more information, try '--help'.
+export { default as ArticleBottom } from './ArticleBottom.astro'
+export { default as BackToTop } from './BackToTop.astro'
+export { default as Copyright } from './Copyright.astro'
+export { default as Hero } from './Hero.astro'
+export { default as Paginator } from './Paginator.astro'
+export { default as PostPreview } from './PostPreview.astro'
+export { default as TOC } from './TOC.astro'
+export { default as TOCHeading } from './TOCHeading.astro'
+export { default as PFSearch } from './PFSearch.astro'

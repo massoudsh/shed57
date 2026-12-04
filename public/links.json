@@ -1,0 +1,19 @@
+{
+  "friends": [
+    {
+      "id_name": "common-links",
+      "desc": "لینک‌های دوستان و وبلاگ‌های مرتبط",
+      "link_list": []
+    },
+    {
+      "id_name": "inactive-links",
+      "desc": "لینک‌های غیرفعال",
+      "link_list": []
+    },
+    {
+      "id_name": "special-links",
+      "desc": "سایر پیوندها",
+      "link_list": []
+    }
+  ]
+}

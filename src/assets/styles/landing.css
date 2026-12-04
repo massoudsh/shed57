@@ -1,0 +1,548 @@
+/**
+ * Beautiful landing — homepage hero composition for سوله ۵۷.
+ * Emerald / cyan / teal + trippy washes. Scoped to .landing-page.
+ * Respects prefers-reduced-motion.
+ */
+
+.landing-page {
+  padding-bottom: 3.5rem;
+  gap: 0;
+}
+
+/* ── Full-bleed hero (breaks out of site-shell) ── */
+.landing-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100vw;
+  max-width: 100vw;
+  margin-inline-start: calc(50% - 50vw);
+  margin-block-end: clamp(2.5rem, 6vw, 4rem);
+  /* Fit first viewport under the compact glass header so CTAs stay visible */
+  min-height: calc(100svh - 8rem);
+  max-height: calc(100svh - 6.25rem);
+  display: grid;
+  align-items: end;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.landing-hero__visual {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    165deg,
+    hsl(200 18% 7%) 0%,
+    hsl(180 16% 10%) 42%,
+    hsl(160 14% 8%) 100%
+  );
+}
+
+/* Soft aurora wash behind the cell field */
+.landing-hero__aurora {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse 48% 42% at 18% 28%, hsl(var(--trippy-emerald, 160 70% 42%) / 0.42), transparent 58%),
+    radial-gradient(ellipse 44% 40% at 82% 22%, hsl(var(--trippy-cyan, 189 90% 44%) / 0.38), transparent 55%),
+    radial-gradient(ellipse 50% 44% at 58% 78%, hsl(var(--trippy-teal, 174 72% 38%) / 0.32), transparent 60%),
+    radial-gradient(ellipse 36% 30% at 40% 48%, hsl(var(--trippy-wash, 280 45% 55%) / 0.14), transparent 55%);
+  filter: blur(8px);
+  animation: landing-aurora-drift 22s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Cellular lattice — modern field (photo lives in .landing-photo) */
+.landing-hero__cells {
+  position: absolute;
+  inset: -8%;
+  background-image:
+    radial-gradient(circle at center, hsl(189 90% 55% / 0.28) 0 1.6px, transparent 1.9px),
+    radial-gradient(circle at center, hsl(160 70% 48% / 0.18) 0 1px, transparent 1.4px),
+    linear-gradient(hsl(0 0% 100% / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(0 0% 100% / 0.07) 1px, transparent 1px);
+  background-size: 44px 44px, 44px 44px, 44px 44px, 44px 44px;
+  background-position: 0 0, 22px 22px, 0 0, 0 0;
+  mask-image: radial-gradient(ellipse 88% 78% at 50% 42%, #000 30%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 78% at 50% 42%, #000 30%, transparent 88%);
+  animation: landing-cells-drift 36s linear infinite;
+  opacity: 0.9;
+}
+
+.landing-hero__cells::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(-30deg, transparent 0 18px, hsl(174 72% 45% / 0.07) 18px 19px),
+    repeating-linear-gradient(30deg, transparent 0 18px, hsl(189 90% 50% / 0.06) 18px 19px);
+}
+
+/* Floating glass panels — cellular / glassmorphic atmosphere */
+.landing-hero__panels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.landing-hero__panels span {
+  position: absolute;
+  display: block;
+  border-radius: 1.25rem;
+  border: 1px solid hsl(0 0% 100% / 0.14);
+  background: linear-gradient(
+    145deg,
+    hsl(0 0% 100% / 0.14),
+    hsl(189 90% 44% / 0.06) 45%,
+    hsl(0 0% 100% / 0.03)
+  );
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.22),
+    0 12px 40px hsl(0 0% 0% / 0.18);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  animation: landing-panel-float 14s ease-in-out infinite alternate;
+}
+
+.landing-hero__panels span:nth-child(1) {
+  width: min(28vw, 14rem);
+  height: min(22vw, 10rem);
+  top: 12%;
+  inset-inline-start: 8%;
+  animation-delay: 0s;
+}
+.landing-hero__panels span:nth-child(2) {
+  width: min(34vw, 17rem);
+  height: min(26vw, 12rem);
+  top: 18%;
+  inset-inline-end: 10%;
+  border-radius: 1.6rem 0.9rem 1.4rem 1rem;
+  animation-delay: -2.5s;
+}
+.landing-hero__panels span:nth-child(3) {
+  width: min(22vw, 11rem);
+  height: min(18vw, 8.5rem);
+  top: 42%;
+  inset-inline-start: 22%;
+  animation-delay: -5s;
+}
+.landing-hero__panels span:nth-child(4) {
+  width: min(26vw, 13rem);
+  height: min(20vw, 9.5rem);
+  top: 48%;
+  inset-inline-end: 18%;
+  border-radius: 0.9rem 1.5rem 1rem 1.35rem;
+  animation-delay: -7s;
+}
+.landing-hero__panels span:nth-child(5) {
+  width: min(18vw, 9rem);
+  height: min(14vw, 7rem);
+  top: 8%;
+  inset-inline-start: 42%;
+  opacity: 0.7;
+  animation-delay: -3.5s;
+}
+.landing-hero__panels span:nth-child(6) {
+  width: min(30vw, 15rem);
+  height: min(16vw, 8rem);
+  bottom: 22%;
+  inset-inline-start: 12%;
+  opacity: 0.55;
+  animation-delay: -9s;
+}
+
+.landing-hero__wash {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      hsl(180 12% 8% / 0.25) 0%,
+      hsl(180 12% 8% / 0.05) 32%,
+      hsl(180 12% 8% / 0.4) 64%,
+      hsl(180 14% 5% / 0.9) 100%
+    ),
+    radial-gradient(ellipse 55% 45% at 18% 80%, hsl(160 70% 42% / 0.28), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 88% 70%, hsl(189 90% 44% / 0.22), transparent 55%);
+  pointer-events: none;
+}
+
+html:not(.dark) .landing-hero__visual {
+  background: linear-gradient(
+    165deg,
+    hsl(200 20% 14%) 0%,
+    hsl(180 16% 16%) 50%,
+    hsl(160 14% 12%) 100%
+  );
+}
+
+html:not(.dark) .landing-hero__aurora {
+  opacity: 0.75;
+}
+
+html:not(.dark) .landing-hero__wash {
+  background:
+    linear-gradient(
+      180deg,
+      hsl(45 25% 97% / 0.06) 0%,
+      hsl(180 14% 10% / 0.28) 40%,
+      hsl(180 16% 6% / 0.84) 100%
+    ),
+    radial-gradient(ellipse 55% 45% at 18% 80%, hsl(160 70% 42% / 0.22), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 88% 70%, hsl(189 90% 44% / 0.16), transparent 55%);
+}
+
+/* Dedicated image section — photo as visual anchor, not a card */
+.landing-photo {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0.35rem;
+}
+
+.landing-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(32rem, 58vh);
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+@keyframes landing-cells-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-44px, -44px, 0);
+  }
+}
+
+@keyframes landing-aurora-drift {
+  from {
+    transform: translate3d(-2%, 1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+  }
+}
+
+@keyframes landing-panel-float {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -0.65rem, 0);
+  }
+}
+
+.landing-hero__copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 42rem;
+  padding: clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 5vw, 4rem) clamp(1.5rem, 4vw, 2.75rem);
+  color: hsl(40 20% 96%);
+}
+
+[dir='rtl'] .landing-hero__copy {
+  margin-inline-start: auto;
+}
+
+[dir='ltr'] .landing-hero__copy {
+  margin-inline-end: auto;
+}
+
+/* Brand — solid hero type, no neon gradient */
+.landing-hero .landing-brand.home-title.trippy-title {
+  background: none;
+  background-image: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: hsl(40 35% 98%);
+  -webkit-text-fill-color: currentColor;
+  filter: drop-shadow(0 2px 18px hsl(180 20% 4% / 0.45));
+  animation: landing-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+.landing-brand {
+  margin: 0;
+  font-size: clamp(2.4rem, 7.5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+[dir='rtl'] .landing-brand {
+  letter-spacing: normal;
+  font-family: 'Vazirmatn', 'Vazir', 'Tahoma', sans-serif;
+}
+
+.landing-headline {
+  margin: 0;
+  max-width: 28rem;
+  font-size: clamp(1.15rem, 2.6vw, 1.55rem);
+  font-weight: 650;
+  line-height: 1.55;
+  color: hsl(40 25% 94% / 0.95);
+  text-shadow: 0 1px 18px hsl(189 90% 44% / 0.25);
+}
+
+[dir='rtl'] .landing-headline {
+  font-family: 'Vazirmatn', 'Vazir', 'Tahoma', sans-serif;
+  line-height: 1.85;
+}
+
+.landing-lede {
+  margin: 0;
+  max-width: 34rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+  line-height: 1.7;
+  color: hsl(40 15% 90% / 0.82);
+}
+
+[dir='rtl'] .landing-lede {
+  line-height: 1.9;
+}
+
+.landing-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.landing-ctas .vf-btn--default {
+  box-shadow: 0 4px 0 hsl(var(--olive) / 0.35), 0 0 28px hsl(var(--purple) / 0.4);
+}
+
+.landing-ctas .vf-btn--outline {
+  border-color: hsl(40 20% 96% / 0.45);
+  color: hsl(40 20% 96%);
+  background: hsl(180 12% 8% / 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.landing-ctas .vf-btn--outline:hover {
+  border-color: hsl(189 90% 44% / 0.7);
+  background: hsl(189 90% 44% / 0.15);
+  color: hsl(40 20% 98%);
+}
+
+/* Staggered entrance */
+.landing-reveal {
+  opacity: 0;
+  transform: translateY(1.1rem);
+  animation: landing-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.landing-reveal[data-reveal='1'] {
+  animation-delay: 0.08s;
+}
+.landing-reveal[data-reveal='2'] {
+  animation-delay: 0.22s;
+}
+.landing-reveal[data-reveal='3'] {
+  animation-delay: 0.36s;
+}
+.landing-reveal[data-reveal='4'] {
+  animation-delay: 0.5s;
+}
+
+/* Soft liquid edge on hero without boxing the image */
+.landing-hero.trippy-liquid::before {
+  inset: auto 0 0 0;
+  height: 3px;
+  border-radius: 0;
+  opacity: 0.7;
+  filter: blur(0);
+  -webkit-mask: none;
+  mask: none;
+  padding: 0;
+  background: linear-gradient(
+    90deg,
+    hsl(160 70% 42%),
+    hsl(189 90% 44%),
+    hsl(174 72% 38%),
+    hsl(38 92% 52%),
+    hsl(160 70% 42%)
+  );
+  background-size: 220% 100%;
+  animation: landing-edge-flow 10s linear infinite;
+}
+
+.landing-hero.trippy-liquid::after {
+  inset: auto;
+  box-shadow: none;
+  animation: none;
+}
+
+/* ── Below-fold body ── */
+.landing-body {
+  padding-top: 0.5rem;
+}
+
+.landing-sound {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border-radius: var(--radius-lg, 1rem);
+  border: 1px solid hsl(var(--border) / 0.55);
+  background:
+    linear-gradient(145deg, hsl(var(--card) / 0.92), hsl(var(--card) / 0.62)),
+    radial-gradient(circle at 100% 0%, hsl(160 70% 42% / 0.14), transparent 42%),
+    radial-gradient(circle at 0% 100%, hsl(189 90% 44% / 0.1), transparent 40%);
+}
+
+.landing-sound__meta {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.landing-sound__meta h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: hsl(var(--foreground));
+}
+
+.landing-sound__meta p:not(.sound-label) {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.landing-sound__player {
+  width: 100%;
+  min-height: 2.75rem;
+}
+
+@media (min-width: 720px) {
+  .landing-sound {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+  }
+}
+
+/* Focus tiles — interaction surfaces, emerald/teal/cyan only */
+.landing-focus__item {
+  position: relative;
+  padding: 1.35rem 1.25rem;
+  border-radius: var(--radius-md, 0.75rem);
+  border: 1px solid hsl(var(--border) / 0.55);
+  background: linear-gradient(160deg, hsl(var(--card) / 0.88), hsl(var(--card) / 0.55));
+  transition:
+    transform var(--motion, 200ms) ease,
+    border-color var(--motion, 200ms) ease,
+    box-shadow var(--motion, 200ms) ease;
+}
+
+.landing-focus__item h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 750;
+  color: hsl(var(--foreground));
+}
+
+.landing-focus__item p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: hsl(var(--muted-foreground));
+}
+
+.landing-focus__item--emerald {
+  border-color: hsl(160 70% 42% / 0.28);
+  background:
+    linear-gradient(160deg, hsl(var(--card) / 0.9), hsl(var(--card) / 0.55)),
+    radial-gradient(circle at 0% 0%, hsl(160 70% 42% / 0.14), transparent 55%);
+}
+
+.landing-focus__item--teal {
+  border-color: hsl(174 72% 38% / 0.28);
+  background:
+    linear-gradient(160deg, hsl(var(--card) / 0.9), hsl(var(--card) / 0.55)),
+    radial-gradient(circle at 0% 0%, hsl(174 72% 38% / 0.14), transparent 55%);
+}
+
+.landing-focus__item--cyan {
+  border-color: hsl(189 90% 44% / 0.28);
+  background:
+    linear-gradient(160deg, hsl(var(--card) / 0.9), hsl(var(--card) / 0.55)),
+    radial-gradient(circle at 0% 0%, hsl(189 90% 44% / 0.14), transparent 55%);
+}
+
+.landing-focus__item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 36px hsl(189 90% 44% / 0.16);
+}
+
+/* ── Motions ── */
+@keyframes landing-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes landing-edge-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 220% 50%;
+  }
+}
+
+@media (max-width: 767px) {
+  .landing-hero {
+    min-height: calc(100svh - 16.5rem);
+    max-height: none;
+  }
+
+  .landing-hero__copy {
+    padding-block: 1rem 1.25rem;
+    gap: 0.5rem;
+  }
+
+  .landing-brand {
+    font-size: clamp(2.1rem, 10vw, 2.85rem);
+  }
+
+  .landing-headline {
+    font-size: clamp(1.05rem, 4.2vw, 1.25rem);
+  }
+
+  .landing-lede {
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-hero__cells,
+  .landing-hero__aurora,
+  .landing-hero__panels span,
+  .landing-reveal,
+  .landing-hero .landing-brand.home-title.trippy-title,
+  .landing-hero.trippy-liquid::before {
+    animation: none !important;
+  }
+
+  .landing-reveal,
+  .landing-hero .landing-brand.home-title.trippy-title {
+    opacity: 1;
+    transform: none;
+  }
+
+  .landing-focus__item:hover {
+    transform: none;
+  }
+}

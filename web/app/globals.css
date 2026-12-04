@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+@import '../styles/legacy/app.css';
+@import '../styles/legacy/vibefarsi.css';
+@import '../styles/legacy/trippy.css';
+@import '../styles/legacy/runbook.css';
+@import '../styles/legacy/landing.css';
+@import '../styles/legacy/minimal.css';
+
+@source "../app/**/*.{ts,tsx}";
+@source "../components/**/*.{ts,tsx}";

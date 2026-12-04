@@ -1,0 +1,149 @@
+❯ npm audit fix
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 6 packages, removed 14 packages, changed 44 packages, and audited 1028 packages in 17s
+
+326 packages are looking for funding
+  run `npm fund` for details
+
+# npm audit report
+
+@tootallnate/once  <2.0.1
+@tootallnate/once vulnerable to Incorrect Control Flow Scoping - https://github.com/advisories/GHSA-vpq2-c234-7xj6
+fix available via `npm audit fix --force`
+Will install vercel@56.3.1, which is a breaking change
+node_modules/@tootallnate/once
+  @vercel/fun  *
+  Depends on vulnerable versions of @tootallnate/once
+  Depends on vulnerable versions of tar
+  node_modules/@vercel/fun
+    vercel  >=25.2.1
+    Depends on vulnerable versions of @vercel/blob
+    Depends on vulnerable versions of @vercel/express
+    Depends on vulnerable versions of @vercel/fun
+    Depends on vulnerable versions of @vercel/hono
+    Depends on vulnerable versions of @vercel/hydrogen
+    Depends on vulnerable versions of @vercel/node
+    Depends on vulnerable versions of @vercel/redwood
+    Depends on vulnerable versions of @vercel/remix-builder
+    Depends on vulnerable versions of @vercel/static-build
+    node_modules/vercel
+
+ajv  7.0.0-alpha.0 - 8.17.1
+Severity: moderate
+ajv has ReDoS when using `$data` option - https://github.com/advisories/GHSA-2g4f-4pwh-qvx6
+fix available via `npm audit fix --force`
+Will install vercel@56.3.1, which is a breaking change
+node_modules/@vercel/static-config/node_modules/ajv
+  @vercel/static-config  *
+  Depends on vulnerable versions of ajv
+  node_modules/@vercel/static-config
+    @vercel/express  *
+    Depends on vulnerable versions of @vercel/node
+    Depends on vulnerable versions of @vercel/static-config
+    node_modules/@vercel/express
+    @vercel/hono  *
+    Depends on vulnerable versions of @vercel/node
+    Depends on vulnerable versions of @vercel/static-config
+    node_modules/@vercel/hono
+    @vercel/hydrogen  >=1.0.1
+    Depends on vulnerable versions of @vercel/static-config
+    node_modules/@vercel/hydrogen
+    @vercel/node  >=2.1.1-canary.0
+    Depends on vulnerable versions of @vercel/static-config
+    Depends on vulnerable versions of esbuild
+    Depends on vulnerable versions of path-to-regexp
+    Depends on vulnerable versions of undici
+    node_modules/@vercel/node
+    @vercel/redwood  >=2.1.0
+    Depends on vulnerable versions of @vercel/static-config
+    node_modules/@vercel/redwood
+    @vercel/remix-builder  *
+    Depends on vulnerable versions of @vercel/static-config
+    Depends on vulnerable versions of path-to-regexp
+    node_modules/@vercel/remix-builder
+    @vercel/static-build  >=1.3.0
+    Depends on vulnerable versions of @vercel/gatsby-plugin-vercel-builder
+    Depends on vulnerable versions of @vercel/static-config
+    node_modules/@vercel/static-build
+
+astro  <=7.0.0-beta.6
+Severity: high
+Astro: Server island encrypted parameters vulnerable to cross-component replay - https://github.com/advisories/GHSA-xr5h-phrj-8vxv
+Astro: Reflected XSS via unescaped slot name - https://github.com/advisories/GHSA-8hv8-536x-4wqp
+Astro: XSS via Unescaped Attribute Names in Spread Props - https://github.com/advisories/GHSA-jrpj-wcv7-9fh9
+Astro: Host header SSRF in prerendered error page fetch - https://github.com/advisories/GHSA-2pvr-wf23-7pc7
+Depends on vulnerable versions of esbuild
+No fix available
+node_modules/astro-pure/node_modules/astro
+  astro-pure  *
+  Depends on vulnerable versions of astro
+  node_modules/astro-pure
+
+esbuild  <=0.24.2 || 0.27.3 - 0.28.0
+Severity: moderate
+esbuild enables any website to send any requests to the development server and read the response - https://github.com/advisories/GHSA-67mh-4wv8-2f99
+esbuild allows arbitrary file read when running the development server on Windows - https://github.com/advisories/GHSA-g7r4-m6w7-qqqr
+fix available via `npm audit fix --force`
+Will install vercel@56.3.1, which is a breaking change
+node_modules/@vercel/gatsby-plugin-vercel-builder/node_modules/esbuild
+node_modules/@vercel/node/node_modules/esbuild
+node_modules/astro-pure/node_modules/esbuild
+  @vercel/gatsby-plugin-vercel-builder  <=2.0.115
+  Depends on vulnerable versions of esbuild
+  node_modules/@vercel/gatsby-plugin-vercel-builder
+
+path-to-regexp  4.0.0 - 6.2.2
+Severity: high
+path-to-regexp outputs backtracking regular expressions - https://github.com/advisories/GHSA-9wv6-86v2-598j
+fix available via `npm audit fix --force`
+Will install vercel@56.3.1, which is a breaking change
+node_modules/path-to-regexp
+  @vercel/routing-utils  <=3.1.0 || >=5.0.0
+  Depends on vulnerable versions of path-to-regexp
+  node_modules/@vercel/routing-utils
+    @astrojs/vercel  <=0.0.0-vercel-routing-20250129162731 || >=8.0.5
+    Depends on vulnerable versions of @vercel/routing-utils
+    node_modules/@astrojs/vercel
+
+tar  <=7.5.15
+Severity: high
+node-tar Vulnerable to Arbitrary File Creation/Overwrite via Hardlink Path Traversal - https://github.com/advisories/GHSA-34x7-hfp2-rc4v
+node-tar is Vulnerable to Arbitrary File Overwrite and Symlink Poisoning via Insufficient Path Sanitization - https://github.com/advisories/GHSA-8qq5-rm4j-mr97
+Arbitrary File Read/Write via Hardlink Target Escape Through Symlink Chain in node-tar Extraction - https://github.com/advisories/GHSA-83g3-92jg-28cx
+tar has Hardlink Path Traversal via Drive-Relative Linkpath - https://github.com/advisories/GHSA-qffp-2rhf-9h96
+node-tar Symlink Path Traversal via Drive-Relative Linkpath - https://github.com/advisories/GHSA-9ppj-qmqm-q256
+Race Condition in node-tar Path Reservations via Unicode Ligature Collisions on macOS APFS - https://github.com/advisories/GHSA-r6q2-hw4h-h46w
+node-tar applies PAX size override to intermediary GNU long-name/long-link headers, causing tar parser interpretation differential (file smuggling) - https://github.com/advisories/GHSA-vmf3-w455-68vh
+fix available via `npm audit fix --force`
+Will install vercel@56.3.1, which is a breaking change
+node_modules/@vercel/fun/node_modules/tar
+
+undici  <=6.26.0
+Severity: high
+Use of Insufficiently Random Values in undici - https://github.com/advisories/GHSA-c76h-2ccp-4975
+Undici has an unbounded decompression chain in HTTP responses on Node.js Fetch API via Content-Encoding leads to resource exhaustion - https://github.com/advisories/GHSA-g9mf-h72j-4rw9
+undici Denial of Service attack via bad certificate data - https://github.com/advisories/GHSA-cxrh-j4jr-qwg3
+Undici has an HTTP Request/Response Smuggling issue - https://github.com/advisories/GHSA-2mjp-6q6p-2qxm
+Undici has Unbounded Memory Consumption in WebSocket permessage-deflate Decompression - https://github.com/advisories/GHSA-vrm6-8vpv-qv8q
+Undici has Unhandled Exception in WebSocket Client Due to Invalid server_max_window_bits Validation - https://github.com/advisories/GHSA-v9p9-hfj2-hcw8
+Undici has CRLF Injection in undici via `upgrade` option - https://github.com/advisories/GHSA-4992-7rv2-5pvq
+undici vulnerable to HTTP header injection via Set-Cookie percent-decoding - https://github.com/advisories/GHSA-p88m-4jfj-68fv
+undici WebSocket client vulnerable to denial of service via fragment count bypass - https://github.com/advisories/GHSA-vxpw-j846-p89q
+undici vulnerable to HTTP response queue poisoning via keep-alive socket reuse - https://github.com/advisories/GHSA-35p6-xmwp-9g52
+undici vulnerable to Set-Cookie SameSite attribute downgrade via permissive substring matching - https://github.com/advisories/GHSA-g8m3-5g58-fq7m
+fix available via `npm audit fix --force`
+Will install vercel@56.3.1, which is a breaking change
+node_modules/@vercel/node/node_modules/undici
+node_modules/undici
+  @vercel/blob  0.0.3 - 2.0.0
+  Depends on vulnerable versions of undici
+  node_modules/@vercel/blob
+
+22 vulnerabilities (2 low, 10 moderate, 10 high)
+
+To address all issues possible (including breaking changes), run:
+  npm audit fix --force
+
+Some issues need review, and may require choosing
+a different dependency.

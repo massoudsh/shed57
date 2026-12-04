@@ -1,0 +1,46 @@
+{
+  "name": "shed57",
+  "private": true,
+  "type": "module",
+  "version": "5.0.0",
+  "scripts": {
+    "dev": "npm run dev --prefix web",
+    "build": "npm run build --prefix web",
+    "start": "npm run start --prefix web",
+    "preview": "npm run start --prefix web",
+    "format": "prettier --write '**/*.{js,jsx,ts,tsx,md,mdx,json}'",
+    "lint": "npm run lint --prefix web",
+    "lint:ci": "npm run lint --prefix web",
+    "check": "npm run typecheck --prefix web",
+    "typecheck": "npm run typecheck --prefix web",
+    "clean": "rm -rf web/.next",
+    "watermark": "tsx scripts/watermark.ts",
+    "optimize:images": "tsx scripts/optimize-images.ts",
+    "smoke": "tsx scripts/smoke-test.ts",
+    "smoke:pi": "tsx scripts/smoke-test.ts http://localhost:3000",
+    "pi:assets": "bash scripts/pi-asset-server.sh",
+    "setup:env": "./setup-env.sh",
+    "setup:db": "prisma generate && prisma db push",
+    "db:validate": "prisma validate",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:studio": "prisma studio",
+    "db:seed": "tsx prisma/seed.ts",
+    "postinstall": "prisma generate"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^3.0.3"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3",
+    "prisma": "^6.19.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3"
+  }
+}

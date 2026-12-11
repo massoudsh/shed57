@@ -10,3 +10,4 @@ out
 tsconfig.tsbuildinfo
 .noqte
 outputs/
+uploads/

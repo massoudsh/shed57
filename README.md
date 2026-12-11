@@ -1,134 +1,76 @@
-# Shed57 — سوله ۵۷
+# Shed 57 — سوله ۵۷
 
-وبلاگ شخصی [Massoud Shemirani](https://massoud.dev) — کارگاه ذهنی برای ثبت مواجهه‌ها، روایت‌های درونی و جست‌وجوی آگاهی.
-
-> **Live site:** [massoud.dev](https://massoud.dev) · Arvan preview: http://85.198.50.188/
-
-> Stack: **Next.js 15 App Router** in `web/` (Astro runtime removed).
-
----
+A personal weblog rebuilt from scratch: Next.js App Router, liquid-glass surfaces,
+and a deliberately small set of sections.
 
 ## Stack
 
-| لایه | ابزار |
-|---|---|
-| Framework | [Next.js 15](https://nextjs.org) App Router (`web/`) |
-| Runtime | Node standalone (`output: 'standalone'`) |
-| Styling | Tailwind CSS 4 + custom CSS (`src/assets/styles`) |
-| Motion | Framer Motion (landing hero) |
-| Fonts | Satoshi (en) / Vazir woff2 (fa) |
-| Database | Prisma 6.x + PostgreSQL |
-| Auth | JWT + bcryptjs (admin-only) |
-| Validation | Zod |
-| Deploy | Self-hosted / ArvanCloud Cloud Server (Node) |
-| Language | TypeScript + React |
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 15 (App Router, static output) |
+| Language | TypeScript |
+| Content | Markdown files in `content/posts` |
+| Styling | Hand-written CSS (no framework) |
+| Deploy | Node standalone / Docker |
 
+## Sections
+
+- `/` — hero and the three latest posts
+- `/blog` — all posts
+- `/blog/[slug]` — a single post
+- `/about` — short introduction
+
+Sections are meant to be added one at a time. To add one, create a folder under
+`app/` and a link in `lib/site.ts`.
+
+## Writing a post
+
+Create `content/posts/<slug>.md`:
+
+```md
+---
+title: 'عنوان'
+description: 'توضیح کوتاه'
+date: '2026-12-11'
+tags: ['یادداشت']
+draft: false
 ---
 
-## Features
-
-- وبلاگ سریع، مینیمال و ریسپانسیو
-- پشتیبانی کامل از RTL و فارسی (`dir="rtl"`)
-- صفحه انگلیسی `/en` (homepage)
-- جستجوی نوشته‌ها (`/search` + `/api/search`)
-- جستجوی زنده با تأخیر تایپ (debounce) و شمارش نتایج
-- زمان مطالعهٔ تقریبی روی کارت‌ها و صفحهٔ نوشته
-- نوار پیشرفت مطالعه و فهرست مطالب خودکار با لینک‌های لنگر
-- هم‌رسانی نوشته (کپی نشانی، تلگرام، X) و دعوت به اشتراک خبرنامه در هر نوشته
-- نوشته‌های مرتبط بر اساس اشتراک برچسب‌ها (نه فقط تازگی)
-- پالت فرمان سریع (`⌘K` / `Ctrl+K`) برای رفتن به صفحه‌ها و جست‌وجوی زندهٔ نوشته‌ها
-- تنظیمات خواندن: اندازهٔ متن، فاصلهٔ خطوط و حالت حرکت آرام (ذخیره‌شده در مرورگر)
-- ناوبری موبایل تک‌ردیفی به‌جای هدر چندخطی
-- تم بنفش تریپی: هاله، دکمه‌ها، زیرخط ناوبری و حلقهٔ فوکوس همگی بنفش/بنفشه‌ای
-- RSS feed و sitemap
-- چندنویسنده (`/writers`)
-- پنل ادمین محافظت‌شده با session/JWT
-- Smoke test و watermark script
-
----
-
-## ساختار صفحات
-
-```
-/             — صفحه اصلی (hero + sections)
-/blog         — لیست پست‌ها
-/writers      — نویسنده‌ها
-/about        — درباره من
-/projects     — پروژه‌ها
-/voice        — صدا
-/drawings     — نقاشی‌ها
-/fashion      — مد و فشن
-/framework    — چارچوب ۱۸ ساعته
-/partners-handbook — مرام‌نامه شرکا
-/sponsorship  — حمایت مالی
-/links        — لینک‌ها
-/admin        — پنل مدیریت
-/api/quote.json — endpoint نقل‌قول
+متن نوشته…
 ```
 
----
+The post appears in the list, sitemap, and RSS-free static output automatically.
+Set `draft: true` to keep it unpublished.
 
-## پیش‌نیازها
-
-- **Node.js** 22.12 یا بالاتر
-- **PostgreSQL**
-- **Git**
-
----
-
-## شروع سریع
+## Development
 
 ```bash
-# ۱. نصب وابستگی‌ها (root + web)
 npm ci
-npm ci --prefix web
-
-# ۲. تنظیم متغیرهای محیطی
-npm run setup:env
-# یا دستی: cp env.example .env
-
-# ۳. دیتابیس
-npx prisma db push
-npx tsx prisma/seed.ts
-
-# ۴. توسعه
-npm run dev
-# → http://localhost:3000
+npm run dev      # http://localhost:3000
+npm run typecheck
+npm run build
 ```
 
-## اجرا با Docker
-
-کل استک (وب + دیتابیس) با یک فرمان بالا می‌آید. سرویس `migrate` یک‌بار اسکیما را
-می‌سازد و ادمین را seed می‌کند و سپس خارج می‌شود.
+## Docker
 
 ```bash
-# ۱. متغیرهای محیطی
-cp .env.docker.example .env
-# JWT_SECRET را عوض کنید: openssl rand -base64 32
-
-# ۲. ساخت و اجرا
 docker compose up -d --build
-
-# ۳. وضعیت و لاگ‌ها
-docker compose ps
-docker compose logs -f web
+# http://localhost:3000
 ```
 
-- وب: <http://localhost:3000>
-- پورت دیتابیس روی میزبان `5433` است تا با Postgres محلی روی `5432` تداخل نکند.
-- اگر `docker-compose` نسخهٔ قدیمی دارید، همان فرمان با خط تیره هم کار می‌کند.
+The image builds with `output: 'standalone'`; `content/` is copied into the
+runtime so posts are available.
 
-### Scripts
+## Design notes
 
-| Script | توضیح |
-|--------|--------|
-| `npm run dev` | Next.js dev server (`web/`, port 3000) |
-| `npm run build` | Production build |
-| `npm run start` | Production server |
-| `npm run lint` / `lint:ci` | ESLint in `web/` |
-| `npm run check` | TypeScript check |
-| `npm run smoke` | HTTP smoke tests |
+The visual language is documented in the "شیشه، نور، عمق" post. In short:
 
-Content lives in `src/content/{blog,authors}/`; legal pages in `content/terms/`. Shared CSS is in `src/assets/styles/` (symlinked into `web/styles/legacy`).
+- frosted glass surfaces with hairline top highlights
+- one light direction: shadows fall down-right, highlights sit up-left
+- depth through layered `translateZ` and slow float
+- colour only in the ambient field, never in body text
+- honours `prefers-reduced-motion` and `prefers-color-scheme`
 
-See [`web/MIGRATION.md`](web/MIGRATION.md) for cutover notes.
+## License
+
+See [LICENSE](./LICENSE).

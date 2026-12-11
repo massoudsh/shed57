@@ -1,4 +1,0 @@
-# Ignore local env and OS junk; keep deploy samples versioned.
-.DS_Store
-*.local
-.env

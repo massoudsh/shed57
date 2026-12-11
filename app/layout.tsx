@@ -1,0 +1,53 @@
+import type { Metadata, Viewport } from 'next'
+import './globals.css'
+import { Nav } from '@/components/Nav'
+import { Footer } from '@/components/Footer'
+import { site } from '@/lib/site'
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: site.title,
+    template: `%s — ${site.title}`
+  },
+  description: site.description,
+  openGraph: {
+    title: site.title,
+    description: site.description,
+    type: 'website',
+    locale: 'fa_IR',
+    siteName: site.title
+  }
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#05060c' },
+    { media: '(prefers-color-scheme: light)', color: '#eef0f8' }
+  ],
+  width: 'device-width',
+  initialScale: 1
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="fa" dir="rtl">
+      <body>
+        <div className="ambient" aria-hidden="true">
+          <span className="ambient__blob ambient__blob--a" />
+          <span className="ambient__blob ambient__blob--b" />
+          <span className="ambient__blob ambient__blob--c" />
+          <span className="ambient__grain" />
+        </div>
+        <a href="#main" className="sr-only">
+          رفتن به محتوای اصلی
+        </a>
+        <Nav />
+        <main id="main" className="shell">
+          {children}
+        </main>
+        <Footer />
+      </body>
+    </html>
+  )
+}

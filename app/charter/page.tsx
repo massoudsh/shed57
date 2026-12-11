@@ -1,0 +1,163 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { actionSteps, charterCategories } from '@/lib/charter'
+
+export const metadata: Metadata = {
+  title: 'مرام‌نامه',
+  description: 'مرام‌نامهٔ شرکا — چارچوبی برای ساختن و نگه‌داشتن یک رابطهٔ بالغ.'
+}
+
+export default function CharterPage() {
+  const principleCount = charterCategories.reduce(
+    (total, category) => total + category.principles.length,
+    0
+  )
+
+  return (
+    <>
+      <header className="page-head">
+        <span className="charter-kicker">سند زنده</span>
+        <h1 className="page-head__title">مرام‌نامهٔ شرکا</h1>
+        <p className="page-head__lede">
+          این سند از سر نیاز نوشته نشده؛ از سر انتخاب. چارچوبی است برای اینکه در روزهای خوب
+          به هم یادآوری کند چرا اینجاییم، و در روزهای سخت معلوم کند چه کارهایی دیگر مجاز نیست.
+        </p>
+        <div className="charter-stats">
+          <span>{principleCount} اصل</span>
+          <span aria-hidden>·</span>
+          <span>{charterCategories.length} حوزه</span>
+          <span aria-hidden>·</span>
+          <span>بازبینی هر ۶ ماه</span>
+        </div>
+      </header>
+
+      <nav className="charter-toc" aria-label="فهرست حوزه‌ها">
+        {charterCategories.map((category) => (
+          <a key={category.id} href={`#${category.id}`} className="charter-toc__item">
+            <span aria-hidden>{category.emoji}</span>
+            {category.label}
+          </a>
+        ))}
+      </nav>
+
+      {charterCategories.map((category) => (
+        <section
+          key={category.id}
+          id={category.id}
+          className="charter-section"
+          aria-labelledby={`${category.id}-title`}
+        >
+          <header className="charter-section__head">
+            <span className="charter-section__emoji" aria-hidden>
+              {category.emoji}
+            </span>
+            <h2 id={`${category.id}-title`} className="charter-section__title">
+              {category.label}
+            </h2>
+          </header>
+
+          <div className="principle-grid">
+            {category.principles.map((principle) => (
+              <article
+                key={principle.num}
+                className="principle glass"
+                data-tone={category.tone}
+              >
+                <div className="principle__head">
+                  <span className="principle__num" aria-hidden>
+                    {principle.num}
+                  </span>
+                  <div>
+                    <h3 className="principle__title">{principle.title}</h3>
+                    {principle.subtitle ? (
+                      <p className="principle__subtitle" dir="ltr">
+                        {principle.subtitle}
+                      </p>
+                    ) : null}
+                  </div>
+                </div>
+
+                {principle.intro ? (
+                  <p className="principle__intro">{principle.intro}</p>
+                ) : null}
+                {principle.body ? <p className="principle__body">{principle.body}</p> : null}
+
+                {principle.items ? (
+                  <ul className="principle__list">
+                    {principle.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                ) : null}
+
+                {principle.types ? (
+                  <dl className="principle__types">
+                    {principle.types.map((type) => (
+                      <div key={type.label}>
+                        <dt>{type.label}</dt>
+                        <dd>{type.desc}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+
+                {principle.steps ? (
+                  <ol className="principle__steps">
+                    {principle.steps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                ) : null}
+
+                {principle.levels ? (
+                  <ul className="principle__levels">
+                    {principle.levels.map((level) => (
+                      <li key={level.label}>
+                        <span aria-hidden>{level.dot}</span>
+                        <strong>{level.label}</strong>
+                        <span>{level.desc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+
+                {principle.forbidden ? (
+                  <p className="principle__rule" data-kind="forbidden">
+                    <span className="principle__rule-label">ممنوع</span>
+                    {principle.forbidden}
+                  </p>
+                ) : null}
+
+                {principle.required ? (
+                  <p className="principle__rule" data-kind="required">
+                    <span className="principle__rule-label">الزامی</span>
+                    {principle.required}
+                  </p>
+                ) : null}
+
+                {principle.note ? <p className="principle__note">{principle.note}</p> : null}
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <section className="charter-actions glass" aria-labelledby="actions-title">
+        <h2 id="actions-title" className="charter-actions__title">
+          قدم‌های اجرا
+        </h2>
+        <p className="charter-actions__lede">
+          خواندن کافی نیست. این پنج کار، سند را از متن به عمل تبدیل می‌کند.
+        </p>
+        <ol className="principle__steps">
+          {actionSteps.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+        <Link className="btn btn--glass" href="/playbook">
+          دیدن پلی‌بوک زندگی
+        </Link>
+      </section>
+    </>
+  )
+}

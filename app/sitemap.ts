@@ -52,6 +52,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8
     },
     {
+      url: `${site.url}/charter`,
+      lastModified: today,
+      changeFrequency: 'monthly',
+      priority: 0.8
+    },
+    {
+      url: `${site.url}/rhythm`,
+      lastModified: today,
+      changeFrequency: 'monthly',
+      priority: 0.7
+    },
+    {
       url: `${site.url}/playbook`,
       lastModified: today,
       changeFrequency: 'weekly',

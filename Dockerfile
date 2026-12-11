@@ -24,6 +24,8 @@ RUN useradd --system --uid 10001 --create-home app
 COPY --from=build --chown=app:app /app/.next/standalone ./
 COPY --from=build --chown=app:app /app/.next/static ./.next/static
 COPY --from=build --chown=app:app /app/content ./content
+# Standalone output omits public/, which holds the self-hosted fonts and media.
+COPY --from=build --chown=app:app /app/public ./public
 
 USER app
 EXPOSE 3000

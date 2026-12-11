@@ -11,6 +11,7 @@ and a deliberately small set of sections.
 | Language | TypeScript |
 | Content | Markdown files in `content/posts` |
 | Styling | Hand-written CSS (no framework) |
+| Type | Readex Pro, self-hosted in `public/fonts` |
 | Deploy | Node standalone / Docker |
 
 ## Sections
@@ -18,6 +19,8 @@ and a deliberately small set of sections.
 - `/` — hero and the three latest posts
 - `/blog` — all posts
 - `/blog/[slug]` — a single post
+- `/charter` — مرام‌نامه: the partners charter, 17 principles in six areas
+- `/rhythm` — the 18-hour day: fasting 12:12, yoga, reading, music
 - `/concepts` — a living glossary: words used across the writing, redefined together
 - `/concepts/[slug]` — one concept, optionally with an image or an audio piece
 - `/experiences` — lived experiences, in any medium: text, image, audio, or video

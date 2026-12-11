@@ -96,6 +96,28 @@ npm run dev
 # → http://localhost:3000
 ```
 
+## اجرا با Docker
+
+کل استک (وب + دیتابیس) با یک فرمان بالا می‌آید. سرویس `migrate` یک‌بار اسکیما را
+می‌سازد و ادمین را seed می‌کند و سپس خارج می‌شود.
+
+```bash
+# ۱. متغیرهای محیطی
+cp .env.docker.example .env
+# JWT_SECRET را عوض کنید: openssl rand -base64 32
+
+# ۲. ساخت و اجرا
+docker compose up -d --build
+
+# ۳. وضعیت و لاگ‌ها
+docker compose ps
+docker compose logs -f web
+```
+
+- وب: <http://localhost:3000>
+- پورت دیتابیس روی میزبان `5433` است تا با Postgres محلی روی `5432` تداخل نکند.
+- اگر `docker-compose` نسخهٔ قدیمی دارید، همان فرمان با خط تیره هم کار می‌کند.
+
 ### Scripts
 
 | Script | توضیح |

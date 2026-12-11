@@ -13,13 +13,15 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+    # Published on 5433 so it does not collide with a local Postgres on 5432.
     ports:
-      - '5432:5432'
+      - '5433:5432'
 
+  # One-shot: creates the schema and seeds the admin user, then exits.
   migrate:
     build:
       context: .
-      target: build
+      target: deps
     command: >
       sh -c "npx prisma db push --schema=prisma/schema.prisma &&
              npx tsx prisma/seed.ts"
@@ -39,8 +41,10 @@ services:
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-shed57}:${POSTGRES_PASSWORD:-shed57}@db:5432/${POSTGRES_DB:-shed57}
-      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
-      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET is required}
+      # Required: the app falls back to a hardcoded secret when this is unset.
+      JWT_SECRET: "${JWT_SECRET:?JWT_SECRET is required — generate one with openssl rand -base64 32}"
+      # Not read by the app today; kept so existing .env files keep working.
+      SESSION_SECRET: ${SESSION_SECRET:-unused-by-app}
       SITE_URL: ${SITE_URL:-http://localhost:3000}
       SITE_NAME: ${SITE_NAME:-سوله ۵۷}
       SITE_DESCRIPTION: ${SITE_DESCRIPTION:-یادداشت‌هایی درباره ذهن، آگاهی و سفرهای درونی.}

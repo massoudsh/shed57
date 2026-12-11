@@ -14,3 +14,9 @@ tmp
 deploy
 docs
 .github
+
+# Build artifacts and local-only state — never needed in the image.
+.next
+.noqte
+uploads
+*.tsbuildinfo

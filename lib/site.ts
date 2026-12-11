@@ -7,6 +7,7 @@ export const site = {
   nav: [
     { label: 'خانه', href: '/' },
     { label: 'نوشته‌ها', href: '/blog' },
+    { label: 'مفاهیم', href: '/concepts' },
     { label: 'درباره', href: '/about' }
   ],
   social: [

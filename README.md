@@ -18,6 +18,8 @@ and a deliberately small set of sections.
 - `/` — hero and the three latest posts
 - `/blog` — all posts
 - `/blog/[slug]` — a single post
+- `/concepts` — a living glossary: words used across the writing, redefined together
+- `/concepts/[slug]` — one concept, optionally with an image or an audio piece
 - `/about` — short introduction
 
 Sections are meant to be added one at a time. To add one, create a folder under
@@ -41,6 +43,30 @@ draft: false
 
 The post appears in the list, sitemap, and RSS-free static output automatically.
 Set `draft: true` to keep it unpublished.
+
+## Defining a concept
+
+Concepts live in `content/concepts/<slug>.md` and may carry text, an image, an
+audio file, or several at once:
+
+```md
+---
+title: 'فقدان'
+summary: 'نبودِ چیزی که هنوز جای خالی‌اش شکل دارد.'
+date: '2026-12-11'
+tags: ['ذهن']
+image: '/concepts/faqdan.svg'        # optional, from public/
+imageAlt: 'حلقه‌های هم‌مرکز'
+audio: '/concepts/faqdan.mp3'        # optional, from public/
+audioTitle: 'روایت صوتی فقدان'
+---
+
+متن تعریف…
+```
+
+The card badge shows the detected type automatically (متن / تصویر / صدا /
+تصویر و صدا). Each concept page also lists the posts that mention it, matched as
+a whole word so «مرز» does not match «مرزی».
 
 ## Development
 

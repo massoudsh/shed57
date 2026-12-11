@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Prose } from '@/components/Prose'
+import { getConceptsInText } from '@/lib/concepts'
 import { formatDate, formatReadingTime, getPost, getPostSlugs } from '@/lib/posts'
 
 interface PostPageProps {
@@ -33,6 +34,8 @@ export default async function PostPage({ params }: PostPageProps) {
   const post = getPost(slug)
   if (!post) notFound()
 
+  const mentioned = getConceptsInText(`${post.title}\n${post.content}`)
+
   return (
     <article className="article glass">
       <Link className="article__back" href="/blog">
@@ -54,6 +57,17 @@ export default async function PostPage({ params }: PostPageProps) {
       </div>
 
       <Prose content={post.content} />
+
+      {mentioned.length > 0 ? (
+        <aside className="article-concepts" aria-label="مفاهیم این نوشته">
+          <span className="article-concepts__label">مفاهیم این نوشته:</span>
+          {mentioned.map((concept) => (
+            <Link key={concept.slug} href={`/concepts/${concept.slug}`}>
+              {concept.title}
+            </Link>
+          ))}
+        </aside>
+      ) : null}
     </article>
   )
 }

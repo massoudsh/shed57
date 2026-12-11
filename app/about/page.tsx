@@ -1,37 +1,100 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import { VisitCard } from '@/components/VisitCard'
 import { site } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'درباره',
-  description: 'دربارهٔ سوله ۵۷ و نویسنده‌اش.'
+  title: 'درباره من',
+  description: `${site.author} — نویسندهٔ ${site.title}؛ یادداشت‌هایی دربارهٔ ذهن، سفر و تجربه‌های زیسته.`
 }
 
 export default function AboutPage() {
   return (
     <>
-      <header className="page-head">
-        <h1 className="page-head__title">درباره</h1>
-        <p className="page-head__lede">
-          سوله ۵۷ کارگاه شخصی من است؛ جایی برای ثبت مواجهه‌ها، روایت‌های ذهنی و جست‌وجوی
-          آگاهی.
-        </p>
-      </header>
+      <section className="about-hero" aria-labelledby="about-title">
+        <figure className="about-hero__portrait">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/portrait.jpg"
+            alt={`پرترهٔ ${site.author}`}
+            width={810}
+            height={1080}
+          />
+          <figcaption>{site.author}</figcaption>
+        </figure>
+
+        <div className="about-hero__copy">
+          <span className="charter-kicker">درباره من</span>
+          <h1 id="about-title" className="page-head__title">
+            من آنچه را که می‌بینم، می‌نویسم
+          </h1>
+          <p className="page-head__lede">
+            اسمم مسعود است. سال‌هاست که نوشتن برایم راهی است برای فهمیدن — نه گزارش دادن. هر
+            چیزی که اینجا می‌خوانی، اول از یک سؤال شروع شده و بعد به یک یادداشت رسیده؛ نه
+            برعکس.
+          </p>
+          <div className="about-hero__actions">
+            <Link className="btn btn--primary" href="/blog">
+              خواندن نوشته‌ها
+            </Link>
+            <Link className="btn btn--glass" href="/experiences">
+              تجربه‌ها
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <section className="about-panel glass" aria-labelledby="about-body">
-        <h2 id="about-body" className="sr-only">
-          معرفی
+        <h2 id="about-body" className="about-panel__title">
+          اینجا چه چیزی پیدا می‌کنی
         </h2>
+
         <div className="prose">
           <p>
-            اینجا یادداشت‌هایی دربارهٔ ذهن، آگاهی، سفر و تجربه‌های زیسته جمع می‌شود. هر نوشته
-            ادامه‌ای است بر نوشته‌های پیشین؛ بازنویسی مداوم جهان‌های درونی.
+            سوله ۵۷ یک وبلاگ نیست که با یک موضوع شروع شده باشد؛ یک کارگاه است. جایی که
+            مشاهدات خام وارد می‌شوند و بعد از چند دور نوشتن و بازنویسی، به چیزی تبدیل
+            می‌شوند که ارزش ماندن داشته باشد. بعضی از آن‌ها نوشته می‌شوند، بعضی عکس، بعضی
+            صدا — و بعضی هرگز منتشر نمی‌شوند.
           </p>
           <p>
-            سوله ۵۷ در نسخه‌های مختلف بازسازی شده است و این نسخه ساده‌ترین شکل آن است: چند
-            صفحه، چند نوشته، و فضایی برای افزودن بخش‌های تازه یکی‌یکی.
+            بیشتر چیزی که برایم مهم است در مرز میان سه چیز می‌گذرد: ذهن و چگونگی کارش،
+            بدن به‌عنوان چیزی که آن ذهن را حمل می‌کند، و سفر به‌عنوان شکلی از دیدن که در
+            خانه ممکن نیست. اگر بخواهم صادق باشم، هیچ‌کدام از این سه به‌تنهایی برایم جذاب
+            نیست؛ جایی جذاب می‌شود که به هم می‌رسند.
+          </p>
+          <p>
+            این نسخه از سایت، نسخهٔ ساده‌شده است. بخش‌هایش یکی‌یکی اضافه شده‌اند و هر کدام
+            از یک نیاز واقعی آمده، نه از یک الگوی طراحی. وقتی چیزی اینجا نماند، معمولاً
+            برای این است که بعد از مدتی معلوم شد فقط شلوغی بود.
           </p>
         </div>
 
+        <ul className="about-facts">
+          <li>
+            <span className="about-facts__label">می‌نویسم دربارهٔ</span>
+            <span>ذهن، بدن، سفر، و چیزهایی که بین‌شان جمع می‌شود</span>
+          </li>
+          <li>
+            <span className="about-facts__label">اینجا پیدا می‌کنی</span>
+            <span>نوشته‌ها، تجربه‌ها، تعریف مفهوم‌ها، و چارچوب‌های زندگی</span>
+          </li>
+          <li>
+            <span className="about-facts__label">روش کار</span>
+            <span>کمتر، اما دقیق‌تر — هر بخش وقتی اضافه می‌شود که واقعاً لازم باشد</span>
+          </li>
+        </ul>
+      </section>
+
+      <VisitCard />
+
+      <section className="about-panel glass" aria-labelledby="about-contact">
+        <h2 id="about-contact" className="about-panel__title">
+          در تماس باشیم
+        </h2>
+        <p className="about-panel__lede">
+          اگر چیزی که اینجا نوشته شده به تو نزدیک بود، یا چیزی در تو را به سؤال واداشت،
+          خوشحال می‌شوم بشنوم. بازخورد صادقانه، بهترین سوختی است که این کارگاه دارد.
+        </p>
         <ul className="about-list">
           {site.social.map((item) => (
             <li key={item.href}>

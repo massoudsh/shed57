@@ -2030,3 +2030,345 @@ svg {
     padding: 20px;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   درباره من — portrait hero, facts, visit card
+   ══════════════════════════════════════════════════════════════ */
+
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: clamp(26px, 4.5vw, 56px);
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.about-hero__portrait {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), inset 0 1px 0 var(--glass-highlight);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.about-hero__portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, rgba(5, 6, 12, 0.78));
+}
+
+.about-hero__portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.about-hero__portrait figcaption {
+  position: absolute;
+  inset-inline: 18px;
+  bottom: 14px;
+  z-index: 1;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.86);
+  letter-spacing: 0.02em;
+}
+
+.about-hero__copy {
+  min-width: 0;
+}
+
+.about-hero__copy .page-head__title {
+  margin-top: 4px;
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  line-height: 1.2;
+}
+
+.about-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.about-panel__title {
+  margin: 0 0 18px;
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.about-panel__lede {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--text-dim);
+}
+
+.about-facts {
+  display: grid;
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-facts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.about-facts__label {
+  flex-shrink: 0;
+  min-width: 7.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-2);
+}
+
+/* ── Visit card — the one red element on the site ── */
+.visit-card {
+  position: relative;
+  margin-top: clamp(44px, 6vw, 72px);
+  border-radius: var(--radius-xl);
+  isolation: isolate;
+}
+
+/* The glow lives on its own layer so the card itself stays crisp. */
+.visit-card__glow {
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  border-radius: calc(var(--radius-xl) + 18px);
+  background: radial-gradient(
+    ellipse 62% 58% at 50% 50%,
+    rgba(239, 68, 68, 0.55),
+    rgba(190, 18, 60, 0.28) 46%,
+    transparent 72%
+  );
+  filter: blur(28px);
+  animation: red-breathe 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes red-breathe {
+  from {
+    opacity: 0.72;
+    transform: scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.visit-card__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 34px);
+  padding: clamp(18px, 2.6vw, 30px);
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(145deg, rgba(48, 10, 16, 0.72), rgba(20, 8, 14, 0.86)),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(248, 113, 113, 0.38);
+  box-shadow:
+    0 0 0 1px rgba(248, 113, 113, 0.12),
+    0 30px 80px rgba(127, 29, 29, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.visit-card__portrait {
+  border-radius: calc(var(--radius-lg) - 2px);
+  overflow: hidden;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.visit-card__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.visit-card__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.visit-card__kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: rgba(252, 165, 165, 0.9);
+}
+
+.visit-card__name {
+  margin: 8px 0 0;
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+  line-height: 1.25;
+}
+
+.visit-card__role {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+  color: rgba(255, 235, 235, 0.78);
+}
+
+.visit-card__latin {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 230, 230, 0.55);
+}
+
+.visit-card__rows {
+  display: grid;
+  gap: 6px;
+  margin: 18px 0 0;
+}
+
+.visit-card__rows > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.visit-card__rows dt {
+  min-width: 4rem;
+  font-size: 0.74rem;
+  color: rgba(252, 165, 165, 0.75);
+}
+
+.visit-card__rows dd {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.visit-card__rows a {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  transition: border-color 0.2s var(--ease);
+}
+
+.visit-card__rows a:hover {
+  border-color: #f87171;
+}
+
+.visit-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+.visit-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  color: rgba(255, 245, 245, 0.92);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.visit-card__link:hover {
+  background: rgba(248, 113, 113, 0.2);
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+.visit-card__link span {
+  opacity: 0.6;
+  font-size: 0.75rem;
+}
+
+.visit-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.btn--red {
+  color: #fff;
+  background: linear-gradient(135deg, #ef4444, #be123c);
+  box-shadow: 0 12px 30px rgba(220, 38, 38, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.btn--red:hover {
+  box-shadow: 0 16px 38px rgba(220, 38, 38, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.visit-card__ghost {
+  padding: 11px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: rgba(255, 245, 245, 0.9);
+  font-family: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.visit-card__ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+@media (max-width: 820px) {
+  .about-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero__portrait img {
+    aspect-ratio: 4 / 3;
+    object-position: center 26%;
+  }
+
+  .visit-card__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .visit-card__portrait img {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visit-card__glow {
+    animation: none;
+  }
+}

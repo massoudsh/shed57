@@ -18,5 +18,14 @@ export const site = {
     { label: 'GitHub', href: 'https://github.com/massoudsh' },
     { label: 'Telegram', href: 'https://t.me/massoudshemirani' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/massoudshemirani/' }
-  ]
+  ],
+  // Details printed on the visit card. Fill `email` and `role` to show them;
+  // anything left empty is simply not rendered and not written into the vCard.
+  card: {
+    name: 'مسعود شمیرانی',
+    nameEn: 'Massoud Shemirani',
+    role: '',
+    email: '',
+    site: 'massoud.dev'
+  }
 } as const

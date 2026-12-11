@@ -1,0 +1,92 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import matter from 'gray-matter'
+import { detectMedia, type MediaKind } from '@/lib/media-types'
+
+const experiencesDir = path.join(process.cwd(), 'content', 'experiences')
+
+export interface ExperienceMeta {
+  slug: string
+  title: string
+  summary: string
+  date: Date
+  tags: string[]
+  /** Optional human label such as «سفر» or «کار». */
+  kind?: string
+  image?: string
+  imageAlt?: string
+  audio?: string
+  audioTitle?: string
+  video?: string
+  link?: string
+  linkLabel?: string
+  media: MediaKind
+  draft: boolean
+}
+
+export interface Experience extends ExperienceMeta {
+  content: string
+}
+
+function str(value: unknown): string | undefined {
+  return typeof value === 'string' && value.trim() ? value : undefined
+}
+
+function readExperienceFile(filename: string): Experience {
+  const slug = filename.replace(/\.(md|mdx)$/, '')
+  const raw = fs.readFileSync(path.join(experiencesDir, filename), 'utf8')
+  const { data, content } = matter(raw)
+
+  const image = str(data.image)
+  const audio = str(data.audio)
+  const video = str(data.video)
+
+  return {
+    slug,
+    title: str(data.title) ?? slug,
+    summary: str(data.summary) ?? '',
+    date: data.date ? new Date(data.date) : new Date(0),
+    tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+    kind: str(data.kind),
+    image,
+    imageAlt: str(data.imageAlt),
+    audio,
+    audioTitle: str(data.audioTitle),
+    video,
+    link: str(data.link),
+    linkLabel: str(data.linkLabel),
+    media: detectMedia({ image, audio, video }),
+    draft: data.draft === true,
+    content
+  }
+}
+
+function listFiles(): string[] {
+  if (!fs.existsSync(experiencesDir)) return []
+  return fs
+    .readdirSync(experiencesDir)
+    .filter((name) => name.endsWith('.md') || name.endsWith('.mdx'))
+}
+
+function readAll(): Experience[] {
+  return listFiles()
+    .map(readExperienceFile)
+    .filter((experience) => !experience.draft)
+    .sort((a, b) => b.date.getTime() - a.date.getTime())
+}
+
+export function getAllExperiences(): ExperienceMeta[] {
+  return readAll().map(({ content: _content, ...meta }) => meta)
+}
+
+export function getExperience(slug: string): Experience | null {
+  const candidates = [`${slug}.md`, `${slug}.mdx`]
+  const filename = candidates.find((name) => fs.existsSync(path.join(experiencesDir, name)))
+  if (!filename) return null
+  const experience = readExperienceFile(filename)
+  return experience.draft ? null : experience
+}
+
+export function getExperienceSlugs(): string[] {
+  return readAll().map((experience) => experience.slug)
+}

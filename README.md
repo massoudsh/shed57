@@ -20,6 +20,10 @@ and a deliberately small set of sections.
 - `/blog/[slug]` — a single post
 - `/concepts` — a living glossary: words used across the writing, redefined together
 - `/concepts/[slug]` — one concept, optionally with an image or an audio piece
+- `/experiences` — lived experiences, in any medium: text, image, audio, or video
+- `/experiences/[slug]` — one experience
+- `/playbook` — frameworks, runbooks, and habits that took years to learn
+- `/playbook/[slug]` — one playbook, with numbered steps
 - `/about` — short introduction
 
 Sections are meant to be added one at a time. To add one, create a folder under
@@ -67,6 +71,53 @@ audioTitle: 'روایت صوتی فقدان'
 The card badge shows the detected type automatically (متن / تصویر / صدا /
 تصویر و صدا). Each concept page also lists the posts that mention it, matched as
 a whole word so «مرز» does not match «مرزی».
+
+## Recording an experience
+
+Experiences live in `content/experiences/<slug>.md` and accept any mix of media:
+
+```md
+---
+title: 'کار کردن با دست'
+summary: 'یک خط توضیح.'
+date: '2026-12-09'
+tags: ['ذهن']
+kind: 'تأمل'                          # optional free-form label
+image: '/experiences/dast.jpg'        # optional, from public/
+audio: '/experiences/dast.mp3'        # optional
+video: '/experiences/dast.mp4'        # optional
+link: 'https://example.com'           # optional outbound link
+linkLabel: 'دیدن پیوند'
+---
+
+متن…
+```
+
+## Writing a playbook
+
+Playbooks live in `content/playbook/<slug>.md`. `category` is `framework`,
+`runbook`, or `process`; `status` is `evolving`, `stable`, or `parked`.
+
+```md
+---
+title: 'ساختن یک مزرعه'
+summary: 'ترتیبی که جلوی بیشترین اشتباه را می‌گیرد.'
+date: '2026-12-06'
+category: runbook
+status: evolving
+duration: '۱۸ ساعت'          # optional
+steps:
+  - title: 'آب را روشن کن'
+    detail: 'منبع، مقدار و رفتارش در فصل کم‌آبی.'
+  - title: 'زمین را بخوان'
+---
+
+متن توضیحی…
+```
+
+Steps are optional. A playbook with steps shows them as a numbered list; one
+without steps falls back to its status label. Playbooks and experiences also
+cross-link any concept mentioned in their text.
 
 ## Development
 

@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getAllConcepts } from '@/lib/concepts'
+import { getAllExperiences } from '@/lib/experiences'
+import { getAllPlaybooks } from '@/lib/playbooks'
 import { getAllPosts } from '@/lib/posts'
 import { site } from '@/lib/site'
 
@@ -18,17 +20,47 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6
   }))
 
+  const experiences = getAllExperiences().map((experience) => ({
+    url: `${site.url}/experiences/${experience.slug}`,
+    lastModified: experience.date,
+    changeFrequency: 'monthly' as const,
+    priority: 0.6
+  }))
+
+  const playbooks = getAllPlaybooks().map((playbook) => ({
+    url: `${site.url}/playbook/${playbook.slug}`,
+    lastModified: playbook.date,
+    changeFrequency: 'monthly' as const,
+    priority: 0.6
+  }))
+
+  const today = new Date()
+
   return [
-    { url: site.url, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
-    { url: `${site.url}/blog`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
+    { url: site.url, lastModified: today, changeFrequency: 'weekly', priority: 1 },
+    { url: `${site.url}/blog`, lastModified: today, changeFrequency: 'weekly', priority: 0.9 },
     {
-      url: `${site.url}/concepts`,
-      lastModified: new Date(),
+      url: `${site.url}/experiences`,
+      lastModified: today,
       changeFrequency: 'weekly',
       priority: 0.8
     },
-    { url: `${site.url}/about`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.5 },
+    {
+      url: `${site.url}/concepts`,
+      lastModified: today,
+      changeFrequency: 'weekly',
+      priority: 0.8
+    },
+    {
+      url: `${site.url}/playbook`,
+      lastModified: today,
+      changeFrequency: 'weekly',
+      priority: 0.8
+    },
+    { url: `${site.url}/about`, lastModified: today, changeFrequency: 'yearly', priority: 0.5 },
     ...posts,
-    ...concepts
+    ...experiences,
+    ...concepts,
+    ...playbooks
   ]
 }

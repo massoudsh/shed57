@@ -164,6 +164,40 @@ svg {
     linear-gradient(180deg, var(--bg-0), var(--bg-1) 55%, var(--bg-2));
 }
 
+/* The shed itself, kept faint so it reads as atmosphere rather than content.
+   It sits under the colour blobs, so the violet/cyan wash tints it. */
+.ambient__photo {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/shed.jpg');
+  background-size: cover;
+  background-position: center 38%;
+  opacity: 0.28;
+  mix-blend-mode: soft-light;
+  filter: saturate(0.8) contrast(1.05);
+  -webkit-mask-image: radial-gradient(
+    ellipse 92% 78% at 52% 34%,
+    #000 4%,
+    rgba(0, 0, 0, 0.55) 46%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(
+    ellipse 92% 78% at 52% 34%,
+    #000 4%,
+    rgba(0, 0, 0, 0.55) 46%,
+    transparent 82%
+  );
+  pointer-events: none;
+}
+
+@media (prefers-color-scheme: light) {
+  .ambient__photo {
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    filter: saturate(0.55) contrast(0.95) brightness(1.12);
+  }
+}
+
 .ambient__blob {
   position: absolute;
   border-radius: 50%;

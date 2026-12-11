@@ -34,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fa" dir="rtl">
       <body>
         <div className="ambient" aria-hidden="true">
+          <span className="ambient__photo" />
           <span className="ambient__blob ambient__blob--a" />
           <span className="ambient__blob ambient__blob--b" />
           <span className="ambient__blob ambient__blob--c" />

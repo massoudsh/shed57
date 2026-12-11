@@ -17,7 +17,7 @@ export default function AboutPage() {
           <img
             src="/images/portrait.jpg"
             alt={`پرترهٔ ${site.author}`}
-            width={810}
+            width={720}
             height={1080}
           />
           <figcaption>{site.author}</figcaption>

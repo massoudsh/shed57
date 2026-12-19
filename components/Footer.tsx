@@ -11,6 +11,8 @@ export function Footer() {
           © {faYear} {site.author}
         </p>
         <div className="footer__links">
+          <a href="/search">جست‌وجو</a>
+          <a href="/feed.xml" type="application/rss+xml">خوراک RSS</a>
           {site.social.map((item) => (
             <a key={item.href} href={item.href} target="_blank" rel="noreferrer noopener">
               {item.label}

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Prose } from '@/components/Prose'
+import { ShareActions } from '@/components/ShareActions'
 import { getConceptsInText } from '@/lib/concepts'
 import { getExperience, getExperienceSlugs } from '@/lib/experiences'
 import { mediaKindLabels } from '@/lib/media-types'
@@ -89,6 +90,8 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
       ) : null}
 
       <Prose content={experience.content} />
+
+      <ShareActions title={experience.title} path={`/experiences/${experience.slug}`} />
 
       {experience.link ? (
         <p className="experience-link">

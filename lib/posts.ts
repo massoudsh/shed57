@@ -83,6 +83,20 @@ export function getPostSlugs(): string[] {
     .map((post) => post.slug)
 }
 
+/** Neighbouring posts in reverse-chronological order (newest first). */
+export function getAdjacentPosts(slug: string): {
+  newer: PostMeta | null
+  older: PostMeta | null
+} {
+  const posts = getAllPosts()
+  const index = posts.findIndex((post) => post.slug === slug)
+  if (index === -1) return { newer: null, older: null }
+  return {
+    newer: posts[index - 1] ?? null,
+    older: posts[index + 1] ?? null
+  }
+}
+
 export function formatDate(date: Date): string {
   return new Intl.DateTimeFormat('fa-IR', { dateStyle: 'long' }).format(date)
 }

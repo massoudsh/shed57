@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ReadingProgress } from '@/components/ReadingProgress'
 import { actionSteps, charterCategories } from '@/lib/charter'
 
 export const metadata: Metadata = {
@@ -15,6 +16,8 @@ export default function CharterPage() {
 
   return (
     <>
+      <ReadingProgress />
+
       <header className="page-head">
         <span className="charter-kicker">سند زنده</span>
         <h1 className="page-head__title">مرام‌نامهٔ شرکا</h1>

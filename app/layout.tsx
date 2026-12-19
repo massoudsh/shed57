@@ -17,6 +17,11 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'fa_IR',
     siteName: site.title
+  },
+  alternates: {
+    types: {
+      'application/rss+xml': '/feed.xml'
+    }
   }
 }
 
@@ -32,6 +37,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa" dir="rtl">
+      <head>
+        {/* Runs before paint so a saved theme never flashes the wrong palette. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('shed57-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}})()"
+          }}
+        />
+      </head>
       <body>
         <div className="ambient" aria-hidden="true">
           <span className="ambient__photo" />
@@ -40,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <span className="ambient__blob ambient__blob--c" />
           <span className="ambient__grain" />
         </div>
-        <a href="#main" className="sr-only">
+        <a href="#main" className="skip-link">
           رفتن به محتوای اصلی
         </a>
         <Nav />

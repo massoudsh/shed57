@@ -2,8 +2,17 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Prose } from '@/components/Prose'
+import { ReadingProgress } from '@/components/ReadingProgress'
+import { ShareActions } from '@/components/ShareActions'
 import { getConceptsInText } from '@/lib/concepts'
-import { formatDate, formatReadingTime, getPost, getPostSlugs } from '@/lib/posts'
+import {
+  formatDate,
+  formatReadingTime,
+  getAdjacentPosts,
+  getPost,
+  getPostSlugs
+} from '@/lib/posts'
+import { site } from '@/lib/site'
 
 interface PostPageProps {
   params: Promise<{ slug: string }>
@@ -35,9 +44,24 @@ export default async function PostPage({ params }: PostPageProps) {
   if (!post) notFound()
 
   const mentioned = getConceptsInText(`${post.title}\n${post.content}`)
+  const { newer, older } = getAdjacentPosts(post.slug)
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date.toISOString(),
+    inLanguage: 'fa-IR',
+    author: { '@type': 'Person', name: site.author },
+    mainEntityOfPage: `${site.url}/blog/${post.slug}`
+  }
 
   return (
-    <article className="article glass">
+    <>
+      <ReadingProgress />
+
+      <article className="article glass">
       <Link className="article__back" href="/blog">
         → بازگشت به نوشته‌ها
       </Link>
@@ -58,6 +82,8 @@ export default async function PostPage({ params }: PostPageProps) {
 
       <Prose content={post.content} />
 
+      <ShareActions title={post.title} path={`/blog/${post.slug}`} />
+
       {mentioned.length > 0 ? (
         <aside className="article-concepts" aria-label="مفاهیم این نوشته">
           <span className="article-concepts__label">مفاهیم این نوشته:</span>
@@ -68,6 +94,31 @@ export default async function PostPage({ params }: PostPageProps) {
           ))}
         </aside>
       ) : null}
-    </article>
+
+      {newer || older ? (
+        <nav className="post-nav" aria-label="نوشته‌های دیگر">
+          {newer ? (
+            <Link className="post-nav__item" href={`/blog/${newer.slug}`}>
+              <span className="post-nav__dir">تازه‌تر ←</span>
+              <span className="post-nav__title">{newer.title}</span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {older ? (
+            <Link className="post-nav__item post-nav__item--end" href={`/blog/${older.slug}`}>
+              <span className="post-nav__dir">→ قدیمی‌تر</span>
+              <span className="post-nav__title">{older.title}</span>
+            </Link>
+          ) : null}
+        </nav>
+      ) : null}
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      </article>
+    </>
   )
 }

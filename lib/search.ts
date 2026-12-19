@@ -1,0 +1,194 @@
+import { getConcept, getConceptSlugs } from '@/lib/concepts'
+import { getExperience, getExperienceSlugs } from '@/lib/experiences'
+import { getPlaybook, getPlaybookSlugs } from '@/lib/playbooks'
+import { getPost, getPostSlugs } from '@/lib/posts'
+import type { SearchKind, SearchResult } from '@/lib/search-types'
+
+interface IndexedItem extends SearchResult {
+  date: number
+  plain: string
+  titleNorm: string
+  summaryNorm: string
+  tagsNorm: string[]
+  plainNorm: string
+}
+
+/** Normalises Persian/Arabic spelling differences so «ي» and «ی» match. */
+export function normalizePersian(input: string): string {
+  return input
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '') // diacritics + tatweel
+    .replace(/[يى]/g, 'ی')
+    .replace(/ك/g, 'ک')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/\u200c/g, ' ') // ZWNJ behaves like a space
+    .replace(/[\u200e\u200f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+/** Strips the most common Markdown syntax to get readable body text. */
+export function toPlainText(markdown: string): string {
+  return markdown
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/^\s{0,3}#{1,6}\s+/gm, '')
+    .replace(/^\s{0,3}>\s?/gm, '')
+    .replace(/^\s{0,3}[-*+]\s+/gm, '')
+    .replace(/^\s{0,3}\d+[.)]\s+/gm, '')
+    .replace(/[*_~`|]/g, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{2,}/g, '\n')
+    .trim()
+}
+
+function buildIndex(): IndexedItem[] {
+  const items: Array<Omit<IndexedItem, 'titleNorm' | 'summaryNorm' | 'tagsNorm' | 'plainNorm'>> = []
+
+  for (const slug of getPostSlugs()) {
+    const post = getPost(slug)
+    if (!post) continue
+    items.push({
+      kind: 'post',
+      title: post.title,
+      summary: post.description,
+      href: `/blog/${post.slug}`,
+      tags: post.tags,
+      snippet: '',
+      date: post.date.getTime(),
+      plain: toPlainText(post.content)
+    })
+  }
+
+  for (const slug of getConceptSlugs()) {
+    const concept = getConcept(slug)
+    if (!concept) continue
+    items.push({
+      kind: 'concept',
+      title: concept.title,
+      summary: concept.summary,
+      href: `/concepts/${concept.slug}`,
+      tags: concept.tags,
+      snippet: '',
+      date: concept.date.getTime(),
+      plain: toPlainText(concept.content)
+    })
+  }
+
+  for (const slug of getExperienceSlugs()) {
+    const experience = getExperience(slug)
+    if (!experience) continue
+    items.push({
+      kind: 'experience',
+      title: experience.title,
+      summary: experience.summary,
+      href: `/experiences/${experience.slug}`,
+      tags: experience.tags,
+      snippet: '',
+      date: experience.date.getTime(),
+      plain: toPlainText(experience.content)
+    })
+  }
+
+  for (const slug of getPlaybookSlugs()) {
+    const playbook = getPlaybook(slug)
+    if (!playbook) continue
+    const steps = playbook.steps
+      .map((step) => [step.title, step.detail].filter(Boolean).join(' — '))
+      .join('\n')
+    items.push({
+      kind: 'playbook',
+      title: playbook.title,
+      summary: playbook.summary,
+      href: `/playbook/${playbook.slug}`,
+      tags: playbook.tags,
+      snippet: '',
+      date: playbook.date.getTime(),
+      plain: toPlainText(`${steps}\n${playbook.content}`)
+    })
+  }
+
+  return items.map((item) => ({
+    ...item,
+    titleNorm: normalizePersian(item.title),
+    summaryNorm: normalizePersian(item.summary),
+    tagsNorm: item.tags.map(normalizePersian),
+    plainNorm: normalizePersian(item.plain)
+  }))
+}
+
+function countOccurrences(haystack: string, needle: string): number {
+  if (!needle) return 0
+  let count = 0
+  let from = 0
+  for (;;) {
+    const at = haystack.indexOf(needle, from)
+    if (at === -1) break
+    count += 1
+    from = at + needle.length
+  }
+  return count
+}
+
+function makeSnippet(plain: string, plainNorm: string, terms: string[]): string {
+  for (const term of terms) {
+    const at = plainNorm.indexOf(term)
+    if (at === -1) continue
+    // Normalisation preserves length for the transformations used here
+    // (diacritics are rare in body text), so the same index is a safe start.
+    const start = Math.max(0, Math.min(at, plain.length) - 60)
+    const end = Math.min(plain.length, start + 170)
+    const slice = plain.slice(start, end).replace(/\s+/g, ' ').trim()
+    return `${start > 0 ? '…' : ''}${slice}${end < plain.length ? '…' : ''}`
+  }
+  return ''
+}
+
+export function searchContent(
+  query: string,
+  limit = 20
+): { total: number; results: SearchResult[] } {
+  const normalized = normalizePersian(query)
+  if (!normalized) return { total: 0, results: [] }
+
+  const terms = normalized.split(' ').filter(Boolean)
+  const scored: Array<{ item: IndexedItem; score: number }> = []
+
+  for (const item of buildIndex()) {
+    let score = 0
+    let matchedAll = true
+
+    for (const term of terms) {
+      let termScore = 0
+      if (item.titleNorm.includes(term)) termScore += 8
+      if (item.tagsNorm.some((tag) => tag.includes(term))) termScore += 4
+      if (item.summaryNorm.includes(term)) termScore += 3
+      termScore += Math.min(countOccurrences(item.plainNorm, term), 5)
+      if (termScore === 0) {
+        matchedAll = false
+        break
+      }
+      score += termScore
+    }
+
+    if (matchedAll) scored.push({ item, score })
+  }
+
+  scored.sort((a, b) => b.score - a.score || b.item.date - a.item.date)
+
+  const results: SearchResult[] = scored.slice(0, limit).map(({ item }) => ({
+    kind: item.kind,
+    title: item.title,
+    summary: item.summary,
+    href: item.href,
+    tags: item.tags,
+    snippet: makeSnippet(item.plain, item.plainNorm, terms)
+  }))
+
+  return { total: scored.length, results }
+}
+
+export const searchKinds: SearchKind[] = ['post', 'concept', 'experience', 'playbook']

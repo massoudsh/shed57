@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Prose } from '@/components/Prose'
+import { ShareActions } from '@/components/ShareActions'
 import {
   getConcept,
   getConceptSlugs,
@@ -75,6 +76,8 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
       ) : null}
 
       <Prose content={concept.content} />
+
+      <ShareActions title={concept.title} path={`/concepts/${concept.slug}`} />
 
       {posts.length > 0 ? (
         <section className="concept-related" aria-labelledby="related-posts">

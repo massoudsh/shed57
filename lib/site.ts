@@ -12,6 +12,7 @@ export const site = {
     { label: 'مرام‌نامه', href: '/charter' },
     { label: 'ریتم روز', href: '/rhythm' },
     { label: 'پلی‌بوک', href: '/playbook' },
+    { label: 'جست‌وجو', href: '/search' },
     { label: 'درباره', href: '/about' }
   ],
   social: [

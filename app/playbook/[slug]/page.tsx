@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Prose } from '@/components/Prose'
+import { ShareActions } from '@/components/ShareActions'
 import { getConceptsInText } from '@/lib/concepts'
 import { getPlaybook, getPlaybookSlugs } from '@/lib/playbooks'
 import { categoryLabels, statusLabels } from '@/lib/playbook-types'
@@ -90,6 +91,8 @@ export default async function PlaybookDetailPage({ params }: PlaybookPageProps) 
       ) : null}
 
       <Prose content={playbook.content} />
+
+      <ShareActions title={playbook.title} path={`/playbook/${playbook.slug}`} />
 
       {mentioned.length > 0 ? (
         <aside className="article-concepts" aria-label="مفاهیم این پلی‌بوک">

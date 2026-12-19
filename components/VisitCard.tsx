@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { copyText } from '@/lib/clipboard'
 import { site } from '@/lib/site'
 
 function escapeVCard(value: string): string {
@@ -30,7 +31,7 @@ function buildVCard(): string {
 
 function useSavedState() {
   const [saved, setSaved] = useState(false)
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState<'idle' | 'copied' | 'failed'>('idle')
 
   useEffect(() => {
     if (!saved) return
@@ -39,8 +40,8 @@ function useSavedState() {
   }, [saved])
 
   useEffect(() => {
-    if (!copied) return
-    const timer = window.setTimeout(() => setCopied(false), 2200)
+    if (copied === 'idle') return
+    const timer = window.setTimeout(() => setCopied('idle'), 2200)
     return () => window.clearTimeout(timer)
   }, [copied])
 
@@ -56,21 +57,22 @@ export function VisitCard() {
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = 'massoud-shemirani.vcf'
+    const fileBase =
+      card.nameEn
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'contact'
+    link.download = `${fileBase}.vcf`
     document.body.appendChild(link)
     link.click()
     link.remove()
-    URL.revokeObjectURL(url)
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
     setSaved(true)
   }
 
   const copySite = async () => {
-    try {
-      await navigator.clipboard.writeText(site.url)
-      setCopied(true)
-    } catch {
-      setCopied(false)
-    }
+    const ok = await copyText(site.url)
+    setCopied(ok ? 'copied' : 'failed')
   }
 
   return (
@@ -135,9 +137,25 @@ export function VisitCard() {
             <button type="button" className="btn btn--red" onClick={saveContact}>
               {saved ? 'ذخیره شد' : 'ذخیره در مخاطبین'}
             </button>
-            <button type="button" className="visit-card__ghost" onClick={copySite}>
-              {copied ? 'کپی شد' : 'کپی نشانی'}
+            <button
+              type="button"
+              className="visit-card__ghost"
+              onClick={copySite}
+              data-state={copied}
+            >
+              {copied === 'copied'
+                ? 'کپی شد'
+                : copied === 'failed'
+                  ? 'کپی نشد — دوباره'
+                  : 'کپی نشانی'}
             </button>
+            <span className="sr-only" aria-live="polite">
+              {copied === 'copied'
+                ? 'نشانی سایت کپی شد'
+                : copied === 'failed'
+                  ? 'کپی نشانی ممکن نشد؛ می‌توانی نشانی را دستی بردار.'
+                  : ''}
+            </span>
           </div>
         </div>
       </div>

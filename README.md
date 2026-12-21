@@ -11,12 +11,12 @@ and a deliberately small set of sections.
 | Language | TypeScript |
 | Content | Markdown files in `content/posts` |
 | Styling | Hand-written CSS (no framework) |
-| Type | Readex Pro, self-hosted in `public/fonts` |
+| Type | Estedad (variable), self-hosted in `public/fonts` |
 | Deploy | Node standalone / Docker |
 
 ## Sections
 
-- `/` — hero and the three latest posts
+- `/` — glass hero with live counts, the three latest posts, and a bento map of every section
 - `/blog` — all posts
 - `/blog/[slug]` — a single post
 - `/charter` — مرام‌نامه: the partners charter, 17 principles in six areas
@@ -27,10 +27,21 @@ and a deliberately small set of sections.
 - `/experiences/[slug]` — one experience
 - `/playbook` — frameworks, runbooks, and habits that took years to learn
 - `/playbook/[slug]` — one playbook, with numbered steps
+- `/search` — live search across every section, filterable by type
 - `/about` — short introduction
+- `/feed.xml` — RSS feed for posts, concepts, experiences and playbooks
 
 Sections are meant to be added one at a time. To add one, create a folder under
-`app/` and a link in `lib/site.ts`.
+`app/`, a link in `lib/site.ts`, and an entry in `lib/sections.ts` (used by the
+home bento and the footer).
+
+## Endpoints
+
+| Route | What it returns |
+| --- | --- |
+| `GET /api/search?q=<query>&kind=<all\|post\|concept\|experience\|playbook>&limit=<n>` | `{ query, kind, total, counts, results }` — `counts` holds per-kind matches for the query; `total` matches the active `kind` |
+| `GET /api/health` | service status, content counts (posts, concepts, experiences, playbooks, principles, practices) and the latest content date |
+| `GET /feed.xml` | RSS 2.0 feed across all sections |
 
 ## Writing a post
 
@@ -48,7 +59,7 @@ draft: false
 متن نوشته…
 ```
 
-The post appears in the list, sitemap, and RSS-free static output automatically.
+The post appears in the list, sitemap, and `/feed.xml` automatically.
 Set `draft: true` to keep it unpublished.
 
 ## Defining a concept
@@ -149,6 +160,12 @@ The visual language is documented in the "شیشه، نور، عمق" post. In s
 - one light direction: shadows fall down-right, highlights sit up-left
 - depth through layered `translateZ` and slow float
 - colour only in the ambient field, never in body text
+- four accent tones — `violet`, `orchid`, `mint`, `peach` — exposed as `--tone`
+  and chosen with `data-tone` on badges, bento cards and search results
+- shared building blocks: `PostCard`, `CollectionCard`/`CollectionExplorer`
+  (concepts, experiences, playbook), `ArticleHead` for every article-style page,
+  and the glass `Nav` with its mobile sheet
+- dark-first palette (`#09060f`) with a matching light theme (`#f5f1fb`)
 - honours `prefers-reduced-motion` and `prefers-color-scheme`
 
 ## License

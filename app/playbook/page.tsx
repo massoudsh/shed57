@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import { CollectionExplorer } from '@/components/CollectionExplorer'
 import type { CollectionItem } from '@/components/CollectionCard'
+import { faDigits, formatDate } from '@/lib/format'
 import { getAllPlaybooks } from '@/lib/playbooks'
 import { categoryLabels, statusLabels } from '@/lib/playbook-types'
-import { formatDate } from '@/lib/posts'
 
 export const metadata: Metadata = {
   title: 'پلی‌بوک زندگی',
@@ -20,20 +20,21 @@ export default function PlaybookPage() {
     title: playbook.title,
     summary: playbook.summary,
     badge: categoryLabels[playbook.category],
-    badgeTone: 'violet',
+    badgeTone: 'mint',
     filterKey: playbook.category,
     dateLabel: formatDate(playbook.date),
     dateISO: playbook.date.toISOString(),
     tags: playbook.tags,
     meta:
       playbook.stepCount > 0
-        ? `${String(playbook.stepCount).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)])} قدم`
+        ? `${faDigits(playbook.stepCount)} قدم`
         : statusLabels[playbook.status]
   }))
 
   return (
     <>
       <header className="page-head">
+        <span className="eyebrow">چارچوب و اجرا</span>
         <h1 className="page-head__title">پلی‌بوک زندگی</h1>
         <p className="page-head__lede">
           چیزهایی که سال‌ها طول کشید یاد بگیرم و حالا سعی می‌کنم کوتاه‌تر و تکرارپذیرترشان
@@ -57,9 +58,7 @@ export default function PlaybookPage() {
             noun="پلی‌بوک"
           />
         ) : (
-          <p className="empty">
-            هنوز پلی‌بوکی ثبت نشده — اولین ران‌بوک را در <code>content/playbook</code> بنویس.
-          </p>
+          <p className="empty">هنوز پلی‌بوکی ثبت نشده است.</p>
         )}
       </section>
     </>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { SearchClient } from '@/components/SearchClient'
+import { SearchClient, type SearchKindFilter } from '@/components/SearchClient'
+import { searchKinds, type SearchKind } from '@/lib/search-types'
 
 export const metadata: Metadata = {
   title: 'جست‌وجو',
@@ -7,17 +8,26 @@ export const metadata: Metadata = {
 }
 
 interface SearchPageProps {
-  searchParams: Promise<{ q?: string | string[] }>
+  searchParams: Promise<{ q?: string | string[]; kind?: string | string[] }>
+}
+
+function first(value: string | string[] | undefined): string {
+  return (Array.isArray(value) ? value[0] : value ?? '').trim()
 }
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
-  const { q } = await searchParams
-  const initialQuery = (Array.isArray(q) ? q[0] : q ?? '').slice(0, 100)
+  const { q, kind } = await searchParams
+  const initialQuery = first(q).slice(0, 100)
+  const requestedKind = first(kind)
+  const initialKind: SearchKindFilter = (searchKinds as string[]).includes(requestedKind)
+    ? (requestedKind as SearchKind)
+    : 'all'
 
   return (
     <>
       <header className="page-head">
-        <h1 className="page-head__title">جست‌وجو</h1>
+        <span className="eyebrow">جست‌وجو</span>
+        <h1 className="page-head__title">چه چیزی را دنبال می‌کنی؟</h1>
         <p className="page-head__lede">
           یک عبارت بنویس؛ هم‌زمان در نوشته‌ها، مفاهیم، تجربه‌ها و پلی‌بوک‌ها می‌گردد. «ي» و
           «ی» یکی حساب می‌شوند و نتیجه همان‌طور که تایپ می‌کنی به‌روز می‌شود.
@@ -25,7 +35,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
       </header>
 
       <section className="section" aria-label="جست‌وجو">
-        <SearchClient initialQuery={initialQuery} />
+        <SearchClient initialQuery={initialQuery} initialKind={initialKind} />
       </section>
     </>
   )

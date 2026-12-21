@@ -46,7 +46,7 @@ export function ShareActions({ title, path }: ShareActionsProps) {
 
   return (
     <div className="article-share" role="group" aria-label="اشتراک‌گذاری این صفحه">
-      <span className="article-share__label">اشتراک‌گذاری:</span>
+      <span className="article-share__label">اشتراک‌گذاری</span>
 
       <button
         type="button"
@@ -81,7 +81,11 @@ export function ShareActions({ title, path }: ShareActionsProps) {
       </a>
 
       <span className="sr-only" aria-live="polite">
-        {copyState === 'copied' ? 'نشانی در کلیپ‌بورد کپی شد' : copyState === 'failed' ? 'کپی نشانی ممکن نشد' : ''}
+        {copyState === 'copied'
+          ? 'نشانی در کلیپ‌بورد کپی شد'
+          : copyState === 'failed'
+            ? 'کپی نشانی ممکن نشد'
+            : ''}
       </span>
     </div>
   )

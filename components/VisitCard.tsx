@@ -3,31 +3,7 @@
 import { useEffect, useState } from 'react'
 import { copyText } from '@/lib/clipboard'
 import { site } from '@/lib/site'
-
-function escapeVCard(value: string): string {
-  return value.replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n')
-}
-
-/** vCard 3.0 — opens in iOS Contacts, Android, and Outlook. */
-function buildVCard(): string {
-  const { card } = site
-  const lines = ['BEGIN:VCARD', 'VERSION:3.0', `FN:${escapeVCard(card.name)}`]
-
-  const [first, ...rest] = card.name.split(' ')
-  lines.push(`N:${escapeVCard(rest.join(' '))};${escapeVCard(first)};;;`)
-
-  if (card.nameEn) lines.push(`NICKNAME:${escapeVCard(card.nameEn)}`)
-  if (card.role) lines.push(`TITLE:${escapeVCard(card.role)}`)
-  if (card.email) lines.push(`EMAIL;TYPE=INTERNET:${card.email}`)
-  lines.push(`URL:${site.url}`)
-
-  for (const social of site.social) {
-    lines.push(`X-SOCIALPROFILE;TYPE=${social.label.toLowerCase()}:${social.href}`)
-  }
-
-  lines.push('END:VCARD')
-  return lines.join('\r\n')
-}
+import { buildSiteVCard, vcardFilename } from '@/lib/vcard'
 
 function useSavedState() {
   const [saved, setSaved] = useState(false)
@@ -53,16 +29,11 @@ export function VisitCard() {
   const { saved, setSaved, copied, setCopied } = useSavedState()
 
   const saveContact = () => {
-    const blob = new Blob([buildVCard()], { type: 'text/vcard;charset=utf-8' })
+    const blob = new Blob([buildSiteVCard()], { type: 'text/vcard;charset=utf-8' })
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    const fileBase =
-      card.nameEn
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '') || 'contact'
-    link.download = `${fileBase}.vcf`
+    link.download = vcardFilename(card.nameEn)
     document.body.appendChild(link)
     link.click()
     link.remove()
@@ -77,12 +48,12 @@ export function VisitCard() {
 
   return (
     <section className="visit-card" aria-labelledby="visit-card-name">
-      <div className="visit-card__glow" aria-hidden />
+      <div className="visit-card__glow" aria-hidden="true" />
 
-      <div className="visit-card__inner">
+      <div className="visit-card__inner glass">
         <div className="visit-card__portrait">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/portrait.jpg" alt={card.name} />
+          <img src="/images/portrait.jpg" alt={card.name} width={720} height={1080} />
         </div>
 
         <div className="visit-card__body">
@@ -128,13 +99,13 @@ export function VisitCard() {
                 rel="noreferrer noopener"
               >
                 {social.label}
-                <span aria-hidden>↗</span>
+                <span aria-hidden="true">↗</span>
               </a>
             ))}
           </div>
 
           <div className="visit-card__actions">
-            <button type="button" className="btn btn--red" onClick={saveContact}>
+            <button type="button" className="btn btn--rose" onClick={saveContact}>
               {saved ? 'ذخیره شد' : 'ذخیره در مخاطبین'}
             </button>
             <button

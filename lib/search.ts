@@ -2,7 +2,15 @@ import { getConcept, getConceptSlugs } from '@/lib/concepts'
 import { getExperience, getExperienceSlugs } from '@/lib/experiences'
 import { getPlaybook, getPlaybookSlugs } from '@/lib/playbooks'
 import { getPost, getPostSlugs } from '@/lib/posts'
-import type { SearchKind, SearchResult } from '@/lib/search-types'
+import { normalizePersian } from '@/lib/persian'
+import {
+  searchKinds,
+  type SearchCounts,
+  type SearchKind,
+  type SearchResult
+} from '@/lib/search-types'
+
+export { normalizePersian }
 
 interface IndexedItem extends SearchResult {
   date: number
@@ -13,19 +21,20 @@ interface IndexedItem extends SearchResult {
   plainNorm: string
 }
 
-/** Normalises Persian/Arabic spelling differences so «ي» and «ی» match. */
-export function normalizePersian(input: string): string {
-  return input
-    .toLowerCase()
-    .replace(/[\u064B-\u065F\u0670\u0640]/g, '') // diacritics + tatweel
-    .replace(/[يى]/g, 'ی')
-    .replace(/ك/g, 'ک')
-    .replace(/[أإآٱ]/g, 'ا')
-    .replace(/ة/g, 'ه')
-    .replace(/\u200c/g, ' ') // ZWNJ behaves like a space
-    .replace(/[\u200e\u200f]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
+export interface SearchOptions {
+  limit?: number
+  /** Restrict results to one kind; «all» searches everything. */
+  kind?: SearchKind | 'all'
+}
+
+export interface SearchOutcome {
+  total: number
+  counts: SearchCounts
+  results: SearchResult[]
+}
+
+function emptyCounts(): SearchCounts {
+  return { post: 0, concept: 0, experience: 0, playbook: 0 }
 }
 
 /** Strips the most common Markdown syntax to get readable body text. */
@@ -137,8 +146,8 @@ function makeSnippet(plain: string, plainNorm: string, terms: string[]): string 
   for (const term of terms) {
     const at = plainNorm.indexOf(term)
     if (at === -1) continue
-    // Normalisation preserves length for the transformations used here
-    // (diacritics are rare in body text), so the same index is a safe start.
+    // Normalisation keeps indices aligned for the transformations that matter
+    // in body text (ZWNJ becomes a space, Arabic letters map to Persian ones).
     const start = Math.max(0, Math.min(at, plain.length) - 60)
     const end = Math.min(plain.length, start + 170)
     const slice = plain.slice(start, end).replace(/\s+/g, ' ').trim()
@@ -147,12 +156,19 @@ function makeSnippet(plain: string, plainNorm: string, terms: string[]): string 
   return ''
 }
 
-export function searchContent(
-  query: string,
-  limit = 20
-): { total: number; results: SearchResult[] } {
+/**
+ * Fuzzy-free full-text search over every section. Matching is AND across the
+ * whitespace-separated terms, ranked by title > tags > summary > body.
+ */
+export function searchContent(query: string, options: SearchOptions = {}): SearchOutcome {
+  const limit = options.limit && options.limit > 0 ? Math.min(Math.floor(options.limit), 50) : 20
+  const kind =
+    options.kind && options.kind !== 'all' && searchKinds.includes(options.kind)
+      ? options.kind
+      : 'all'
+
   const normalized = normalizePersian(query)
-  if (!normalized) return { total: 0, results: [] }
+  if (!normalized) return { total: 0, counts: emptyCounts(), results: [] }
 
   const terms = normalized.split(' ').filter(Boolean)
   const scored: Array<{ item: IndexedItem; score: number }> = []
@@ -179,16 +195,21 @@ export function searchContent(
 
   scored.sort((a, b) => b.score - a.score || b.item.date - a.item.date)
 
-  const results: SearchResult[] = scored.slice(0, limit).map(({ item }) => ({
-    kind: item.kind,
-    title: item.title,
-    summary: item.summary,
-    href: item.href,
-    tags: item.tags,
-    snippet: makeSnippet(item.plain, item.plainNorm, terms)
-  }))
+  const counts = emptyCounts()
+  for (const { item } of scored) counts[item.kind] += 1
 
-  return { total: scored.length, results }
+  const total = kind === 'all' ? scored.length : counts[kind]
+  const results: SearchResult[] = scored
+    .filter(({ item }) => kind === 'all' || item.kind === kind)
+    .slice(0, limit)
+    .map(({ item }) => ({
+      kind: item.kind,
+      title: item.title,
+      summary: item.summary,
+      href: item.href,
+      tags: item.tags,
+      snippet: makeSnippet(item.plain, item.plainNorm, terms)
+    }))
+
+  return { total, counts, results }
 }
-
-export const searchKinds: SearchKind[] = ['post', 'concept', 'experience', 'playbook']

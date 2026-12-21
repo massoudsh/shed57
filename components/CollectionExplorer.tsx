@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { CollectionCard, type CollectionItem } from '@/components/CollectionCard'
+import { faDigits, includesNormalized } from '@/lib/persian'
 
 export interface ExplorerFilter {
   key: string
@@ -36,26 +37,44 @@ export function CollectionExplorer({
   }, [filters, items])
 
   const visible = useMemo(() => {
-    const q = query.trim().toLowerCase()
+    const trimmed = query.trim()
     return items.filter((item) => {
       if (activeFilter !== 'all' && item.filterKey !== activeFilter) return false
-      if (!q) return true
+      if (!trimmed) return true
       return (
-        item.title.toLowerCase().includes(q) ||
-        item.summary.toLowerCase().includes(q) ||
-        item.tags.some((tag) => tag.toLowerCase().includes(q))
+        includesNormalized(item.title, trimmed) ||
+        includesNormalized(item.summary, trimmed) ||
+        item.tags.some((tag) => includesNormalized(tag, trimmed))
       )
     })
   }, [items, activeFilter, query])
 
+  const filtered = query.trim().length > 0 || activeFilter !== 'all'
+
+  const reset = () => {
+    setQuery('')
+    setActiveFilter('all')
+  }
+
   return (
-    <>
-      <div className="concept-toolbar">
+    <div className="explorer">
+      <div className="explorer__toolbar">
         <label className="search-field">
           <span className="sr-only">{placeholder}</span>
-          <span className="search-field__icon" aria-hidden>
-            ⌕
-          </span>
+          <svg
+            className="search-field__icon"
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4.2 4.2" />
+          </svg>
           <input
             type="search"
             className="search-input"
@@ -69,7 +88,7 @@ export function CollectionExplorer({
         </label>
 
         {usableFilters.length > 2 ? (
-          <div className="concept-chips" role="group" aria-label="فیلتر">
+          <div className="explorer__filters" role="group" aria-label="فیلتر">
             {usableFilters.map((filter) => (
               <button
                 key={filter.key}
@@ -85,19 +104,28 @@ export function CollectionExplorer({
         ) : null}
       </div>
 
-      <p className="concept-count" aria-live="polite">
-        {visible.length > 0
-          ? `${visible.length} ${noun}`
-          : emptyState}
-      </p>
+      <div className="explorer__status">
+        <p className="explorer__count" aria-live="polite">
+          {visible.length > 0
+            ? filtered
+              ? `${faDigits(visible.length)} از ${faDigits(items.length)} ${noun}`
+              : `${faDigits(visible.length)} ${noun}`
+            : emptyState}
+        </p>
+        {filtered ? (
+          <button type="button" className="explorer__reset" onClick={reset}>
+            پاک کردن فیلترها
+          </button>
+        ) : null}
+      </div>
 
       {visible.length > 0 ? (
-        <div className="concept-grid">
+        <div className="collection-grid">
           {visible.map((item) => (
             <CollectionCard key={item.slug} item={item} />
           ))}
         </div>
       ) : null}
-    </>
+    </div>
   )
 }

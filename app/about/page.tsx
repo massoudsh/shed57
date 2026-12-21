@@ -24,7 +24,7 @@ export default function AboutPage() {
         </figure>
 
         <div className="about-hero__copy">
-          <span className="charter-kicker">درباره من</span>
+          <span className="eyebrow">درباره من</span>
           <h1 id="about-title" className="page-head__title">
             من آنچه را که می‌بینم، می‌نویسم
           </h1>

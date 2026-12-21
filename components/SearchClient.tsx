@@ -1,49 +1,85 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { faDigits } from '@/lib/persian'
 import {
   searchKindLabels,
   searchKindTones,
+  searchKinds,
+  type SearchCounts,
   type SearchKind,
   type SearchResponse,
   type SearchResult
 } from '@/lib/search-types'
 
 type Status = 'idle' | 'loading' | 'done' | 'error'
+export type SearchKindFilter = SearchKind | 'all'
 
-const QUICK_LINKS: Array<{ href: string; label: string; kind: SearchKind }> = [
-  { href: '/blog', label: 'نوشته‌ها', kind: 'post' },
-  { href: '/concepts', label: 'مفاهیم', kind: 'concept' },
-  { href: '/experiences', label: 'تجربه‌ها', kind: 'experience' },
-  { href: '/playbook', label: 'پلی‌بوک زندگی', kind: 'playbook' }
+const QUICK_LINKS: Array<{ href: string; label: string; hint: string }> = [
+  { href: '/blog', label: 'نوشته‌ها', hint: 'یادداشت‌ها و روایت‌ها' },
+  { href: '/concepts', label: 'مفاهیم', hint: 'واژه‌نامهٔ زنده' },
+  { href: '/experiences', label: 'تجربه‌ها', hint: 'زیسته‌های من' },
+  { href: '/playbook', label: 'پلی‌بوک زندگی', hint: 'چارچوب‌ها و ران‌بوک‌ها' }
 ]
 
-const faDigits = (value: number) =>
-  String(value).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)])
+const EMPTY_COUNTS: SearchCounts = { post: 0, concept: 0, experience: 0, playbook: 0 }
 
-export function SearchClient({ initialQuery }: { initialQuery: string }) {
+interface SearchClientProps {
+  initialQuery: string
+  initialKind?: SearchKindFilter
+}
+
+export function SearchClient({ initialQuery, initialKind = 'all' }: SearchClientProps) {
   const [query, setQuery] = useState(initialQuery)
+  const [kind, setKind] = useState<SearchKindFilter>(initialKind)
   const [results, setResults] = useState<SearchResult[]>([])
   const [total, setTotal] = useState(0)
-  const [status, setStatus] = useState<Status>('idle')
+  const [counts, setCounts] = useState<SearchCounts>(EMPTY_COUNTS)
+  const [status, setStatus] = useState<Status>(initialQuery.trim() ? 'loading' : 'idle')
   const [attempt, setAttempt] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
+
+  const allCount = useMemo(
+    () => searchKinds.reduce((sum, key) => sum + counts[key], 0),
+    [counts]
+  )
 
   // Keep the URL shareable without a full navigation.
   useEffect(() => {
     const trimmed = query.trim()
-    const next = trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : '/search'
+    const params = new URLSearchParams()
+    if (trimmed) params.set('q', trimmed)
+    if (kind !== 'all') params.set('kind', kind)
+    const search = params.toString()
+    const next = search ? `/search?${search}` : '/search'
     if (`${window.location.pathname}${window.location.search}` !== next) {
       window.history.replaceState(null, '', next)
     }
-  }, [query])
+  }, [query, kind])
+
+  // Pressing «/» anywhere on the page jumps into the search field.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return
+      const target = event.target as HTMLElement | null
+      const tag = target?.tagName
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+        return
+      }
+      event.preventDefault()
+      inputRef.current?.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   useEffect(() => {
     const trimmed = query.trim()
     if (!trimmed) {
       setResults([])
       setTotal(0)
+      setCounts(EMPTY_COUNTS)
       setStatus('idle')
       return
     }
@@ -53,7 +89,9 @@ export function SearchClient({ initialQuery }: { initialQuery: string }) {
 
     const timer = window.setTimeout(async () => {
       try {
-        const response = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}`, {
+        const params = new URLSearchParams({ q: trimmed })
+        if (kind !== 'all') params.set('kind', kind)
+        const response = await fetch(`/api/search?${params.toString()}`, {
           signal: controller.signal,
           headers: { Accept: 'application/json' }
         })
@@ -61,32 +99,51 @@ export function SearchClient({ initialQuery }: { initialQuery: string }) {
         const data = (await response.json()) as SearchResponse
         setResults(Array.isArray(data.results) ? data.results : [])
         setTotal(typeof data.total === 'number' ? data.total : 0)
+        setCounts(data.counts ?? EMPTY_COUNTS)
         setStatus('done')
       } catch (error) {
         if ((error as { name?: string }).name === 'AbortError') return
         setStatus('error')
       }
-    }, 250)
+    }, 220)
 
     return () => {
       window.clearTimeout(timer)
       controller.abort()
     }
-  }, [query, attempt])
+  }, [query, kind, attempt])
 
   const clear = () => {
     setQuery('')
+    setKind('all')
     inputRef.current?.focus()
   }
+
+  const hasQuery = query.trim().length > 0
+  const kindFilters: Array<{ key: SearchKindFilter; label: string; count: number }> = [
+    { key: 'all', label: 'همه', count: allCount },
+    ...searchKinds.map((key) => ({ key, label: searchKindLabels[key], count: counts[key] }))
+  ]
 
   return (
     <div className="search-panel glass">
       <div className="search-panel__bar">
-        <label className="search-field">
+        <label className="search-field search-field--lg">
           <span className="sr-only">جست‌وجو در کل سایت</span>
-          <span className="search-field__icon" aria-hidden>
-            ⌕
-          </span>
+          <svg
+            className="search-field__icon"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4.2 4.2" />
+          </svg>
           <input
             ref={inputRef}
             type="search"
@@ -100,40 +157,72 @@ export function SearchClient({ initialQuery }: { initialQuery: string }) {
             autoComplete="off"
             spellCheck={false}
           />
+          <kbd className="search-field__kbd" aria-hidden="true">
+            /
+          </kbd>
         </label>
 
-        {query.trim() ? (
-          <button type="button" className="chip" onClick={clear}>
+        {hasQuery ? (
+          <button type="button" className="chip chip--ghost" onClick={clear}>
             پاک کردن
           </button>
         ) : null}
       </div>
 
-      <p className="concept-count search-panel__count" aria-live="polite">
+      <p className="search-panel__status" aria-live="polite">
         {status === 'loading' && 'در حال جست‌وجو…'}
         {status === 'error' && 'جست‌وجو الان در دسترس نیست.'}
         {status === 'done' &&
           (total > 0
             ? `${faDigits(total)} نتیجه پیدا شد`
             : 'چیزی با این عبارت پیدا نشد — املای دیگری را امتحان کن.')}
-        {status === 'idle' && 'همهٔ بخش‌های سایت را یک‌جا جست‌وجو کن.'}
+        {status === 'idle' && 'همهٔ بخش‌های سایت را یک‌جا جست‌وجو کن؛ «ي» و «ی» یکی حساب می‌شوند.'}
       </p>
 
       {status === 'error' ? (
-        <p>
-          <button type="button" className="btn btn--glass" onClick={() => setAttempt((n) => n + 1)}>
-            تلاش دوباره
-          </button>
-        </p>
+        <button
+          type="button"
+          className="btn btn--glass"
+          onClick={() => setAttempt((value) => value + 1)}
+        >
+          تلاش دوباره
+        </button>
+      ) : null}
+
+      {status !== 'idle' && status !== 'error' ? (
+        <div className="search-filters" role="group" aria-label="فیلتر نوع نتیجه">
+          {kindFilters.map((filter) => {
+            const disabled = filter.count === 0 && filter.key !== 'all'
+            return (
+              <button
+                key={filter.key}
+                type="button"
+                className="chip chip--count"
+                aria-pressed={kind === filter.key}
+                disabled={disabled}
+                onClick={() => setKind(filter.key)}
+              >
+                {filter.label}
+                <span className="chip__count" aria-hidden="true">
+                  {faDigits(filter.count)}
+                </span>
+              </button>
+            )
+          })}
+        </div>
       ) : null}
 
       {status === 'idle' ? (
         <div className="search-quick">
-          <span className="search-quick__label">یا مستقیم برو به:</span>
-          <div className="concept-chips">
+          <p className="search-quick__label">یا مستقیم برو به:</p>
+          <div className="search-quick__grid">
             {QUICK_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className="chip chip--link">
-                {link.label}
+              <Link key={link.href} href={link.href} className="search-quick__card">
+                <strong>{link.label}</strong>
+                <span>{link.hint}</span>
+                <span className="search-quick__arrow" aria-hidden="true">
+                  ←
+                </span>
               </Link>
             ))}
           </div>
@@ -145,10 +234,7 @@ export function SearchClient({ initialQuery }: { initialQuery: string }) {
           {results.map((result, index) => (
             <li key={`${result.kind}-${result.href}`}>
               <Link href={result.href} className="search-result">
-                <span
-                  className="concept-card__badge"
-                  data-tone={searchKindTones[result.kind]}
-                >
+                <span className="badge" data-tone={searchKindTones[result.kind]}>
                   {searchKindLabels[result.kind]}
                 </span>
                 <span className="search-result__body">
@@ -162,7 +248,7 @@ export function SearchClient({ initialQuery }: { initialQuery: string }) {
                     </span>
                   ) : null}
                 </span>
-                <span className="search-result__index" aria-hidden>
+                <span className="search-result__index" aria-hidden="true">
                   {faDigits(index + 1)}
                 </span>
               </Link>
@@ -172,9 +258,9 @@ export function SearchClient({ initialQuery }: { initialQuery: string }) {
       ) : null}
 
       {status === 'done' && total > results.length ? (
-        <p className="concept-count">
+        <p className="search-panel__more">
           {faDigits(results.length)} نتیجهٔ اول از {faDigits(total)} نتیجه نشان داده شد. عبارت
-          دقیق‌تری بنویس تا باریک‌تر شود.
+          دقیق‌تری بنویس یا فیلتر را عوض کن.
         </p>
       ) : null}
     </div>

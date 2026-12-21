@@ -2,21 +2,15 @@ import type { Metadata } from 'next'
 import { CollectionExplorer } from '@/components/CollectionExplorer'
 import type { CollectionItem } from '@/components/CollectionCard'
 import { getAllExperiences } from '@/lib/experiences'
+import { formatDate } from '@/lib/format'
 import { mediaKindLabels, type MediaKind } from '@/lib/media-types'
-import { formatDate } from '@/lib/posts'
 
 export const metadata: Metadata = {
   title: 'تجربه‌ها',
   description: 'تجربه‌های زیسته — هر کدام در قالبی که با آن جور بوده: متن، تصویر، صدا یا ویدیو.'
 }
 
-const tones: Array<{ key: string; label: string }> = [
-  { key: 'text', label: mediaKindLabels.text },
-  { key: 'image', label: mediaKindLabels.image },
-  { key: 'audio', label: mediaKindLabels.audio },
-  { key: 'video', label: mediaKindLabels.video },
-  { key: 'mixed', label: mediaKindLabels.mixed }
-]
+const mediaOrder: MediaKind[] = ['text', 'image', 'audio', 'video', 'mixed']
 
 export default function ExperiencesPage() {
   const experiences = getAllExperiences()
@@ -27,7 +21,7 @@ export default function ExperiencesPage() {
     title: experience.title,
     summary: experience.summary,
     badge: experience.kind ?? mediaKindLabels[experience.media],
-    badgeTone: 'fuchsia',
+    badgeTone: 'peach',
     filterKey: experience.media,
     dateLabel: formatDate(experience.date),
     dateISO: experience.date.toISOString(),
@@ -39,6 +33,7 @@ export default function ExperiencesPage() {
   return (
     <>
       <header className="page-head">
+        <span className="eyebrow">زیسته‌ها</span>
         <h1 className="page-head__title">تجربه‌ها</h1>
         <p className="page-head__lede">
           چیزهایی که زیسته‌ام و یاد گرفته‌ام — بی‌ترتیب و بدون قالب ثابت. هر تجربه می‌تواند
@@ -50,16 +45,16 @@ export default function ExperiencesPage() {
         {items.length > 0 ? (
           <CollectionExplorer
             items={items}
-            filters={[{ key: 'all', label: 'همه' }, ...tones]}
+            filters={[
+              { key: 'all', label: 'همه' },
+              ...mediaOrder.map((key) => ({ key, label: mediaKindLabels[key] }))
+            ]}
             placeholder="دنبال چه تجربه‌ای می‌گردی؟"
             emptyState="با این کلمه چیزی پیدا نشد."
             noun="تجربه"
           />
         ) : (
-          <p className="empty">
-            هنوز تجربه‌ای ثبت نشده — اولین تجربه را در{' '}
-            <code>content/experiences</code> بنویس.
-          </p>
+          <p className="empty">هنوز تجربه‌ای ثبت نشده است.</p>
         )}
       </section>
     </>

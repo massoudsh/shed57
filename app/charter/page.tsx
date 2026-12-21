@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ReadingProgress } from '@/components/ReadingProgress'
 import { actionSteps, charterCategories } from '@/lib/charter'
+import { faDigits } from '@/lib/persian'
 
 export const metadata: Metadata = {
   title: 'مرام‌نامه',
@@ -19,19 +20,19 @@ export default function CharterPage() {
       <ReadingProgress />
 
       <header className="page-head">
-        <span className="charter-kicker">سند زنده</span>
+        <span className="eyebrow">سند زنده</span>
         <h1 className="page-head__title">مرام‌نامهٔ شرکا</h1>
         <p className="page-head__lede">
           این سند از سر نیاز نوشته نشده؛ از سر انتخاب. چارچوبی است برای اینکه در روزهای خوب
           به هم یادآوری کند چرا اینجاییم، و در روزهای سخت معلوم کند چه کارهایی دیگر مجاز نیست.
         </p>
-        <div className="charter-stats">
-          <span>{principleCount} اصل</span>
-          <span aria-hidden>·</span>
-          <span>{charterCategories.length} حوزه</span>
-          <span aria-hidden>·</span>
+        <p className="page-head__meta">
+          <span>{faDigits(principleCount)} اصل</span>
+          <span aria-hidden="true">·</span>
+          <span>{faDigits(charterCategories.length)} حوزه</span>
+          <span aria-hidden="true">·</span>
           <span>بازبینی هر ۶ ماه</span>
-        </div>
+        </p>
       </header>
 
       <nav className="charter-toc" aria-label="فهرست حوزه‌ها">

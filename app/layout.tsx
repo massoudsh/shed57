@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
-import { Nav } from '@/components/Nav'
 import { Footer } from '@/components/Footer'
+import { Nav } from '@/components/Nav'
 import { site } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -11,14 +11,24 @@ export const metadata: Metadata = {
     template: `%s — ${site.title}`
   },
   description: site.description,
+  applicationName: site.title,
+  authors: [{ name: site.author, url: site.url }],
+  creator: site.author,
   openGraph: {
     title: site.title,
     description: site.description,
     type: 'website',
     locale: 'fa_IR',
-    siteName: site.title
+    siteName: site.title,
+    url: site.url
+  },
+  twitter: {
+    card: 'summary',
+    title: site.title,
+    description: site.description
   },
   alternates: {
+    canonical: '/',
     types: {
       'application/rss+xml': '/feed.xml'
     }
@@ -27,8 +37,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#05060c' },
-    { media: '(prefers-color-scheme: light)', color: '#eef0f8' }
+    { media: '(prefers-color-scheme: dark)', color: '#09060f' },
+    { media: '(prefers-color-scheme: light)', color: '#f5f1fb' }
   ],
   width: 'device-width',
   initialScale: 1

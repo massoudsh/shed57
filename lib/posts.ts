@@ -97,11 +97,4 @@ export function getAdjacentPosts(slug: string): {
   }
 }
 
-export function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat('fa-IR', { dateStyle: 'long' }).format(date)
-}
-
-export function formatReadingTime(minutes: number): string {
-  const digits = String(minutes).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)])
-  return `${digits} دقیقه مطالعه`
-}
+export { formatDate, formatReadingTime } from '@/lib/format'

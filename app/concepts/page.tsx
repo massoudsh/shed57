@@ -1,23 +1,38 @@
 import type { Metadata } from 'next'
-import { ConceptExplorer } from '@/components/ConceptExplorer'
-import type { ConceptCardData } from '@/components/ConceptCard'
-import { getAllConcepts } from '@/lib/concepts'
-import { formatDate } from '@/lib/posts'
+import { CollectionExplorer } from '@/components/CollectionExplorer'
+import type { CollectionItem } from '@/components/CollectionCard'
+import { getAllConcepts, mediaLabels, type ConceptMedia } from '@/lib/concepts'
+import { formatDate } from '@/lib/format'
+import type { Tone } from '@/lib/search-types'
 
 export const metadata: Metadata = {
   title: 'مفاهیم',
   description: 'واژه‌هایی که در نوشته‌ها به کار می‌برم و اینجا کنار هم تعریفشان می‌کنیم.'
 }
 
+const mediaOrder: ConceptMedia[] = ['text', 'image', 'audio', 'mixed']
+
+const mediaTones: Record<ConceptMedia, Tone> = {
+  text: 'violet',
+  image: 'orchid',
+  audio: 'peach',
+  mixed: 'mint'
+}
+
 export default function ConceptsPage() {
-  const concepts: ConceptCardData[] = getAllConcepts().map((concept) => ({
+  const concepts = getAllConcepts()
+
+  const items: CollectionItem[] = concepts.map((concept) => ({
     slug: concept.slug,
+    href: `/concepts/${concept.slug}`,
     title: concept.title,
     summary: concept.summary,
+    badge: mediaLabels[concept.media],
+    badgeTone: mediaTones[concept.media],
+    filterKey: concept.media,
     dateLabel: formatDate(concept.date),
     dateISO: concept.date.toISOString(),
     tags: concept.tags,
-    media: concept.media,
     image: concept.image,
     imageAlt: concept.imageAlt
   }))
@@ -25,17 +40,26 @@ export default function ConceptsPage() {
   return (
     <>
       <header className="page-head">
+        <span className="eyebrow">واژه‌نامه</span>
         <h1 className="page-head__title">مفاهیم</h1>
         <p className="page-head__lede">
           واژه‌هایی که در نوشته‌ها زیاد به کارشان می‌برم، ولی معنی‌شان همیشه روشن نیست. اینجا
-          هر مفهوم را با هم می‌سازیم و بازتعریف می‌کنیم — گاهی با چند خط متن، گاهی با یک تصویر،
-          گاهی با یک قطعهٔ صدا.
+          هر مفهوم را با هم می‌سازیم و بازتعریف می‌کنیم.
         </p>
       </header>
 
       <section className="section" aria-label="فهرست مفاهیم">
-        {concepts.length > 0 ? (
-          <ConceptExplorer concepts={concepts} />
+        {items.length > 0 ? (
+          <CollectionExplorer
+            items={items}
+            filters={[
+              { key: 'all', label: 'همه' },
+              ...mediaOrder.map((key) => ({ key, label: mediaLabels[key] }))
+            ]}
+            placeholder="دنبال چه مفهومی می‌گردی؟"
+            emptyState="چیزی با این نام پیدا نشد — شاید وقتش رسیده خودت تعریفش کنی."
+            noun="مفهوم"
+          />
         ) : (
           <p className="empty">هنوز مفهومی ثبت نشده است.</p>
         )}

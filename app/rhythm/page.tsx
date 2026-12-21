@@ -25,7 +25,7 @@ export default function RhythmPage() {
   return (
     <>
       <header className="page-head">
-        <span className="charter-kicker">۱۸ ساعت</span>
+        <span className="eyebrow">۱۸ ساعت</span>
         <h1 className="page-head__title">ریتم روز</h1>
         <p className="page-head__lede">
           روز از پنج صبح تا ده شب. در این هجده ساعت چهار چیز تکرار می‌شود که بیشتر از بقیه

@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import { PostCard } from '@/components/PostCard'
+import { faDigits } from '@/lib/persian'
 import { getAllPosts } from '@/lib/posts'
 
 export const metadata: Metadata = {
   title: 'نوشته‌ها',
-  description: 'همهٔ یادداشت‌ها و روایت‌های سوله ۵۷.'
+  description: 'همهٔ یادداشت‌ها و روایت‌های سوله ۵۷ دربارهٔ ذهن، سفر و تجربه‌های زیسته.'
 }
 
 export default function BlogPage() {
@@ -13,15 +14,19 @@ export default function BlogPage() {
   return (
     <>
       <header className="page-head">
+        <span className="eyebrow">یادداشت‌ها</span>
         <h1 className="page-head__title">نوشته‌ها</h1>
         <p className="page-head__lede">
           یادداشت‌های ذهنی، سفرها و روایت‌های کوتاه؛ هرچه از دل تجربه بیرون آمده است.
         </p>
+        {posts.length > 0 ? (
+          <p className="page-head__meta">{faDigits(posts.length)} نوشتهٔ منتشرشده</p>
+        ) : null}
       </header>
 
       <section className="section" aria-label="فهرست نوشته‌ها">
         {posts.length > 0 ? (
-          <div className="posts">
+          <div className="posts posts--list">
             {posts.map((post) => (
               <PostCard key={post.slug} post={post} />
             ))}

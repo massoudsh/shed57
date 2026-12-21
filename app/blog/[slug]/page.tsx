@@ -1,17 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { ArticleHead, MetaDot, TagList } from '@/components/ArticleHead'
 import { Prose } from '@/components/Prose'
 import { ReadingProgress } from '@/components/ReadingProgress'
 import { ShareActions } from '@/components/ShareActions'
 import { getConceptsInText } from '@/lib/concepts'
-import {
-  formatDate,
-  formatReadingTime,
-  getAdjacentPosts,
-  getPost,
-  getPostSlugs
-} from '@/lib/posts'
+import { formatDate, formatReadingTime } from '@/lib/format'
+import { getAdjacentPosts, getPost, getPostSlugs } from '@/lib/posts'
 import { site } from '@/lib/site'
 
 interface PostPageProps {
@@ -61,63 +57,81 @@ export default async function PostPage({ params }: PostPageProps) {
     <>
       <ReadingProgress />
 
-      <article className="article glass">
-      <Link className="article__back" href="/blog">
-        → بازگشت به نوشته‌ها
-      </Link>
+      <article className="article">
+        <ArticleHead
+          backHref="/blog"
+          backLabel="همهٔ نوشته‌ها"
+          kicker={
+            <span className="badge" data-tone="violet">
+              {post.tags[0] ?? 'یادداشت'}
+            </span>
+          }
+          title={post.title}
+          lede={post.description || undefined}
+          meta={
+            <>
+              <time dateTime={post.date.toISOString()}>{formatDate(post.date)}</time>
+              <MetaDot />
+              <span>{formatReadingTime(post.readingMinutes)}</span>
+              {post.tags.length > 0 ? (
+                <>
+                  <MetaDot />
+                  <TagList tags={post.tags} />
+                </>
+              ) : null}
+            </>
+          }
+        />
 
-      <h1 className="article__title">{post.title}</h1>
+        <div className="article__body glass">
+          <Prose content={post.content} />
 
-      <div className="article__meta">
-        <time dateTime={post.date.toISOString()}>{formatDate(post.date)}</time>
-        <span aria-hidden>·</span>
-        <span>{formatReadingTime(post.readingMinutes)}</span>
-        {post.tags.length > 0 ? (
-          <>
-            <span aria-hidden>·</span>
-            <span>{post.tags.map((tag) => `#${tag}`).join('  ')}</span>
-          </>
-        ) : null}
-      </div>
+          <ShareActions title={post.title} path={`/blog/${post.slug}`} />
 
-      <Prose content={post.content} />
-
-      <ShareActions title={post.title} path={`/blog/${post.slug}`} />
-
-      {mentioned.length > 0 ? (
-        <aside className="article-concepts" aria-label="مفاهیم این نوشته">
-          <span className="article-concepts__label">مفاهیم این نوشته:</span>
-          {mentioned.map((concept) => (
-            <Link key={concept.slug} href={`/concepts/${concept.slug}`}>
-              {concept.title}
-            </Link>
-          ))}
-        </aside>
-      ) : null}
-
-      {newer || older ? (
-        <nav className="post-nav" aria-label="نوشته‌های دیگر">
-          {newer ? (
-            <Link className="post-nav__item" href={`/blog/${newer.slug}`}>
-              <span className="post-nav__dir">تازه‌تر ←</span>
-              <span className="post-nav__title">{newer.title}</span>
-            </Link>
-          ) : (
-            <span />
-          )}
-          {older ? (
-            <Link className="post-nav__item post-nav__item--end" href={`/blog/${older.slug}`}>
-              <span className="post-nav__dir">→ قدیمی‌تر</span>
-              <span className="post-nav__title">{older.title}</span>
-            </Link>
+          {mentioned.length > 0 ? (
+            <aside className="article-concepts" aria-label="مفاهیم این نوشته">
+              <span className="article-concepts__label">مفاهیم این نوشته</span>
+              <div className="article-concepts__links">
+                {mentioned.map((concept) => (
+                  <Link
+                    key={concept.slug}
+                    className="pill-link"
+                    href={`/concepts/${concept.slug}`}
+                  >
+                    {concept.title}
+                  </Link>
+                ))}
+              </div>
+            </aside>
           ) : null}
-        </nav>
-      ) : null}
+        </div>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+        {newer || older ? (
+          <nav className="post-nav" aria-label="نوشته‌های دیگر">
+            {newer ? (
+              <Link className="post-nav__item glass" href={`/blog/${newer.slug}`}>
+                <span className="post-nav__dir">تازه‌تر ←</span>
+                <span className="post-nav__title">{newer.title}</span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {older ? (
+              <Link
+                className="post-nav__item post-nav__item--end glass"
+                href={`/blog/${older.slug}`}
+              >
+                <span className="post-nav__dir">→ قدیمی‌تر</span>
+                <span className="post-nav__title">{older.title}</span>
+              </Link>
+            ) : null}
+          </nav>
+        ) : null}
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </article>
     </>
   )

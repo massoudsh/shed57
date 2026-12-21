@@ -3,6 +3,11 @@
 
 export type SearchKind = 'post' | 'concept' | 'experience' | 'playbook'
 
+/** Accent tone shared by badges, cards and section markers. */
+export type Tone = 'violet' | 'orchid' | 'mint' | 'peach'
+
+export const searchKinds: SearchKind[] = ['post', 'concept', 'experience', 'playbook']
+
 export const searchKindLabels: Record<SearchKind, string> = {
   post: 'نوشته',
   concept: 'مفهوم',
@@ -10,11 +15,11 @@ export const searchKindLabels: Record<SearchKind, string> = {
   playbook: 'پلی‌بوک'
 }
 
-export const searchKindTones: Record<SearchKind, 'violet' | 'cyan' | 'fuchsia'> = {
-  post: 'cyan',
-  concept: 'cyan',
-  experience: 'fuchsia',
-  playbook: 'violet'
+export const searchKindTones: Record<SearchKind, Tone> = {
+  post: 'violet',
+  concept: 'orchid',
+  experience: 'peach',
+  playbook: 'mint'
 }
 
 export interface SearchResult {
@@ -26,8 +31,14 @@ export interface SearchResult {
   snippet: string
 }
 
+export type SearchCounts = Record<SearchKind, number>
+
 export interface SearchResponse {
   query: string
+  kind: SearchKind | 'all'
+  /** Matches for the active kind (or every kind when kind is «all»). */
   total: number
+  /** Matches per kind for this query, regardless of the active filter. */
+  counts: SearchCounts
   results: SearchResult[]
 }

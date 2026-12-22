@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArticleHead, MetaDot, TagList } from '@/components/ArticleHead'
+import { ArchitectureGallery } from '@/components/ArchitectureGallery'
 import { Prose } from '@/components/Prose'
 import { ShareActions } from '@/components/ShareActions'
 import { getConceptsInText } from '@/lib/concepts'
@@ -38,6 +39,9 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
   if (!experience) notFound()
 
   const mentioned = getConceptsInText(`${experience.title}\n${experience.content}`)
+  const [beforeGallery, ...afterGalleryParts] = experience.content.split(/<!--\s*gallery\s*-->/i)
+  const afterGallery = afterGalleryParts.join('')
+  const hasMarker = afterGalleryParts.length > 0
 
   return (
     <article className="article">
@@ -97,7 +101,18 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
           </div>
         ) : null}
 
-        <Prose content={experience.content} />
+        {hasMarker ? (
+          <>
+            <Prose content={beforeGallery} />
+            <ArchitectureGallery title={experience.galleryTitle} images={experience.gallery} />
+            <Prose content={afterGallery} />
+          </>
+        ) : (
+          <>
+            <Prose content={experience.content} />
+            <ArchitectureGallery title={experience.galleryTitle} images={experience.gallery} />
+          </>
+        )}
 
         {experience.link ? (
           <p className="article-link">

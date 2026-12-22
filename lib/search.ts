@@ -76,6 +76,9 @@ function buildIndex(): IndexedItem[] {
   for (const slug of getConceptSlugs()) {
     const concept = getConcept(slug)
     if (!concept) continue
+    const galleryText = concept.gallery
+      .map((image) => [image.title, image.meta, image.caption].filter(Boolean).join(' — '))
+      .join('\n')
     items.push({
       kind: 'concept',
       title: concept.title,
@@ -84,13 +87,16 @@ function buildIndex(): IndexedItem[] {
       tags: concept.tags,
       snippet: '',
       date: concept.date.getTime(),
-      plain: toPlainText(concept.content)
+      plain: toPlainText(`${galleryText}\n${concept.content}`)
     })
   }
 
   for (const slug of getExperienceSlugs()) {
     const experience = getExperience(slug)
     if (!experience) continue
+    const galleryText = experience.gallery
+      .map((image) => [image.title, image.meta, image.caption].filter(Boolean).join(' — '))
+      .join('\n')
     items.push({
       kind: 'experience',
       title: experience.title,
@@ -99,7 +105,7 @@ function buildIndex(): IndexedItem[] {
       tags: experience.tags,
       snippet: '',
       date: experience.date.getTime(),
-      plain: toPlainText(experience.content)
+      plain: toPlainText(`${galleryText}\n${experience.content}`)
     })
   }
 

@@ -5,6 +5,15 @@ import { detectMedia, type MediaKind } from '@/lib/media-types'
 
 const experiencesDir = path.join(process.cwd(), 'content', 'experiences')
 
+export interface ExperienceImage {
+  src: string
+  title: string
+  meta?: string
+  caption?: string
+  credit?: string
+  creditUrl?: string
+}
+
 export interface ExperienceMeta {
   slug: string
   title: string
@@ -21,15 +30,39 @@ export interface ExperienceMeta {
   link?: string
   linkLabel?: string
   media: MediaKind
+  galleryTitle?: string
+  galleryCount: number
   draft: boolean
 }
 
 export interface Experience extends ExperienceMeta {
   content: string
+  gallery: ExperienceImage[]
 }
 
 function str(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value : undefined
+}
+
+function parseGallery(value: unknown): ExperienceImage[] {
+  if (!Array.isArray(value)) return []
+  return value
+    .map((entry): ExperienceImage | null => {
+      if (!entry || typeof entry !== 'object') return null
+      const record = entry as Record<string, unknown>
+      const src = str(record.src)
+      const title = str(record.title)
+      if (!src || !title) return null
+      return {
+        src,
+        title,
+        meta: str(record.meta),
+        caption: str(record.caption),
+        credit: str(record.credit),
+        creditUrl: str(record.creditUrl)
+      }
+    })
+    .filter((image): image is ExperienceImage => image !== null)
 }
 
 function readExperienceFile(filename: string): Experience {
@@ -40,6 +73,7 @@ function readExperienceFile(filename: string): Experience {
   const image = str(data.image)
   const audio = str(data.audio)
   const video = str(data.video)
+  const gallery = parseGallery(data.gallery)
 
   return {
     slug,
@@ -56,8 +90,11 @@ function readExperienceFile(filename: string): Experience {
     link: str(data.link),
     linkLabel: str(data.linkLabel),
     media: detectMedia({ image, audio, video }),
+    galleryTitle: str(data.galleryTitle),
+    galleryCount: gallery.length,
     draft: data.draft === true,
-    content
+    content,
+    gallery
   }
 }
 
@@ -76,7 +113,7 @@ function readAll(): Experience[] {
 }
 
 export function getAllExperiences(): ExperienceMeta[] {
-  return readAll().map(({ content: _content, ...meta }) => meta)
+  return readAll().map(({ content: _content, gallery: _gallery, ...meta }) => meta)
 }
 
 export function getExperience(slug: string): Experience | null {

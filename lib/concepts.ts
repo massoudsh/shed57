@@ -8,6 +8,15 @@ export { mediaLabels, type ConceptMedia }
 
 const conceptsDir = path.join(process.cwd(), 'content', 'concepts')
 
+export interface ConceptImage {
+  src: string
+  title: string
+  meta?: string
+  caption?: string
+  credit?: string
+  creditUrl?: string
+}
+
 export interface ConceptMeta {
   slug: string
   title: string
@@ -19,11 +28,14 @@ export interface ConceptMeta {
   audio?: string
   audioTitle?: string
   media: ConceptMedia
+  galleryTitle?: string
+  galleryCount: number
   draft: boolean
 }
 
 export interface Concept extends ConceptMeta {
   content: string
+  gallery: ConceptImage[]
 }
 
 function resolveMedia(image?: string, audio?: string): ConceptMedia {
@@ -33,6 +45,31 @@ function resolveMedia(image?: string, audio?: string): ConceptMedia {
   return 'text'
 }
 
+function str(value: unknown): string | undefined {
+  return typeof value === 'string' && value.trim() ? value : undefined
+}
+
+function parseGallery(value: unknown): ConceptImage[] {
+  if (!Array.isArray(value)) return []
+  return value
+    .map((entry): ConceptImage | null => {
+      if (!entry || typeof entry !== 'object') return null
+      const record = entry as Record<string, unknown>
+      const src = str(record.src)
+      const title = str(record.title)
+      if (!src || !title) return null
+      return {
+        src,
+        title,
+        meta: str(record.meta),
+        caption: str(record.caption),
+        credit: str(record.credit),
+        creditUrl: str(record.creditUrl)
+      }
+    })
+    .filter((image): image is ConceptImage => image !== null)
+}
+
 function readConceptFile(filename: string): Concept {
   const slug = filename.replace(/\.(md|mdx)$/, '')
   const raw = fs.readFileSync(path.join(conceptsDir, filename), 'utf8')
@@ -40,6 +77,7 @@ function readConceptFile(filename: string): Concept {
 
   const image = typeof data.image === 'string' ? data.image : undefined
   const audio = typeof data.audio === 'string' ? data.audio : undefined
+  const gallery = parseGallery(data.gallery)
 
   return {
     slug,
@@ -52,8 +90,11 @@ function readConceptFile(filename: string): Concept {
     audio,
     audioTitle: typeof data.audioTitle === 'string' ? data.audioTitle : undefined,
     media: resolveMedia(image, audio),
+    galleryTitle: str(data.galleryTitle),
+    galleryCount: gallery.length,
     draft: data.draft === true,
-    content
+    content,
+    gallery
   }
 }
 
@@ -72,7 +113,7 @@ function readAll(): Concept[] {
 }
 
 export function getAllConcepts(): ConceptMeta[] {
-  return readAll().map(({ content: _content, ...meta }) => meta)
+  return readAll().map(({ content: _content, gallery: _gallery, ...meta }) => meta)
 }
 
 export function getConcept(slug: string): Concept | null {

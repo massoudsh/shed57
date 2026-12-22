@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArticleHead, MetaDot, TagList } from '@/components/ArticleHead'
+import { ArchitectureGallery } from '@/components/ArchitectureGallery'
 import { Prose } from '@/components/Prose'
 import { ShareActions } from '@/components/ShareActions'
 import {
@@ -36,6 +37,9 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
   if (!concept) notFound()
 
   const posts = getPostsMentioningConcept(concept)
+  const [beforeGallery, ...afterGalleryParts] = concept.content.split(/<!--\s*gallery\s*-->/i)
+  const afterGallery = afterGalleryParts.join('')
+  const hasMarker = afterGalleryParts.length > 0
 
   return (
     <article className="article">
@@ -82,7 +86,18 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
           </div>
         ) : null}
 
-        <Prose content={concept.content} />
+        {hasMarker ? (
+          <>
+            <Prose content={beforeGallery} />
+            <ArchitectureGallery title={concept.galleryTitle} images={concept.gallery} />
+            <Prose content={afterGallery} />
+          </>
+        ) : (
+          <>
+            <Prose content={concept.content} />
+            <ArchitectureGallery title={concept.galleryTitle} images={concept.gallery} />
+          </>
+        )}
 
         <ShareActions title={concept.title} path={`/concepts/${concept.slug}`} />
 

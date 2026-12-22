@@ -79,6 +79,14 @@ export default async function PlaybookDetailPage({ params }: PlaybookPageProps) 
       />
 
       <div className="article__body glass">
+        {playbook.image ? (
+          <figure className="article-figure">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={playbook.image} alt={playbook.imageAlt ?? playbook.title} />
+            {playbook.imageAlt ? <figcaption>{playbook.imageAlt}</figcaption> : null}
+          </figure>
+        ) : null}
+
         {playbook.steps.length > 0 ? (
           <section className="steps" aria-labelledby="steps-title">
             <h2 id="steps-title" className="steps__heading">

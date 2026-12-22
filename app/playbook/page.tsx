@@ -25,6 +25,8 @@ export default function PlaybookPage() {
     dateLabel: formatDate(playbook.date),
     dateISO: playbook.date.toISOString(),
     tags: playbook.tags,
+    image: playbook.image,
+    imageAlt: playbook.imageAlt,
     meta:
       playbook.stepCount > 0
         ? `${faDigits(playbook.stepCount)} قدم`

@@ -20,6 +20,8 @@ export interface PlaybookMeta {
   status: PlaybookStatus
   /** Estimated time to learn or run, e.g. «۱۸ ساعت». */
   duration?: string
+  image?: string
+  imageAlt?: string
   stepCount: number
   draft: boolean
 }
@@ -76,6 +78,8 @@ function readPlaybookFile(filename: string): Playbook {
     category: pickCategory(data.category),
     status: pickStatus(data.status),
     duration: str(data.duration),
+    image: str(data.image),
+    imageAlt: str(data.imageAlt),
     stepCount: steps.length,
     draft: data.draft === true,
     content,

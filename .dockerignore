@@ -8,6 +8,8 @@ out
 .env.*
 *.log
 README.md
+uploads
+outputs
 docker-compose.yml
 Dockerfile
 .dockerignore

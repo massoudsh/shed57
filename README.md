@@ -191,8 +191,18 @@ docker compose up -d --build
 # http://localhost:3000
 ```
 
-The image builds with `output: 'standalone'`; `content/` is copied into the
-runtime so posts are available.
+The image builds with `output: 'standalone'`; `content/` and `public/` are copied
+into the runtime so posts, fonts and media are available.
+
+Dependencies are cached in a BuildKit cache mount (`/root/.npm`), so only the
+first build downloads packages. If the npm registry is slow or blocked on your
+network, point the build at a mirror (the public registry stays the default):
+
+```bash
+NPM_REGISTRY=https://registry.npmmirror.com docker compose up -d --build
+```
+
+or, equivalently, `docker compose build --build-arg NPM_REGISTRY=...`.
 
 ## Design notes
 

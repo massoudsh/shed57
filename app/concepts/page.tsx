@@ -2,13 +2,15 @@ import type { Metadata } from 'next'
 import { CollectionExplorer } from '@/components/CollectionExplorer'
 import type { CollectionItem } from '@/components/CollectionCard'
 import { getAllConcepts, mediaLabels, type ConceptMedia } from '@/lib/concepts'
-import { formatDate } from '@/lib/format'
+import { faDigits, formatDate } from '@/lib/format'
+import { pageMetadata } from '@/lib/seo'
 import type { Tone } from '@/lib/search-types'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'مفاهیم',
-  description: 'واژه‌هایی که در نوشته‌ها به کار می‌برم و اینجا کنار هم تعریفشان می‌کنیم.'
-}
+  description: 'واژه‌هایی که در نوشته‌ها به کار می‌برم و اینجا کنار هم تعریفشان می‌کنیم.',
+  path: '/concepts'
+})
 
 const mediaOrder: ConceptMedia[] = ['text', 'image', 'audio', 'mixed']
 
@@ -33,8 +35,9 @@ export default function ConceptsPage() {
     dateLabel: formatDate(concept.date),
     dateISO: concept.date.toISOString(),
     tags: concept.tags,
-    image: concept.image,
-    imageAlt: concept.imageAlt
+    image: concept.cover,
+    imageAlt: concept.coverAlt,
+    meta: concept.galleryCount > 0 ? `${faDigits(concept.galleryCount)} قاب` : undefined
   }))
 
   return (

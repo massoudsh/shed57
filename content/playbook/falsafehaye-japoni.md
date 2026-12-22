@@ -11,6 +11,7 @@ tags:
 category: framework
 status: stable
 duration: 'حدود ۲۵ دقیقه'
+stepLabel: 'مفهوم'
 image: '/playbook/japanese-philosophies-acts.svg'
 imageAlt: 'سه دروازهٔ فلسفه‌های ژاپنی: صنعت، تجربه و هنر، فناوری و انسان'
 steps:

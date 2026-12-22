@@ -11,7 +11,8 @@ import {
   getPostsMentioningConcept,
   mediaLabels
 } from '@/lib/concepts'
-import { formatDate, formatReadingTime } from '@/lib/format'
+import { faDigits, formatDate, formatReadingTime } from '@/lib/format'
+import { pageMetadata } from '@/lib/seo'
 
 interface ConceptPageProps {
   params: Promise<{ slug: string }>
@@ -25,10 +26,17 @@ export async function generateMetadata({ params }: ConceptPageProps): Promise<Me
   const { slug } = await params
   const concept = getConcept(slug)
   if (!concept) return {}
-  return {
+  const images = concept.cover
+    ? [{ url: concept.cover, alt: concept.coverAlt ?? concept.title }]
+    : undefined
+  return pageMetadata({
     title: concept.title,
-    description: concept.summary || `تعریف مفهوم ${concept.title}`
-  }
+    description: concept.summary || `تعریف مفهوم ${concept.title}`,
+    path: `/concepts/${concept.slug}`,
+    type: 'article',
+    publishedTime: concept.date.toISOString(),
+    images
+  })
 }
 
 export default async function ConceptPage({ params }: ConceptPageProps) {
@@ -56,6 +64,12 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
         meta={
           <>
             <time dateTime={concept.date.toISOString()}>{formatDate(concept.date)}</time>
+            {concept.galleryCount > 0 ? (
+              <>
+                <MetaDot />
+                <span>{faDigits(concept.galleryCount)} قاب</span>
+              </>
+            ) : null}
             {concept.tags.length > 0 ? (
               <>
                 <MetaDot />

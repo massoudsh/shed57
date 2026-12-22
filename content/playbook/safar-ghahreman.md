@@ -10,6 +10,7 @@ tags:
 category: framework
 status: stable
 duration: 'حدود ۲۰ دقیقه'
+stepLabel: 'گام'
 image: '/playbook/hero-journey-acts.svg'
 imageAlt: 'سه پردهٔ سفر قهرمان: جدایی، تشرف و بازگشت'
 steps:

@@ -2,33 +2,48 @@ import type { Metadata } from 'next'
 import { CollectionExplorer } from '@/components/CollectionExplorer'
 import type { CollectionItem } from '@/components/CollectionCard'
 import { getAllExperiences } from '@/lib/experiences'
-import { formatDate } from '@/lib/format'
+import { faDigits, formatDate } from '@/lib/format'
 import { mediaKindLabels, type MediaKind } from '@/lib/media-types'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'تجربه‌ها',
-  description: 'تجربه‌های زیسته — هر کدام در قالبی که با آن جور بوده: متن، تصویر، صدا یا ویدیو.'
-}
+  description: 'تجربه‌های زیسته — هر کدام در قالبی که با آن جور بوده: متن، تصویر، صدا یا ویدیو.',
+  path: '/experiences'
+})
 
 const mediaOrder: MediaKind[] = ['text', 'image', 'audio', 'video', 'mixed']
 
 export default function ExperiencesPage() {
   const experiences = getAllExperiences()
 
-  const items: CollectionItem[] = experiences.map((experience) => ({
-    slug: experience.slug,
-    href: `/experiences/${experience.slug}`,
-    title: experience.title,
-    summary: experience.summary,
-    badge: experience.kind ?? mediaKindLabels[experience.media],
-    badgeTone: 'peach',
-    filterKey: experience.media,
-    dateLabel: formatDate(experience.date),
-    dateISO: experience.date.toISOString(),
-    tags: experience.tags,
-    image: experience.image,
-    imageAlt: experience.imageAlt
-  }))
+  const items: CollectionItem[] = experiences.map((experience) => {
+    const mediaLabel = mediaKindLabels[experience.media]
+    const meta = [
+      experience.kind && experience.kind !== mediaLabel ? mediaLabel : null,
+      experience.galleryCount > 0
+        ? `${faDigits(experience.galleryCount)} قاب`
+        : null
+    ]
+      .filter((part): part is string => part !== null)
+      .join(' · ')
+
+    return {
+      slug: experience.slug,
+      href: `/experiences/${experience.slug}`,
+      title: experience.title,
+      summary: experience.summary,
+      badge: experience.kind ?? mediaLabel,
+      badgeTone: 'peach',
+      filterKey: experience.media,
+      dateLabel: formatDate(experience.date),
+      dateISO: experience.date.toISOString(),
+      tags: experience.tags,
+      image: experience.cover,
+      imageAlt: experience.coverAlt,
+      meta: meta || undefined
+    }
+  })
 
   return (
     <>

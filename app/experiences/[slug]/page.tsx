@@ -7,8 +7,9 @@ import { Prose } from '@/components/Prose'
 import { ShareActions } from '@/components/ShareActions'
 import { getConceptsInText } from '@/lib/concepts'
 import { getExperience, getExperienceSlugs } from '@/lib/experiences'
-import { formatDate } from '@/lib/format'
+import { faDigits, formatDate } from '@/lib/format'
 import { mediaKindLabels } from '@/lib/media-types'
+import { pageMetadata } from '@/lib/seo'
 
 interface ExperiencePageProps {
   params: Promise<{ slug: string }>
@@ -22,15 +23,17 @@ export async function generateMetadata({ params }: ExperiencePageProps): Promise
   const { slug } = await params
   const experience = getExperience(slug)
   if (!experience) return {}
-  return {
+  const images = experience.cover
+    ? [{ url: experience.cover, alt: experience.coverAlt ?? experience.title }]
+    : undefined
+  return pageMetadata({
     title: experience.title,
     description: experience.summary,
-    openGraph: {
-      title: experience.title,
-      description: experience.summary,
-      type: 'article'
-    }
-  }
+    path: `/experiences/${experience.slug}`,
+    type: 'article',
+    publishedTime: experience.date.toISOString(),
+    images
+  })
 }
 
 export default async function ExperiencePage({ params }: ExperiencePageProps) {
@@ -39,6 +42,7 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
   if (!experience) notFound()
 
   const mentioned = getConceptsInText(`${experience.title}\n${experience.content}`)
+  const mediaLabel = mediaKindLabels[experience.media]
   const [beforeGallery, ...afterGalleryParts] = experience.content.split(/<!--\s*gallery\s*-->/i)
   const afterGallery = afterGalleryParts.join('')
   const hasMarker = afterGalleryParts.length > 0
@@ -51,10 +55,10 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
         kicker={
           <>
             <span className="badge" data-tone="peach">
-              {experience.kind ?? mediaKindLabels[experience.media]}
+              {experience.kind ?? mediaLabel}
             </span>
-            {experience.kind ? (
-              <span className="status-pill">{mediaKindLabels[experience.media]}</span>
+            {experience.kind && experience.kind !== mediaLabel ? (
+              <span className="status-pill">{mediaLabel}</span>
             ) : null}
           </>
         }
@@ -63,6 +67,12 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
         meta={
           <>
             <time dateTime={experience.date.toISOString()}>{formatDate(experience.date)}</time>
+            {experience.galleryCount > 0 ? (
+              <>
+                <MetaDot />
+                <span>{faDigits(experience.galleryCount)} قاب</span>
+              </>
+            ) : null}
             {experience.tags.length > 0 ? (
               <>
                 <MetaDot />

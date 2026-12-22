@@ -8,7 +8,8 @@ import { ShareActions } from '@/components/ShareActions'
 import { getConceptsInText } from '@/lib/concepts'
 import { faDigits, formatDate } from '@/lib/format'
 import { GALLERY_MARKER, getPlaybook, getPlaybookSlugs } from '@/lib/playbooks'
-import { categoryLabels, statusLabels } from '@/lib/playbook-types'
+import { categoryLabels, pluralStepLabel, statusLabels } from '@/lib/playbook-types'
+import { pageMetadata } from '@/lib/seo'
 
 interface PlaybookPageProps {
   params: Promise<{ slug: string }>
@@ -22,18 +23,16 @@ export async function generateMetadata({ params }: PlaybookPageProps): Promise<M
   const { slug } = await params
   const playbook = getPlaybook(slug)
   if (!playbook) return {}
-  return {
+  return pageMetadata({
     title: playbook.title,
     description: playbook.summary,
-    openGraph: {
-      title: playbook.title,
-      description: playbook.summary,
-      type: 'article',
-      images: playbook.image
-        ? [{ url: playbook.image, alt: playbook.imageAlt ?? playbook.title }]
-        : undefined
-    }
-  }
+    path: `/playbook/${playbook.slug}`,
+    type: 'article',
+    publishedTime: playbook.date.toISOString(),
+    images: playbook.image
+      ? [{ url: playbook.image, alt: playbook.imageAlt ?? playbook.title }]
+      : undefined
+  })
 }
 
 export default async function PlaybookDetailPage({ params }: PlaybookPageProps) {
@@ -74,13 +73,15 @@ export default async function PlaybookDetailPage({ params }: PlaybookPageProps) 
             {playbook.stepCount > 0 ? (
               <>
                 <MetaDot />
-                <span>{faDigits(playbook.stepCount)} قدم</span>
+                <span>
+                  {faDigits(playbook.stepCount)} {playbook.stepLabel}
+                </span>
               </>
             ) : null}
             {playbook.galleryCount > 0 ? (
               <>
                 <MetaDot />
-                <span>گالری تصاویر</span>
+                <span>{faDigits(playbook.galleryCount)} قاب</span>
               </>
             ) : null}
             {playbook.tags.length > 0 ? (
@@ -125,7 +126,7 @@ export default async function PlaybookDetailPage({ params }: PlaybookPageProps) 
         {playbook.steps.length > 0 ? (
           <section className="steps" aria-labelledby="steps-title">
             <h2 id="steps-title" className="steps__heading">
-              قدم‌ها
+              {pluralStepLabel(playbook.stepLabel)}
             </h2>
             <ol className="steps__list">
               {playbook.steps.map((step, index) => (

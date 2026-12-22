@@ -24,6 +24,9 @@ export interface ExperienceMeta {
   kind?: string
   image?: string
   imageAlt?: string
+  /** Listing/OG image: the explicit image or the first gallery frame. */
+  cover?: string
+  coverAlt?: string
   audio?: string
   audioTitle?: string
   video?: string
@@ -70,26 +73,31 @@ function readExperienceFile(filename: string): Experience {
   const raw = fs.readFileSync(path.join(experiencesDir, filename), 'utf8')
   const { data, content } = matter(raw)
 
+  const title = str(data.title) ?? slug
   const image = str(data.image)
+  const imageAlt = str(data.imageAlt)
   const audio = str(data.audio)
   const video = str(data.video)
   const gallery = parseGallery(data.gallery)
+  const firstFrame = gallery[0]
 
   return {
     slug,
-    title: str(data.title) ?? slug,
+    title,
     summary: str(data.summary) ?? '',
     date: data.date ? new Date(data.date) : new Date(0),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     kind: str(data.kind),
     image,
-    imageAlt: str(data.imageAlt),
+    imageAlt,
+    cover: image ?? firstFrame?.src,
+    coverAlt: image ? (imageAlt ?? title) : firstFrame?.title,
     audio,
     audioTitle: str(data.audioTitle),
     video,
     link: str(data.link),
     linkLabel: str(data.linkLabel),
-    media: detectMedia({ image, audio, video }),
+    media: detectMedia({ image, audio, video, gallery: gallery.length }),
     galleryTitle: str(data.galleryTitle),
     galleryCount: gallery.length,
     draft: data.draft === true,

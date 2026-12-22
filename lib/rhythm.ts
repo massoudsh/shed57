@@ -1,6 +1,8 @@
-// The daily rhythm, laid out on an 18-hour grid (05:00 → 22:00), following the
+// The daily rhythm, laid out on a 17-hour grid (05:00 → 22:00), following the
 // paper template the author used. This is a working draft, not a prescription:
 // the page says so out loud.
+
+import { faDigits } from '@/lib/persian'
 
 export interface RhythmBlock {
   start: number
@@ -39,7 +41,7 @@ export const rhythmBlocks: RhythmBlock[] = [
     start: 13,
     end: 14,
     title: 'ناهار و فاصله',
-    detail: 'نیم‌ساعت دور از صفحه‌ها.',
+    detail: 'یک ساعت دور از صفحه‌ها؛ ناهار، آرام.',
     kind: 'meal'
   },
   {
@@ -116,6 +118,6 @@ export const practices: Practice[] = [
 ]
 
 export function formatHour(hour: number): string {
-  const h = String(hour).padStart(2, '0')
+  const h = faDigits(hour).padStart(2, '۰')
   return `${h}:۰۰`
 }

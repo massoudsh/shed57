@@ -19,14 +19,9 @@ export async function GET() {
   const playbooks = getAllPlaybooks()
   const architectures = getAllArchitectures()
 
-  const latest = [
-    posts[0]?.date,
-    experiences[0]?.date,
-    concepts[0]?.date,
-    playbooks[0]?.date,
-    architectures[0]?.date
-  ]
-    .filter((date): date is Date => date instanceof Date && date.getTime() > 0)
+  const latest = [...posts, ...experiences, ...concepts, ...playbooks, ...architectures]
+    .map((item) => item.date)
+    .filter((date) => date instanceof Date && !Number.isNaN(date.getTime()))
     .sort((a, b) => b.getTime() - a.getTime())[0]
 
   return NextResponse.json(
@@ -48,7 +43,7 @@ export async function GET() {
         practices: practices.length
       },
       endpoints: {
-        search: '/api/search?q={query}&kind={all|post|concept|experience|playbook|architecture}',
+        search: '/api/search?q={query}&kind={all|post|experience|concept|playbook|architecture}',
         feed: '/feed.xml',
         sitemap: '/sitemap.xml'
       }

@@ -13,6 +13,7 @@ tags:
 category: framework
 status: evolving
 duration: 'حدود ۱۵ دقیقه'
+stepLabel: 'گام'
 image: '/playbook/sour-57-hero.svg'
 imageAlt: 'نقشهٔ شماتیک سور پنجاه و هفت: زمین ۵۰۰ متری پایین قلهٔ شاه‌دژ، با سرپناه، آب، نور و باد'
 galleryTitle: 'از خودِ منطقه'

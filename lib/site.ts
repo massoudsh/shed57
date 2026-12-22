@@ -1,7 +1,7 @@
 export const site = {
   title: 'سوله ۵۷',
   shortTitle: '۵۷',
-  description: 'کارگاه شخصیِ فکر، تصویر و صدا — یادداشت‌هایی درباره ذهن، سفر و تجربه‌های زیسته.',
+  description: 'کارگاه شخصیِ فکر، تصویر و صدا — یادداشت‌هایی دربارهٔ ذهن، سفر و تجربه‌های زیسته.',
   url: 'https://massoud.dev',
   author: 'مسعود شمیرانی',
   nav: [
@@ -11,10 +11,10 @@ export const site = {
     { label: 'مفاهیم', href: '/concepts' },
     { label: 'مرام‌نامه', href: '/charter' },
     { label: 'ریتم روز', href: '/rhythm' },
-    { label: 'پلی‌بوک', href: '/playbook' },
+    { label: 'پلی‌بوک زندگی', href: '/playbook' },
     { label: 'معماری', href: '/architecture' },
     { label: 'جست‌وجو', href: '/search' },
-    { label: 'درباره', href: '/about' }
+    { label: 'دربارهٔ من', href: '/about' }
   ],
   social: [
     { label: 'GitHub', href: 'https://github.com/massoudsh' },

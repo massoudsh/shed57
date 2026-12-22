@@ -11,7 +11,7 @@ interface ArticleHeadProps {
   meta?: ReactNode
 }
 
-/** Shared header for every article-style page (posts, concepts, experiences, playbooks). */
+/** Shared header for every article-style page (posts, experiences, concepts, playbooks, architecture). */
 export function ArticleHead({ backHref, backLabel, kicker, title, lede, meta }: ArticleHeadProps) {
   return (
     <header className="article__head glass">

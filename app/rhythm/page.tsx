@@ -6,11 +6,13 @@ import {
   practices,
   rhythmBlocks
 } from '@/lib/rhythm'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'ریتم روز',
-  description: 'برنامهٔ ۱۸ ساعتهٔ روز: روزهٔ ۱۲:۱۲، یوگا، کتاب و پادکست، موسیقی.'
-}
+  description: 'برنامهٔ ۱۷ ساعتهٔ روز از پنج صبح تا ده شب: روزهٔ ۱۲:۱۲، یوگا، کتاب و پادکست، موسیقی.',
+  path: '/rhythm'
+})
 
 const kindLabels: Record<string, string> = {
   practice: 'تمرین',
@@ -25,10 +27,10 @@ export default function RhythmPage() {
   return (
     <>
       <header className="page-head">
-        <span className="eyebrow">۱۸ ساعت</span>
+        <span className="eyebrow">۱۷ ساعت</span>
         <h1 className="page-head__title">ریتم روز</h1>
         <p className="page-head__lede">
-          روز از پنج صبح تا ده شب. در این هجده ساعت چهار چیز تکرار می‌شود که بیشتر از بقیه
+          روز از پنج صبح تا ده شب. در این هفده ساعت چهار چیز تکرار می‌شود که بیشتر از بقیه
           شکل روز را می‌سازند: روزه، یوگا، خواندن و شنیدن، و موسیقی.
         </p>
       </header>

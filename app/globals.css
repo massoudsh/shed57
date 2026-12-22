@@ -2979,6 +2979,10 @@ svg {
   display: none;
 }
 
+.nav__search {
+  display: none;
+}
+
 .nav__scrim {
   position: fixed;
   inset: 0;
@@ -3045,9 +3049,13 @@ svg {
   border: 1px solid var(--hairline);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   .nav__links {
     display: none;
+  }
+
+  .nav__search {
+    display: inline-grid;
   }
 
   .nav__menu-btn {
@@ -3530,7 +3538,7 @@ svg {
   opacity: 0.85;
 }
 
-/* ── Collection cards + explorer (concepts, experiences, playbook) ── */
+/* ── Collection cards + explorer (experiences, concepts, playbook) ── */
 .explorer {
   display: flex;
   flex-direction: column;

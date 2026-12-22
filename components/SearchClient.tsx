@@ -18,16 +18,16 @@ export type SearchKindFilter = SearchKind | 'all'
 
 const QUICK_LINKS: Array<{ href: string; label: string; hint: string }> = [
   { href: '/blog', label: 'نوشته‌ها', hint: 'یادداشت‌ها و روایت‌ها' },
-  { href: '/concepts', label: 'مفاهیم', hint: 'واژه‌نامهٔ زنده' },
   { href: '/experiences', label: 'تجربه‌ها', hint: 'زیسته‌های من' },
+  { href: '/concepts', label: 'مفاهیم', hint: 'واژه‌نامهٔ زنده' },
   { href: '/playbook', label: 'پلی‌بوک زندگی', hint: 'چارچوب‌ها و ران‌بوک‌ها' },
   { href: '/architecture', label: 'معماری', hint: 'سلیقه و فضا؛ بروتالیسم و ژاپندی' }
 ]
 
 const EMPTY_COUNTS: SearchCounts = {
   post: 0,
-  concept: 0,
   experience: 0,
+  concept: 0,
   playbook: 0,
   architecture: 0
 }
@@ -160,7 +160,7 @@ export function SearchClient({ initialQuery, initialKind = 'all' }: SearchClient
             onKeyDown={(event) => {
               if (event.key === 'Escape') clear()
             }}
-            placeholder="نام یک نوشته، مفهوم، تجربه، پلی‌بوک یا معماری…"
+            placeholder="نام یک نوشته، تجربه، مفهوم، پلی‌بوک یا معماری…"
             autoComplete="off"
             spellCheck={false}
           />
@@ -183,7 +183,8 @@ export function SearchClient({ initialQuery, initialKind = 'all' }: SearchClient
           (total > 0
             ? `${faDigits(total)} نتیجه پیدا شد`
             : 'چیزی با این عبارت پیدا نشد — املای دیگری را امتحان کن.')}
-        {status === 'idle' && 'همهٔ بخش‌های سایت را یک‌جا جست‌وجو کن؛ «ي» و «ی» یکی حساب می‌شوند.'}
+        {status === 'idle' &&
+          'نوشته‌ها، تجربه‌ها، مفاهیم، پلی‌بوک‌ها و معماری‌ها را یک‌جا جست‌وجو کن؛ «ي» و «ی» یکی حساب می‌شوند.'}
       </p>
 
       {status === 'error' ? (

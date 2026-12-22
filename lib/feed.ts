@@ -5,7 +5,7 @@ import { getAllPlaybooks } from '@/lib/playbooks'
 import { getAllPosts } from '@/lib/posts'
 import { site } from '@/lib/site'
 
-export type FeedKind = 'نوشته' | 'مفهوم' | 'تجربه' | 'پلی‌بوک' | 'معماری'
+export type FeedKind = 'نوشته' | 'تجربه' | 'مفهوم' | 'پلی‌بوک' | 'معماری'
 
 export interface FeedItem {
   title: string
@@ -27,15 +27,6 @@ export function collectFeedItems(): FeedItem[] {
     kind: 'نوشته'
   }))
 
-  const concepts: FeedItem[] = getAllConcepts().map((concept) => ({
-    title: concept.title,
-    url: `${site.url}/concepts/${concept.slug}`,
-    date: concept.date,
-    summary: concept.summary,
-    tags: concept.tags,
-    kind: 'مفهوم'
-  }))
-
   const experiences: FeedItem[] = getAllExperiences().map((experience) => ({
     title: experience.title,
     url: `${site.url}/experiences/${experience.slug}`,
@@ -43,6 +34,15 @@ export function collectFeedItems(): FeedItem[] {
     summary: experience.summary,
     tags: experience.tags,
     kind: 'تجربه'
+  }))
+
+  const concepts: FeedItem[] = getAllConcepts().map((concept) => ({
+    title: concept.title,
+    url: `${site.url}/concepts/${concept.slug}`,
+    date: concept.date,
+    summary: concept.summary,
+    tags: concept.tags,
+    kind: 'مفهوم'
   }))
 
   const playbooks: FeedItem[] = getAllPlaybooks().map((playbook) => ({
@@ -63,7 +63,7 @@ export function collectFeedItems(): FeedItem[] {
     kind: 'معماری'
   }))
 
-  return [...posts, ...concepts, ...experiences, ...playbooks, ...architectures].sort(
+  return [...posts, ...experiences, ...concepts, ...playbooks, ...architectures].sort(
     (a, b) => b.date.getTime() - a.date.getTime()
   )
 }

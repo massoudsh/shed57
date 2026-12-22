@@ -17,7 +17,7 @@ export function ArchitectureGallery({ title, images }: ArchitectureGalleryProps)
           <figure key={`${image.src}-${index}`} className="architecture-gallery__item">
             <div className="architecture-gallery__media">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={image.src} alt={image.caption ?? image.title} loading="lazy" />
+              <img src={image.src} alt={image.title} loading="lazy" />
             </div>
 
             <figcaption className="architecture-gallery__body">

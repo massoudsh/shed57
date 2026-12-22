@@ -4,12 +4,14 @@ import type { CollectionItem } from '@/components/CollectionCard'
 import { faDigits, formatDate } from '@/lib/format'
 import { getAllPlaybooks } from '@/lib/playbooks'
 import { categoryLabels, statusLabels } from '@/lib/playbook-types'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'پلی‌بوک زندگی',
   description:
-    'پلی‌بوک‌ها، ران‌بوک‌ها و فرآیندهای خودکاری که در زندگی به مرور یاد گرفته‌ام.'
-}
+    'پلی‌بوک‌ها، ران‌بوک‌ها و فرآیندهای خودکاری که در زندگی به مرور یاد گرفته‌ام.',
+  path: '/playbook'
+})
 
 export default function PlaybookPage() {
   const playbooks = getAllPlaybooks()
@@ -29,7 +31,7 @@ export default function PlaybookPage() {
     imageAlt: playbook.imageAlt,
     meta:
       playbook.stepCount > 0
-        ? `${faDigits(playbook.stepCount)} قدم`
+        ? `${faDigits(playbook.stepCount)} ${playbook.stepLabel}`
         : statusLabels[playbook.status]
   }))
 
@@ -55,7 +57,7 @@ export default function PlaybookPage() {
               { key: 'runbook', label: categoryLabels.runbook },
               { key: 'process', label: categoryLabels.process }
             ]}
-            placeholder="دنبال چه ران‌بوکی می‌گردی؟"
+            placeholder="دنبال چه پلی‌بوکی می‌گردی؟"
             emptyState="با این کلمه چیزی پیدا نشد."
             noun="پلی‌بوک"
           />

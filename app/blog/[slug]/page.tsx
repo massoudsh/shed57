@@ -8,6 +8,7 @@ import { ShareActions } from '@/components/ShareActions'
 import { getConceptsInText } from '@/lib/concepts'
 import { formatDate, formatReadingTime } from '@/lib/format'
 import { getAdjacentPosts, getPost, getPostSlugs } from '@/lib/posts'
+import { pageMetadata } from '@/lib/seo'
 import { site } from '@/lib/site'
 
 interface PostPageProps {
@@ -22,16 +23,13 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   const { slug } = await params
   const post = getPost(slug)
   if (!post) return {}
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.description,
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      type: 'article',
-      publishedTime: post.date.toISOString()
-    }
-  }
+    path: `/blog/${post.slug}`,
+    type: 'article',
+    publishedTime: post.date.toISOString()
+  })
 }
 
 export default async function PostPage({ params }: PostPageProps) {

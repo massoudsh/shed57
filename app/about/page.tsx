@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { VisitCard } from '@/components/VisitCard'
+import { pageMetadata } from '@/lib/seo'
 import { site } from '@/lib/site'
 
-export const metadata: Metadata = {
-  title: 'درباره من',
-  description: `${site.author} — نویسندهٔ ${site.title}؛ یادداشت‌هایی دربارهٔ ذهن، سفر و تجربه‌های زیسته.`
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'دربارهٔ من',
+  description: `${site.author} — نویسندهٔ ${site.title}؛ یادداشت‌هایی دربارهٔ ذهن، سفر و تجربه‌های زیسته.`,
+  path: '/about'
+})
 
 export default function AboutPage() {
   return (
@@ -24,7 +26,7 @@ export default function AboutPage() {
         </figure>
 
         <div className="about-hero__copy">
-          <span className="eyebrow">درباره من</span>
+          <span className="eyebrow">دربارهٔ من</span>
           <h1 id="about-title" className="page-head__title">
             من آنچه را که می‌بینم، می‌نویسم
           </h1>
@@ -76,7 +78,7 @@ export default function AboutPage() {
           </li>
           <li>
             <span className="about-facts__label">اینجا پیدا می‌کنی</span>
-            <span>نوشته‌ها، تجربه‌ها، تعریف مفهوم‌ها، و چارچوب‌های زندگی</span>
+            <span>نوشته‌ها، تجربه‌ها، مفاهیم، مرام‌نامه، ریتم روز، پلی‌بوک و معماری</span>
           </li>
           <li>
             <span className="about-facts__label">روش کار</span>

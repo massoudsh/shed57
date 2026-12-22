@@ -16,6 +16,11 @@ export const statusLabels: Record<PlaybookStatus, string> = {
   parked: 'کنار گذاشته'
 }
 
+/** Persian plural for a playbook's item label; e.g. «ایستگاه» → «ایستگاه‌ها». */
+export function pluralStepLabel(label: string): string {
+  return `${label}‌ها`
+}
+
 export interface PlaybookImage {
   src: string
   title: string

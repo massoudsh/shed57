@@ -2,11 +2,13 @@ import type { Metadata } from 'next'
 import { PostCard } from '@/components/PostCard'
 import { faDigits } from '@/lib/persian'
 import { getAllPosts } from '@/lib/posts'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'نوشته‌ها',
-  description: 'همهٔ یادداشت‌ها و روایت‌های سوله ۵۷ دربارهٔ ذهن، سفر و تجربه‌های زیسته.'
-}
+  description: 'همهٔ یادداشت‌ها و روایت‌های سوله ۵۷ دربارهٔ ذهن، سفر و تجربه‌های زیسته.',
+  path: '/blog'
+})
 
 export default function BlogPage() {
   const posts = getAllPosts()

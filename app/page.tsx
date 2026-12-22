@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PostCard } from '@/components/PostCard'
 import { getAllArchitectures } from '@/lib/architectures'
@@ -9,7 +10,15 @@ import { getAllPlaybooks } from '@/lib/playbooks'
 import { getAllPosts } from '@/lib/posts'
 import { practices } from '@/lib/rhythm'
 import { sections } from '@/lib/sections'
+import { pageMetadata } from '@/lib/seo'
 import { site } from '@/lib/site'
+
+export const metadata: Metadata = pageMetadata({
+  title: site.title,
+  description: site.description,
+  path: '/',
+  absoluteTitle: true
+})
 
 export default function HomePage() {
   const posts = getAllPosts()
@@ -38,7 +47,7 @@ export default function HomePage() {
     experiences: `${faDigits(experiences.length)} تجربه`,
     concepts: `${faDigits(concepts.length)} مفهوم`,
     playbook: `${faDigits(playbooks.length)} پلی‌بوک`,
-    architecture: `${faDigits(architectures.length)} مطلب`,
+    architecture: `${faDigits(architectures.length)} معماری`,
     charter: `${faDigits(principleCount)} اصل در ${faDigits(charterCategories.length)} حوزه`,
     rhythm: `${faDigits(practices.length)} تکرار روزانه`
   }

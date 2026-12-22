@@ -3,11 +3,13 @@ import Link from 'next/link'
 import { ReadingProgress } from '@/components/ReadingProgress'
 import { actionSteps, charterCategories } from '@/lib/charter'
 import { faDigits } from '@/lib/persian'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'مرام‌نامه',
-  description: 'مرام‌نامهٔ شرکا — چارچوبی برای ساختن و نگه‌داشتن یک رابطهٔ بالغ.'
-}
+  description: 'مرام‌نامهٔ شرکا — چارچوبی برای ساختن و نگه‌داشتن یک رابطهٔ بالغ.',
+  path: '/charter'
+})
 
 export default function CharterPage() {
   const principleCount = charterCategories.reduce(

@@ -59,7 +59,7 @@ export function Nav() {
         <div className="nav__actions">
           <Link
             href="/search"
-            className="nav__icon"
+            className="nav__icon nav__search"
             aria-label="جست‌وجو در سایت"
             title="جست‌وجو"
             data-active={pathname.startsWith('/search')}
@@ -131,19 +131,6 @@ export function Nav() {
           />
           <div id="mobile-menu" className="nav__sheet glass">
             <nav aria-label="ناوبری موبایل" className="nav__sheet-links">
-              <Link
-                href="/"
-                className="nav__sheet-link"
-                data-active={pathname === '/'}
-                aria-current={pathname === '/' ? 'page' : undefined}
-                onClick={() => setOpen(false)}
-              >
-                <span className="nav__sheet-index" aria-hidden="true">
-                  {faDigits(1)}
-                </span>
-                خانه
-              </Link>
-
               {site.nav.map((item, index) => {
                 const active = isActive(pathname, item.href)
                 return (
@@ -156,24 +143,12 @@ export function Nav() {
                     onClick={() => setOpen(false)}
                   >
                     <span className="nav__sheet-index" aria-hidden="true">
-                      {faDigits(index + 2)}
+                      {faDigits(index + 1)}
                     </span>
                     {item.label}
                   </Link>
                 )
               })}
-
-              <Link
-                href="/search"
-                className="nav__sheet-link"
-                data-active={pathname.startsWith('/search')}
-                onClick={() => setOpen(false)}
-              >
-                <span className="nav__sheet-index" aria-hidden="true">
-                  {faDigits(site.nav.length + 2)}
-                </span>
-                جست‌وجو
-              </Link>
             </nav>
           </div>
         </>

@@ -38,6 +38,22 @@ export const sections: SiteSection[] = [
     tone: 'orchid'
   },
   {
+    key: 'charter',
+    href: '/charter',
+    label: 'مرام‌نامه',
+    kicker: 'سند زنده',
+    description: 'چارچوبی برای ساختن و نگه‌داشتن یک رابطهٔ بالغ؛ هفده اصل در شش حوزه.',
+    tone: 'violet'
+  },
+  {
+    key: 'rhythm',
+    href: '/rhythm',
+    label: 'ریتم روز',
+    kicker: '۱۷ ساعت',
+    description: 'روزه، یوگا، خواندن و موسیقی؛ چهار تکراری که شکل روز را می‌سازند.',
+    tone: 'mint'
+  },
+  {
     key: 'playbook',
     href: '/playbook',
     label: 'پلی‌بوک زندگی',
@@ -52,21 +68,5 @@ export const sections: SiteSection[] = [
     kicker: 'سلیقه و فضا',
     description: 'معماری‌هایی که دوست دارم؛ از بتنِ عریانِ بروتالیسم تا آرامشِ گرمِ ژاپندی.',
     tone: 'peach'
-  },
-  {
-    key: 'charter',
-    href: '/charter',
-    label: 'مرام‌نامه',
-    kicker: 'سند زنده',
-    description: 'چارچوبی برای ساختن و نگه‌داشتن یک رابطهٔ بالغ؛ هفده اصل در شش حوزه.',
-    tone: 'violet'
-  },
-  {
-    key: 'rhythm',
-    href: '/rhythm',
-    label: 'ریتم روز',
-    kicker: '۱۸ ساعت',
-    description: 'روزه، یوگا، خواندن و موسیقی؛ چهار تکراری که شکل روز را می‌سازند.',
-    tone: 'mint'
   }
 ]

@@ -4,12 +4,14 @@ import type { CollectionItem } from '@/components/CollectionCard'
 import { architectureCategoryLabels } from '@/lib/architecture-types'
 import { getAllArchitectures } from '@/lib/architectures'
 import { faDigits, formatDate } from '@/lib/format'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'معماری',
   description:
-    'معماری‌هایی که دوست دارم؛ از بتنِ عریانِ بروتالیسم تا آرامشِ گرمِ ژاپندی، با عکس و توضیح.'
-}
+    'معماری‌هایی که دوست دارم؛ از بتنِ عریانِ بروتالیسم تا آرامشِ گرمِ ژاپندی، با عکس و توضیح.',
+  path: '/architecture'
+})
 
 export default function ArchitecturePage() {
   const architectures = getAllArchitectures()
@@ -56,7 +58,7 @@ export default function ArchitecturePage() {
             ]}
             placeholder="دنبال چه معماری‌ای می‌گردی؟"
             emptyState="با این کلمه چیزی پیدا نشد."
-            noun="مطلب"
+            noun="معماری"
           />
         ) : (
           <p className="empty">هنوز معماری‌ای ثبت نشده است.</p>

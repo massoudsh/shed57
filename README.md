@@ -7,9 +7,9 @@ and a deliberately small set of sections.
 
 | Layer | Choice |
 | --- | --- |
-| Framework | Next.js 15 (App Router, static output) |
+| Framework | Next.js 15 (App Router, `output: 'standalone'`) |
 | Language | TypeScript |
-| Content | Markdown files in `content/posts` |
+| Content | Markdown files in `content/` (posts, experiences, concepts, playbook, architecture) |
 | Styling | Hand-written CSS (no framework) |
 | Type | Estedad (variable), self-hosted in `public/fonts` |
 | Deploy | Node standalone / Docker |
@@ -19,19 +19,19 @@ and a deliberately small set of sections.
 - `/` — glass hero with live counts, the three latest posts, and a bento map of every section
 - `/blog` — all posts
 - `/blog/[slug]` — a single post
-- `/charter` — مرام‌نامه: the partners charter, 17 principles in six areas
-- `/rhythm` — the 18-hour day: fasting 12:12, yoga, reading, music
-- `/concepts` — a living glossary: words used across the writing, redefined together
-- `/concepts/[slug]` — one concept, optionally with an image or an audio piece
 - `/experiences` — lived experiences, in any medium: text, image, audio, or video
 - `/experiences/[slug]` — one experience
+- `/concepts` — a living glossary: words used across the writing, redefined together
+- `/concepts/[slug]` — one concept, optionally with an image, a gallery, or an audio piece
+- `/charter` — مرام‌نامه: the partners charter, 17 principles in six areas
+- `/rhythm` — the daily rhythm (05:00–22:00): fasting 12:12, yoga, reading, music
 - `/playbook` — frameworks, runbooks, and habits that took years to learn
 - `/playbook/[slug]` — one playbook, with numbered steps
 - `/architecture` — architecture and interiors I love: Brutalism, Japandi, and more
 - `/architecture/[slug]` — one architecture essay, with a credited image gallery
-- `/search` — live search across every section, filterable by type
+- `/search` — live search across posts, experiences, concepts, playbooks and architecture, filterable by type
 - `/about` — short introduction
-- `/feed.xml` — RSS feed for posts, concepts, experiences, playbooks and architecture
+- `/feed.xml` — RSS feed for posts, experiences, concepts, playbooks and architecture
 
 Sections are meant to be added one at a time. To add one, create a folder under
 `app/`, a link in `lib/site.ts`, and an entry in `lib/sections.ts` (used by the
@@ -41,8 +41,8 @@ home bento and the footer).
 
 | Route | What it returns |
 | --- | --- |
-| `GET /api/search?q=<query>&kind=<all\|post\|concept\|experience\|playbook\|architecture>&limit=<n>` | `{ query, kind, total, counts, results }` — `counts` holds per-kind matches for the query; `total` matches the active `kind` |
-| `GET /api/health` | service status, content counts (posts, concepts, experiences, playbooks, architectures, principles, practices) and the latest content date |
+| `GET /api/search?q=<query>&kind=<all\|post\|experience\|concept\|playbook\|architecture>&limit=<n>` | `{ query, kind, total, counts, results }` — `counts` holds per-kind matches for the query; `total` matches the active `kind` |
+| `GET /api/health` | service status, content counts (posts, experiences, concepts, playbooks, architectures, principles, practices) and the latest content date |
 | `GET /feed.xml` | RSS 2.0 feed across all sections |
 
 ## Writing a post
@@ -85,8 +85,9 @@ audioTitle: 'روایت صوتی فقدان'
 ```
 
 The card badge shows the detected type automatically (متن / تصویر / صدا /
-تصویر و صدا). Each concept page also lists the posts that mention it, matched as
-a whole word so «مرز» does not match «مرزی».
+تصویر و صدا); a concept with a gallery counts as «تصویر» even without a hero
+image. Each concept page also lists the posts that mention it, matched as a
+whole word so «مرز» does not match «مرزی».
 
 ## Recording an experience
 
@@ -122,6 +123,7 @@ date: '2026-12-06'
 category: runbook
 status: evolving
 duration: '۱۸ ساعت'          # optional
+stepLabel: 'ایستگاه'          # optional, singular noun for steps (default: قدم)
 steps:
   - title: 'آب را روشن کن'
     detail: 'منبع، مقدار و رفتارش در فصل کم‌آبی.'
@@ -132,8 +134,9 @@ steps:
 ```
 
 Steps are optional. A playbook with steps shows them as a numbered list; one
-without steps falls back to its status label. Playbooks and experiences also
-cross-link any concept mentioned in their text.
+without steps falls back to its status label. `stepLabel` controls the noun used
+in card meta, detail meta and the steps heading (e.g. «ایستگاه» → «ایستگاه‌ها»).
+Playbooks and experiences also cross-link any concept mentioned in their text.
 
 ## Writing an architecture entry
 
@@ -202,7 +205,7 @@ The visual language is documented in the "شیشه، نور، عمق" post. In s
 - four accent tones — `violet`, `orchid`, `mint`, `peach` — exposed as `--tone`
   and chosen with `data-tone` on badges, bento cards and search results
 - shared building blocks: `PostCard`, `CollectionCard`/`CollectionExplorer`
-  (concepts, experiences, playbook, architecture), `ArticleHead` for every article-style page,
+  (experiences, concepts, playbook, architecture), `ArticleHead` for every article-style page,
   and the glass `Nav` with its mobile sheet
 - dark-first palette (`#09060f`) with a matching light theme (`#f5f1fb`)
 - honours `prefers-reduced-motion` and `prefers-color-scheme`

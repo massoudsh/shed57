@@ -36,10 +36,10 @@ export function Footer() {
           <h2 className="footer__heading">بیشتر</h2>
           <ul className="footer__list">
             <li>
-              <Link href="/about">دربارهٔ من</Link>
+              <Link href="/search">جست‌وجو</Link>
             </li>
             <li>
-              <Link href="/search">جست‌وجو</Link>
+              <Link href="/about">دربارهٔ من</Link>
             </li>
             <li>
               <a href="/feed.xml" type="application/rss+xml">

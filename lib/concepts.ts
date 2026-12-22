@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
 import { getPost, getPostSlugs, type PostMeta } from '@/lib/posts'
+import { detectMedia } from '@/lib/media-types'
 import { mediaLabels, type ConceptMedia } from '@/lib/concept-types'
 
 export { mediaLabels, type ConceptMedia }
@@ -25,6 +26,9 @@ export interface ConceptMeta {
   tags: string[]
   image?: string
   imageAlt?: string
+  /** Listing/OG image: the explicit image or the first gallery frame. */
+  cover?: string
+  coverAlt?: string
   audio?: string
   audioTitle?: string
   media: ConceptMedia
@@ -38,11 +42,13 @@ export interface Concept extends ConceptMeta {
   gallery: ConceptImage[]
 }
 
-function resolveMedia(image?: string, audio?: string): ConceptMedia {
-  if (image && audio) return 'mixed'
-  if (audio) return 'audio'
-  if (image) return 'image'
-  return 'text'
+function resolveMedia(
+  image: string | undefined,
+  audio: string | undefined,
+  galleryCount: number
+): ConceptMedia {
+  const media = detectMedia({ image, audio, gallery: galleryCount })
+  return media === 'video' ? 'mixed' : media
 }
 
 function str(value: unknown): string | undefined {
@@ -75,21 +81,26 @@ function readConceptFile(filename: string): Concept {
   const raw = fs.readFileSync(path.join(conceptsDir, filename), 'utf8')
   const { data, content } = matter(raw)
 
+  const title = typeof data.title === 'string' ? data.title : slug
   const image = typeof data.image === 'string' ? data.image : undefined
+  const imageAlt = typeof data.imageAlt === 'string' ? data.imageAlt : undefined
   const audio = typeof data.audio === 'string' ? data.audio : undefined
   const gallery = parseGallery(data.gallery)
+  const firstFrame = gallery[0]
 
   return {
     slug,
-    title: typeof data.title === 'string' ? data.title : slug,
+    title,
     summary: typeof data.summary === 'string' ? data.summary : '',
     date: data.date ? new Date(data.date) : new Date(0),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     image,
-    imageAlt: typeof data.imageAlt === 'string' ? data.imageAlt : undefined,
+    imageAlt,
+    cover: image ?? firstFrame?.src,
+    coverAlt: image ? (imageAlt ?? title) : firstFrame?.title,
     audio,
     audioTitle: typeof data.audioTitle === 'string' ? data.audioTitle : undefined,
-    media: resolveMedia(image, audio),
+    media: resolveMedia(image, audio, gallery.length),
     galleryTitle: str(data.galleryTitle),
     galleryCount: gallery.length,
     draft: data.draft === true,

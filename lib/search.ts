@@ -35,7 +35,7 @@ export interface SearchOutcome {
 }
 
 function emptyCounts(): SearchCounts {
-  return { post: 0, concept: 0, experience: 0, playbook: 0, architecture: 0 }
+  return { post: 0, experience: 0, concept: 0, playbook: 0, architecture: 0 }
 }
 
 /** Strips the most common Markdown syntax to get readable body text. */
@@ -73,24 +73,6 @@ function buildIndex(): IndexedItem[] {
     })
   }
 
-  for (const slug of getConceptSlugs()) {
-    const concept = getConcept(slug)
-    if (!concept) continue
-    const galleryText = concept.gallery
-      .map((image) => [image.title, image.meta, image.caption].filter(Boolean).join(' — '))
-      .join('\n')
-    items.push({
-      kind: 'concept',
-      title: concept.title,
-      summary: concept.summary,
-      href: `/concepts/${concept.slug}`,
-      tags: concept.tags,
-      snippet: '',
-      date: concept.date.getTime(),
-      plain: toPlainText(`${galleryText}\n${concept.content}`)
-    })
-  }
-
   for (const slug of getExperienceSlugs()) {
     const experience = getExperience(slug)
     if (!experience) continue
@@ -106,6 +88,24 @@ function buildIndex(): IndexedItem[] {
       snippet: '',
       date: experience.date.getTime(),
       plain: toPlainText(`${galleryText}\n${experience.content}`)
+    })
+  }
+
+  for (const slug of getConceptSlugs()) {
+    const concept = getConcept(slug)
+    if (!concept) continue
+    const galleryText = concept.gallery
+      .map((image) => [image.title, image.meta, image.caption].filter(Boolean).join(' — '))
+      .join('\n')
+    items.push({
+      kind: 'concept',
+      title: concept.title,
+      summary: concept.summary,
+      href: `/concepts/${concept.slug}`,
+      tags: concept.tags,
+      snippet: '',
+      date: concept.date.getTime(),
+      plain: toPlainText(`${galleryText}\n${concept.content}`)
     })
   }
 

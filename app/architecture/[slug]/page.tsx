@@ -8,7 +8,8 @@ import { ShareActions } from '@/components/ShareActions'
 import { architectureCategoryLabels } from '@/lib/architecture-types'
 import { GALLERY_MARKER, getArchitecture, getArchitectureSlugs } from '@/lib/architectures'
 import { getConceptsInText } from '@/lib/concepts'
-import { formatDate } from '@/lib/format'
+import { faDigits, formatDate } from '@/lib/format'
+import { pageMetadata } from '@/lib/seo'
 
 interface ArchitecturePageProps {
   params: Promise<{ slug: string }>
@@ -22,18 +23,16 @@ export async function generateMetadata({ params }: ArchitecturePageProps): Promi
   const { slug } = await params
   const architecture = getArchitecture(slug)
   if (!architecture) return {}
-  return {
+  return pageMetadata({
     title: architecture.title,
     description: architecture.summary,
-    openGraph: {
-      title: architecture.title,
-      description: architecture.summary,
-      type: 'article',
-      images: architecture.image
-        ? [{ url: architecture.image, alt: architecture.imageAlt ?? architecture.title }]
-        : undefined
-    }
-  }
+    path: `/architecture/${architecture.slug}`,
+    type: 'article',
+    publishedTime: architecture.date.toISOString(),
+    images: architecture.image
+      ? [{ url: architecture.image, alt: architecture.imageAlt ?? architecture.title }]
+      : undefined
+  })
 }
 
 export default async function ArchitectureDetailPage({ params }: ArchitecturePageProps) {
@@ -73,7 +72,7 @@ export default async function ArchitectureDetailPage({ params }: ArchitecturePag
             {architecture.galleryCount > 0 ? (
               <>
                 <MetaDot />
-                <span>گالری تصاویر</span>
+                <span>{faDigits(architecture.galleryCount)} قاب</span>
               </>
             ) : null}
             {architecture.tags.length > 0 ? (
@@ -137,8 +136,8 @@ export default async function ArchitectureDetailPage({ params }: ArchitecturePag
         <ShareActions title={architecture.title} path={`/architecture/${architecture.slug}`} />
 
         {mentioned.length > 0 ? (
-          <aside className="article-concepts" aria-label="مفاهیم این مطلب">
-            <span className="article-concepts__label">مفاهیم این مطلب</span>
+          <aside className="article-concepts" aria-label="مفاهیم این معماری">
+            <span className="article-concepts__label">مفاهیم این معماری</span>
             <div className="article-concepts__links">
               {mentioned.map((concept) => (
                 <Link key={concept.slug} className="pill-link" href={`/concepts/${concept.slug}`}>

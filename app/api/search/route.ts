@@ -21,7 +21,7 @@ export async function GET(request: Request) {
         query: '',
         kind,
         total: 0,
-        counts: { post: 0, concept: 0, experience: 0, playbook: 0, architecture: 0 },
+        counts: { post: 0, experience: 0, concept: 0, playbook: 0, architecture: 0 },
         results: []
       },
       { headers: NO_STORE }

@@ -23,6 +23,8 @@ export interface PlaybookMeta {
   status: PlaybookStatus
   /** Estimated time to learn or run, e.g. «۱۸ ساعت». */
   duration?: string
+  /** Singular noun for numbered items, e.g. «قدم», «ایستگاه» or «مفهوم». */
+  stepLabel: string
   image?: string
   imageAlt?: string
   imageCredit?: string
@@ -41,6 +43,7 @@ export interface Playbook extends PlaybookMeta {
 
 const categories: PlaybookCategory[] = ['framework', 'runbook', 'process']
 const statuses: PlaybookStatus[] = ['evolving', 'stable', 'parked']
+const DEFAULT_STEP_LABEL = 'قدم'
 
 function str(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value : undefined
@@ -108,6 +111,7 @@ function readPlaybookFile(filename: string): Playbook {
     category: pickCategory(data.category),
     status: pickStatus(data.status),
     duration: str(data.duration),
+    stepLabel: str(data.stepLabel) ?? DEFAULT_STEP_LABEL,
     image: str(data.image),
     imageAlt: str(data.imageAlt),
     imageCredit: str(data.imageCredit),

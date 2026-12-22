@@ -15,3 +15,12 @@ export const statusLabels: Record<PlaybookStatus, string> = {
   stable: 'جا افتاده',
   parked: 'کنار گذاشته'
 }
+
+export interface PlaybookImage {
+  src: string
+  title: string
+  meta?: string
+  caption?: string
+  credit?: string
+  creditUrl?: string
+}

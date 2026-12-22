@@ -1,9 +1,12 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
-import type { PlaybookCategory, PlaybookStatus } from '@/lib/playbook-types'
+import type { PlaybookCategory, PlaybookImage, PlaybookStatus } from '@/lib/playbook-types'
 
 const playbooksDir = path.join(process.cwd(), 'content', 'playbook')
+
+/** Placeholder in a markdown body where the image gallery is rendered. */
+export const GALLERY_MARKER = /<!--\s*gallery\s*-->/i
 
 export interface PlaybookStep {
   title: string
@@ -22,6 +25,10 @@ export interface PlaybookMeta {
   duration?: string
   image?: string
   imageAlt?: string
+  imageCredit?: string
+  imageCreditUrl?: string
+  galleryTitle?: string
+  galleryCount: number
   stepCount: number
   draft: boolean
 }
@@ -29,6 +36,7 @@ export interface PlaybookMeta {
 export interface Playbook extends PlaybookMeta {
   content: string
   steps: PlaybookStep[]
+  gallery: PlaybookImage[]
 }
 
 const categories: PlaybookCategory[] = ['framework', 'runbook', 'process']
@@ -62,12 +70,34 @@ function parseSteps(value: unknown): PlaybookStep[] {
     .filter((step): step is PlaybookStep => step !== null)
 }
 
+function parseGallery(value: unknown): PlaybookImage[] {
+  if (!Array.isArray(value)) return []
+  return value
+    .map((entry): PlaybookImage | null => {
+      if (!entry || typeof entry !== 'object') return null
+      const record = entry as Record<string, unknown>
+      const src = str(record.src)
+      const title = str(record.title)
+      if (!src || !title) return null
+      return {
+        src,
+        title,
+        meta: str(record.meta),
+        caption: str(record.caption),
+        credit: str(record.credit),
+        creditUrl: str(record.creditUrl)
+      }
+    })
+    .filter((image): image is PlaybookImage => image !== null)
+}
+
 function readPlaybookFile(filename: string): Playbook {
   const slug = filename.replace(/\.(md|mdx)$/, '')
   const raw = fs.readFileSync(path.join(playbooksDir, filename), 'utf8')
   const { data, content } = matter(raw)
 
   const steps = parseSteps(data.steps)
+  const gallery = parseGallery(data.gallery)
 
   return {
     slug,
@@ -80,10 +110,15 @@ function readPlaybookFile(filename: string): Playbook {
     duration: str(data.duration),
     image: str(data.image),
     imageAlt: str(data.imageAlt),
+    imageCredit: str(data.imageCredit),
+    imageCreditUrl: str(data.imageCreditUrl),
+    galleryTitle: str(data.galleryTitle),
+    galleryCount: gallery.length,
     stepCount: steps.length,
     draft: data.draft === true,
     content,
-    steps
+    steps,
+    gallery
   }
 }
 
@@ -102,7 +137,9 @@ function readAll(): Playbook[] {
 }
 
 export function getAllPlaybooks(): PlaybookMeta[] {
-  return readAll().map(({ content: _content, steps: _steps, ...meta }) => meta)
+  return readAll().map(
+    ({ content: _content, steps: _steps, gallery: _gallery, ...meta }) => meta
+  )
 }
 
 export function getPlaybook(slug: string): Playbook | null {

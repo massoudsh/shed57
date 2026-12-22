@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { ArchitectureGallery } from '@/components/ArchitectureGallery'
 import { ArticleHead, MetaDot, TagList } from '@/components/ArticleHead'
 import { Prose } from '@/components/Prose'
 import { ShareActions } from '@/components/ShareActions'
 import { getConceptsInText } from '@/lib/concepts'
 import { faDigits, formatDate } from '@/lib/format'
-import { getPlaybook, getPlaybookSlugs } from '@/lib/playbooks'
+import { GALLERY_MARKER, getPlaybook, getPlaybookSlugs } from '@/lib/playbooks'
 import { categoryLabels, statusLabels } from '@/lib/playbook-types'
 
 interface PlaybookPageProps {
@@ -27,7 +28,10 @@ export async function generateMetadata({ params }: PlaybookPageProps): Promise<M
     openGraph: {
       title: playbook.title,
       description: playbook.summary,
-      type: 'article'
+      type: 'article',
+      images: playbook.image
+        ? [{ url: playbook.image, alt: playbook.imageAlt ?? playbook.title }]
+        : undefined
     }
   }
 }
@@ -38,6 +42,11 @@ export default async function PlaybookDetailPage({ params }: PlaybookPageProps) 
   if (!playbook) notFound()
 
   const mentioned = getConceptsInText(`${playbook.title}\n${playbook.content}`)
+
+  const parts = playbook.content.split(GALLERY_MARKER)
+  const hasMarker = parts.length > 1
+  const beforeGallery = parts[0]
+  const afterGallery = parts.slice(1).join('')
 
   return (
     <article className="article">
@@ -68,6 +77,12 @@ export default async function PlaybookDetailPage({ params }: PlaybookPageProps) 
                 <span>{faDigits(playbook.stepCount)} قدم</span>
               </>
             ) : null}
+            {playbook.galleryCount > 0 ? (
+              <>
+                <MetaDot />
+                <span>گالری تصاویر</span>
+              </>
+            ) : null}
             {playbook.tags.length > 0 ? (
               <>
                 <MetaDot />
@@ -83,7 +98,27 @@ export default async function PlaybookDetailPage({ params }: PlaybookPageProps) 
           <figure className="article-figure">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={playbook.image} alt={playbook.imageAlt ?? playbook.title} />
-            {playbook.imageAlt ? <figcaption>{playbook.imageAlt}</figcaption> : null}
+            {playbook.imageAlt || playbook.imageCredit ? (
+              <figcaption>
+                {playbook.imageAlt}
+                {playbook.imageCredit ? (
+                  <>
+                    {playbook.imageAlt ? ' · ' : null}
+                    {playbook.imageCreditUrl ? (
+                      <a
+                        href={playbook.imageCreditUrl}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                      >
+                        {playbook.imageCredit}
+                      </a>
+                    ) : (
+                      playbook.imageCredit
+                    )}
+                  </>
+                ) : null}
+              </figcaption>
+            ) : null}
           </figure>
         ) : null}
 
@@ -108,7 +143,18 @@ export default async function PlaybookDetailPage({ params }: PlaybookPageProps) 
           </section>
         ) : null}
 
-        <Prose content={playbook.content} />
+        {hasMarker ? (
+          <>
+            <Prose content={beforeGallery} />
+            <ArchitectureGallery title={playbook.galleryTitle} images={playbook.gallery} />
+            <Prose content={afterGallery} />
+          </>
+        ) : (
+          <>
+            <Prose content={playbook.content} />
+            <ArchitectureGallery title={playbook.galleryTitle} images={playbook.gallery} />
+          </>
+        )}
 
         <ShareActions title={playbook.title} path={`/playbook/${playbook.slug}`} />
 

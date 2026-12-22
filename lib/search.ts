@@ -109,6 +109,9 @@ function buildIndex(): IndexedItem[] {
     const steps = playbook.steps
       .map((step) => [step.title, step.detail].filter(Boolean).join(' — '))
       .join('\n')
+    const galleryText = playbook.gallery
+      .map((image) => [image.title, image.meta, image.caption].filter(Boolean).join(' — '))
+      .join('\n')
     items.push({
       kind: 'playbook',
       title: playbook.title,
@@ -117,7 +120,7 @@ function buildIndex(): IndexedItem[] {
       tags: playbook.tags,
       snippet: '',
       date: playbook.date.getTime(),
-      plain: toPlainText(`${steps}\n${playbook.content}`)
+      plain: toPlainText(`${steps}\n${galleryText}\n${playbook.content}`)
     })
   }
 

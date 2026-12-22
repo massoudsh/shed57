@@ -1,10 +1,11 @@
+import { getAllArchitectures } from '@/lib/architectures'
 import { getAllConcepts } from '@/lib/concepts'
 import { getAllExperiences } from '@/lib/experiences'
 import { getAllPlaybooks } from '@/lib/playbooks'
 import { getAllPosts } from '@/lib/posts'
 import { site } from '@/lib/site'
 
-export type FeedKind = 'نوشته' | 'مفهوم' | 'تجربه' | 'پلی‌بوک'
+export type FeedKind = 'نوشته' | 'مفهوم' | 'تجربه' | 'پلی‌بوک' | 'معماری'
 
 export interface FeedItem {
   title: string
@@ -53,7 +54,16 @@ export function collectFeedItems(): FeedItem[] {
     kind: 'پلی‌بوک'
   }))
 
-  return [...posts, ...concepts, ...experiences, ...playbooks].sort(
+  const architectures: FeedItem[] = getAllArchitectures().map((architecture) => ({
+    title: architecture.title,
+    url: `${site.url}/architecture/${architecture.slug}`,
+    date: architecture.date,
+    summary: architecture.summary,
+    tags: architecture.tags,
+    kind: 'معماری'
+  }))
+
+  return [...posts, ...concepts, ...experiences, ...playbooks, ...architectures].sort(
     (a, b) => b.date.getTime() - a.date.getTime()
   )
 }

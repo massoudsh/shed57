@@ -1,25 +1,33 @@
 // Client-safe search vocabulary — no Node imports, so browser components can
 // use these without pulling `fs` into the bundle.
 
-export type SearchKind = 'post' | 'concept' | 'experience' | 'playbook'
+export type SearchKind = 'post' | 'concept' | 'experience' | 'playbook' | 'architecture'
 
 /** Accent tone shared by badges, cards and section markers. */
 export type Tone = 'violet' | 'orchid' | 'mint' | 'peach'
 
-export const searchKinds: SearchKind[] = ['post', 'concept', 'experience', 'playbook']
+export const searchKinds: SearchKind[] = [
+  'post',
+  'concept',
+  'experience',
+  'playbook',
+  'architecture'
+]
 
 export const searchKindLabels: Record<SearchKind, string> = {
   post: 'نوشته',
   concept: 'مفهوم',
   experience: 'تجربه',
-  playbook: 'پلی‌بوک'
+  playbook: 'پلی‌بوک',
+  architecture: 'معماری'
 }
 
 export const searchKindTones: Record<SearchKind, Tone> = {
   post: 'violet',
   concept: 'orchid',
   experience: 'peach',
-  playbook: 'mint'
+  playbook: 'mint',
+  architecture: 'peach'
 }
 
 export interface SearchResult {

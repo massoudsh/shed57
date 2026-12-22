@@ -27,9 +27,11 @@ and a deliberately small set of sections.
 - `/experiences/[slug]` — one experience
 - `/playbook` — frameworks, runbooks, and habits that took years to learn
 - `/playbook/[slug]` — one playbook, with numbered steps
+- `/architecture` — architecture and interiors I love: Brutalism, Japandi, and more
+- `/architecture/[slug]` — one architecture essay, with a credited image gallery
 - `/search` — live search across every section, filterable by type
 - `/about` — short introduction
-- `/feed.xml` — RSS feed for posts, concepts, experiences and playbooks
+- `/feed.xml` — RSS feed for posts, concepts, experiences, playbooks and architecture
 
 Sections are meant to be added one at a time. To add one, create a folder under
 `app/`, a link in `lib/site.ts`, and an entry in `lib/sections.ts` (used by the
@@ -39,8 +41,8 @@ home bento and the footer).
 
 | Route | What it returns |
 | --- | --- |
-| `GET /api/search?q=<query>&kind=<all\|post\|concept\|experience\|playbook>&limit=<n>` | `{ query, kind, total, counts, results }` — `counts` holds per-kind matches for the query; `total` matches the active `kind` |
-| `GET /api/health` | service status, content counts (posts, concepts, experiences, playbooks, principles, practices) and the latest content date |
+| `GET /api/search?q=<query>&kind=<all\|post\|concept\|experience\|playbook\|architecture>&limit=<n>` | `{ query, kind, total, counts, results }` — `counts` holds per-kind matches for the query; `total` matches the active `kind` |
+| `GET /api/health` | service status, content counts (posts, concepts, experiences, playbooks, architectures, principles, practices) and the latest content date |
 | `GET /feed.xml` | RSS 2.0 feed across all sections |
 
 ## Writing a post
@@ -133,6 +135,43 @@ Steps are optional. A playbook with steps shows them as a numbered list; one
 without steps falls back to its status label. Playbooks and experiences also
 cross-link any concept mentioned in their text.
 
+## Writing an architecture entry
+
+Architectures live in `content/architecture/<slug>.md`. `category` is `style`
+or `interior`. Images go under `public/architecture/`.
+
+```md
+---
+title: 'بروتالیسم؛ زیباییِ صادقانهٔ بتنِ عریان'
+summary: 'یک خط توضیح برای کارت‌ها.'
+date: '2026-12-22'
+category: style
+duration: 'حدود ۱۲ دقیقه'           # optional
+image: '/architecture/brutalism/geisel.jpg'
+imageAlt: 'کتابخانهٔ گایزل'
+imageCredit: 'عکس از belisario · CC BY-SA 2.0'   # optional
+imageCreditUrl: 'https://commons.wikimedia.org/…'
+galleryTitle: 'بناها در یک نگاه'     # optional
+gallery:
+  - src: '/architecture/brutalism/trellick.jpg'
+    title: 'برج ترلیک'
+    meta: 'ارنو گلد‌فینگر · لندن، ۱۹۷۲'
+    caption: '…'
+    credit: 'عکس از Ethan Nunn · CC BY-SA 4.0'
+    creditUrl: 'https://commons.wikimedia.org/…'
+---
+
+متن توضیحی…
+
+<!-- gallery -->
+
+ادامهٔ متن بعد از گالری…
+```
+
+The `<!-- gallery -->` marker decides where the gallery sits in the article;
+without it the gallery is shown after the text. Always keep the credit and
+license for every photo.
+
 ## Development
 
 ```bash
@@ -163,7 +202,7 @@ The visual language is documented in the "شیشه، نور، عمق" post. In s
 - four accent tones — `violet`, `orchid`, `mint`, `peach` — exposed as `--tone`
   and chosen with `data-tone` on badges, bento cards and search results
 - shared building blocks: `PostCard`, `CollectionCard`/`CollectionExplorer`
-  (concepts, experiences, playbook), `ArticleHead` for every article-style page,
+  (concepts, experiences, playbook, architecture), `ArticleHead` for every article-style page,
   and the glass `Nav` with its mobile sheet
 - dark-first palette (`#09060f`) with a matching light theme (`#f5f1fb`)
 - honours `prefers-reduced-motion` and `prefers-color-scheme`

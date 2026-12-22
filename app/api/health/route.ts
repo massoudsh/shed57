@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { getAllArchitectures } from '@/lib/architectures'
 import { charterCategories } from '@/lib/charter'
 import { getAllConcepts } from '@/lib/concepts'
 import { getAllExperiences } from '@/lib/experiences'
@@ -16,8 +17,15 @@ export async function GET() {
   const concepts = getAllConcepts()
   const experiences = getAllExperiences()
   const playbooks = getAllPlaybooks()
+  const architectures = getAllArchitectures()
 
-  const latest = [posts[0]?.date, experiences[0]?.date, concepts[0]?.date, playbooks[0]?.date]
+  const latest = [
+    posts[0]?.date,
+    experiences[0]?.date,
+    concepts[0]?.date,
+    playbooks[0]?.date,
+    architectures[0]?.date
+  ]
     .filter((date): date is Date => date instanceof Date && date.getTime() > 0)
     .sort((a, b) => b.getTime() - a.getTime())[0]
 
@@ -35,11 +43,12 @@ export async function GET() {
         concepts: concepts.length,
         experiences: experiences.length,
         playbooks: playbooks.length,
+        architectures: architectures.length,
         principles: charterCategories.reduce((sum, item) => sum + item.principles.length, 0),
         practices: practices.length
       },
       endpoints: {
-        search: '/api/search?q={query}&kind={all|post|concept|experience|playbook}',
+        search: '/api/search?q={query}&kind={all|post|concept|experience|playbook|architecture}',
         feed: '/feed.xml',
         sitemap: '/sitemap.xml'
       }

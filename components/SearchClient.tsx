@@ -20,10 +20,17 @@ const QUICK_LINKS: Array<{ href: string; label: string; hint: string }> = [
   { href: '/blog', label: 'نوشته‌ها', hint: 'یادداشت‌ها و روایت‌ها' },
   { href: '/concepts', label: 'مفاهیم', hint: 'واژه‌نامهٔ زنده' },
   { href: '/experiences', label: 'تجربه‌ها', hint: 'زیسته‌های من' },
-  { href: '/playbook', label: 'پلی‌بوک زندگی', hint: 'چارچوب‌ها و ران‌بوک‌ها' }
+  { href: '/playbook', label: 'پلی‌بوک زندگی', hint: 'چارچوب‌ها و ران‌بوک‌ها' },
+  { href: '/architecture', label: 'معماری', hint: 'سلیقه و فضا؛ بروتالیسم و ژاپندی' }
 ]
 
-const EMPTY_COUNTS: SearchCounts = { post: 0, concept: 0, experience: 0, playbook: 0 }
+const EMPTY_COUNTS: SearchCounts = {
+  post: 0,
+  concept: 0,
+  experience: 0,
+  playbook: 0,
+  architecture: 0
+}
 
 interface SearchClientProps {
   initialQuery: string
@@ -153,7 +160,7 @@ export function SearchClient({ initialQuery, initialKind = 'all' }: SearchClient
             onKeyDown={(event) => {
               if (event.key === 'Escape') clear()
             }}
-            placeholder="نام یک نوشته، مفهوم، تجربه یا پلی‌بوک…"
+            placeholder="نام یک نوشته، مفهوم، تجربه، پلی‌بوک یا معماری…"
             autoComplete="off"
             spellCheck={false}
           />

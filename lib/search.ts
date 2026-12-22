@@ -1,3 +1,4 @@
+import { getArchitecture, getArchitectureSlugs } from '@/lib/architectures'
 import { getConcept, getConceptSlugs } from '@/lib/concepts'
 import { getExperience, getExperienceSlugs } from '@/lib/experiences'
 import { getPlaybook, getPlaybookSlugs } from '@/lib/playbooks'
@@ -34,7 +35,7 @@ export interface SearchOutcome {
 }
 
 function emptyCounts(): SearchCounts {
-  return { post: 0, concept: 0, experience: 0, playbook: 0 }
+  return { post: 0, concept: 0, experience: 0, playbook: 0, architecture: 0 }
 }
 
 /** Strips the most common Markdown syntax to get readable body text. */
@@ -117,6 +118,24 @@ function buildIndex(): IndexedItem[] {
       snippet: '',
       date: playbook.date.getTime(),
       plain: toPlainText(`${steps}\n${playbook.content}`)
+    })
+  }
+
+  for (const slug of getArchitectureSlugs()) {
+    const architecture = getArchitecture(slug)
+    if (!architecture) continue
+    const galleryText = architecture.gallery
+      .map((image) => [image.title, image.meta, image.caption].filter(Boolean).join(' — '))
+      .join('\n')
+    items.push({
+      kind: 'architecture',
+      title: architecture.title,
+      summary: architecture.summary,
+      href: `/architecture/${architecture.slug}`,
+      tags: architecture.tags,
+      snippet: '',
+      date: architecture.date.getTime(),
+      plain: toPlainText(`${galleryText}\n${architecture.content}`)
     })
   }
 

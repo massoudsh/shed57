@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { PostCard } from '@/components/PostCard'
+import { getAllArchitectures } from '@/lib/architectures'
 import { charterCategories } from '@/lib/charter'
 import { getAllConcepts } from '@/lib/concepts'
 import { getAllExperiences } from '@/lib/experiences'
@@ -16,6 +17,7 @@ export default function HomePage() {
   const experiences = getAllExperiences()
   const concepts = getAllConcepts()
   const playbooks = getAllPlaybooks()
+  const architectures = getAllArchitectures()
   const principleCount = charterCategories.reduce(
     (total, category) => total + category.principles.length,
     0
@@ -27,7 +29,8 @@ export default function HomePage() {
     { value: posts.length, label: 'نوشته' },
     { value: experiences.length, label: 'تجربه' },
     { value: concepts.length, label: 'مفهوم' },
-    { value: playbooks.length, label: 'پلی‌بوک' }
+    { value: playbooks.length, label: 'پلی‌بوک' },
+    { value: architectures.length, label: 'معماری' }
   ]
 
   const sectionMeta: Record<string, string> = {
@@ -35,6 +38,7 @@ export default function HomePage() {
     experiences: `${faDigits(experiences.length)} تجربه`,
     concepts: `${faDigits(concepts.length)} مفهوم`,
     playbook: `${faDigits(playbooks.length)} پلی‌بوک`,
+    architecture: `${faDigits(architectures.length)} مطلب`,
     charter: `${faDigits(principleCount)} اصل در ${faDigits(charterCategories.length)} حوزه`,
     rhythm: `${faDigits(practices.length)} تکرار روزانه`
   }
@@ -124,7 +128,8 @@ export default function HomePage() {
             </h2>
           </div>
           <p className="section__lede">
-            شش بخش، هر کدام از یک نیاز واقعی؛ هر وقت لازم شد یکی‌یکی اضافه شده‌اند.
+            {faDigits(sections.length)} بخش، هر کدام از یک نیاز واقعی؛ هر وقت لازم شد یکی‌یکی
+            اضافه شده‌اند.
           </p>
         </div>
 

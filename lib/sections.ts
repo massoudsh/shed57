@@ -4,7 +4,7 @@
 import type { Tone } from '@/lib/search-types'
 
 export interface SiteSection {
-  key: 'blog' | 'experiences' | 'concepts' | 'playbook' | 'charter' | 'rhythm'
+  key: 'blog' | 'experiences' | 'concepts' | 'playbook' | 'architecture' | 'charter' | 'rhythm'
   href: string
   label: string
   kicker: string
@@ -44,6 +44,14 @@ export const sections: SiteSection[] = [
     kicker: 'چارچوب',
     description: 'چارچوب‌های فکر کردن، ران‌بوک‌های اجرا و فرآیندهایی که خودکار شده‌اند.',
     tone: 'mint'
+  },
+  {
+    key: 'architecture',
+    href: '/architecture',
+    label: 'معماری',
+    kicker: 'سلیقه و فضا',
+    description: 'معماری‌هایی که دوست دارم؛ از بتنِ عریانِ بروتالیسم تا آرامشِ گرمِ ژاپندی.',
+    tone: 'peach'
   },
   {
     key: 'charter',

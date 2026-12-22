@@ -4170,3 +4170,133 @@ svg {
     padding: 22px 18px;
   }
 }
+
+/* ── Architecture gallery ────────────────────────────────────── */
+.architecture-gallery {
+  margin: 34px 0 8px;
+}
+
+.architecture-gallery__heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.architecture-gallery__heading::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-3);
+  box-shadow: 0 0 14px var(--accent-3);
+}
+
+.architecture-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.architecture-gallery__item {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface-1);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.architecture-gallery__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+
+.architecture-gallery__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.architecture-gallery__item:hover .architecture-gallery__media img {
+  transform: scale(1.03);
+}
+
+.architecture-gallery__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px 16px;
+}
+
+.architecture-gallery__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.architecture-gallery__meta {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.7;
+  color: var(--text-faint);
+}
+
+.architecture-gallery__caption {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.85;
+  color: var(--text-dim);
+}
+
+.architecture-gallery__credit {
+  margin: 8px 0 0;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+}
+
+.architecture-gallery__credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.architecture-gallery__credit a:hover {
+  color: var(--text-dim);
+}
+
+.architecture-gallery__item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.architecture-gallery__item:last-child:nth-child(odd) .architecture-gallery__media {
+  aspect-ratio: 16 / 7;
+}
+
+.article-figure figcaption a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .architecture-gallery__grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .architecture-gallery__item:last-child:nth-child(odd) .architecture-gallery__media {
+    aspect-ratio: 4 / 3;
+  }
+}

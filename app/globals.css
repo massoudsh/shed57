@@ -584,14 +584,6 @@ svg {
   }
 }
 
-.hero__lede {
-  max-width: 34rem;
-  margin: 20px 0 0;
-  font-size: clamp(1rem, 1.6vw, 1.12rem);
-  line-height: 1.9;
-  color: var(--text-dim);
-}
-
 .hero__actions {
   display: flex;
   flex-wrap: wrap;

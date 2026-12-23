@@ -66,8 +66,6 @@ export default function HomePage() {
             <span className="hero__num">{heroNumber}</span>
           </h1>
 
-          <p className="hero__lede">{site.description}</p>
-
           <div className="hero__actions">
             <Link className="btn btn--primary" href="/blog">
               خواندن نوشته‌ها

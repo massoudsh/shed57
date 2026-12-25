@@ -6,7 +6,7 @@ import { site } from '@/lib/site'
 
 export const metadata: Metadata = pageMetadata({
   title: 'دربارهٔ من',
-  description: `${site.author} — نویسندهٔ ${site.title}؛ یادداشت‌هایی دربارهٔ ذهن، سفر و تجربه‌های زیسته.`,
+  description: `${site.author}، نویسندهٔ ${site.title}؛ یادداشت‌هایی دربارهٔ ذهن، سفر و تجربه‌های زیسته.`,
   path: '/about'
 })
 
@@ -14,16 +14,46 @@ export default function AboutPage() {
   return (
     <>
       <section className="about-hero" aria-labelledby="about-title">
-        <figure className="about-hero__portrait">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/portrait.jpg"
-            alt={`پرترهٔ ${site.author}`}
-            width={720}
-            height={1080}
-          />
-          <figcaption>{site.author}</figcaption>
-        </figure>
+        <div className="about-hero__scene">
+          <div className="about-mush">
+            <span className="about-mush__glow" aria-hidden="true" />
+
+            <span className="about-mush__cap" aria-hidden="true">
+              <i className="about-mush__spot about-mush__spot--1" />
+              <i className="about-mush__spot about-mush__spot--2" />
+              <i className="about-mush__spot about-mush__spot--3" />
+              <i className="about-mush__spot about-mush__spot--4" />
+              <i className="about-mush__spot about-mush__spot--5" />
+              <i className="about-mush__spot about-mush__spot--6" />
+            </span>
+
+            <figure className="about-hero__portrait">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/portrait.jpg"
+                alt={`پرترهٔ ${site.author}`}
+                width={720}
+                height={1080}
+              />
+              <span className="about-hero__sheen" aria-hidden="true" />
+              <figcaption>{site.author}</figcaption>
+            </figure>
+
+            <span className="about-mush__gills" aria-hidden="true" />
+            <span className="about-mush__stem" aria-hidden="true" />
+            <span className="about-mush__tendrils" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+
+            <span className="about-mush__spores" aria-hidden="true">
+              {Array.from({ length: 9 }, (_, index) => (
+                <i key={index} />
+              ))}
+            </span>
+          </div>
+        </div>
 
         <div className="about-hero__copy">
           <span className="eyebrow">دربارهٔ من</span>
@@ -31,7 +61,7 @@ export default function AboutPage() {
             من آنچه را که می‌بینم، می‌نویسم
           </h1>
           <p className="page-head__lede">
-            اسمم مسعود است. سال‌هاست که نوشتن برایم راهی است برای فهمیدن — نه گزارش دادن. هر
+            اسمم مسعود است. سال‌هاست که نوشتن برایم راهی است برای فهمیدن، نه گزارش دادن. هر
             چیزی که اینجا می‌خوانی، اول از یک سؤال شروع شده و بعد به یک یادداشت رسیده؛ نه
             برعکس.
           </p>
@@ -56,7 +86,7 @@ export default function AboutPage() {
             سوله ۵۷ یک وبلاگ نیست که با یک موضوع شروع شده باشد؛ یک کارگاه است. جایی که
             مشاهدات خام وارد می‌شوند و بعد از چند دور نوشتن و بازنویسی، به چیزی تبدیل
             می‌شوند که ارزش ماندن داشته باشد. بعضی از آن‌ها نوشته می‌شوند، بعضی عکس، بعضی
-            صدا — و بعضی هرگز منتشر نمی‌شوند.
+            صدا، و بعضی هرگز منتشر نمی‌شوند.
           </p>
           <p>
             بیشتر چیزی که برایم مهم است در مرز میان سه چیز می‌گذرد: ذهن و چگونگی کارش،
@@ -82,7 +112,7 @@ export default function AboutPage() {
           </li>
           <li>
             <span className="about-facts__label">روش کار</span>
-            <span>کمتر، اما دقیق‌تر — هر بخش وقتی اضافه می‌شود که واقعاً لازم باشد</span>
+            <span>کمتر، اما دقیق‌تر، هر بخش وقتی اضافه می‌شود که واقعاً لازم باشد</span>
           </li>
         </ul>
       </section>

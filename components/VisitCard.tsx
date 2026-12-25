@@ -117,7 +117,7 @@ export function VisitCard() {
               {copied === 'copied'
                 ? 'کپی شد'
                 : copied === 'failed'
-                  ? 'کپی نشد — دوباره'
+                  ? 'کپی نشد، دوباره'
                   : 'کپی نشانی'}
             </button>
             <span className="sr-only" aria-live="polite">

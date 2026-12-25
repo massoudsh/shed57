@@ -6,6 +6,7 @@ export const site = {
   author: 'مسعود شمیرانی',
   nav: [
     { label: 'خانه', href: '/' },
+    { label: 'راما', href: '/rama' },
     { label: 'نوشته‌ها', href: '/blog' },
     { label: 'تجربه‌ها', href: '/experiences' },
     { label: 'مفاهیم', href: '/concepts' },

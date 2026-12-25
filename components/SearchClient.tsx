@@ -17,6 +17,7 @@ type Status = 'idle' | 'loading' | 'done' | 'error'
 export type SearchKindFilter = SearchKind | 'all'
 
 const QUICK_LINKS: Array<{ href: string; label: string; hint: string }> = [
+  { href: '/rama', label: 'سرزمین راما', hint: 'آینده‌ای که تصویر کرده‌ام' },
   { href: '/blog', label: 'نوشته‌ها', hint: 'یادداشت‌ها و روایت‌ها' },
   { href: '/experiences', label: 'تجربه‌ها', hint: 'زیسته‌های من' },
   { href: '/concepts', label: 'مفاهیم', hint: 'واژه‌نامهٔ زنده' },

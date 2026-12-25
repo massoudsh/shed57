@@ -46,6 +46,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: site.url, lastModified: today, changeFrequency: 'weekly', priority: 1 },
+    {
+      url: `${site.url}/rama`,
+      lastModified: today,
+      changeFrequency: 'monthly',
+      priority: 0.9
+    },
     { url: `${site.url}/blog`, lastModified: today, changeFrequency: 'weekly', priority: 0.9 },
     {
       url: `${site.url}/experiences`,

@@ -4,7 +4,15 @@
 import type { Tone } from '@/lib/search-types'
 
 export interface SiteSection {
-  key: 'blog' | 'experiences' | 'concepts' | 'playbook' | 'architecture' | 'charter' | 'rhythm'
+  key:
+    | 'rama'
+    | 'blog'
+    | 'experiences'
+    | 'concepts'
+    | 'playbook'
+    | 'architecture'
+    | 'charter'
+    | 'rhythm'
   href: string
   label: string
   kicker: string
@@ -13,6 +21,15 @@ export interface SiteSection {
 }
 
 export const sections: SiteSection[] = [
+  {
+    key: 'rama',
+    href: '/rama',
+    label: 'سرزمین راما',
+    kicker: 'آیندهٔ زیسته',
+    description:
+      'یک دنیای چرخان از دلِ ملاقات با راما؛ قارچ‌های نورانی، ذهنِ متصل، بدنِ ساختنی و خانه‌ای در ماه و مریخ.',
+    tone: 'mint'
+  },
   {
     key: 'blog',
     href: '/blog',

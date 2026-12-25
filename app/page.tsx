@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PostCard } from '@/components/PostCard'
+import { RamaCylinderArt, RamaHeroStage } from '@/components/RamaArt'
 import { getAllArchitectures } from '@/lib/architectures'
 import { charterCategories } from '@/lib/charter'
 import { getAllConcepts } from '@/lib/concepts'
@@ -19,6 +20,22 @@ export const metadata: Metadata = pageMetadata({
   path: '/',
   absoluteTitle: true
 })
+
+const heroTags = [
+  'قارچ‌های نورانی',
+  'نورالینک',
+  'بیولوژی مصنوعی',
+  'هم‌نشینی با ربات‌ها',
+  'ماه و مریخ'
+]
+
+const ramaPillars = [
+  { label: 'چرخان ۵۰ کیلومتری', href: '/rama#cylinder' },
+  { label: 'ذهنِ متصل', href: '/rama#neural' },
+  { label: 'بدنِ ساختنی', href: '/rama#bio' },
+  { label: 'ربات‌ها', href: '/rama#robots' },
+  { label: 'ماه، مریخ، ایستگاه', href: '/rama#space' }
+]
 
 export default function HomePage() {
   const posts = getAllPosts()
@@ -43,6 +60,7 @@ export default function HomePage() {
   ]
 
   const sectionMeta: Record<string, string> = {
+    rama: 'شش فصل تصویری',
     blog: `${faDigits(posts.length)} نوشته`,
     experiences: `${faDigits(experiences.length)} تجربه`,
     concepts: `${faDigits(concepts.length)} مفهوم`,
@@ -54,22 +72,35 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="hero glass" aria-labelledby="hero-title">
+      <section className="hero hero--rama glass" aria-labelledby="hero-title">
         <div className="hero__copy">
           <span className="hero__eyebrow">
             <span className="hero__pulse" aria-hidden="true" />
-            کارگاه شخصیِ فکر، تصویر و صدا
+            کارگاه شخصیِ فکر، تصویر و صدا · سرزمین راما
           </span>
 
-          <h1 id="hero-title" className="hero__title">
-            <span>{heroWord}</span>
-            <span className="hero__num">{heroNumber}</span>
+          <h1 id="hero-title" className="hero__title hero__title--rama">
+            <span className="hero__title-main">
+              {heroWord} <span className="hero__num">{heroNumber}</span>
+            </span>
+            <span className="hero__title-grad">سرزمین راما</span>
           </h1>
 
+          <ul className="hero__chips" aria-label="تصویرهای این سرزمین">
+            {heroTags.map((tag) => (
+              <li key={tag} className="hero__chip">
+                {tag}
+              </li>
+            ))}
+          </ul>
+
           <div className="hero__actions">
-            <Link className="btn btn--primary" href="/blog">
-              خواندن نوشته‌ها
+            <Link className="btn btn--primary" href="/rama">
+              ورود به سرزمین راما
               <span aria-hidden="true">←</span>
+            </Link>
+            <Link className="btn btn--glass" href="/blog">
+              خواندن نوشته‌ها
             </Link>
             <Link className="btn btn--glass" href="/about">
               دربارهٔ من
@@ -86,16 +117,56 @@ export default function HomePage() {
           </dl>
         </div>
 
-        <div className="stage" aria-hidden="true">
+        <div className="stage stage--rama" aria-hidden="true">
           <span className="stage__halo" />
-          <span className="stage__ring stage__ring--a" />
-          <span className="stage__ring stage__ring--b" />
-          <div className="stage__orb">
-            <span className="stage__orb-num">{heroNumber}</span>
-          </div>
-          <span className="stage__chip stage__chip--a">ذهن</span>
-          <span className="stage__chip stage__chip--b">سفر</span>
-          <span className="stage__chip stage__chip--c">تجربه</span>
+          <RamaHeroStage />
+          <span className="stage__chip stage__chip--a">چرخان ۵۰ کیلومتری</span>
+          <span className="stage__chip stage__chip--b">نورالینک</span>
+          <span className="stage__chip stage__chip--c">ماه و مریخ</span>
+        </div>
+      </section>
+
+      <section className="rama-band glass" aria-labelledby="rama-band-title">
+        <div className="rama-band__art">
+          <RamaCylinderArt />
+          <figure className="rama-band__snap">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/rama/lunar-life.jpg"
+              alt="آدم‌ها و ربات‌های خندان روی ماه؛ زمین در آسمان، مستعمرهٔ مریخ و ایستگاه مداری"
+              width={1536}
+              height={1024}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              <span aria-hidden="true">◐</span>
+              ماه، مریخ، ایستگاه
+            </figcaption>
+          </figure>
+        </div>
+        <div className="rama-band__copy">
+          <span className="section__kicker">از دلِ کتابِ ملاقات با راما</span>
+          <h2 id="rama-band-title" className="rama-band__title">
+            آینده‌ای که در آن همه‌مان از ابزارهای ذهن و بدن سر در می‌آوریم
+          </h2>
+          <p className="rama-band__text">
+            یک استوانهٔ چرخان در دلِ تاریکی، جنگلی از قارچ‌های نورانی درونش، و آدم‌هایی که با
+            نورالینک فکر می‌کنند، با عضلاتِ ساختنی راه می‌روند، کنار ربات‌ها می‌خندند و از پنجره
+            خانه‌شان ماه و مریخ را می‌بینند. این تصویرِ آینده‌ای است که دلم می‌خواهد در آن زندگی کنم —
+            جایی که شادی، فناوری و لطافتِ قارچ‌ها با هم نفس می‌کشند.
+          </p>
+          <ul className="rama-band__tags">
+            {ramaPillars.map((pillar) => (
+              <li key={pillar.href}>
+                <a href={pillar.href}>{pillar.label}</a>
+              </li>
+            ))}
+          </ul>
+          <Link className="btn btn--primary" href="/rama">
+            قدم زدن در سرزمین راما
+            <span aria-hidden="true">←</span>
+          </Link>
         </div>
       </section>
 

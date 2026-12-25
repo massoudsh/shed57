@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { Footer } from '@/components/Footer'
 import { Nav } from '@/components/Nav'
+import { RamaAmbient } from '@/components/RamaAmbient'
 import { site } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -36,8 +37,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#09060f' },
-    { media: '(prefers-color-scheme: light)', color: '#f5f1fb' }
+    { media: '(prefers-color-scheme: dark)', color: '#06030f' },
+    { media: '(prefers-color-scheme: light)', color: '#f7f2ff' }
   ],
   width: 'device-width',
   initialScale: 1
@@ -56,13 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <div className="ambient" aria-hidden="true">
-          <span className="ambient__photo" />
-          <span className="ambient__blob ambient__blob--a" />
-          <span className="ambient__blob ambient__blob--b" />
-          <span className="ambient__blob ambient__blob--c" />
-          <span className="ambient__grain" />
-        </div>
+        <RamaAmbient />
         <a href="#main" className="skip-link">
           رفتن به محتوای اصلی
         </a>

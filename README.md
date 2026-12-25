@@ -17,6 +17,7 @@ and a deliberately small set of sections.
 ## Sections
 
 - `/` — glass hero with live counts, the three latest posts, and a bento map of every section
+- `/rama` — سرزمین راما: a six-chapter illustrated future drawn from *Rendezvous with Rama* — rotating cylinder, bioluminescent mycelium, Neuralink, artificial biology, robot neighbours, and homes on the Moon and Mars
 - `/blog` — all posts
 - `/blog/[slug]` — a single post
 - `/experiences` — lived experiences, in any medium: text, image, audio, or video
@@ -212,6 +213,13 @@ The visual language is documented in the "شیشه، نور، عمق" post. In s
 - one light direction: shadows fall down-right, highlights sit up-left
 - depth through layered `translateZ` and slow float
 - colour only in the ambient field, never in body text
+- the current skin is "Ramaland": deep violet night, acid lime, electric cyan, hot
+  magenta and amber, with SVG scene art in `components/RamaArt.tsx`, drifting spores
+  and a ringworld arc in `components/RamaAmbient.tsx`; `components/RamaArt` also
+  powers the home hero stage
+- produced frames live in `public/rama/` (`lunar-life.jpg`, `mycelium-neural.jpg`)
+  and appear as full-width chapter plates on `/rama`, a taped snapshot on the home
+  Rama band, and the `/rama` Open Graph images
 - four accent tones — `violet`, `orchid`, `mint`, `peach` — exposed as `--tone`
   and chosen with `data-tone` on badges, bento cards and search results
 - shared building blocks: `PostCard`, `CollectionCard`/`CollectionExplorer`

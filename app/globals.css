@@ -2167,308 +2167,142 @@ svg {
 .about-hero__scene {
   min-width: 0;
   padding-inline: clamp(8px, 2vw, 22px);
-  perspective: 1100px;
-  perspective-origin: 50% 40%;
 }
 
-/* ── The 3D mushroom portrait: canopy, gills, stem, spores ─── */
-.about-mush {
+/* ── The portrait: the whole photo, uncovered, in a slow-shifting aura ─── */
+.about-portrait {
+  --portrait-r: 28px;
   position: relative;
+  isolation: isolate;
   width: 100%;
   max-width: 380px;
   margin-inline: auto;
-  padding-bottom: 92px;
-  transform-style: preserve-3d;
-  transform: rotateY(-12deg) rotateX(4deg) rotateZ(1.5deg);
   transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-  animation: mush-float 9s ease-in-out infinite alternate;
-  will-change: transform;
 }
 
-.about-hero__scene:hover .about-mush,
-.about-hero__scene:focus-within .about-mush {
-  animation: none;
-  transform: rotateY(0deg) rotateX(0deg) rotateZ(0deg) translateY(-6px) scale(1.015);
+.about-hero__scene:hover .about-portrait,
+.about-hero__scene:focus-within .about-portrait {
+  transform: translateY(-6px);
 }
 
-@keyframes mush-float {
-  from {
-    transform: rotateY(-12deg) rotateX(4deg) rotateZ(1.5deg) translate3d(0, 0, 0);
-  }
-  to {
-    transform: rotateY(-7deg) rotateX(2deg) rotateZ(-0.5deg) translate3d(0, -12px, 0);
-  }
-}
-
-.about-mush__glow {
+/* Soft colour field behind the frame. It breathes and drifts through the
+   spectrum very slowly, so the mood changes without anything moving over
+   the photograph itself. */
+.about-portrait__aura {
   position: absolute;
-  inset: -16% -20% 0;
+  inset: -13% -17% -12%;
   z-index: 0;
-  border-radius: 50%;
+  border-radius: 46% 54% 50% 50% / 44% 46% 54% 56%;
   background:
-    radial-gradient(ellipse 58% 42% at 50% 24%, rgba(198, 255, 61, 0.42), transparent 68%),
-    radial-gradient(ellipse 46% 44% at 12% 58%, rgba(255, 95, 216, 0.38), transparent 70%),
-    radial-gradient(ellipse 48% 40% at 88% 56%, rgba(67, 247, 255, 0.36), transparent 70%);
-  filter: blur(34px);
-  transform: translateZ(-70px);
+    radial-gradient(ellipse 58% 46% at 50% 20%, rgba(198, 255, 61, 0.32), transparent 66%),
+    radial-gradient(ellipse 52% 54% at 13% 62%, rgba(255, 95, 216, 0.32), transparent 70%),
+    radial-gradient(ellipse 52% 50% at 87% 56%, rgba(67, 247, 255, 0.3), transparent 70%),
+    radial-gradient(ellipse 52% 44% at 62% 98%, rgba(125, 107, 255, 0.42), transparent 72%);
+  filter: blur(40px) hue-rotate(0deg);
+  animation:
+    portrait-hue 40s linear infinite,
+    portrait-breathe 16s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
-/* Umbrella canopy peeking out behind the upper half of the portrait */
-.about-mush__cap {
-  position: absolute;
-  top: -13%;
-  inset-inline: -11%;
-  height: 52%;
-  z-index: 1;
-  border-radius: 50% 50% 46% 46% / 72% 72% 28% 28%;
-  background:
-    radial-gradient(circle at 30% 58%, rgba(255, 247, 204, 0.85) 0 2.4%, transparent 2.8%),
-    radial-gradient(circle at 68% 66%, rgba(255, 255, 255, 0.7) 0 1.8%, transparent 2.2%),
-    linear-gradient(155deg, rgba(198, 255, 61, 0.92), rgba(67, 247, 255, 0.72) 24%, rgba(157, 107, 255, 0.86) 52%, rgba(255, 95, 216, 0.88) 78%, rgba(255, 179, 71, 0.88));
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.32),
-    0 0 44px rgba(255, 95, 216, 0.42),
-    0 0 84px rgba(198, 255, 61, 0.28),
-    inset 0 2px 0 rgba(255, 255, 255, 0.55);
-  transform: translateZ(-36px);
+@keyframes portrait-hue {
+  from { filter: blur(40px) hue-rotate(0deg); }
+  to { filter: blur(40px) hue-rotate(360deg); }
 }
 
-.about-mush__cap::after {
+@keyframes portrait-breathe {
+  from { transform: scale(0.95) translateY(6px); opacity: 0.8; }
+  to { transform: scale(1.05) translateY(-8px); opacity: 1; }
+}
+
+/* A 2px iridescent rim: a conic spectrum turning behind a ring-shaped mask.
+   It sits just outside the frame, never on top of the photo. */
+.about-portrait__ring {
+  position: absolute;
+  inset: -4px;
+  z-index: 2;
+  padding: 2px;
+  border-radius: calc(var(--portrait-r) + 4px);
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.about-portrait__ring::before {
   content: '';
   position: absolute;
-  inset-inline: 4%;
-  bottom: -2px;
-  height: 16%;
-  border-radius: 50%;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.85) 44%, rgba(255, 255, 255, 0.24));
-  filter: blur(1px);
-  opacity: 0.85;
+  inset: -75%;
+  background: conic-gradient(from 0deg, #c6ff3d, #43f7ff, #8b7bff, #ff5fd8, #ffb347, #c6ff3d);
+  animation: portrait-spin 26s linear infinite;
+  opacity: 0.8;
 }
 
-.about-mush__spot {
-  position: absolute;
-  display: block;
-  border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 0 34%, rgba(255, 247, 204, 0.88) 56%, rgba(255, 247, 204, 0) 76%);
-  box-shadow: 0 0 14px rgba(255, 247, 204, 0.9), 0 0 26px rgba(198, 255, 61, 0.5);
-  animation: mush-spot 4.6s ease-in-out infinite alternate;
+@keyframes portrait-spin {
+  to { transform: rotate(360deg); }
 }
 
-.about-mush__spot--1 { top: 5%; left: 10%; width: 13px; height: 13px; }
-.about-mush__spot--2 { top: 9%; right: 8%; width: 18px; height: 18px; animation-delay: -1.2s; }
-.about-mush__spot--3 { top: 17%; left: 2.6%; width: 9px; height: 9px; animation-delay: -2.4s; }
-.about-mush__spot--4 { top: 15%; right: 2%; width: 11px; height: 11px; animation-delay: -0.7s; }
-.about-mush__spot--5 { top: 3%; left: 34%; width: 8px; height: 8px; animation-delay: -3.1s; }
-.about-mush__spot--6 { top: 6%; right: 27%; width: 10px; height: 10px; animation-delay: -1.9s; }
-
-@keyframes mush-spot {
-  from { opacity: 0.55; transform: scale(0.86); }
-  to { opacity: 1; transform: scale(1.08); }
-}
-
+/* The frame shows the photo at its own 2:3 ratio, edge to edge: no crop,
+   no zoom, no gradient over the face or the clothes. */
 .about-hero__portrait {
   position: relative;
-  z-index: 3;
+  z-index: 1;
   margin: 0;
   overflow: hidden;
-  transform: translateZ(38px);
-  border-radius: 48% 48% 34% 34% / 38% 38% 20% 20%;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow:
-    0 0 0 1px rgba(198, 255, 61, 0.22),
-    0 34px 70px rgba(0, 0, 0, 0.62),
-    0 0 48px rgba(255, 95, 216, 0.26),
-    0 0 88px rgba(198, 255, 61, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border-radius: var(--portrait-r);
   background: rgba(255, 255, 255, 0.04);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 30px 70px rgba(0, 0, 0, 0.55),
+    0 0 56px rgba(125, 107, 255, 0.22);
+  transition: box-shadow 0.7s ease;
 }
 
-.about-hero__portrait::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(6, 3, 15, 0.16) 0%, transparent 22%, transparent 58%, rgba(5, 2, 14, 0.82) 100%);
-}
-
-.about-hero__sheen {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  pointer-events: none;
-  background:
-    linear-gradient(118deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 13%, transparent 30%),
-    radial-gradient(120% 60% at 80% 0%, rgba(67, 247, 255, 0.28), transparent 60%);
-  mix-blend-mode: screen;
-  opacity: 0.75;
+.about-hero__scene:hover .about-hero__portrait,
+.about-hero__scene:focus-within .about-hero__portrait {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 36px 80px rgba(0, 0, 0, 0.58),
+    0 0 70px rgba(125, 107, 255, 0.3);
 }
 
 .about-hero__portrait img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: center 22%;
-  transform: scale(1.04);
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.about-hero__scene:hover .about-hero__portrait img {
-  transform: scale(1.07);
-}
-
-.about-hero__portrait figcaption {
-  position: absolute;
-  inset-inline: 18px;
-  bottom: 14px;
-  z-index: 3;
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.86);
+.about-portrait__caption {
+  position: relative;
+  z-index: 2;
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--text-dim);
   letter-spacing: 0.02em;
 }
 
-.about-mush__gills {
-  position: absolute;
-  z-index: 2;
-  inset-inline: 13%;
-  bottom: 52px;
-  height: 60px;
-  border-radius: 50%;
-  background:
-    repeating-conic-gradient(from 106deg at 50% -8%, rgba(255, 255, 255, 0.65) 0deg 1.1deg, rgba(198, 255, 61, 0.18) 1.1deg 4deg, transparent 4deg 7.6deg),
-    radial-gradient(ellipse at 50% 0%, rgba(67, 247, 255, 0.5), rgba(157, 107, 255, 0.28) 46%, transparent 74%);
-  filter: drop-shadow(0 8px 20px rgba(198, 255, 61, 0.35));
-  opacity: 0.9;
-  transform: translateZ(4px);
-  pointer-events: none;
-}
-
-.about-mush__stem {
-  position: absolute;
-  z-index: 1;
-  bottom: 0;
-  left: 50%;
-  width: 30%;
-  height: 118px;
-  transform: translateX(-50%) translateZ(-18px);
-  border-radius: 36% 36% 50% 50% / 16% 16% 46% 46%;
-  background:
-    linear-gradient(90deg, rgba(247, 242, 255, 0.08), rgba(247, 242, 255, 0.5) 42%, rgba(198, 255, 61, 0.34) 68%, rgba(67, 247, 255, 0.12)),
-    linear-gradient(180deg, rgba(247, 242, 255, 0.42), rgba(157, 107, 255, 0.2) 58%, rgba(6, 3, 15, 0));
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-top: 0;
-  box-shadow:
-    0 14px 34px rgba(0, 0, 0, 0.4),
-    0 0 38px rgba(198, 255, 61, 0.22),
-    inset 2px 0 0 rgba(255, 255, 255, 0.3);
-  opacity: 0.92;
-  pointer-events: none;
-}
-
-.about-mush__tendrils {
-  position: absolute;
-  z-index: 1;
-  bottom: 4px;
-  left: 50%;
-  width: 70%;
-  height: 120px;
-  transform: translateX(-50%) translateZ(-28px);
-  pointer-events: none;
-}
-
-.about-mush__tendrils i {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  display: block;
-  width: 2px;
-  height: 78px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, transparent, rgba(198, 255, 61, 0.75) 40%, rgba(67, 247, 255, 0.5));
-  box-shadow: 0 0 12px rgba(198, 255, 61, 0.65);
-  transform-origin: 50% 100%;
-}
-
-.about-mush__tendrils i:nth-child(1) { transform: rotate(38deg) scaleY(0.86); }
-.about-mush__tendrils i:nth-child(2) { left: 47%; transform: rotate(-42deg) scaleY(0.74); }
-.about-mush__tendrils i:nth-child(3) {
-  transform: rotate(-10deg) scaleY(0.62) translateX(26px);
-  background: linear-gradient(180deg, transparent, rgba(255, 95, 216, 0.7));
-  box-shadow: 0 0 12px rgba(255, 95, 216, 0.6);
-}
-
-.about-mush__spores {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  transform-style: preserve-3d;
-  pointer-events: none;
-}
-
-.about-mush__spores i {
-  position: absolute;
-  display: block;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #c6ff3d;
-  box-shadow: 0 0 10px 2px rgba(198, 255, 61, 0.75);
-  opacity: 0.3;
-  animation: mush-spore 9s ease-in-out infinite alternate;
-}
-
-.about-mush__spores i:nth-child(1) { left: 6%; top: 20%; animation-duration: 10s; }
-.about-mush__spores i:nth-child(2) { right: 3%; top: 28%; width: 6px; height: 6px; background: #ff5fd8; box-shadow: 0 0 10px 2px rgba(255, 95, 216, 0.75); animation-duration: 12s; animation-delay: -2s; }
-.about-mush__spores i:nth-child(3) { left: 11%; top: 60%; width: 4px; height: 4px; background: #43f7ff; box-shadow: 0 0 10px 2px rgba(67, 247, 255, 0.75); animation-duration: 8s; animation-delay: -4s; }
-.about-mush__spores i:nth-child(4) { right: 8%; top: 57%; background: #ffb347; box-shadow: 0 0 10px 2px rgba(255, 179, 71, 0.75); animation-duration: 11s; animation-delay: -1s; }
-.about-mush__spores i:nth-child(5) { left: 42%; top: 4%; width: 4px; height: 4px; animation-duration: 9s; animation-delay: -3s; }
-.about-mush__spores i:nth-child(6) { right: 28%; top: 10%; background: #ff5fd8; box-shadow: 0 0 10px 2px rgba(255, 95, 216, 0.75); animation-duration: 13s; animation-delay: -5s; }
-.about-mush__spores i:nth-child(7) { left: 24%; bottom: 14%; width: 4px; height: 4px; background: #43f7ff; box-shadow: 0 0 10px 2px rgba(67, 247, 255, 0.75); animation-duration: 10s; animation-delay: -6s; }
-.about-mush__spores i:nth-child(8) { right: 22%; bottom: 6%; animation-duration: 12s; animation-delay: -2.5s; }
-.about-mush__spores i:nth-child(9) { left: 50%; bottom: 2%; width: 4px; height: 4px; background: #fff7cc; box-shadow: 0 0 10px 2px rgba(255, 247, 204, 0.75); animation-duration: 8s; animation-delay: -7s; }
-
-@keyframes mush-spore {
-  0% { transform: translate3d(0, 10px, 30px) scale(0.8); opacity: 0.15; }
-  50% { opacity: 0.9; }
-  100% { transform: translate3d(-8px, -22px, 70px) scale(1.1); opacity: 0.2; }
-}
-
-:root[data-theme='light'] .about-mush__cap { opacity: 0.7; }
-:root[data-theme='light'] .about-mush__glow { opacity: 0.55; }
-:root[data-theme='light'] .about-hero__sheen { opacity: 0.42; }
+:root[data-theme='light'] .about-portrait__aura { opacity: 0.5; }
 :root[data-theme='light'] .about-hero__portrait {
-  border-color: rgba(255, 255, 255, 0.9);
   box-shadow:
-    0 28px 60px rgba(66, 30, 130, 0.26),
-    0 0 44px rgba(190, 24, 93, 0.16),
-    0 0 70px rgba(63, 98, 18, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-:root[data-theme='light'] .about-mush__stem {
-  border-color: rgba(20, 8, 31, 0.12);
-  box-shadow: 0 14px 30px rgba(66, 30, 130, 0.18), 0 0 30px rgba(63, 98, 18, 0.14);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    0 26px 60px rgba(54, 44, 110, 0.24),
+    0 0 50px rgba(125, 107, 255, 0.16);
 }
 
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) .about-mush__cap { opacity: 0.7; }
-  :root:not([data-theme='dark']) .about-mush__glow { opacity: 0.55; }
-  :root:not([data-theme='dark']) .about-hero__sheen { opacity: 0.42; }
+  :root:not([data-theme='dark']) .about-portrait__aura { opacity: 0.5; }
   :root:not([data-theme='dark']) .about-hero__portrait {
-    border-color: rgba(255, 255, 255, 0.9);
     box-shadow:
-      0 28px 60px rgba(66, 30, 130, 0.26),
-      0 0 44px rgba(190, 24, 93, 0.16),
-      0 0 70px rgba(63, 98, 18, 0.12),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  }
-  :root:not([data-theme='dark']) .about-mush__stem {
-    border-color: rgba(20, 8, 31, 0.12);
-    box-shadow: 0 14px 30px rgba(66, 30, 130, 0.18), 0 0 30px rgba(63, 98, 18, 0.14);
+      inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+      0 26px 60px rgba(54, 44, 110, 0.24),
+      0 0 50px rgba(125, 107, 255, 0.16);
   }
 }
 
@@ -2745,44 +2579,12 @@ svg {
   }
 
   .about-hero__scene {
-    perspective: none;
     max-width: 420px;
     margin-inline: auto;
   }
 
-  .about-mush {
-    padding-bottom: 72px;
-    transform: none;
-    animation: none;
-  }
-
-  .about-hero__scene:hover .about-mush,
-  .about-hero__scene:focus-within .about-mush {
-    transform: none;
-  }
-
-  .about-hero__portrait,
-  .about-mush__cap {
-    transform: none;
-  }
-
-  .about-mush__gills {
-    bottom: 40px;
-    height: 50px;
-  }
-
-  .about-mush__stem {
-    height: 96px;
-    transform: translateX(-50%);
-  }
-
-  .about-mush__tendrils {
-    transform: translateX(-50%);
-  }
-
-  .about-hero__portrait img {
-    aspect-ratio: 4 / 3;
-    object-position: center 26%;
+  .about-portrait {
+    --portrait-r: 22px;
   }
 
   .visit-card__inner {
@@ -2797,6 +2599,11 @@ svg {
 
 @media (prefers-reduced-motion: reduce) {
   .visit-card__glow {
+    animation: none;
+  }
+
+  .about-portrait__aura,
+  .about-portrait__ring::before {
     animation: none;
   }
 }
@@ -6137,10 +5944,7 @@ svg {
   .rama-ambient .ambient__blob,
   .hero__title--rama .hero__title-grad,
   .rama-hero__title,
-  .hero__pulse,
-  .about-mush,
-  .about-mush__spot,
-  .about-mush__spores i {
+  .hero__pulse {
     animation: none;
   }
 
@@ -6150,11 +5954,5 @@ svg {
 
   .rama-ambient .ambient__spore {
     opacity: 0.5;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) and (min-width: 821px) {
-  .about-mush {
-    transform: rotateY(-5deg) rotateX(2deg);
   }
 }

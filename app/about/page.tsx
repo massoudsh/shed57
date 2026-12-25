@@ -15,18 +15,8 @@ export default function AboutPage() {
     <>
       <section className="about-hero" aria-labelledby="about-title">
         <div className="about-hero__scene">
-          <div className="about-mush">
-            <span className="about-mush__glow" aria-hidden="true" />
-
-            <span className="about-mush__cap" aria-hidden="true">
-              <i className="about-mush__spot about-mush__spot--1" />
-              <i className="about-mush__spot about-mush__spot--2" />
-              <i className="about-mush__spot about-mush__spot--3" />
-              <i className="about-mush__spot about-mush__spot--4" />
-              <i className="about-mush__spot about-mush__spot--5" />
-              <i className="about-mush__spot about-mush__spot--6" />
-            </span>
-
+          <figure className="about-portrait">
+            <span className="about-portrait__aura" aria-hidden="true" />
             <figure className="about-hero__portrait">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -35,24 +25,10 @@ export default function AboutPage() {
                 width={720}
                 height={1080}
               />
-              <span className="about-hero__sheen" aria-hidden="true" />
-              <figcaption>{site.author}</figcaption>
             </figure>
-
-            <span className="about-mush__gills" aria-hidden="true" />
-            <span className="about-mush__stem" aria-hidden="true" />
-            <span className="about-mush__tendrils" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-
-            <span className="about-mush__spores" aria-hidden="true">
-              {Array.from({ length: 9 }, (_, index) => (
-                <i key={index} />
-              ))}
-            </span>
-          </div>
+            <span className="about-portrait__ring" aria-hidden="true" />
+            <figcaption className="about-portrait__caption">{site.author}</figcaption>
+          </figure>
         </div>
 
         <div className="about-hero__copy">

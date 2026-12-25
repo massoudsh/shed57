@@ -2185,29 +2185,22 @@ svg {
   transform: translateY(-6px);
 }
 
-/* Soft colour field behind the frame. It breathes and drifts through the
-   spectrum very slowly, so the mood changes without anything moving over
-   the photograph itself. */
+/* Soft sunset colour field behind the frame, sampled from the portrait:
+   gold sky, amber sun, olive grass and a hint of rose. It breathes slowly
+   without anything moving over the photograph itself. */
 .about-portrait__aura {
   position: absolute;
   inset: -13% -17% -12%;
   z-index: 0;
   border-radius: 46% 54% 50% 50% / 44% 46% 54% 56%;
   background:
-    radial-gradient(ellipse 58% 46% at 50% 20%, rgba(198, 255, 61, 0.32), transparent 66%),
-    radial-gradient(ellipse 52% 54% at 13% 62%, rgba(255, 95, 216, 0.32), transparent 70%),
-    radial-gradient(ellipse 52% 50% at 87% 56%, rgba(67, 247, 255, 0.3), transparent 70%),
-    radial-gradient(ellipse 52% 44% at 62% 98%, rgba(125, 107, 255, 0.42), transparent 72%);
-  filter: blur(40px) hue-rotate(0deg);
-  animation:
-    portrait-hue 40s linear infinite,
-    portrait-breathe 16s ease-in-out infinite alternate;
+    radial-gradient(ellipse 60% 46% at 50% 16%, rgba(248, 212, 138, 0.46), transparent 68%),
+    radial-gradient(ellipse 50% 52% at 10% 60%, rgba(227, 154, 85, 0.38), transparent 70%),
+    radial-gradient(ellipse 52% 50% at 90% 54%, rgba(169, 188, 110, 0.36), transparent 72%),
+    radial-gradient(ellipse 50% 40% at 66% 100%, rgba(212, 122, 134, 0.3), transparent 72%);
+  filter: blur(42px);
+  animation: portrait-breathe 16s ease-in-out infinite alternate;
   pointer-events: none;
-}
-
-@keyframes portrait-hue {
-  from { filter: blur(40px) hue-rotate(0deg); }
-  to { filter: blur(40px) hue-rotate(360deg); }
 }
 
 @keyframes portrait-breathe {
@@ -2215,7 +2208,7 @@ svg {
   to { transform: scale(1.05) translateY(-8px); opacity: 1; }
 }
 
-/* A 2px iridescent rim: a conic spectrum turning behind a ring-shaped mask.
+/* A 2px warm rim: a conic sunset turning behind a ring-shaped mask.
    It sits just outside the frame, never on top of the photo. */
 .about-portrait__ring {
   position: absolute;
@@ -2239,7 +2232,15 @@ svg {
   content: '';
   position: absolute;
   inset: -75%;
-  background: conic-gradient(from 0deg, #c6ff3d, #43f7ff, #8b7bff, #ff5fd8, #ffb347, #c6ff3d);
+  background: conic-gradient(
+    from 0deg,
+    #f7d38a,
+    #e9a45c,
+    #d47a86,
+    #a9bc6e,
+    #84974a,
+    #f7d38a
+  );
   animation: portrait-spin 26s linear infinite;
   opacity: 0.8;
 }
@@ -2248,7 +2249,7 @@ svg {
   to { transform: rotate(360deg); }
 }
 
-/* The frame shows the photo at its own 2:3 ratio, edge to edge: no crop,
+/* The frame shows the photo at its own 1:1 ratio, edge to edge: no crop,
    no zoom, no gradient over the face or the clothes. */
 .about-hero__portrait {
   position: relative;
@@ -2258,18 +2259,18 @@ svg {
   border-radius: var(--portrait-r);
   background: rgba(255, 255, 255, 0.04);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
-    0 30px 70px rgba(0, 0, 0, 0.55),
-    0 0 56px rgba(125, 107, 255, 0.22);
+    inset 0 0 0 1px rgba(247, 211, 138, 0.52),
+    0 30px 70px rgba(18, 8, 2, 0.56),
+    0 0 64px rgba(227, 154, 85, 0.34);
   transition: box-shadow 0.7s ease;
 }
 
 .about-hero__scene:hover .about-hero__portrait,
 .about-hero__scene:focus-within .about-hero__portrait {
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
-    0 36px 80px rgba(0, 0, 0, 0.58),
-    0 0 70px rgba(125, 107, 255, 0.3);
+    inset 0 0 0 1px rgba(247, 211, 138, 0.68),
+    0 36px 80px rgba(18, 8, 2, 0.6),
+    0 0 78px rgba(227, 154, 85, 0.42);
 }
 
 .about-hero__portrait img {
@@ -2281,28 +2282,29 @@ svg {
 .about-portrait__caption {
   position: relative;
   z-index: 2;
-  margin-top: 18px;
+  margin-top: 16px;
   text-align: center;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--text-dim);
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
 }
 
-:root[data-theme='light'] .about-portrait__aura { opacity: 0.5; }
+:root[data-theme='light'] .about-portrait__aura { opacity: 0.55; }
 :root[data-theme='light'] .about-hero__portrait {
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
-    0 26px 60px rgba(54, 44, 110, 0.24),
-    0 0 50px rgba(125, 107, 255, 0.16);
+    inset 0 0 0 1px rgba(138, 90, 32, 0.35),
+    0 26px 60px rgba(72, 44, 16, 0.2),
+    0 0 52px rgba(227, 154, 85, 0.24);
 }
 
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) .about-portrait__aura { opacity: 0.5; }
+  :root:not([data-theme='dark']) .about-portrait__aura { opacity: 0.55; }
   :root:not([data-theme='dark']) .about-hero__portrait {
     box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.85),
-      0 26px 60px rgba(54, 44, 110, 0.24),
-      0 0 50px rgba(125, 107, 255, 0.16);
+      inset 0 0 0 1px rgba(138, 90, 32, 0.35),
+      0 26px 60px rgba(72, 44, 16, 0.2),
+      0 0 52px rgba(227, 154, 85, 0.24);
   }
 }
 
@@ -2314,6 +2316,7 @@ svg {
   margin-top: 4px;
   font-size: clamp(2rem, 4.4vw, 3.1rem);
   line-height: 1.2;
+  letter-spacing: 0;
 }
 
 .about-hero__actions {
@@ -2326,8 +2329,8 @@ svg {
 .about-panel__title {
   margin: 0 0 18px;
   font-size: clamp(1.15rem, 2.2vw, 1.4rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  letter-spacing: 0;
 }
 
 .about-panel__lede {
@@ -2362,8 +2365,8 @@ svg {
   flex-shrink: 0;
   min-width: 7.5rem;
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--accent-2);
+  font-weight: 700;
+  color: var(--about-gold, #e7c37b);
 }
 
 /* ── Visit card — the one red element on the site ── */
@@ -2421,6 +2424,7 @@ svg {
 }
 
 .visit-card__portrait {
+  align-self: center;
   border-radius: calc(var(--radius-lg) - 2px);
   overflow: hidden;
   border: 1px solid rgba(248, 113, 113, 0.35);
@@ -2431,10 +2435,11 @@ svg {
 .visit-card__portrait img {
   display: block;
   width: 100%;
-  height: 100%;
-  min-height: 200px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center;
 }
 
 .visit-card__body {
@@ -2591,9 +2596,9 @@ svg {
     grid-template-columns: 1fr;
   }
 
-  .visit-card__portrait img {
-    aspect-ratio: 16 / 9;
-    min-height: 0;
+  .visit-card__portrait {
+    width: min(100%, 240px);
+    margin-inline: auto;
   }
 }
 
@@ -7611,7 +7616,7 @@ svg {
   height: clamp(64px, 8vw, 92px);
   border-radius: 50%;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center;
   border: 1px solid var(--olive-frame-border);
   box-shadow: 0 0 0 4px var(--olive-soft), 0 12px 30px rgba(2, 4, 0, 0.35);
 }
@@ -7813,4 +7818,225 @@ svg {
 
 .visit-card__rows a:hover {
   border-color: var(--olive-300);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   About page — sunset-and-olive skin matched to the portrait.
+   Warm gold/amber from the sky, olive from the grass and a rose
+   accent from the flowers. Appended last so it overrides the
+   olive frame layer for this page only.
+   ══════════════════════════════════════════════════════════════ */
+
+.about-page {
+  --about-gold: #f2c56d;
+  --about-amber: #e39a55;
+  --about-rose: #d47a86;
+  --about-olive: #a9bc6e;
+  --about-ink: #fbf4e4;
+  position: relative;
+  isolation: isolate;
+}
+
+:root[data-theme='light'] .about-page {
+  --about-gold: #8a5a20;
+  --about-amber: #9c5a26;
+  --about-rose: #9c5148;
+  --about-olive: #55632a;
+  --about-ink: #241a0d;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .about-page {
+    --about-gold: #8a5a20;
+    --about-amber: #9c5a26;
+    --about-rose: #9c5148;
+    --about-olive: #55632a;
+    --about-ink: #241a0d;
+  }
+}
+
+/* Page-wide warm wash behind the panels; it stays inside the shell
+   width so it never adds horizontal scroll. */
+.about-page__backdrop {
+  position: absolute;
+  inset: -28px calc(var(--gutter) * -1) -44px;
+  z-index: -1;
+  border-radius: 48px;
+  background:
+    radial-gradient(62% 40% at 20% 4%, rgba(242, 197, 109, 0.24), transparent 68%),
+    radial-gradient(48% 36% at 84% 12%, rgba(227, 154, 85, 0.2), transparent 70%),
+    radial-gradient(58% 42% at 52% 42%, rgba(169, 188, 110, 0.14), transparent 72%),
+    radial-gradient(46% 32% at 88% 76%, rgba(212, 122, 134, 0.14), transparent 72%),
+    radial-gradient(44% 32% at 8% 86%, rgba(132, 151, 74, 0.14), transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+:root[data-theme='light'] .about-page__backdrop {
+  opacity: 0.62;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .about-page__backdrop {
+    opacity: 0.62;
+  }
+}
+
+/* Warm ring over the olive layer, still outside the frame. */
+.about-page .about-portrait__ring::before {
+  background: conic-gradient(
+    from 0deg,
+    #f7d38a,
+    #e9a45c,
+    #d47a86,
+    #a9bc6e,
+    #84974a,
+    #f7d38a
+  );
+}
+
+.about-page .about-hero__portrait,
+.about-page .about-hero__scene:hover .about-hero__portrait,
+.about-page .about-hero__scene:focus-within .about-hero__portrait {
+  box-shadow: inset 0 0 0 1px rgba(247, 211, 138, 0.52), 0 30px 70px rgba(18, 8, 2, 0.56),
+    0 0 64px rgba(227, 154, 85, 0.34);
+}
+
+:root[data-theme='light'] .about-page .about-hero__portrait,
+:root[data-theme='light'] .about-page .about-hero__scene:hover .about-hero__portrait,
+:root[data-theme='light'] .about-page .about-hero__scene:focus-within .about-hero__portrait {
+  box-shadow: inset 0 0 0 1px rgba(138, 90, 32, 0.35), 0 26px 60px rgba(72, 44, 16, 0.2),
+    0 0 52px rgba(227, 154, 85, 0.24);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .about-page .about-hero__portrait,
+  :root:not([data-theme='dark']) .about-page .about-hero__scene:hover .about-hero__portrait,
+  :root:not([data-theme='dark']) .about-page .about-hero__scene:focus-within .about-hero__portrait {
+    box-shadow: inset 0 0 0 1px rgba(138, 90, 32, 0.35), 0 26px 60px rgba(72, 44, 16, 0.2),
+      0 0 52px rgba(227, 154, 85, 0.24);
+  }
+}
+
+.about-page .about-portrait__caption {
+  color: color-mix(in srgb, var(--about-ink) 72%, transparent);
+}
+
+/* Type scale on /about: warm gradient headline, readable lede with a
+   bold opening line, small bold gold labels, quieter body copy. */
+.about-page .eyebrow {
+  color: var(--about-ink);
+  background: color-mix(in srgb, var(--about-gold) 16%, transparent);
+  border-color: color-mix(in srgb, var(--about-gold) 42%, transparent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.about-page .about-hero__copy .page-head__title {
+  background-image: linear-gradient(112deg, #fff7e8 6%, #f4cf8b 44%, #cfd99b 74%, #e6a668 100%);
+  padding-bottom: 0.08em;
+  line-height: 1.24;
+  letter-spacing: 0;
+}
+
+:root[data-theme='light'] .about-page .eyebrow {
+  color: var(--about-ink);
+}
+
+:root[data-theme='light'] .about-page .about-hero__copy .page-head__title {
+  background-image: linear-gradient(112deg, #2c1f0f 6%, #8a5a20 44%, #56682b 76%, #9c5148 100%);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .about-page .eyebrow {
+    color: var(--about-ink);
+  }
+
+  :root:not([data-theme='dark']) .about-page .about-hero__copy .page-head__title {
+    background-image: linear-gradient(112deg, #2c1f0f 6%, #8a5a20 44%, #56682b 76%, #9c5148 100%);
+  }
+}
+
+.about-page strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.about-page .about-hero__copy .page-head__lede {
+  max-width: 34rem;
+  margin-top: 18px;
+  font-size: clamp(1rem, 1.15vw, 1.08rem);
+  line-height: 1.95;
+}
+
+.about-page .about-panel__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: clamp(1.22rem, 2.2vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.about-page .about-panel__title::before {
+  content: '';
+  flex: none;
+  width: 20px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(270deg, var(--about-gold), var(--about-olive));
+}
+
+.about-page .about-panel .prose {
+  font-size: 1rem;
+  line-height: 2.05;
+}
+
+.about-page .about-panel .prose p:first-child {
+  color: color-mix(in srgb, var(--text) 84%, transparent);
+}
+
+.about-page .about-panel .prose p:last-child {
+  margin-bottom: 0;
+}
+
+.about-page .about-facts {
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.about-page .about-facts li {
+  padding: 14px 18px;
+  font-size: 0.92rem;
+}
+
+.about-page .about-facts__label {
+  min-width: 8.25rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--about-gold);
+}
+
+.about-page .about-panel__lede {
+  max-width: 38rem;
+  font-size: 0.98rem;
+  line-height: 1.95;
+}
+
+.about-page .about-list a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.about-page .about-list a:hover {
+  color: var(--about-gold);
+}
+
+.about-page .about-list li > span[aria-hidden] {
+  color: var(--about-gold);
+  font-size: 0.82rem;
 }

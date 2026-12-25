@@ -53,7 +53,12 @@ export function VisitCard() {
       <div className="visit-card__inner glass">
         <div className="visit-card__portrait">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/portrait.jpg" alt={card.name} width={720} height={1080} />
+          <img
+            src="/images/portrait.jpg"
+            alt={`پرترهٔ ${card.name}`}
+            width={1024}
+            height={1024}
+          />
         </div>
 
         <div className="visit-card__body">
@@ -117,7 +122,7 @@ export function VisitCard() {
               {copied === 'copied'
                 ? 'کپی شد'
                 : copied === 'failed'
-                  ? 'کپی نشد، دوباره'
+                  ? 'کپی نشد، دوباره تلاش کن'
                   : 'کپی نشانی'}
             </button>
             <span className="sr-only" aria-live="polite">

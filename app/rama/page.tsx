@@ -12,6 +12,13 @@ import {
 } from '@/components/RamaArt'
 import { ReadingProgress } from '@/components/ReadingProgress'
 import { faDigits } from '@/lib/persian'
+import {
+  ramaChapterMeta,
+  ramaPhotoLunar,
+  ramaPhotoMycelium,
+  type RamaChapterMeta,
+  type RamaPhoto
+} from '@/lib/rama'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
@@ -21,40 +28,27 @@ export const metadata: Metadata = pageMetadata({
   path: '/rama',
   images: [
     {
-      url: '/rama/lunar-life.jpg',
+      url: ramaPhotoLunar.src,
       alt: 'آدم‌ها و ربات‌های خندان روی ماه، با زمین در آسمان، مستعمرهٔ مریخ و ایستگاه مداری'
     },
     {
-      url: '/rama/mycelium-neural.jpg',
+      url: ramaPhotoMycelium.src,
       alt: 'جنگلی از قارچ‌های نورانی با کلاهک‌های رنگین‌کمانی و ریشه‌های میسلیومیِ درخشان'
     }
   ]
 })
 
-interface ChapterPhoto {
-  src: string
-  width: number
-  height: number
-  alt: string
-  chip: string
-  caption: string
-}
-
-interface Chapter {
-  id: string
-  kicker: string
-  title: string
+interface Chapter extends RamaChapterMeta {
   Art: ComponentType
   body: string[]
   notes: string[]
-  photo?: ChapterPhoto
+  photo?: RamaPhoto
 }
 
-const chapters: Chapter[] = [
-  {
-    id: 'cylinder',
-    kicker: 'فصل یکم · کتاب',
-    title: 'استوانه‌ای که از تاریکی آمد',
+type ChapterBody = Omit<Chapter, 'id' | 'kicker' | 'title'>
+
+const chapterBodies: Record<RamaChapterMeta['id'], ChapterBody> = {
+  cylinder: {
     Art: RamaBookArt,
     body: [
       'در «ملاقات با راما»ی آرتور سی. کلارک، سفینه‌ای عظیم در دلِ منظومهٔ شمسی پیدا می‌شود: استوانه‌ای پنجاه کیلومتری با قطری حدود شانزده کیلومتر که از دور شبیه یک سیارک است، اما درونش دنیایی کامل دارد — دره‌ها، دریاها، و پرتوی نوری که از محورِ چرخش مثل خورشیدی مصنوعی می‌تابد.',
@@ -62,10 +56,7 @@ const chapters: Chapter[] = [
     ],
     notes: ['طول ۵۰ کیلومتر، قطر ۱۶ کیلومتر', 'پرتوِ نور از محور چرخش', 'ناشناس، اما آشنا']
   },
-  {
-    id: 'neural',
-    kicker: 'فصل دوم · نورالینک',
-    title: 'ذهنی که سیم‌کشیِ نو دارد',
+  neural: {
     Art: RamaNeuralArt,
     body: [
       'تصور کن تراشه‌ای به نازکی یک تار مو روی قشر مغزت نشسته و فکرها را بی‌واسطه به زبان می‌آورد. در سرزمین راما، نورالینک دیگر فقط درمان نیست؛ بخشی از آرایشِ روزانه است.',
@@ -73,10 +64,7 @@ const chapters: Chapter[] = [
     ],
     notes: ['افکارِ قابل‌ارسال', 'حفظِ هویت و کرامتِ ذهن', 'زبانِ تصویریِ مشترک']
   },
-  {
-    id: 'bio',
-    kicker: 'فصل سوم · بیولوژی مصنوعی',
-    title: 'بدنی که خودش را از نو می‌سازد',
+  bio: {
     Art: RamaBioArt,
     body: [
       'در این‌جا عضله‌ها را با رشته‌های زیستیِ ساختنی تقویت می‌کنند: تارهایی که مثل میسلیوم رشد می‌کنند و در برابر پارگی خودشان را ترمیم می‌کنند. استخوان‌ها هم اگر بپرسند، جوابِ گرافنی دارند.',
@@ -84,10 +72,7 @@ const chapters: Chapter[] = [
     ],
     notes: ['فیبرهای میسلیومیِ قابل ترمیم', 'رشد به‌جای تعویض']
   },
-  {
-    id: 'robots',
-    kicker: 'فصل چهارم · ربات‌ها',
-    title: 'همسایه‌های مهربان',
+  robots: {
     Art: RamaRobotsArt,
     body: [
       'ربات‌های سرزمین راما نه خدمتکارند و نه رقیب. همسایه‌اند. در خیابان با هم سلام می‌کنند، در کارگاه با هم ایده می‌زنند و در مهمانی‌ها هر کدام به شکل خودش می‌رقصد.',
@@ -95,47 +80,30 @@ const chapters: Chapter[] = [
     ],
     notes: ['همکاری، نه فرمان‌بری', 'احترام متقابل و شفافیت']
   },
-  {
-    id: 'space',
-    kicker: 'فصل پنجم · ماه و مریخ',
-    title: 'خانه‌های بالا و دور',
+  space: {
     Art: RamaSpaceArt,
     body: [
       'سفرهای منظم به ماه، عصرهای دل‌گیرِ مریخ و شام‌های طولانی در ایستگاه مداری حالا چیزهای عادیِ زندگی‌اند. بچه‌ها برای درسِ علوم به گنبدهای ماه می‌روند و پنجره‌ی ایستگاه، خانه‌ی دومِ خیلی‌ها شده است.',
       'زمین هنوز مادر است، اما خانه‌ی آدم‌ها دیگر یک سیاره نیست؛ شبکه‌ای از ستاره‌های کوچک است که به هم لبخند می‌زنند.'
     ],
     notes: ['گنبدهای ماه و باغ‌های مریخ', 'ایستگاه مداری، خانهٔ دوم'],
-    photo: {
-      src: '/rama/lunar-life.jpg',
-      width: 1536,
-      height: 1024,
-      alt: 'تصویرسازی رنگی از آدم‌ها و ربات‌های خندان که روی ماه نشسته‌اند و دست تکان می‌دهند؛ زمین در آسمان بالا آمده، مستعمرهٔ مریخ با گنبدهای شیشه‌ای و باغ‌های سبز پیداست و ایستگاه فضایی چرخ‌دار بالای سرشان می‌چرخد.',
-      chip: 'ماه · مریخ · ایستگاه',
-      caption:
-        'زمین از افقِ ماه بالا آمده، آدم‌ها و ربات‌ها روی شن‌های ماه نشسته‌اند و دست تکان می‌دهند؛ آن‌طرف‌تر مریخ با گنبدهای شیشه‌ای و باغ‌های سبزش پیداست و بالای سرِ همه، ایستگاه چرخ‌دار میان نوارهای رنگینِ آسمان می‌چرخد.'
-    }
+    photo: ramaPhotoLunar
   },
-  {
-    id: 'joy',
-    kicker: 'فصل ششم · شادی',
-    title: 'رقص زیرِ قارچ‌های نورانی',
+  joy: {
     Art: RamaFestivalArt,
     body: [
       'مهم‌ترین ویژگی این سرزمین، شادی آن است. هر شب در میانه‌ی چمن‌ها، قارچ‌های نورانی باز می‌شوند، ربات‌ها و آدم‌ها دستِ هم را می‌گیرند و می‌رقصند.',
       'هوای این‌جا هاگ‌های رنگی دارد و لالایی‌اش زمزمه‌ی میسلیوم است. این‌جا آینده‌ای است که از قارچ یاد گرفته: از شبکه‌ای که همه را زنده نگه می‌دارد و هیچ‌کس را تنها نمی‌گذارد.'
     ],
     notes: ['جشنِ شبانهٔ میسلیوم', 'شادی، معیارِ نهایی'],
-    photo: {
-      src: '/rama/mycelium-neural.jpg',
-      width: 1280,
-      height: 960,
-      alt: 'جنگلی از قارچ‌های نورانی با کلاهک‌های رنگین‌کمانی و طرح‌های مارپیچی؛ رشته‌های میسلیومی زیر خاک مثل شبکهٔ نورون‌ها و مدارهای الکتریکی می‌درخشند و حباب‌های شبنم میانشان معلق‌اند.',
-      chip: 'شبِ میسلیوم',
-      caption:
-        'کلاهک‌ها طرح‌های رنگین‌کمانی دارند و رشته‌های میسلیومی زیرِ خاک مثل نورون‌ها و مدارها به هم گره خورده‌اند؛ حباب‌های شبنم نور را می‌شکنند و آسمان پر از هاگ و ستاره است.'
-    }
+    photo: ramaPhotoMycelium
   }
-]
+}
+
+const chapters: Chapter[] = ramaChapterMeta.map((meta) => ({
+  ...meta,
+  ...chapterBodies[meta.id]
+}))
 
 export default function RamaPage() {
   const frameCount = chapters.length + chapters.filter((chapter) => chapter.photo).length

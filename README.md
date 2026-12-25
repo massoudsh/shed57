@@ -27,7 +27,7 @@ and a deliberately small set of sections.
 - `/concepts` — a living glossary: words used across the writing, redefined together
 - `/concepts/[slug]` — one concept, optionally with an image, a gallery, or an audio piece
 - `/playbook/charter` — مرام‌نامه: the partners charter, 17 principles in six areas (part of the playbook section; `/charter` redirects here)
-- `/rhythm` — the daily rhythm (05:00–22:00): fasting 12:12, yoga, reading, music
+- `/rhythm` — the daily rhythm (05:00–22:00): fasting 12:12, yoga, reading, music — live current block and food window, daily check-ins, 14-day history, notes, and an editable schedule stored in localStorage
 - `/playbook` — frameworks, runbooks, and habits that took years to learn
 - `/playbook/[slug]` — one playbook, with numbered steps
 - `/architecture` — architecture and interiors I love: Brutalism, Japandi, and more

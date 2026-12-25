@@ -11,7 +11,6 @@ export interface SiteSection {
     | 'concepts'
     | 'playbook'
     | 'architecture'
-    | 'charter'
     | 'rhythm'
   href: string
   label: string
@@ -53,14 +52,6 @@ export const sections: SiteSection[] = [
     kicker: 'واژه‌نامه',
     description: 'واژه‌هایی که در نوشته‌ها زیاد به کارشان می‌برم و اینجا با هم معنی‌شان می‌کنیم.',
     tone: 'orchid'
-  },
-  {
-    key: 'charter',
-    href: '/charter',
-    label: 'مرام‌نامه',
-    kicker: 'سند زنده',
-    description: 'چارچوبی برای ساختن و نگه‌داشتن یک رابطهٔ بالغ؛ هفده اصل در شش حوزه.',
-    tone: 'violet'
   },
   {
     key: 'rhythm',

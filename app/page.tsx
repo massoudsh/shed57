@@ -387,7 +387,7 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <Link className="duo__link" href="/charter">
+            <Link className="duo__link" href="/playbook/charter">
               خواندن مرام‌نامه
               <span aria-hidden="true">←</span>
             </Link>

@@ -26,7 +26,7 @@ and a deliberately small set of sections.
 - `/experiences/[slug]` — one experience
 - `/concepts` — a living glossary: words used across the writing, redefined together
 - `/concepts/[slug]` — one concept, optionally with an image, a gallery, or an audio piece
-- `/charter` — مرام‌نامه: the partners charter, 17 principles in six areas
+- `/playbook/charter` — مرام‌نامه: the partners charter, 17 principles in six areas (part of the playbook section; `/charter` redirects here)
 - `/rhythm` — the daily rhythm (05:00–22:00): fasting 12:12, yoga, reading, music
 - `/playbook` — frameworks, runbooks, and habits that took years to learn
 - `/playbook/[slug]` — one playbook, with numbered steps

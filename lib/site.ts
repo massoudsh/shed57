@@ -10,7 +10,6 @@ export const site = {
     { label: 'نوشته‌ها', href: '/blog' },
     { label: 'تجربه‌ها', href: '/experiences' },
     { label: 'مفاهیم', href: '/concepts' },
-    { label: 'مرام‌نامه', href: '/charter' },
     { label: 'ریتم روز', href: '/rhythm' },
     { label: 'پلی‌بوک زندگی', href: '/playbook' },
     { label: 'معماری', href: '/architecture' },

@@ -164,9 +164,9 @@ export default function HomePage() {
             کارگاهِ شخصیِ فکر، تصویر و صدا
           </p>
 
-          <h1 id="hero-title" className="mystic-hero__title" aria-label="سور پنجاه و هفت">
-            <span className="mystic-hero__word">سور</span>{' '}
-            <span className="mystic-hero__num">پنجاه و هفت</span>
+          <h1 id="hero-title" className="mystic-hero__title" aria-label="سوله ۵۷">
+            <span className="mystic-hero__word">سوله</span>{' '}
+            <span className="mystic-hero__num">۵۷</span>
           </h1>
 
           <p className="mystic-hero__lede">
@@ -203,7 +203,7 @@ export default function HomePage() {
         <SectionHead
           id="world-title"
           kicker="نقشه"
-          title="دنیای سور پنجاه و هفت"
+          title="دنیای سوله ۵۷"
           lede={`${faDigits(sections.length)} بخش، هر کدام از یک نیاز واقعی؛ از این‌جا وارد هر گوشه‌اش شو.`}
         />
 

@@ -16,7 +16,7 @@ and a deliberately small set of sections.
 
 ## Sections
 
-- `/` — mystic landing: a big «سور پنجاه و هفت» hero with an interactive orrery of planets
+- `/` — mystic landing: a big «سوله ۵۷» hero with an interactive orrery of planets
   (`components/OrbitalField.tsx`), a soft pointer aurora (`components/HomeGlow.tsx`), live
   counts, the three latest posts, and a bento map of every section
 - `/rama` — سرزمین راما: a six-chapter illustrated future drawn from *Rendezvous with Rama* — rotating cylinder, bioluminescent mycelium, Neuralink, artificial biology, robot neighbours, and homes on the Moon and Mars

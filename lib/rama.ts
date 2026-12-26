@@ -1,6 +1,5 @@
-// Shared metadata for the Ramaland section: chapter titles/kickers and the two
-// produced photo plates. `/rama` renders the full chapters from these, and the
-// home page teaser lists the same chapter titles and plates.
+// Shared metadata for the Ramaland section: the six chapter titles used on
+// `/rama` and the captionless home showcase plates.
 
 export interface RamaChapterMeta {
   id: 'cylinder' | 'neural' | 'bio' | 'robots' | 'space' | 'joy'
@@ -36,6 +35,53 @@ export const ramaPhotoMycelium: RamaPhoto = {
   caption:
     'کلاهک‌ها طرح‌های رنگین‌کمانی دارند و رشته‌های میسلیومی زیرِ خاک مثل نورون‌ها و مدارها به هم گره خورده‌اند؛ حباب‌های شبنم نور را می‌شکنند و آسمان پر از هاگ و ستاره است.'
 }
+
+export interface RamaArtwork {
+  src: string
+  width: number
+  height: number
+  alt: string
+  /** Featured plate on the home showcase (the boss, Max). */
+  feature?: boolean
+}
+
+const artwork = (src: string, alt: string, feature = false): RamaArtwork => ({
+  src,
+  width: 1536,
+  height: 1024,
+  alt,
+  feature
+})
+
+// Shared photo plates (no captions on the page): the two earlier Rama plates
+// plus the rich-cat street series produced for the home showcase.
+export const ramaShowcase: RamaArtwork[] = [
+  artwork(
+    '/rama/max-boss-cat.jpg',
+    'مکس، رئیس گربه‌های پولدار، با کت‌وشلوار مشکی و پاپیون؛ روی قلادهٔ طلایی‌اش پلاکی با نام Max نشسته و گربه‌های دیگر با کت‌وشلوار مشکی پشت سرش تعظیم می‌کنند.',
+    true
+  ),
+  artwork(
+    '/rama/lunar-life.jpg',
+    'تصویرسازی رنگی از آدم‌ها و ربات‌های خندان که روی ماه نشسته‌اند و دست تکان می‌دهند؛ زمین در آسمان بالا آمده، مستعمرهٔ مریخ با گنبدهای شیشه‌ای و باغ‌های سبز پیداست و ایستگاه فضایی چرخ‌دار بالای سرشان می‌چرخد.'
+  ),
+  artwork(
+    '/rama/mycelium-neural.jpg',
+    'جنگلی از قارچ‌های نورانی با کلاهک‌های رنگین‌کمانی و طرح‌های مارپیچی؛ رشته‌های میسلیومی زیر خاک مثل شبکهٔ نورون‌ها و مدارهای الکتریکی می‌درخشند و حباب‌های شبنم میانشان معلق‌اند.'
+  ),
+  artwork(
+    '/rama/rich-cats-street.jpg',
+    'خیابان شلوغ و پرنور شبی با درخت‌های نخل؛ لیموزین مشکی دم در ایستاده و گربه‌های پولدار با کت‌وشلوار مشکی، عینک آفتابی و کیف‌های خرید طلایی از آن پیاده می‌شوند.'
+  ),
+  artwork(
+    '/rama/rich-cats-limousine.jpg',
+    'داخل لیموزین مشکی لوکس؛ سه گربهٔ پولدار با کت‌وشلوار مشکی و عینک روی صندلی‌های چرمی لم داده‌اند، یکی جام شامپاین در دست دارد و چراغ‌های نئون شهر از پنجره پیداست.'
+  ),
+  artwork(
+    '/rama/rich-cats-entourage.jpg',
+    'گروهی از گربه‌های پولدار با کت‌وشلوار مشکی، عینک و طلا، در حال قدم‌زدن روی فرش قرمز کنار لیموزین مشکی با کیف‌های خرید و چمدان طلایی؛ عکاس‌ها از گوشه‌وکنار عکس می‌گیرند.'
+  )
+]
 
 export const ramaChapterMeta: RamaChapterMeta[] = [
   { id: 'cylinder', kicker: 'فصل یکم · کتاب', title: 'استوانه‌ای که از تاریکی آمد' },

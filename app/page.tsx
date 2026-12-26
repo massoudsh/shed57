@@ -10,7 +10,7 @@ import { formatDate, formatReadingTime } from '@/lib/format'
 import { faDigits } from '@/lib/persian'
 import { getAllPlaybooks } from '@/lib/playbooks'
 import { getAllPosts } from '@/lib/posts'
-import { ramaChapterMeta, ramaPhotoLunar, ramaPhotoMycelium } from '@/lib/rama'
+import { ramaChapterMeta, ramaShowcase } from '@/lib/rama'
 import { practices } from '@/lib/rhythm'
 import { sections } from '@/lib/sections'
 import { pageMetadata } from '@/lib/seo'
@@ -243,20 +243,9 @@ export default function HomePage() {
           </h2>
           <p className="rama-teaser__lede">
             استوانه‌ای چرخان در تاریکی، ذهن‌هایی که با تراشه به هم وصل‌اند، بدن‌هایی که خودشان را
-            ترمیم می‌کنند و خانه‌هایی که از پنجره‌شان ماه و مریخ پیداست؛ شش فصل تصویری از آینده‌ای
-            که دلم می‌خواهد در آن زندگی کنم.
+            ترمیم می‌کنند و خیابانی که گربه‌های پولدار با کت‌وشلوار مشکی از لیموزینشان پیاده
+            می‌شوند؛ شش فصل تصویری از آینده‌ای که دلم می‌خواهد در آن زندگی کنم.
           </p>
-
-          <ol className="rama-teaser__chapters" aria-label="فصل‌های سرزمین راما">
-            {ramaChapterMeta.map((chapter, index) => (
-              <li key={chapter.id}>
-                <span className="rama-teaser__num" aria-hidden="true">
-                  {faDigits(String(index + 1).padStart(2, '0'))}
-                </span>
-                <span className="rama-teaser__chapter">{chapter.title}</span>
-              </li>
-            ))}
-          </ol>
 
           <div className="rama-teaser__actions">
             <Link className="btn btn--primary" href="/rama">
@@ -267,30 +256,26 @@ export default function HomePage() {
         </div>
 
         <div className="rama-teaser__plates">
-          <figure className="rama-teaser__plate">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={ramaPhotoLunar.src}
-              alt={ramaPhotoLunar.alt}
-              width={ramaPhotoLunar.width}
-              height={ramaPhotoLunar.height}
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>ماه، مریخ و ایستگاه مداری</figcaption>
-          </figure>
-          <figure className="rama-teaser__plate">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={ramaPhotoMycelium.src}
-              alt={ramaPhotoMycelium.alt}
-              width={ramaPhotoMycelium.width}
-              height={ramaPhotoMycelium.height}
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>شبِ قارچ‌های نورانی</figcaption>
-          </figure>
+          {ramaShowcase.map((plate) => (
+            <figure
+              key={plate.src}
+              className={
+                plate.feature
+                  ? 'rama-teaser__plate rama-teaser__plate--feature'
+                  : 'rama-teaser__plate'
+              }
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={plate.src}
+                alt={plate.alt}
+                width={plate.width}
+                height={plate.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          ))}
         </div>
       </section>
 

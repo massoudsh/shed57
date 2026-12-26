@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { CollectionExplorer } from '@/components/CollectionExplorer'
 import type { CollectionItem } from '@/components/CollectionCard'
 import { charterCategories } from '@/lib/charter'
+import { charterGames } from '@/lib/charter-games'
 import { faDigits, formatDate } from '@/lib/format'
 import { getAllPlaybooks } from '@/lib/playbooks'
 import { categoryLabels, statusLabels } from '@/lib/playbook-types'
@@ -67,6 +68,8 @@ export default function PlaybookPage() {
             <span>{faDigits(charterCategories.length)} حوزه</span>
             <span aria-hidden="true">·</span>
             <span>بازبینی هر ۶ ماه</span>
+            <span aria-hidden="true">·</span>
+            <span>{faDigits(charterGames.length)} بازی استراتژیک</span>
           </p>
           <Link className="btn btn--primary" href="/playbook/charter">
             خواندن مرام‌نامه

@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { CharterGames } from '@/components/CharterGames'
 import { ReadingProgress } from '@/components/ReadingProgress'
 import { actionSteps, charterCategories } from '@/lib/charter'
+import { charterGames } from '@/lib/charter-games'
 import { faDigits } from '@/lib/persian'
 import { pageMetadata } from '@/lib/seo'
 
@@ -34,16 +36,22 @@ export default function CharterPage() {
           <span>{faDigits(charterCategories.length)} حوزه</span>
           <span aria-hidden="true">·</span>
           <span>بازبینی هر ۶ ماه</span>
+          <span aria-hidden="true">·</span>
+          <span>{faDigits(charterGames.length)} بازی استراتژیک</span>
         </p>
       </header>
 
-      <nav className="charter-toc" aria-label="فهرست حوزه‌ها">
+      <nav className="charter-toc" aria-label="فهرست مرام‌نامه">
         {charterCategories.map((category) => (
           <a key={category.id} href={`#${category.id}`} className="charter-toc__item">
             <span aria-hidden>{category.emoji}</span>
             {category.label}
           </a>
         ))}
+        <a href="#games" className="charter-toc__item">
+          <span aria-hidden>♟</span>
+          بازی‌های استراتژیک
+        </a>
       </nav>
 
       {charterCategories.map((category) => (
@@ -147,6 +155,8 @@ export default function CharterPage() {
           </div>
         </section>
       ))}
+
+      <CharterGames />
 
       <section className="charter-actions glass" aria-labelledby="actions-title">
         <h2 id="actions-title" className="charter-actions__title">

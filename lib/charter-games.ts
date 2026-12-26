@@ -590,6 +590,8 @@ export interface CharterGameMeta {
   family: string
   principle: { num: string; title: string; href: string }
   image: { src: string; alt: string }
+  /** Recognisable players shown as small avatars next to the scenario. */
+  cast?: { name: string; role: string; avatar: string; alt: string }[]
 }
 
 export const charterGames: CharterGameMeta[] = [
@@ -601,9 +603,29 @@ export const charterGames: CharterGameMeta[] = [
     family: 'دوراهی زندانی',
     principle: { num: '۲', title: 'شفافیت رادیکال', href: '#communication' },
     image: {
-      src: '/rama/rich-cats-limousine.jpg',
-      alt: 'سه گربهٔ پولدار با کت‌وشلوار مشکی و عینک، لمیده روی صندلی‌های چرمی لیموزین؛ یکی جام شامپاین در دست دارد و نور نئون شهر از پنجره پیداست.'
-    }
+      src: '/rama/charter-limo.jpg',
+      alt: 'داخل لیموزین مشکی؛ مکس، گربهٔ نارنجی با کت‌وشلوار مشکی و پاپیون و قلادهٔ طلایی Max؛ رهگذر با چفیهٔ شطرنجی، عینک آفتابی و پیراهن زیتونی کنار او نشسته و دستش روی شانهٔ مکس است؛ پسر با موهای پرپشت و پیراهن روشن روبه‌روی آن‌ها پشت میز گرد کارت‌بازی، هر سه با کارت‌هایی در دست. روی میز دو دسته کارت، چند سکهٔ طلا و دو ژتون گرد دیده می‌شود و در تمام قاب فقط یک گربه هست.'
+    },
+    cast: [
+      {
+        name: 'مکس',
+        role: 'رئیس گربه‌ها',
+        avatar: '/rama/cast-max.jpg',
+        alt: 'چهرهٔ مکس، گربهٔ نارنجی با کت‌وشلوار و قلادهٔ طلایی Max'
+      },
+      {
+        name: 'رهگذر',
+        role: 'خودم',
+        avatar: '/rama/cast-passerby.jpg',
+        alt: 'چهرهٔ رهگذر با عینک آفتابی و چفیهٔ شطرنجی'
+      },
+      {
+        name: 'پسر',
+        role: 'خودم در کودکی',
+        avatar: '/images/top-boy.png',
+        alt: 'عکس کودکی پسر با موهای پرپشت و لبخند'
+      }
+    ]
   },
   {
     id: 'lunar-farm',
@@ -673,8 +695,8 @@ export const charterGames: CharterGameMeta[] = [
     family: 'چانه‌زنی نش',
     principle: { num: '۰', title: 'انتخاب آگاهانه', href: '#foundation' },
     image: {
-      src: '/rama/lunar-life.jpg',
-      alt: 'مستعمرهٔ ماه با آدم‌ها و ربات‌های خندان و گنبدهای شیشه‌ای؛ زمین از افق بالا آمده و ایستگاه چرخ‌دار بالای سرشان می‌چرخد.'
+      src: '/rama/rich-cats-limousine.jpg',
+      alt: 'سه گربهٔ پولدار با کت‌وشلوار مشکی و عینک آفتابی داخل لیموزین؛ یکی جام شامپاین را بالا گرفته، یکی به ساعت مچی طلایی نگاه می‌کند و سومی لمیده روی صندلی چرمی است؛ بطری شامپاین در سطل یخ و نور نئون شهر از پنجره پیداست.'
     }
   }
 ]

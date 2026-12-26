@@ -237,6 +237,27 @@ function ScenarioHead({
         <p className="gt-scene__players">
           <span className="gt-scene__players-label">بازیکنان:</span> {players}
         </p>
+        {meta.cast && meta.cast.length > 0 ? (
+          <ul className="gt-cast" aria-label="چهره‌های این بازی">
+            {meta.cast.map((person) => (
+              <li key={person.name} className="gt-cast__item">
+                <img
+                  className="gt-cast__avatar"
+                  src={person.avatar}
+                  alt={person.alt}
+                  width={44}
+                  height={44}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="gt-cast__text">
+                  <strong className="gt-cast__name">{person.name}</strong>
+                  <span className="gt-cast__role">{person.role}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         <div className="gt-scene__foot">
           <span className="gt-scene__family">خانوادهٔ بازی: {meta.family}</span>
           <PrincipleLink principle={meta.principle} />

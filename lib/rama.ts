@@ -54,7 +54,8 @@ const artwork = (src: string, alt: string, feature = false): RamaArtwork => ({
 })
 
 // Shared photo plates (no captions on the page): the two earlier Rama plates
-// plus the rich-cat street series produced for the home showcase.
+// plus the rich-cat street series produced for the home showcase and the
+// Max + passerby + boy limousine scene.
 export const ramaShowcase: RamaArtwork[] = [
   artwork(
     '/rama/max-boss-cat.jpg',
@@ -74,8 +75,8 @@ export const ramaShowcase: RamaArtwork[] = [
     'خیابان شلوغ و پرنور شبی با درخت‌های نخل؛ لیموزین مشکی دم در ایستاده و گربه‌های پولدار با کت‌وشلوار مشکی، عینک آفتابی و کیف‌های خرید طلایی از آن پیاده می‌شوند.'
   ),
   artwork(
-    '/rama/rich-cats-limousine.jpg',
-    'داخل لیموزین مشکی لوکس؛ سه گربهٔ پولدار با کت‌وشلوار مشکی و عینک روی صندلی‌های چرمی لم داده‌اند، یکی جام شامپاین در دست دارد و چراغ‌های نئون شهر از پنجره پیداست.'
+    '/rama/charter-limo.jpg',
+    'داخل لیموزین مشکی؛ مکس، گربهٔ نارنجی با کت‌وشلوار مشکی و پاپیون و قلادهٔ طلایی Max، کنار رهگذر با چفیهٔ شطرنجی و عینک آفتابی نشسته و دست رهگذر روی شانهٔ اوست؛ پسر با پیراهن روشن روبه‌روی آن‌ها پشت میز گرد کارت‌بازی نشسته و هر سه کارت در دست دارند. روی میز دو دسته کارت، چند سکهٔ طلا و دو ژتون گرد است و در تمام قاب فقط یک گربه دیده می‌شود.'
   ),
   artwork(
     '/rama/rich-cats-entourage.jpg',

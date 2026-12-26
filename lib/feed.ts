@@ -5,7 +5,7 @@ import { getAllPlaybooks } from '@/lib/playbooks'
 import { getAllPosts } from '@/lib/posts'
 import { site } from '@/lib/site'
 
-export type FeedKind = 'نوشته' | 'تجربه' | 'مفهوم' | 'پلی‌بوک' | 'معماری'
+export type FeedKind = 'نوشته' | 'تجربه' | 'مفهوم' | 'دفترچه' | 'معماری'
 
 export interface FeedItem {
   title: string
@@ -51,7 +51,7 @@ export function collectFeedItems(): FeedItem[] {
     date: playbook.date,
     summary: playbook.summary,
     tags: playbook.tags,
-    kind: 'پلی‌بوک'
+    kind: 'دفترچه'
   }))
 
   const architectures: FeedItem[] = getAllArchitectures().map((architecture) => ({

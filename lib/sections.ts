@@ -64,9 +64,9 @@ export const sections: SiteSection[] = [
   {
     key: 'playbook',
     href: '/playbook',
-    label: 'پلی‌بوک زندگی',
+    label: 'دفترچهٔ زندگی',
     kicker: 'چارچوب',
-    description: 'چارچوب‌های فکر کردن، ران‌بوک‌های اجرا و فرآیندهایی که خودکار شده‌اند.',
+    description: 'چارچوب‌های فکر کردن، دستورالعمل‌های اجرا و فرآیندهایی که خودکار شده‌اند.',
     tone: 'mint'
   },
   {

@@ -7,6 +7,8 @@ tags:
   - زمان
 category: framework
 status: evolving
+image: '/playbook/covers/chaharchoob-18-saate.svg'
+imageAlt: 'هجده سنگ راه از طلوع تا ماه؛ آدمکی با کوله‌پشتی روی قوس روز راه می‌رود'
 duration: '۱۸ ساعت'
 ---
 

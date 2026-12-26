@@ -7,6 +7,8 @@ tags:
   - شروع
 category: framework
 status: evolving
+image: '/playbook/covers/chaharchoob-shurka.svg'
+imageAlt: 'دفتر باز شورکا که از صفحه‌اش راهی نقطه‌چین تا تپه و پرچم می‌رود؛ آدمکی روی صفحه می‌نویسد'
 ---
 
 این صفحه هنوز کامل نیست. شورکا نقطهٔ شروعی بود که بعدها چیزهای دیگری رویش سوار شد،

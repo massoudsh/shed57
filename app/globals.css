@@ -1495,7 +1495,7 @@ svg {
 }
 
 /* ══════════════════════════════════════════════════════════════
-   تجربه‌ها و پلی‌بوک — badges, steps, media
+   تجربه‌ها و دفترچه‌ها — badges, steps, media
    ══════════════════════════════════════════════════════════════ */
 
 .concept-card__badge[data-tone='violet'] {
@@ -3697,6 +3697,10 @@ svg {
   font-size: 0.95rem;
   color: var(--text-dim);
   transition: transform 0.25s var(--ease), color 0.2s var(--ease);
+}
+
+.collection-card--compact .collection-card__meta {
+  padding-top: 4px;
 }
 
 .collection-card:hover .collection-card__go {
@@ -7944,10 +7948,7 @@ svg {
 
 .playbook-feature {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-  gap: clamp(20px, 3vw, 38px);
-  align-items: center;
+  display: block;
   margin-top: clamp(30px, 4vw, 46px);
   padding: clamp(22px, 3vw, 36px);
   border-radius: var(--radius-xl);
@@ -8000,54 +8001,11 @@ svg {
   color: var(--text-faint);
 }
 
-.playbook-feature__side {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-}
-
-.playbook-feature__list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.playbook-feature__list li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 11px;
-  border-radius: 13px;
-  font-size: 0.8rem;
-  color: var(--text-dim);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-:root[data-theme='light'] .playbook-feature__list li {
-  background: rgba(60, 74, 30, 0.05);
-  border-color: rgba(60, 74, 30, 0.12);
-}
-
-.playbook-feature__list li > span:first-child {
-  font-size: 0.86rem;
-}
-
-.playbook-feature__side .btn {
-  align-self: flex-start;
+.playbook-feature__copy .btn {
+  margin-top: 18px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-}
-
-@media (max-width: 820px) {
-  .playbook-feature {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* ══════════════════════════════════════════════════════════════

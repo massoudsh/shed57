@@ -51,7 +51,7 @@ export default async function PlaybookDetailPage({ params }: PlaybookPageProps) 
     <article className="article">
       <ArticleHead
         backHref="/playbook"
-        backLabel="پلی‌بوک زندگی"
+        backLabel="دفترچهٔ زندگی"
         kicker={
           <>
             <span className="badge" data-tone="mint">
@@ -160,8 +160,8 @@ export default async function PlaybookDetailPage({ params }: PlaybookPageProps) 
         <ShareActions title={playbook.title} path={`/playbook/${playbook.slug}`} />
 
         {mentioned.length > 0 ? (
-          <aside className="article-concepts" aria-label="مفاهیم این پلی‌بوک">
-            <span className="article-concepts__label">مفاهیم این پلی‌بوک</span>
+          <aside className="article-concepts" aria-label="مفاهیم این دفترچه">
+            <span className="article-concepts__label">مفاهیم این دفترچه</span>
             <div className="article-concepts__links">
               {mentioned.map((concept) => (
                 <Link key={concept.slug} className="pill-link" href={`/concepts/${concept.slug}`}>

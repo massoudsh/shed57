@@ -11,7 +11,7 @@ export const site = {
     { label: 'تجربه‌ها', href: '/experiences' },
     { label: 'مفاهیم', href: '/concepts' },
     { label: 'ریتم روز', href: '/rhythm' },
-    { label: 'پلی‌بوک زندگی', href: '/playbook' },
+    { label: 'دفترچهٔ زندگی', href: '/playbook' },
     { label: 'معماری', href: '/architecture' },
     { label: 'جست‌وجو', href: '/search' },
     { label: 'دربارهٔ من', href: '/about' }

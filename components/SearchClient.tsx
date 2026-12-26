@@ -21,7 +21,7 @@ const QUICK_LINKS: Array<{ href: string; label: string; hint: string }> = [
   { href: '/blog', label: 'نوشته‌ها', hint: 'یادداشت‌ها و روایت‌ها' },
   { href: '/experiences', label: 'تجربه‌ها', hint: 'زیسته‌های من' },
   { href: '/concepts', label: 'مفاهیم', hint: 'واژه‌نامهٔ زنده' },
-  { href: '/playbook', label: 'پلی‌بوک زندگی', hint: 'چارچوب‌ها و ران‌بوک‌ها' },
+  { href: '/playbook', label: 'دفترچهٔ زندگی', hint: 'چارچوب‌ها و دستورالعمل‌ها' },
   { href: '/architecture', label: 'معماری', hint: 'سلیقه و فضا؛ بروتالیسم و ژاپندی' }
 ]
 
@@ -161,7 +161,7 @@ export function SearchClient({ initialQuery, initialKind = 'all' }: SearchClient
             onKeyDown={(event) => {
               if (event.key === 'Escape') clear()
             }}
-            placeholder="نام یک نوشته، تجربه، مفهوم، پلی‌بوک یا معماری…"
+            placeholder="نام یک نوشته، تجربه، مفهوم، دفترچه یا معماری…"
             autoComplete="off"
             spellCheck={false}
           />
@@ -185,7 +185,7 @@ export function SearchClient({ initialQuery, initialKind = 'all' }: SearchClient
             ? `${faDigits(total)} نتیجه پیدا شد`
             : 'چیزی با این عبارت پیدا نشد — املای دیگری را امتحان کن.')}
         {status === 'idle' &&
-          'نوشته‌ها، تجربه‌ها، مفاهیم، پلی‌بوک‌ها و معماری‌ها را یک‌جا جست‌وجو کن؛ «ي» و «ی» یکی حساب می‌شوند.'}
+          'نوشته‌ها، تجربه‌ها، مفاهیم، دفترچه‌ها و معماری‌ها را یک‌جا جست‌وجو کن؛ «ي» و «ی» یکی حساب می‌شوند.'}
       </p>
 
       {status === 'error' ? (

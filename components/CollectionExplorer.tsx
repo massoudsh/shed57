@@ -16,6 +16,8 @@ interface CollectionExplorerProps {
   emptyState: string
   /** Plural noun used in the live count, e.g. «مفهوم». */
   noun: string
+  /** Use the minimal card layout (no date/tag row). */
+  compact?: boolean
 }
 
 export function CollectionExplorer({
@@ -23,7 +25,8 @@ export function CollectionExplorer({
   filters,
   placeholder,
   emptyState,
-  noun
+  noun,
+  compact = false
 }: CollectionExplorerProps) {
   const [query, setQuery] = useState('')
   const [activeFilter, setActiveFilter] = useState('all')
@@ -122,7 +125,7 @@ export function CollectionExplorer({
       {visible.length > 0 ? (
         <div className="collection-grid">
           {visible.map((item) => (
-            <CollectionCard key={item.slug} item={item} />
+            <CollectionCard key={item.slug} item={item} compact={compact} />
           ))}
         </div>
       ) : null}

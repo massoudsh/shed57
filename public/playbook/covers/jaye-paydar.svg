@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="خانه‌ای کوچک در مرکز حلقه‌ای از خورشید، قطرهٔ آب و برگ؛ چرخه‌ای بسته که خودش را نگه می‌دارد">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e05"/><stop offset="0.55" stop-color="#172010"/><stop offset="1" stop-color="#070903"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="58%">
+      <stop offset="0" stop-color="#c2d08c" stop-opacity="0.2"/><stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f0cf7d" stop-opacity="0.55"/><stop offset="1" stop-color="#f0cf7d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="240" r="320" fill="url(#glow)"/>
+
+  <!-- ground -->
+  <path d="M0 392 C130 360 260 372 400 384 C540 396 660 362 800 388 V450 H0 Z" fill="#182410"/>
+  <path d="M0 426 C180 406 330 428 470 420 C600 412 700 430 800 418 V450 H0 Z" fill="#0c1307"/>
+
+  <!-- circular loop of arrows -->
+  <g fill="none" stroke="#b9c986" stroke-width="7" stroke-linecap="round">
+    <path d="M400 104 A152 152 0 0 1 530 180"/>
+    <path d="M544 204 A152 152 0 0 1 484 372"/>
+    <path d="M458 388 A152 152 0 0 1 310 388"/>
+    <path d="M286 370 A152 152 0 0 1 258 168"/>
+  </g>
+  <g fill="#b9c986">
+    <path d="M532 176 L546 206 L514 200 Z"/>
+    <path d="M486 366 L484 380 L452 362 Z" opacity="0"/>
+    <path d="M470 378 L500 392 L462 396 Z"/>
+    <path d="M270 196 L258 166 L290 172 Z"/>
+  </g>
+
+  <!-- sun at the top of the loop -->
+  <g transform="translate(400 76)">
+    <g stroke="#e9c676" stroke-width="5" stroke-linecap="round">
+      <path d="M0 -46 V-34 M0 34 V46 M-46 0 H-34 M34 0 H46 M-33 -33 L-25 -25 M25 25 L33 33 M33 -33 L25 -25 M-25 25 L-33 33"/>
+    </g>
+    <circle r="24" fill="#e9c676"/>
+  </g>
+  <!-- water drop on the left -->
+  <g transform="translate(244 252)">
+    <path d="M0 -30 C18 -6 26 6 26 18 C26 34 14 44 0 44 C-14 44 -26 34 -26 18 C-26 6 -18 -6 0 -30 Z" fill="#9cd3b4" stroke="#0b1107" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-12 20 C-12 30 -6 34 0 34" fill="none" stroke="#e9f5e9" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  </g>
+  <!-- leaf on the right -->
+  <g transform="translate(552 252)">
+    <path d="M-34 18 C-34 -22 -4 -42 34 -38 C38 2 16 38 -34 18 Z" fill="#a9bc6e" stroke="#0b1107" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-34 18 C-10 4 10 -10 30 -32" fill="none" stroke="#5d7235" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-14 8 L-18 -10 M4 -2 L2 -20 M-6 6 L10 12" stroke="#5d7235" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- sprout / compost at the bottom -->
+  <g transform="translate(400 394)">
+    <path d="M0 24 V-8" stroke="#a9bc6e" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 0 C-26 2 -36 -12 -36 -26 C-18 -26 -4 -18 0 0 Z" fill="#a9bc6e" stroke="#0b1107" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M0 -6 C22 -4 32 -18 32 -30 C16 -30 4 -22 0 -6 Z" fill="#c5d48f" stroke="#0b1107" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- the little house -->
+  <ellipse cx="400" cy="356" rx="118" ry="16" fill="#000" opacity="0.35"/>
+  <g stroke="#0b1107" stroke-width="6" stroke-linejoin="round">
+    <rect x="344" y="256" width="112" height="96" rx="8" fill="#eee9cf"/>
+    <path d="M320 266 L400 192 L480 266 Z" fill="#8fa85a"/>
+    <path d="M376 352 V292 C376 280 424 280 424 292 V352 Z" fill="#5f7639"/>
+  </g>
+  <!-- window glowing -->
+  <circle cx="434" cy="300" r="12" fill="#f0cf7d" stroke="#0b1107" stroke-width="4.5"/>
+  <path d="M356 300 H374 M365 291 V309" stroke="#0b1107" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- chimney with leaf smoke -->
+  <g stroke="#0b1107" stroke-width="5" stroke-linejoin="round">
+    <rect x="444" y="208" width="20" height="42" fill="#eee9cf"/>
+  </g>
+  <g fill="none" stroke="#e9edd6" stroke-width="4" stroke-linecap="round" opacity="0.65">
+    <path d="M456 196 C446 182 466 172 456 158"/>
+    <path d="M452 132 C448 124 458 120 454 110"/>
+  </g>
+  <!-- tree at the right of the house -->
+  <g transform="translate(508 306)">
+    <path d="M0 58 V8" stroke="#8a6a3c" stroke-width="9" stroke-linecap="round"/>
+    <path d="M0 10 C-26 12 -36 -6 -34 -22 C-15 -18 -3 -8 0 10 Z" fill="#a9bc6e" stroke="#0b1107" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M0 2 C22 4 32 -10 30 -26 C14 -24 4 -14 0 2 Z" fill="#c5d48f" stroke="#0b1107" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- rain jar under the eaves -->
+  <g transform="translate(322 332)" stroke="#0b1107" stroke-width="4.5" stroke-linejoin="round">
+    <rect x="-16" y="0" width="32" height="34" rx="8" fill="#9cd3b4"/>
+    <path d="M-16 13 H16" stroke="#5a8b78" stroke-width="3"/>
+  </g>
+
+  <!-- grass tufts -->
+  <g stroke="#8fa85a" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M210 420 C208 408 202 402 196 398 M210 420 C212 408 218 402 224 400"/>
+    <path d="M606 414 C604 402 598 396 592 392 M606 414 C608 402 614 396 620 394"/>
+  </g>
+  <g fill="#e9edd6" opacity="0.6">
+    <circle cx="160" cy="130" r="2"/><circle cx="660" cy="120" r="2.2"/><circle cx="700" cy="330" r="1.6"/><circle cx="150" cy="330" r="1.6"/>
+  </g>
+</svg>

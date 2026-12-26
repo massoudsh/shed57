@@ -8,6 +8,8 @@ tags:
   - اجرا
 category: runbook
 status: evolving
+image: '/playbook/covers/sakhtan-mazra.svg'
+imageAlt: 'چهار قدم ساختن مزرعه: چاه آب، خواندن خاک، حصار و یک قطعهٔ کوچک با جوانه‌ای که آدمک آبش می‌دهد'
 steps:
   - title: 'آب را قبل از هر چیز روشن کن'
     detail: 'منبع، مقدار و رفتارش در فصل کم‌آبی. بدون این، هر تصمیم دیگری روی شن ساخته می‌شود.'

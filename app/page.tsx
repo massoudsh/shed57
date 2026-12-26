@@ -79,7 +79,7 @@ export default function HomePage() {
     { value: posts.length, label: 'نوشته' },
     { value: experiences.length, label: 'تجربه' },
     { value: concepts.length, label: 'مفهوم' },
-    { value: playbooks.length, label: 'پلی‌بوک' },
+    { value: playbooks.length, label: 'دفترچه' },
     { value: architectures.length, label: 'معماری' }
   ]
 
@@ -88,7 +88,7 @@ export default function HomePage() {
     blog: `${faDigits(posts.length)} نوشته`,
     experiences: `${faDigits(experiences.length)} تجربه`,
     concepts: `${faDigits(concepts.length)} مفهوم`,
-    playbook: `${faDigits(playbooks.length)} پلی‌بوک`,
+    playbook: `${faDigits(playbooks.length)} دفترچه`,
     architecture: `${faDigits(architectures.length)} معماری`,
     charter: `${faDigits(principleCount)} اصل در ${faDigits(charterCategories.length)} حوزه`,
     rhythm: `${faDigits(practices.length)} تکرار روزانه`
@@ -122,7 +122,7 @@ export default function HomePage() {
     playbooks[0]
       ? {
           key: 'playbook',
-          label: 'پلی‌بوک زندگی',
+          label: 'دفترچهٔ زندگی',
           href: `/playbook/${playbooks[0].slug}`,
           title: playbooks[0].title,
           summary: playbooks[0].summary,
@@ -299,7 +299,7 @@ export default function HomePage() {
             id="samples-title"
             kicker="نمونه‌ها"
             title="از هر بخش، یک تازه"
-            lede="یک نمونه از مفاهیم، تجربه‌ها، پلی‌بوک و معماری؛ تا ببینی این‌جا چه جور چیزهایی هست."
+            lede="یک نمونه از مفاهیم، تجربه‌ها، دفترچه و معماری؛ تا ببینی این‌جا چه جور چیزهایی هست."
           />
 
           <div className="samples">

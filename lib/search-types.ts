@@ -18,7 +18,7 @@ export const searchKindLabels: Record<SearchKind, string> = {
   post: 'نوشته',
   concept: 'مفهوم',
   experience: 'تجربه',
-  playbook: 'پلی‌بوک',
+  playbook: 'دفترچه',
   architecture: 'معماری'
 }
 

@@ -19,9 +19,19 @@ export interface CollectionItem {
   meta?: string
 }
 
-export function CollectionCard({ item }: { item: CollectionItem }) {
+export function CollectionCard({
+  item,
+  compact = false
+}: {
+  item: CollectionItem
+  /** Listing style: drops the date and tag row to keep the card minimal. */
+  compact?: boolean
+}) {
   return (
-    <Link href={item.href} className="collection-card glass">
+    <Link
+      href={item.href}
+      className={`collection-card glass${compact ? ' collection-card--compact' : ''}`}
+    >
       {item.image ? (
         <span className="collection-card__media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -39,18 +49,26 @@ export function CollectionCard({ item }: { item: CollectionItem }) {
       <h3 className="collection-card__title">{item.title}</h3>
       {item.summary ? <p className="collection-card__summary">{item.summary}</p> : null}
 
-      <div className="collection-card__meta">
-        <time dateTime={item.dateISO}>{item.dateLabel}</time>
-        {item.tags.length > 0 ? (
-          <>
-            <span aria-hidden="true">·</span>
-            <span>#{item.tags[0]}</span>
-          </>
-        ) : null}
-        <span className="collection-card__go" aria-hidden="true">
-          ←
-        </span>
-      </div>
+      {compact ? (
+        <div className="collection-card__meta">
+          <span className="collection-card__go" aria-hidden="true">
+            ←
+          </span>
+        </div>
+      ) : (
+        <div className="collection-card__meta">
+          <time dateTime={item.dateISO}>{item.dateLabel}</time>
+          {item.tags.length > 0 ? (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>#{item.tags[0]}</span>
+            </>
+          ) : null}
+          <span className="collection-card__go" aria-hidden="true">
+            ←
+          </span>
+        </div>
+      )}
     </Link>
   )
 }

@@ -9,9 +9,9 @@ import { categoryLabels, statusLabels } from '@/lib/playbook-types'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'پلی‌بوک زندگی',
+  title: 'دفترچهٔ زندگی',
   description:
-    'پلی‌بوک‌ها، ران‌بوک‌ها و فرآیندهای خودکاری که در زندگی به مرور یاد گرفته‌ام.',
+    'دفترچه‌ها، دستورالعمل‌ها و فرآیندهای خودکاری که در زندگی به مرور یاد گرفته‌ام.',
   path: '/playbook'
 })
 
@@ -44,18 +44,16 @@ export default function PlaybookPage() {
   return (
     <>
       <header className="page-head">
-        <span className="eyebrow">چارچوب و اجرا</span>
-        <h1 className="page-head__title">پلی‌بوک زندگی</h1>
+        <h1 className="page-head__title">دفترچهٔ زندگی</h1>
         <p className="page-head__lede">
           چیزهایی که سال‌ها طول کشید یاد بگیرم و حالا سعی می‌کنم کوتاه‌تر و تکرارپذیرترشان
-          کنم: چارچوب‌های فکر کردن، ران‌بوک‌های اجرا، و فرآیندهایی که خودکار شده‌اند تا
-          انرژی جای تصمیم‌های تکراری صرف نشود.
+          کنم؛ به زبان روزمره و قدم‌به‌قدم.
         </p>
       </header>
 
       <section className="playbook-feature glass" aria-labelledby="charter-feature-title">
         <div className="playbook-feature__copy">
-          <span className="eyebrow">سند زنده · مرام‌نامه</span>
+          <span className="eyebrow">سند زنده</span>
           <h2 id="charter-feature-title" className="playbook-feature__title">
             مرام‌نامهٔ شرکا
           </h2>
@@ -70,17 +68,6 @@ export default function PlaybookPage() {
             <span aria-hidden="true">·</span>
             <span>بازبینی هر ۶ ماه</span>
           </p>
-        </div>
-
-        <div className="playbook-feature__side">
-          <ul className="playbook-feature__list">
-            {charterCategories.map((category) => (
-              <li key={category.id}>
-                <span aria-hidden="true">{category.emoji}</span>
-                <span>{category.label}</span>
-              </li>
-            ))}
-          </ul>
           <Link className="btn btn--primary" href="/playbook/charter">
             خواندن مرام‌نامه
             <span aria-hidden="true">←</span>
@@ -88,7 +75,7 @@ export default function PlaybookPage() {
         </div>
       </section>
 
-      <section className="section" aria-label="فهرست پلی‌بوک‌ها">
+      <section className="section" aria-label="فهرست دفترچه‌ها">
         {items.length > 0 ? (
           <CollectionExplorer
             items={items}
@@ -98,12 +85,13 @@ export default function PlaybookPage() {
               { key: 'runbook', label: categoryLabels.runbook },
               { key: 'process', label: categoryLabels.process }
             ]}
-            placeholder="دنبال چه پلی‌بوکی می‌گردی؟"
-            emptyState="با این کلمه چیزی پیدا نشد."
-            noun="پلی‌بوک"
+            placeholder="دنبال چه دفترچه‌ای می‌گردی؟"
+            emptyState="با این کلمه دفترچه‌ای پیدا نشد."
+            noun="دفترچه"
+            compact
           />
         ) : (
-          <p className="empty">هنوز پلی‌بوکی ثبت نشده است.</p>
+          <p className="empty">هنوز دفترچه‌ای ثبت نشده است.</p>
         )}
       </section>
     </>

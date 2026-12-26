@@ -85,7 +85,7 @@ export default function AboutPage() {
           </li>
           <li>
             <span className="about-facts__label">اینجا پیدا می‌کنی</span>
-            <span>نوشته‌ها، تجربه‌ها، مفاهیم، مرام‌نامه، ریتم روز، پلی‌بوک و معماری</span>
+            <span>نوشته‌ها، تجربه‌ها، مفاهیم، مرام‌نامه، ریتم روز، دفترچه و معماری</span>
           </li>
           <li>
             <span className="about-facts__label">روش کار</span>

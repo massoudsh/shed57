@@ -22,7 +22,7 @@ export default function CharterPage() {
       <ReadingProgress />
 
       <header className="page-head">
-        <span className="eyebrow">پلی‌بوک زندگی · سند زنده</span>
+        <span className="eyebrow">دفترچهٔ زندگی · سند زنده</span>
         <h1 className="page-head__title">مرام‌نامهٔ شرکا</h1>
         <p className="page-head__lede">
           این سند از سر نیاز نوشته نشده؛ از سر انتخاب. چارچوبی است برای اینکه در روزهای خوب
@@ -161,7 +161,7 @@ export default function CharterPage() {
           ))}
         </ol>
         <Link className="btn btn--glass" href="/playbook">
-          بازگشت به پلی‌بوک زندگی
+          بازگشت به دفترچهٔ زندگی
         </Link>
       </section>
     </>

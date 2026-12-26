@@ -5,7 +5,7 @@ import { searchKinds, type SearchKind } from '@/lib/search-types'
 
 export const metadata: Metadata = pageMetadata({
   title: 'جست‌وجو',
-  description: 'جست‌وجوی زنده در نوشته‌ها، تجربه‌ها، مفاهیم، پلی‌بوک‌ها و معماری‌های سوله ۵۷.',
+  description: 'جست‌وجوی زنده در نوشته‌ها، تجربه‌ها، مفاهیم، دفترچه‌ها و معماری‌های سوله ۵۷.',
   path: '/search'
 })
 
@@ -31,7 +31,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         <span className="eyebrow">جست‌وجو</span>
         <h1 className="page-head__title">چه چیزی را دنبال می‌کنی؟</h1>
         <p className="page-head__lede">
-          یک عبارت بنویس؛ هم‌زمان در نوشته‌ها، تجربه‌ها، مفاهیم، پلی‌بوک‌ها و معماری‌ها
+          یک عبارت بنویس؛ هم‌زمان در نوشته‌ها، تجربه‌ها، مفاهیم، دفترچه‌ها و معماری‌ها
           می‌گردد. «ي» و «ی» یکی حساب می‌شوند و نتیجه همان‌طور که تایپ می‌کنی به‌روز می‌شود.
         </p>
       </header>

@@ -8,6 +8,8 @@ tags:
   - پایداری
 category: process
 status: evolving
+image: '/playbook/covers/jaye-paydar.svg'
+imageAlt: 'خانه‌ای کوچک در مرکز حلقه‌ای از خورشید، قطرهٔ آب و برگ؛ چرخه‌ای بسته که خودش را نگه می‌دارد'
 steps:
   - title: 'مصرف را اندازه بگیر'
     detail: 'آب، برق، سوخت. چیزی که اندازه نگرفته باشی، نمی‌توانی کاهش بدهی.'

@@ -26,15 +26,15 @@ and a deliberately small set of sections.
 - `/experiences/[slug]` — one experience
 - `/concepts` — a living glossary: words used across the writing, redefined together, with a stories rail of short narratives
 - `/concepts/[slug]` — one concept, with its illustration, stepped story, optional gallery and audio piece
-- `/playbook/charter` — مرام‌نامه: the partners charter, 17 principles in six areas (part of the playbook section; `/charter` redirects here)
+- `/playbook/charter` — مرام‌نامه: the partners charter, 17 principles in six areas (part of the life-notebook section; `/charter` redirects here)
 - `/rhythm` — the daily rhythm (05:00–22:00): fasting 12:12, yoga, reading, music — live current block and food window, daily check-ins, 14-day history, notes, and an editable schedule stored in localStorage
-- `/playbook` — frameworks, runbooks, and habits that took years to learn
-- `/playbook/[slug]` — one playbook, with numbered steps
+- `/playbook` — life notebooks (دفترچه‌های زندگی): frameworks, runbooks, and habits that took years to learn
+- `/playbook/[slug]` — one life notebook, with an illustrated cover and numbered steps
 - `/architecture` — architecture and interiors I love: Brutalism, Japandi, and more
 - `/architecture/[slug]` — one architecture essay, with a credited image gallery
-- `/search` — live search across posts, experiences, concepts, playbooks and architecture, filterable by type
+- `/search` — live search across posts, experiences, concepts, life notebooks and architecture, filterable by type
 - `/about` — short introduction
-- `/feed.xml` — RSS feed for posts, experiences, concepts, playbooks and architecture
+- `/feed.xml` — RSS feed for posts, experiences, concepts, life notebooks and architecture
 
 Sections are meant to be added one at a time. To add one, create a folder under
 `app/`, a link in `lib/site.ts`, and an entry in `lib/sections.ts` (used by the
@@ -45,7 +45,7 @@ home bento and the footer).
 | Route | What it returns |
 | --- | --- |
 | `GET /api/search?q=<query>&kind=<all\|post\|experience\|concept\|playbook\|architecture>&limit=<n>` | `{ query, kind, total, counts, results }` — `counts` holds per-kind matches for the query; `total` matches the active `kind` |
-| `GET /api/health` | service status, content counts (posts, experiences, concepts, playbooks, architectures, principles, practices) and the latest content date |
+| `GET /api/health` | service status, content counts (posts, experiences, concepts, life notebooks, architectures, principles, practices) and the latest content date |
 | `GET /feed.xml` | RSS 2.0 feed across all sections |
 
 ## Writing a post
@@ -123,9 +123,9 @@ linkLabel: 'دیدن پیوند'
 متن…
 ```
 
-## Writing a playbook
+## Writing a life notebook
 
-Playbooks live in `content/playbook/<slug>.md`. `category` is `framework`,
+Life notebooks live in `content/playbook/<slug>.md`. `category` is `framework`,
 `runbook`, or `process`; `status` is `evolving`, `stable`, or `parked`.
 
 ```md
@@ -137,6 +137,8 @@ category: runbook
 status: evolving
 duration: '۱۸ ساعت'          # optional
 stepLabel: 'ایستگاه'          # optional, singular noun for steps (default: قدم)
+image: '/playbook/covers/example.svg'   # optional illustrated cover
+imageAlt: 'توضیح کوتاه تصویر'            # recommended with image
 steps:
   - title: 'آب را روشن کن'
     detail: 'منبع، مقدار و رفتارش در فصل کم‌آبی.'
@@ -146,10 +148,10 @@ steps:
 متن توضیحی…
 ```
 
-Steps are optional. A playbook with steps shows them as a numbered list; one
+Steps are optional. A notebook with steps shows them as a numbered list; one
 without steps falls back to its status label. `stepLabel` controls the noun used
 in card meta, detail meta and the steps heading (e.g. «ایستگاه» → «ایستگاه‌ها»).
-Playbooks and experiences also cross-link any concept mentioned in their text.
+Notebooks and experiences also cross-link any concept mentioned in their text.
 
 ## Writing an architecture entry
 
@@ -234,7 +236,7 @@ The visual language is documented in the "شیشه، نور، عمق" post. In s
 - four accent tones — `violet`, `orchid`, `mint`, `peach` — exposed as `--tone`
   and chosen with `data-tone` on badges, bento cards and search results
 - shared building blocks: `PostCard`, `CollectionCard`/`CollectionExplorer`
-  (experiences, concepts, playbook, architecture), `ArticleHead` for every article-style page,
+  (experiences, concepts, life notebooks, architecture), `ArticleHead` for every article-style page,
   and the glass `Nav` with its mobile sheet
 - dark-first palette (`#09060f`) with a matching light theme (`#f5f1fb`)
 - honours `prefers-reduced-motion` and `prefers-color-scheme`

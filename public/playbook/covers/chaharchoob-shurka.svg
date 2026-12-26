@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="دفتر باز شورکا که از صفحه‌اش راهی نقطه‌چین تا تپه و پرچم می‌رود؛ آدمکی روی صفحه می‌نویسد">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e05"/><stop offset="0.55" stop-color="#172010"/><stop offset="1" stop-color="#070903"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#c2d08c" stop-opacity="0.2"/><stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f0cf7d" stop-opacity="0.5"/><stop offset="1" stop-color="#f0cf7d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="240" r="330" fill="url(#glow)"/>
+
+  <!-- hills -->
+  <path d="M0 380 C110 330 210 344 300 372 C420 404 520 300 646 300 C706 300 760 336 800 356 V450 H0 Z" fill="#17230f"/>
+  <path d="M0 420 C140 398 280 424 420 414 C560 404 690 424 800 408 V450 H0 Z" fill="#0c1307"/>
+
+  <!-- sun and cloud -->
+  <circle cx="128" cy="112" r="74" fill="url(#sunGlow)"/>
+  <circle cx="128" cy="112" r="34" fill="#e9c676"/>
+  <g stroke="#f1dfa8" stroke-width="5" stroke-linecap="round" opacity="0.9">
+    <path d="M620 110 C642 92 676 94 690 112 C712 110 728 124 724 140 H606 C596 128 606 114 620 110 Z" fill="#e9edd6" stroke="none"/>
+  </g>
+
+  <!-- trail from the page up to the hilltop flag -->
+  <path d="M420 222 C454 190 470 166 512 170 C556 174 566 128 610 128 C636 128 650 138 660 150" fill="none" stroke="#e9c676" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
+  <path d="M618 146 L660 150 L644 126" fill="none" stroke="#e9c676" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- flag on the hill -->
+  <g transform="translate(652 104)">
+    <path d="M0 58 V0" stroke="#e9edd6" stroke-width="5" stroke-linecap="round"/>
+    <path d="M3 2 L40 12 L3 24 Z" fill="#e8c473" stroke="#0b1107" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <!-- sprout beside the trail -->
+  <g transform="translate(520 232)">
+    <path d="M0 46 V14" stroke="#a9bc6e" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 24 C-30 26 -40 8 -40 -8 C-20 -8 -4 2 0 24 Z" fill="#a9bc6e" stroke="#0b1107" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M0 18 C24 20 36 4 36 -10 C18 -10 4 -2 0 18 Z" fill="#c5d48f" stroke="#0b1107" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-22 46 H22" stroke="#7d8f4c" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- open notebook -->
+  <ellipse cx="392" cy="392" rx="230" ry="26" fill="#000" opacity="0.4"/>
+  <g stroke="#0b1107" stroke-width="6" stroke-linejoin="round">
+    <path d="M396 352 C338 370 276 366 220 344 L220 232 C280 256 340 258 396 240 Z" fill="#eee9cf"/>
+    <path d="M396 352 C454 370 516 366 572 344 L572 232 C512 256 452 258 396 240 Z" fill="#f7f2da"/>
+  </g>
+  <path d="M396 246 V350" stroke="#0b1107" stroke-width="7" stroke-linecap="round"/>
+  <!-- page lines and little plan sketches -->
+  <g stroke="#9aa67a" stroke-width="4" stroke-linecap="round" opacity="0.8">
+    <path d="M250 282 C292 294 330 294 366 286"/>
+    <path d="M250 304 C286 314 322 314 356 308"/>
+    <path d="M438 282 C472 290 508 288 542 278"/>
+    <path d="M438 306 C474 312 510 310 546 302"/>
+  </g>
+  <g fill="#e9c676" stroke="#0b1107" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M268 322 l8 -12 l8 12 l-8 12 Z"/>
+    <circle cx="316" cy="326" r="8"/>
+    <path d="M510 322 h30 M510 336 h22" stroke-linecap="round" stroke-width="5"/>
+  </g>
+  <!-- bookmark -->
+  <path d="M408 344 L408 386 L420 376 L432 386 L432 344 Z" fill="#e8c473" stroke="#0b1107" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- little writer sat on the left page -->
+  <g transform="translate(330 300)">
+    <ellipse cx="0" cy="44" rx="26" ry="6" fill="#000" opacity="0.3"/>
+    <path d="M-16 10 C-26 24 -26 38 -34 42" stroke="#0b1107" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M-16 44 H20" stroke="#0b1107" stroke-width="9" stroke-linecap="round"/>
+    <rect x="-22" y="-10" width="38" height="36" rx="14" fill="#8fa85a" stroke="#0b1107" stroke-width="5"/>
+    <circle cx="-4" cy="-28" r="17" fill="#f4efd6" stroke="#0b1107" stroke-width="5"/>
+    <path d="M-20 -36 C-16 -48 8 -50 14 -36 C6 -42 -8 -42 -20 -36 Z" fill="#e9c676" stroke="#0b1107" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="2" cy="-28" r="2.4" fill="#0b1107"/>
+    <path d="M2 -18 C7 -18 10 -16 12 -14" stroke="#0b1107" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M16 4 L38 -8" stroke="#0b1107" stroke-width="6" stroke-linecap="round"/>
+    <path d="M38 -8 L54 -16 L50 -4 Z" fill="#e8c473" stroke="#0b1107" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- stars -->
+  <g fill="#e9edd6" opacity="0.65">
+    <circle cx="300" cy="80" r="2"/><circle cx="726" cy="220" r="2.2"/><circle cx="560" cy="64" r="1.8"/><circle cx="204" cy="176" r="1.6"/><circle cx="752" cy="92" r="1.6"/>
+  </g>
+</svg>

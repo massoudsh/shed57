@@ -4,7 +4,7 @@ export type PlaybookCategory = 'framework' | 'runbook' | 'process'
 
 export const categoryLabels: Record<PlaybookCategory, string> = {
   framework: 'چارچوب',
-  runbook: 'ران‌بوک',
+  runbook: 'دستورالعمل',
   process: 'فرآیند'
 }
 

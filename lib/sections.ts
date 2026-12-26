@@ -12,6 +12,7 @@ export interface SiteSection {
     | 'playbook'
     | 'architecture'
     | 'rhythm'
+    | 'fekrgah'
   href: string
   label: string
   kicker: string
@@ -60,6 +61,15 @@ export const sections: SiteSection[] = [
     kicker: '۱۷ ساعت',
     description: 'روزه، یوگا، خواندن و موسیقی؛ چهار تکراری که شکل روز را می‌سازند.',
     tone: 'mint'
+  },
+  {
+    key: 'fekrgah',
+    href: '/fekrgah',
+    label: 'فکرگاه',
+    kicker: 'مغزِ جمعی',
+    description:
+      'فکرت را می‌گذاری، هم‌فکر از زاویه‌های تازه نگاهش می‌کند و حلقه جلو می‌رود؛ نورون‌ها روشن می‌شوند و نامه‌ای از فکرت برمی‌گردد.',
+    tone: 'orchid'
   },
   {
     key: 'playbook',

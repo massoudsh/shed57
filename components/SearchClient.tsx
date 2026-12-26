@@ -21,6 +21,7 @@ const QUICK_LINKS: Array<{ href: string; label: string; hint: string }> = [
   { href: '/blog', label: 'نوشته‌ها', hint: 'یادداشت‌ها و روایت‌ها' },
   { href: '/experiences', label: 'تجربه‌ها', hint: 'زیسته‌های من' },
   { href: '/concepts', label: 'مفاهیم', hint: 'واژه‌نامهٔ زنده' },
+  { href: '/fekrgah', label: 'فکرگاه', hint: 'مغزِ جمعیِ فکرها و هم‌فکر' },
   { href: '/playbook', label: 'دفترچهٔ زندگی', hint: 'چارچوب‌ها و دستورالعمل‌ها' },
   { href: '/architecture', label: 'معماری', hint: 'سلیقه و فضا؛ بروتالیسم و ژاپندی' }
 ]

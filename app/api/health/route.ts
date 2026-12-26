@@ -44,6 +44,7 @@ export async function GET() {
       },
       endpoints: {
         search: '/api/search?q={query}&kind={all|post|experience|concept|playbook|architecture}',
+        fekrgah: '/fekrgah',
         feed: '/feed.xml',
         sitemap: '/sitemap.xml'
       }

@@ -91,7 +91,8 @@ export default function HomePage() {
     playbook: `${faDigits(playbooks.length)} دفترچه`,
     architecture: `${faDigits(architectures.length)} معماری`,
     charter: `${faDigits(principleCount)} اصل در ${faDigits(charterCategories.length)} حوزه`,
-    rhythm: `${faDigits(practices.length)} تکرار روزانه`
+    rhythm: `${faDigits(practices.length)} تکرار روزانه`,
+    fekrgah: 'مغزِ نورون‌ها و فکرها'
   }
 
   const sampleCandidates: Array<HomeSample | null> = [

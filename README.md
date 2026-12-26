@@ -24,8 +24,8 @@ and a deliberately small set of sections.
 - `/blog/[slug]` — a single post
 - `/experiences` — lived experiences, in any medium: text, image, audio, or video
 - `/experiences/[slug]` — one experience
-- `/concepts` — a living glossary: words used across the writing, redefined together
-- `/concepts/[slug]` — one concept, optionally with an image, a gallery, or an audio piece
+- `/concepts` — a living glossary: words used across the writing, redefined together, with a stories rail of short narratives
+- `/concepts/[slug]` — one concept, with its illustration, stepped story, optional gallery and audio piece
 - `/playbook/charter` — مرام‌نامه: the partners charter, 17 principles in six areas (part of the playbook section; `/charter` redirects here)
 - `/rhythm` — the daily rhythm (05:00–22:00): fasting 12:12, yoga, reading, music — live current block and food window, daily check-ins, 14-day history, notes, and an editable schedule stored in localStorage
 - `/playbook` — frameworks, runbooks, and habits that took years to learn
@@ -82,6 +82,13 @@ image: '/concepts/faqdan.svg'        # optional, from public/
 imageAlt: 'حلقه‌های هم‌مرکز'
 audio: '/concepts/faqdan.mp3'        # optional, from public/
 audioTitle: 'روایت صوتی فقدان'
+storyKicker: 'روایتِ جای خالی'        # optional, small label above the story
+storyTitle: 'حلقه‌ای که از یک لیوان جا می‌ماند'
+story:                               # optional beats; rendered as a stepped story
+  - title: 'جای خالی شکل می‌گیرد'
+    text: 'وقتی چیزی می‌رود، جای آن خالی نمی‌ماند…'
+  - title: 'فقدانی که با خبر می‌آید'
+    text: 'یک روز، یک تماس، یک جملهٔ کوتاه…'
 ---
 
 متن تعریف…
@@ -89,7 +96,10 @@ audioTitle: 'روایت صوتی فقدان'
 
 The card badge shows the detected type automatically (متن / تصویر / صدا /
 تصویر و صدا); a concept with a gallery counts as «تصویر» even without a hero
-image. Each concept page also lists the posts that mention it, matched as a
+image. When `story` beats exist, the concept page renders a stepped narrative
+(`components/ConceptStory.tsx`, anchored at `#story`) and `/concepts` shows a
+horizontal row of story bubbles (`components/ConceptStoriesRail.tsx`) linking to
+it. Each concept page also lists the posts that mention it, matched as a
 whole word so «مرز» does not match «مرزی».
 
 ## Recording an experience

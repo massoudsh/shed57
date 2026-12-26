@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArticleHead, MetaDot, TagList } from '@/components/ArticleHead'
 import { ArchitectureGallery } from '@/components/ArchitectureGallery'
+import { ConceptStory } from '@/components/ConceptStory'
 import { Prose } from '@/components/Prose'
 import { ShareActions } from '@/components/ShareActions'
 import {
@@ -87,6 +88,14 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
             <img src={concept.image} alt={concept.imageAlt ?? concept.title} />
             {concept.imageAlt ? <figcaption>{concept.imageAlt}</figcaption> : null}
           </figure>
+        ) : null}
+
+        {concept.story.length > 0 ? (
+          <ConceptStory
+            title={concept.storyTitle}
+            kicker={concept.storyKicker}
+            beats={concept.story}
+          />
         ) : null}
 
         {concept.audio ? (

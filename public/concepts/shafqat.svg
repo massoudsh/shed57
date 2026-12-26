@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="شعله‌ای گرم در میان دو کمان که مثل دو دست از آن مراقبت می‌کنند؛ تصویری از شفقت">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0d05"/>
+      <stop offset="0.55" stop-color="#161a0b"/>
+      <stop offset="1" stop-color="#070803"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#f3e2a6" stop-opacity="0.34"/>
+      <stop offset="0.45" stop-color="#c2a45a" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f8e2"/>
+      <stop offset="0.6" stop-color="#c2d08c"/>
+      <stop offset="1" stop-color="#6c7e39"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#c98a3a"/>
+      <stop offset="0.5" stop-color="#f0d77f"/>
+      <stop offset="1" stop-color="#fffbe8"/>
+    </linearGradient>
+    <radialGradient id="flameCore" cx="50%" cy="62%" r="50%">
+      <stop offset="0" stop-color="#fffdf0"/>
+      <stop offset="0.45" stop-color="#f7dd8a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#c98a3a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="210" r="300" fill="url(#glow)"/>
+
+  <g fill="none" stroke-linecap="round">
+    <path d="M150 262 C 150 150, 260 78, 400 78 C 540 78, 650 150, 650 262" stroke="url(#ink)" stroke-width="2.4" opacity="0.9"/>
+    <path d="M108 300 C 108 156, 236 52, 400 52 C 564 52, 692 156, 692 300" stroke="url(#ink)" stroke-width="1.2" opacity="0.4" stroke-dasharray="3 11"/>
+    <path d="M196 318 C 196 210, 286 130, 400 130 C 514 130, 604 210, 604 318" stroke="url(#ink)" stroke-width="1" opacity="0.4"/>
+  </g>
+
+  <g fill="none" stroke="#c2d08c" stroke-width="1.2" opacity="0.35">
+    <path d="M150 262 C 190 280, 236 330, 250 400"/>
+    <path d="M650 262 C 610 280, 564 330, 550 400"/>
+  </g>
+
+  <g>
+    <ellipse cx="400" cy="188" rx="86" ry="110" fill="url(#flameCore)" opacity="0.35" filter="url(#soft)"/>
+    <path d="M400 116 C 440 176, 466 204, 462 248 C 458 290, 430 314, 400 314 C 370 314, 342 290, 338 248 C 334 204, 360 176, 400 116 Z" fill="url(#warm)" fill-opacity="0.75" stroke="#fff6d4" stroke-width="1.2" stroke-opacity="0.7"/>
+    <path d="M400 196 C 420 226, 430 244, 428 262 C 426 284, 414 298, 400 298 C 386 298, 374 284, 372 262 C 370 244, 380 226, 400 196 Z" fill="#fffdf0" fill-opacity="0.92"/>
+  </g>
+
+  <g stroke="#e9eed3" stroke-opacity="0.3" stroke-width="1">
+    <path d="M270 318 H 530"/>
+    <path d="M316 330 H 484" stroke-opacity="0.2"/>
+  </g>
+
+  <g fill="#f3e2a6" opacity="0.7">
+    <circle cx="244" cy="120" r="2.2"/><circle cx="560" cy="108" r="1.8"/><circle cx="640" cy="200" r="1.6"/><circle cx="160" cy="196" r="1.6"/><circle cx="400" cy="60" r="1.6"/><circle cx="496" cy="392" r="1.4"/><circle cx="300" cy="396" r="1.4"/>
+  </g>
+</svg>

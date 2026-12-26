@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { CollectionExplorer } from '@/components/CollectionExplorer'
 import type { CollectionItem } from '@/components/CollectionCard'
+import { ConceptStoriesRail, type ConceptStoryItem } from '@/components/ConceptStoriesRail'
 import { getAllConcepts, mediaLabels, type ConceptMedia } from '@/lib/concepts'
 import { faDigits, formatDate } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
@@ -40,6 +41,18 @@ export default function ConceptsPage() {
     meta: concept.galleryCount > 0 ? `${faDigits(concept.galleryCount)} قاب` : undefined
   }))
 
+  const storyItems: ConceptStoryItem[] = concepts
+    .filter((concept) => concept.storyCount > 0 && concept.cover)
+    .map((concept) => ({
+      slug: concept.slug,
+      title: concept.title,
+      href: `/concepts/${concept.slug}#story`,
+      image: concept.cover as string,
+      imageAlt: concept.coverAlt,
+      kicker: concept.storyKicker,
+      beats: concept.storyCount
+    }))
+
   return (
     <>
       <header className="page-head">
@@ -50,6 +63,8 @@ export default function ConceptsPage() {
           هر مفهوم را با هم می‌سازیم و بازتعریف می‌کنیم.
         </p>
       </header>
+
+      <ConceptStoriesRail items={storyItems} />
 
       <section className="section" aria-label="فهرست مفاهیم">
         {items.length > 0 ? (

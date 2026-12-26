@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="سه گوی نورانی روی یک محور عمودی و حلقه‌های هم‌مرکز؛ تصویری از هم‌خوانی ادعا، رفتار و تجربه">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e05"/>
+      <stop offset="0.55" stop-color="#141a0b"/>
+      <stop offset="1" stop-color="#070903"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0" stop-color="#b8c681" stop-opacity="0.36"/>
+      <stop offset="0.5" stop-color="#84974a" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3d8"/>
+      <stop offset="0.5" stop-color="#b8c681"/>
+      <stop offset="1" stop-color="#6c7e39"/>
+    </linearGradient>
+    <radialGradient id="bead" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f4f8e2"/>
+      <stop offset="0.45" stop-color="#c2d08c"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="225" r="300" fill="url(#glow)"/>
+
+  <line x1="400" y1="36" x2="400" y2="414" stroke="#b8c681" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <line x1="400" y1="36" x2="400" y2="414" stroke="url(#ink)" stroke-opacity="0.5" stroke-width="1" filter="url(#soft)"/>
+
+  <g fill="none" transform="translate(400 225)">
+    <circle r="64" stroke="url(#ink)" stroke-width="1.4" opacity="0.85"/>
+    <circle r="112" stroke="url(#ink)" stroke-width="1" opacity="0.55"/>
+    <circle r="162" stroke="url(#ink)" stroke-width="0.9" opacity="0.34" stroke-dasharray="3 10"/>
+    <circle r="214" stroke="url(#ink)" stroke-width="0.7" opacity="0.18"/>
+    <circle r="96" stroke="#d9c36a" stroke-width="0.8" opacity="0.5" stroke-dasharray="1 7" stroke-linecap="round"/>
+  </g>
+
+  <g>
+    <circle cx="400" cy="96" r="26" fill="url(#bead)" opacity="0.8"/>
+    <circle cx="400" cy="96" r="7" fill="#eef3d8"/>
+    <circle cx="400" cy="225" r="34" fill="url(#bead)" opacity="0.9"/>
+    <circle cx="400" cy="225" r="10" fill="#f4f8e2"/>
+    <circle cx="400" cy="354" r="26" fill="url(#bead)" opacity="0.8"/>
+    <circle cx="400" cy="354" r="7" fill="#eef3d8"/>
+  </g>
+
+  <g fill="none" stroke="#c2d08c" stroke-width="1" opacity="0.5">
+    <path d="M400 125 v70"/>
+    <path d="M400 259 v68"/>
+  </g>
+
+  <g fill="#d9c36a" opacity="0.7">
+    <circle cx="196" cy="150" r="2"/>
+    <circle cx="612" cy="132" r="1.6"/>
+    <circle cx="648" cy="300" r="2"/>
+    <circle cx="158" cy="314" r="1.6"/>
+    <circle cx="288" cy="70" r="1.4"/>
+    <circle cx="530" cy="382" r="1.4"/>
+  </g>
+</svg>

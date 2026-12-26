@@ -9,3 +9,9 @@ export const mediaLabels: Record<ConceptMedia, string> = {
   audio: 'صدا',
   mixed: 'تصویر و صدا'
 }
+
+/** One beat of a concept's short narrative, shown as a stepped story. */
+export interface ConceptStoryBeat {
+  title: string
+  text: string
+}

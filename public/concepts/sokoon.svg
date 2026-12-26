@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="سطحی آرام از آب با حلقه‌های هم‌مرکز و دو عمودِ مکث در مرکز؛ تصویری از سکون">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080d07"/>
+      <stop offset="0.55" stop-color="#101a0e"/>
+      <stop offset="1" stop-color="#050903"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="62%" r="55%">
+      <stop offset="0" stop-color="#b8c681" stop-opacity="0.3"/>
+      <stop offset="0.55" stop-color="#6f8a5a" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="horizon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#eef3d8" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#eef3d8"/>
+      <stop offset="1" stop-color="#eef3d8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3d8"/>
+      <stop offset="0.55" stop-color="#b8c681"/>
+      <stop offset="1" stop-color="#6c7e39"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="50%" cy="42%" r="55%">
+      <stop offset="0" stop-color="#fffbe8" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#d9c36a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="280" r="330" fill="url(#glow)"/>
+
+  <line x1="0" y1="252" x2="800" y2="252" stroke="url(#horizon)" stroke-width="1.6" opacity="0.8"/>
+  <circle cx="400" cy="118" r="76" fill="url(#moon)" opacity="0.7"/>
+  <circle cx="400" cy="118" r="30" fill="#fffbe8" fill-opacity="0.9"/>
+  <circle cx="400" cy="118" r="46" fill="none" stroke="#eef3d8" stroke-opacity="0.35" stroke-width="0.9" stroke-dasharray="2 7"/>
+
+  <g fill="none" transform="translate(400 252)">
+    <ellipse rx="60" ry="12" stroke="url(#ink)" stroke-width="1.8" opacity="0.9"/>
+    <ellipse rx="110" ry="22" stroke="url(#ink)" stroke-width="1.2" opacity="0.6"/>
+    <ellipse rx="168" ry="34" stroke="url(#ink)" stroke-width="1" opacity="0.42"/>
+    <ellipse rx="236" ry="48" stroke="url(#ink)" stroke-width="0.9" opacity="0.28" stroke-dasharray="3 10"/>
+    <ellipse rx="310" ry="64" stroke="url(#ink)" stroke-width="0.8" opacity="0.16"/>
+  </g>
+
+  <line x1="400" y1="252" x2="400" y2="404" stroke="#eef3d8" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round" filter="url(#soft)" opacity="0.5"/>
+  <g stroke="#f4f8e2" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <path d="M360 268 V 388"/><path d="M378 268 V 388"/><path d="M396 268 V 388"/><path d="M414 268 V 388"/><path d="M432 268 V 388"/>
+  </g>
+
+  <g transform="translate(400 186)">
+    <rect x="-40" y="-34" width="16" height="68" rx="5" fill="#f4f8e2" opacity="0.95"/>
+    <rect x="24" y="-34" width="16" height="68" rx="5" fill="#f4f8e2" opacity="0.95"/>
+    <circle r="70" fill="none" stroke="#d9c36a" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="1 9" stroke-linecap="round"/>
+  </g>
+
+  <g fill="none" stroke="#b8c681" stroke-opacity="0.35" stroke-width="1.2">
+    <path d="M84 300 C 150 290, 190 312, 250 302"/>
+    <path d="M550 302 C 610 312, 650 290, 716 300"/>
+    <path d="M120 350 C 180 342, 210 360, 260 352" stroke-opacity="0.22"/>
+    <path d="M540 352 C 590 360, 620 342, 680 350" stroke-opacity="0.22"/>
+  </g>
+
+  <g fill="#e9eed3" opacity="0.5">
+    <circle cx="140" cy="96" r="1.6"/><circle cx="660" cy="88" r="1.8"/><circle cx="700" cy="196" r="1.4"/><circle cx="108" cy="200" r="1.4"/><circle cx="220" cy="150" r="1.2"/><circle cx="590" cy="146" r="1.2"/>
+  </g>
+</svg>

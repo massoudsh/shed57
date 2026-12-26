@@ -3,9 +3,9 @@ import path from 'node:path'
 import matter from 'gray-matter'
 import { getPost, getPostSlugs, type PostMeta } from '@/lib/posts'
 import { detectMedia } from '@/lib/media-types'
-import { mediaLabels, type ConceptMedia } from '@/lib/concept-types'
+import { mediaLabels, type ConceptMedia, type ConceptStoryBeat } from '@/lib/concept-types'
 
-export { mediaLabels, type ConceptMedia }
+export { mediaLabels, type ConceptMedia, type ConceptStoryBeat }
 
 const conceptsDir = path.join(process.cwd(), 'content', 'concepts')
 
@@ -34,12 +34,17 @@ export interface ConceptMeta {
   media: ConceptMedia
   galleryTitle?: string
   galleryCount: number
+  /** Short narrative shown as a stepped story on the concept page. */
+  storyKicker?: string
+  storyTitle?: string
+  storyCount: number
   draft: boolean
 }
 
 export interface Concept extends ConceptMeta {
   content: string
   gallery: ConceptImage[]
+  story: ConceptStoryBeat[]
 }
 
 function resolveMedia(
@@ -76,6 +81,20 @@ function parseGallery(value: unknown): ConceptImage[] {
     .filter((image): image is ConceptImage => image !== null)
 }
 
+function parseStory(value: unknown): ConceptStoryBeat[] {
+  if (!Array.isArray(value)) return []
+  return value
+    .map((entry): ConceptStoryBeat | null => {
+      if (!entry || typeof entry !== 'object') return null
+      const record = entry as Record<string, unknown>
+      const title = str(record.title)
+      const text = str(record.text)
+      if (!title || !text) return null
+      return { title, text }
+    })
+    .filter((beat): beat is ConceptStoryBeat => beat !== null)
+}
+
 function readConceptFile(filename: string): Concept {
   const slug = filename.replace(/\.(md|mdx)$/, '')
   const raw = fs.readFileSync(path.join(conceptsDir, filename), 'utf8')
@@ -87,6 +106,7 @@ function readConceptFile(filename: string): Concept {
   const audio = typeof data.audio === 'string' ? data.audio : undefined
   const gallery = parseGallery(data.gallery)
   const firstFrame = gallery[0]
+  const story = parseStory(data.story)
 
   return {
     slug,
@@ -103,9 +123,13 @@ function readConceptFile(filename: string): Concept {
     media: resolveMedia(image, audio, gallery.length),
     galleryTitle: str(data.galleryTitle),
     galleryCount: gallery.length,
+    storyKicker: str(data.storyKicker),
+    storyTitle: str(data.storyTitle),
+    storyCount: story.length,
     draft: data.draft === true,
     content,
-    gallery
+    gallery,
+    story
   }
 }
 
@@ -124,7 +148,7 @@ function readAll(): Concept[] {
 }
 
 export function getAllConcepts(): ConceptMeta[] {
-  return readAll().map(({ content: _content, gallery: _gallery, ...meta }) => meta)
+  return readAll().map(({ content: _content, gallery: _gallery, story: _story, ...meta }) => meta)
 }
 
 export function getConcept(slug: string): Concept | null {

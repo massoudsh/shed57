@@ -9468,3 +9468,442 @@ svg {
     animation: none;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   Concept storytelling layer — story bubbles rail on /concepts and
+   the stepped narrative panel on each concept page. Appended last so
+   it sits on top of the olive frame layer.
+   ══════════════════════════════════════════════════════════════ */
+
+.concept-stories {
+  margin-top: clamp(28px, 4vw, 46px);
+}
+
+.concept-stories__head {
+  margin-bottom: 14px;
+}
+
+.concept-stories__title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.concept-stories__lede {
+  max-width: 40rem;
+  margin: 8px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: var(--text-dim);
+}
+
+.concept-stories__rail {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 8px 2px 16px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--olive-soft-border) transparent;
+}
+
+.concept-stories__rail::-webkit-scrollbar {
+  height: 6px;
+}
+
+.concept-stories__rail::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--olive-soft-border);
+}
+
+.concept-stories__item {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.story-bubble {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 108px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+.story-bubble__ring {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  padding: 3px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 210deg,
+    var(--olive-300),
+    #d9c36a 34%,
+    var(--olive-600) 58%,
+    var(--olive-200) 80%,
+    var(--olive-300)
+  );
+  box-shadow: 0 12px 26px rgba(2, 4, 0, 0.4), 0 0 22px rgba(132, 151, 74, 0.22);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease),
+    filter 0.4s var(--ease);
+}
+
+.story-bubble__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--olive-night);
+}
+
+.story-bubble__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.story-bubble__title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: color 0.3s var(--ease);
+}
+
+.story-bubble__kicker {
+  font-size: 0.68rem;
+  line-height: 1.3;
+  color: var(--text-faint);
+}
+
+.story-bubble:hover .story-bubble__ring,
+.story-bubble:focus-visible .story-bubble__ring {
+  transform: scale(1.06) rotate(5deg);
+  filter: brightness(1.07);
+  box-shadow: 0 18px 34px rgba(2, 4, 0, 0.46), 0 0 30px rgba(184, 198, 129, 0.34);
+}
+
+.story-bubble:hover .story-bubble__title,
+.story-bubble:focus-visible .story-bubble__title {
+  color: var(--olive-accent);
+}
+
+/* ── Stepped narrative panel on a concept page ───────────────── */
+
+.concept-story {
+  position: relative;
+  margin: 0 0 28px;
+  padding: clamp(18px, 3vw, 26px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--olive-soft-border);
+  background: linear-gradient(
+    150deg,
+    rgba(132, 151, 74, 0.2),
+    rgba(84, 99, 44, 0.1) 48%,
+    rgba(10, 14, 5, 0.28)
+  );
+  scroll-margin-top: 96px;
+}
+
+.concept-story__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.concept-story__head .eyebrow {
+  margin-bottom: 8px;
+}
+
+.concept-story__title {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.4vw, 1.38rem);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.concept-story__count {
+  flex: 0 0 auto;
+  padding-top: 4px;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+}
+
+.concept-story__progress {
+  display: flex;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.concept-story__progress > li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.concept-story__segment {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.concept-story__segment::before {
+  content: '';
+  position: absolute;
+  inset: 7px 0;
+  border-radius: 999px;
+  background: var(--olive-soft);
+}
+
+.concept-story__segment-fill {
+  position: absolute;
+  inset: 7px 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--olive-400), var(--olive-200));
+  transform-origin: right center;
+  transform: scaleX(0);
+  transition: transform 0.5s var(--ease), opacity 0.4s var(--ease);
+}
+
+.concept-story__segment[data-state='past'] .concept-story__segment-fill {
+  transform: scaleX(1);
+  opacity: 0.5;
+}
+
+.concept-story__segment[data-state='current'] .concept-story__segment-fill {
+  transform: scaleX(1);
+}
+
+.concept-story__segment:focus-visible {
+  outline: 2px solid var(--olive-300);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.concept-story__stage {
+  min-height: 9.5rem;
+  padding: clamp(14px, 2.4vw, 20px) 0 4px;
+}
+
+.concept-story__beat {
+  animation: concept-story-in 0.45s var(--ease) both;
+}
+
+@keyframes concept-story-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.concept-story__num {
+  display: block;
+  margin-bottom: 4px;
+  font-size: clamp(2rem, 5.5vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1;
+  color: color-mix(in srgb, var(--olive-300) 24%, transparent);
+  -webkit-text-stroke: 1px var(--olive-400);
+  font-variant-numeric: tabular-nums;
+}
+
+.concept-story__beat-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.12rem, 2.4vw, 1.36rem);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.concept-story__beat-text {
+  max-width: 44rem;
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 2;
+  color: var(--text-dim);
+}
+
+.concept-story__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+}
+
+.concept-story__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--olive-chip-border);
+  background: var(--olive-chip-bg);
+  color: var(--olive-chip-ink);
+  font-family: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease),
+    transform 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+
+.concept-story__nav:hover:not(:disabled) {
+  border-color: var(--olive-300);
+  background: color-mix(in srgb, var(--olive-400) 30%, transparent);
+  transform: translateY(-1px);
+}
+
+.concept-story__nav:focus-visible {
+  outline: 2px solid var(--olive-300);
+  outline-offset: 2px;
+}
+
+.concept-story__nav:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.concept-story__nav[data-kind='restart'] {
+  border-color: var(--olive-300);
+}
+
+.concept-story__dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.concept-story__dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--olive-soft-border);
+  cursor: pointer;
+  transition: width 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+.concept-story__dot[data-state='past'] {
+  background: var(--olive-500);
+}
+
+.concept-story__dot[data-state='current'] {
+  width: 22px;
+  background: var(--olive-300);
+}
+
+.concept-story__dot:focus-visible {
+  outline: 2px solid var(--olive-300);
+  outline-offset: 3px;
+}
+
+/* Light theme surfaces */
+:root[data-theme='light'] .story-bubble__frame {
+  background: #ffffff;
+}
+
+:root[data-theme='light'] .story-bubble__ring {
+  box-shadow: 0 10px 22px rgba(58, 70, 24, 0.16), 0 0 18px rgba(132, 151, 74, 0.14);
+}
+
+:root[data-theme='light'] .concept-story {
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.82),
+    rgba(240, 244, 220, 0.62) 48%,
+    rgba(224, 232, 194, 0.42)
+  );
+}
+
+:root[data-theme='light'] .concept-story__num {
+  color: color-mix(in srgb, var(--olive-500) 22%, transparent);
+  -webkit-text-stroke-color: var(--olive-600);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .story-bubble__frame {
+    background: #ffffff;
+  }
+
+  :root:not([data-theme='dark']) .story-bubble__ring {
+    box-shadow: 0 10px 22px rgba(58, 70, 24, 0.16), 0 0 18px rgba(132, 151, 74, 0.14);
+  }
+
+  :root:not([data-theme='dark']) .concept-story {
+    background: linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.82),
+      rgba(240, 244, 220, 0.62) 48%,
+      rgba(224, 232, 194, 0.42)
+    );
+  }
+
+  :root:not([data-theme='dark']) .concept-story__num {
+    color: color-mix(in srgb, var(--olive-500) 22%, transparent);
+    -webkit-text-stroke-color: var(--olive-600);
+  }
+}
+
+@media (max-width: 520px) {
+  .concept-story {
+    padding: 16px;
+  }
+
+  .concept-story__dots {
+    display: none;
+  }
+
+  .concept-story__nav {
+    padding: 8px 14px;
+  }
+
+  .story-bubble {
+    width: 96px;
+  }
+
+  .story-bubble__ring {
+    width: 78px;
+    height: 78px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concept-story__beat {
+    animation: none;
+  }
+
+  .story-bubble__ring,
+  .concept-story__segment-fill,
+  .concept-story__dot,
+  .concept-story__nav {
+    transition: none;
+  }
+}

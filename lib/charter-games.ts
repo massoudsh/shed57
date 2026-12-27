@@ -568,6 +568,105 @@ export function bargainRange({ d1, d2 }: BargainParams): { min: number; max: num
 }
 
 /* ────────────────────────────────────────────────────────────────
+   8. مهمان ناخوانده — volunteer's dilemma (n-player)
+   ──────────────────────────────────────────────────────────────── */
+
+export interface WatchParams {
+  /** Number of villagers who could notice the stranger. */
+  n: number
+  /** Probability each villager notices the stranger. */
+  p: number
+  /** Personal cost of being the one who raises the alarm. */
+  cost: number
+  /** Value to the village of raising the alarm in time. */
+  benefit: number
+}
+
+const clamp01 = (value: number): number => Math.max(0, Math.min(1, value))
+
+/**
+ * Symmetric mixed-strategy equilibrium probability that a villager who
+ * noticed the stranger raises the alarm. Each volunteer pays `cost` and the
+ * village gets `benefit`; if nobody volunteers everyone gets 0. Indifference
+ * gives (1 − q)^(n−1) = cost / benefit, so q = 1 − (cost / benefit)^(1/(n−1)).
+ * When the cost matches or exceeds the benefit, nobody volunteers.
+ */
+export function watchVolunteerProb({ n, cost, benefit }: WatchParams): number {
+  const players = Math.max(2, Math.round(n))
+  if (benefit <= cost + EPS) return 0
+  const ratio = clamp01(cost / benefit)
+  return 1 - Math.pow(ratio, 1 / (players - 1))
+}
+
+/** Probability at least one villager actually raises the alarm. */
+export function watchAlarmProb(params: WatchParams): number {
+  const players = Math.max(2, Math.round(params.n))
+  const q = watchVolunteerProb(params)
+  const p = clamp01(params.p)
+  return 1 - Math.pow(1 - p * q, players)
+}
+
+/** Probability nobody even notices the stranger: (1 − p)^n. */
+export function watchUnseenProb({ n, p }: Pick<WatchParams, 'n' | 'p'>): number {
+  const players = Math.max(2, Math.round(n))
+  return Math.pow(1 - clamp01(p), players)
+}
+
+/** Expected number of people who notice and volunteer: n·p·q. */
+export function watchExpectedVolunteers(params: WatchParams): number {
+  const players = Math.max(2, Math.round(params.n))
+  return players * clamp01(params.p) * watchVolunteerProb(params)
+}
+
+/** Expected net value to the village: benefit × P(alarm) − cost × E[volunteers]. */
+export function watchSocialPayoff(params: WatchParams): number {
+  return (
+    params.benefit * watchAlarmProb(params) -
+    params.cost * watchExpectedVolunteers(params)
+  )
+}
+
+/* ────────────────────────────────────────────────────────────────
+   9. کیسه طلا — ultimatum game
+   ──────────────────────────────────────────────────────────────── */
+
+export interface UltimatumParams {
+  /** Share of the bag Max offers to the other person (0..1). */
+  offer: number
+  /** Minimum share the other person accepts before dignity kicks in (0..1). */
+  threshold: number
+}
+
+export interface UltimatumOutcome {
+  accepted: boolean
+  proposer: number
+  responder: number
+  total: number
+}
+
+export function ultimatumAccepted({ offer, threshold }: UltimatumParams): boolean {
+  return offer + EPS >= threshold
+}
+
+/** Payoffs of the split if accepted; both get 0 when the offer is rejected. */
+export function ultimatumOutcome(params: UltimatumParams): UltimatumOutcome {
+  const accepted = ultimatumAccepted(params)
+  const offer = clamp01(params.offer)
+  if (!accepted) return { accepted: false, proposer: 0, responder: 0, total: 0 }
+  return { accepted: true, proposer: 1 - offer, responder: offer, total: 1 }
+}
+
+/** Cheapest offer Max can make that still clears the other side's threshold. */
+export function ultimatumBestOffer(threshold: number): number {
+  return clamp01(threshold)
+}
+
+/** Max's payoff at that cheapest accepted offer. */
+export function ultimatumBestProposerShare(threshold: number): number {
+  return 1 - ultimatumBestOffer(threshold)
+}
+
+/* ────────────────────────────────────────────────────────────────
    Scenario index — shared by the charter lab and the playbook card
    ──────────────────────────────────────────────────────────────── */
 
@@ -579,6 +678,8 @@ export type CharterGameId =
   | 'mycelium'
   | 'entourage'
   | 'bargain'
+  | 'stranger'
+  | 'goldbag'
 
 export interface CharterGameMeta {
   id: CharterGameId
@@ -591,7 +692,7 @@ export interface CharterGameMeta {
   principle: { num: string; title: string; href: string }
   image: { src: string; alt: string }
   /** Recognisable players shown as small avatars next to the scenario. */
-  cast?: { name: string; role: string; avatar: string; alt: string }[]
+  cast?: { name: string; role?: string; avatar: string; alt: string }[]
 }
 
 export const charterGames: CharterGameMeta[] = [
@@ -599,7 +700,7 @@ export const charterGames: CharterGameMeta[] = [
     id: 'limo',
     index: '۰۱',
     kicker: 'دوراهی زندانی · تکرارشونده',
-    title: 'لیموزینِ شیشه‌دودی',
+    title: 'ماه بعد هم می‌بینمت',
     family: 'دوراهی زندانی',
     principle: { num: '۲', title: 'شفافیت رادیکال', href: '#communication' },
     image: {
@@ -609,7 +710,6 @@ export const charterGames: CharterGameMeta[] = [
     cast: [
       {
         name: 'مکس',
-        role: 'رئیس گربه‌ها',
         avatar: '/rama/cast-max.jpg',
         alt: 'چهرهٔ مکس، گربهٔ نارنجی با کت‌وشلوار و قلادهٔ طلایی Max'
       },
@@ -660,7 +760,7 @@ export const charterGames: CharterGameMeta[] = [
     principle: { num: '۱۱', title: 'دایرهٔ اجتماعی', href: '#social' },
     image: {
       src: '/rama/max-boss-cat.jpg',
-      alt: 'مکس، رئیس گربه‌های پولدار، با کت‌وشلوار مشکی و پاپیون و پلاک طلایی Max روی قلاده؛ گربه‌های دیگر پشت سرش تعظیم می‌کنند.'
+      alt: 'مکس، گربهٔ نارنجی با کت‌وشلوار مشکی و پاپیون و پلاک طلایی Max روی قلاده؛ گربه‌های دیگر با کت‌وشلوار مشکی پشت سرش تعظیم می‌کنند.'
     }
   },
   {
@@ -698,5 +798,44 @@ export const charterGames: CharterGameMeta[] = [
       src: '/rama/rich-cats-limousine.jpg',
       alt: 'سه گربهٔ پولدار با کت‌وشلوار مشکی و عینک آفتابی داخل لیموزین؛ یکی جام شامپاین را بالا گرفته، یکی به ساعت مچی طلایی نگاه می‌کند و سومی لمیده روی صندلی چرمی است؛ بطری شامپاین در سطل یخ و نور نئون شهر از پنجره پیداست.'
     }
+  },
+  {
+    id: 'stranger',
+    index: '۰۸',
+    kicker: 'معضل داوطلب · هشدار زودهنگام',
+    title: 'کسی متوجه نمی‌شود',
+    family: 'معضل داوطلب',
+    principle: { num: '۶', title: 'سیگنال‌های هشدار زودهنگام', href: '#conflict' },
+    image: {
+      src: '/rama/passerby-village.jpg',
+      alt: 'رهگذر با چفیهٔ شطرنجی، عینک آفتابی و پیراهن زیتونی کنار گربه‌ای سیاه با کلاه و کراوات قرمز روی تپه‌ای مشرف به دهکده نشسته؛ دهکده با خانه‌های کاشی‌سرخ، چادرهای رنگارنگ، قلعه‌ای بر تپه و رودخانه‌ای در دوردست زیر نور غروب پیداست.'
+    },
+    cast: [
+      {
+        name: 'رهگذر',
+        role: 'خودم',
+        avatar: '/rama/cast-passerby.jpg',
+        alt: 'چهرهٔ رهگذر با عینک آفتابی و چفیهٔ شطرنجی'
+      }
+    ]
+  },
+  {
+    id: 'goldbag',
+    index: '۰۹',
+    kicker: 'اولتیماتوم · کرامت و سهم',
+    title: 'کیسهٔ طلا',
+    family: 'اولتیماتوم',
+    principle: { num: '۸', title: 'اصل کرامت', href: '#identity' },
+    image: {
+      src: '/rama/cast-max.jpg',
+      alt: 'چهرهٔ مکس، گربهٔ نارنجی با کت‌وشلوار مشکی، پاپیون و قلادهٔ طلایی Max'
+    },
+    cast: [
+      {
+        name: 'مکس',
+        avatar: '/rama/cast-max.jpg',
+        alt: 'چهرهٔ مکس، گربهٔ نارنجی با کت‌وشلوار و قلادهٔ طلایی Max'
+      }
+    ]
   }
 ]

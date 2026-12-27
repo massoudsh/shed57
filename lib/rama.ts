@@ -41,7 +41,7 @@ export interface RamaArtwork {
   width: number
   height: number
   alt: string
-  /** Featured plate on the home showcase (the boss, Max). */
+  /** Featured plate on the home showcase (Max). */
   feature?: boolean
 }
 
@@ -59,7 +59,7 @@ const artwork = (src: string, alt: string, feature = false): RamaArtwork => ({
 export const ramaShowcase: RamaArtwork[] = [
   artwork(
     '/rama/max-boss-cat.jpg',
-    'مکس، رئیس گربه‌های پولدار، با کت‌وشلوار مشکی و پاپیون؛ روی قلادهٔ طلایی‌اش پلاکی با نام Max نشسته و گربه‌های دیگر با کت‌وشلوار مشکی پشت سرش تعظیم می‌کنند.',
+    'مکس، گربهٔ نارنجی با کت‌وشلوار مشکی و پاپیون؛ روی قلادهٔ طلایی‌اش پلاکی با نام Max نشسته و گربه‌های دیگر با کت‌وشلوار مشکی پشت سرش تعظیم می‌کنند.',
     true
   ),
   artwork(

@@ -35,8 +35,17 @@ import {
   signalPosterior,
   signalRegime,
   signalSigners,
-  transparencyGame
+  transparencyGame,
+  ultimatumBestOffer,
+  ultimatumBestProposerShare,
+  ultimatumOutcome,
+  watchAlarmProb,
+  watchExpectedVolunteers,
+  watchSocialPayoff,
+  watchUnseenProb,
+  watchVolunteerProb
 } from '@/lib/charter-games'
+import { faDigits } from '@/lib/persian'
 import type {
   Analysis2x2,
   CharterGameMeta,
@@ -252,7 +261,7 @@ function ScenarioHead({
                 />
                 <span className="gt-cast__text">
                   <strong className="gt-cast__name">{person.name}</strong>
-                  <span className="gt-cast__role">{person.role}</span>
+                  {person.role ? <span className="gt-cast__role">{person.role}</span> : null}
                 </span>
               </li>
             ))}
@@ -826,7 +835,7 @@ function NameplateScenario({ meta }: { meta: CharterGameMeta }) {
     <div className="gt-scene">
       <ScenarioHead meta={meta} players="نوع متعهد و نوع مردد؛ ناظر: مشتری‌ها">
         <p>
-          مکس، رئیس گربه‌های پولدار، پلاک طلایی‌اش را از قلاده آویزان کرده: Max. مشتری‌ها پلاک
+          مکس پلاک طلایی‌اش را از قلاده آویزان کرده: Max. مشتری‌ها پلاک
           را می‌بینند و به تعهد صاحبش اعتماد می‌کنند. اما اگر پلاک برای هر کسی ارزان باشد، همه
           می‌آویزند و پلاک دیگر خبری نمی‌آورد؛ و اگر برای همه گران باشد، هیچ‌کس نمی‌گیرد.
         </p>
@@ -1424,6 +1433,306 @@ function BargainScenario({ meta }: { meta: CharterGameMeta }) {
   )
 }
 
+/* ── 8. رهگذر — معضل داوطلب ──────────────────────────────────── */
+
+function StrangerScenario({ meta }: { meta: CharterGameMeta }) {
+  const [n, setN] = useState(5)
+  const [p, setP] = useState(0.5)
+  const [cost, setCost] = useState(3)
+  const [benefit, setBenefit] = useState(10)
+
+  const params = { n, p, cost, benefit }
+  const q = watchVolunteerProb(params)
+  const alarm = watchAlarmProb(params)
+  const unseen = watchUnseenProb(params)
+  const volunteers = watchExpectedVolunteers(params)
+  const social = watchSocialPayoff(params)
+  const viable = benefit > cost
+  const tone: Tone = !viable ? 'bad' : alarm >= 0.5 ? 'good' : 'warn'
+
+  return (
+    <div className="gt-scene">
+      <ScenarioHead meta={meta} players="اهالی دهکده (n نفر): هشدار بدهند یا سکوت کنند">
+        <p>
+          رهگذری وارد دهکده می‌شود و هر کس ممکن است او را ببیند. اگر دست‌کم یک نفر هشدار دهد،
+          دهکده به‌موقع آماده می‌شود؛ اما هر کس که هشدار دهد هزینهٔ شخصی می‌پردازد: سرزنش،
+          بی‌اعتنایی یا حرف‌های «این‌ها توهم‌های پیرزن است». اگر هیچ‌کس هشدار ندهد، همه چیز به
+          عادت همیشگی برمی‌گردد تا وقتی دیر شده باشد.
+        </p>
+        <p>
+          این معضل داوطلب است. هرچه اهالی بیشتر باشند، هر نفر راحت‌تر با خودش می‌گوید «یکی
+          دیگر می‌بیند و هشدار می‌دهد». همین پخش‌شدن مسئولیت، احتمال هشدار را کم می‌کند — نه
+          بی‌خیالی مردم را بیشتر.
+        </p>
+      </ScenarioHead>
+
+      <div className="gt-scene__body">
+        <div className="gt-controls">
+          <h4 className="gt-block__title">اهرم‌های بازی</h4>
+          <Slider
+            id="stranger-n"
+            label="تعداد اهالی (n)"
+            value={n}
+            min={2}
+            max={12}
+            step={1}
+            display={`${faNum(n, 0)} نفر`}
+            hint="چند نفر می‌توانند رهگذر را ببینند و تصمیم بگیرند؟"
+            onChange={setN}
+          />
+          <Slider
+            id="stranger-p"
+            label="احتمال دیدن رهگذر (p)"
+            value={p}
+            min={0.1}
+            max={0.9}
+            step={0.05}
+            display={faPercent(p)}
+            hint="هر نفر با چه احتمالی اصلاً متوجه ورود او می‌شود؟"
+            onChange={setP}
+          />
+          <Slider
+            id="stranger-cost"
+            label="هزینهٔ هشدار برای هر نفر (c)"
+            value={cost}
+            min={1}
+            max={8}
+            step={0.5}
+            display={faNum(cost)}
+            hint="چقدر برای یک نفر هزینه دارد که حرفش را بزند؟"
+            onChange={setCost}
+          />
+          <Slider
+            id="stranger-benefit"
+            label="ارزش نجات دهکده (B)"
+            value={benefit}
+            min={4}
+            max={15}
+            step={0.5}
+            display={faNum(benefit)}
+            hint="اگر هشدار به‌موقع برسد، چقدر برای دهکده ارزش دارد؟"
+            onChange={setBenefit}
+          />
+          <Verdict
+            tone={tone}
+            title={
+              !viable
+                ? 'هیچ‌کس داوطلب نمی‌شود'
+                : alarm >= 0.5
+                  ? 'هشدار ممکن است، ولی بی‌صاحب'
+                  : 'سکوت جمعی محتمل‌تر است'
+            }
+          >
+            {!viable
+              ? `هزینهٔ هشدار (${faNum(cost)}) از ارزش نجات (${faNum(benefit)}) کمتر نیست؛ پس حتی اگر کسی ببیند، هشدار دادن به نفع او نیست. در تعادل هیچ‌کس هشدار نمی‌دهد و احتمال هشدار صفر است.`
+              : `وقتی هر نفر با احتمال ${faPercent(p)} رهگذر را ببیند، در تعادل آمیخته هر کدام از کسانی که دیده‌اند با احتمال ${faPercent(q, 1)} هشدار می‌دهند. احتمال اینکه دست‌کم یک هشدار به دهکده برسد ${faPercent(alarm, 1)} و احتمال اینکه هیچ‌کس حتی نبیند ${faPercent(unseen, 1)} است.`}
+          </Verdict>
+        </div>
+
+        <div className="gt-results">
+          <div className="gt-stats">
+            <Stat
+              label="احتمال رسیدن هشدار"
+              value={faPercent(alarm, 1)}
+              tone={tone}
+              note="دست‌کم یک نفر هشدار می‌دهد"
+            />
+            <Stat
+              label="احتمال دیده نشدن رهگذر"
+              value={faPercent(unseen, 1)}
+              note={`(۱ − p) به قوت ${faNum(n, 0)}`}
+            />
+            <Stat
+              label="احتمال هشدار هر بیننده"
+              value={faPercent(q, 1)}
+              note="در تعادل آمیخته"
+            />
+          </div>
+
+          <div className="gt-stats gt-stats--compact">
+            <Stat
+              label="داوطلب مورد انتظار"
+              value={`${faNum(volunteers, 2)} نفر`}
+              note="n × p × q"
+            />
+            <Stat
+              label="ارزش خالص مورد انتظار دهکده"
+              value={faNum(social)}
+              tone={tone}
+              note="B × احتمال هشدار − c × داوطلبان"
+            />
+            <Stat
+              label="نسبت هزینه به فایده"
+              value={benefit > 0 ? faPercent(cost / benefit, 1) : '—'}
+              note="هرچه کمتر، داوطلبانه‌تر"
+            />
+          </div>
+
+          <div className="gt-viz">
+            <h4 className="gt-block__title">سرنوشت رهگذر در نگاه دهکده</h4>
+            <BarRow
+              label="دست‌کم یک هشدار می‌رسد"
+              value={alarm}
+              max={1}
+              display={faPercent(alarm, 1)}
+              tone={tone}
+            />
+            <BarRow
+              label="هر بیننده هشدار می‌دهد"
+              value={q}
+              max={1}
+              display={faPercent(q, 1)}
+            />
+            <BarRow
+              label="هیچ‌کس او را نمی‌بیند"
+              value={unseen}
+              max={1}
+              display={faPercent(unseen, 1)}
+              tone="warn"
+            />
+          </div>
+        </div>
+      </div>
+
+      <Rule>
+        هشدار را به «همه» نسپارید؛ به یک نفر مشخص با کانال روشن و کم‌هزینه بسپارید تا گفتنش
+        گران نباشد. هرچه تعداد ناظران بیشتر و مسئولیت مبهم‌تر شود، احتمال اینکه کسی حرف بزند
+        کمتر می‌شود. نشانه‌های زودهنگام را عمومی کنید تا «توهم پیرزن» به هزینهٔ شخصی یک نفر
+        تبدیل نشود.
+      </Rule>
+    </div>
+  )
+}
+
+/* ── 9. کیسهٔ طلا — بازی اولتیماتوم ───────────────────────────── */
+
+function GoldbagScenario({ meta }: { meta: CharterGameMeta }) {
+  const [offer, setOffer] = useState(0.3)
+  const [threshold, setThreshold] = useState(0.4)
+
+  const outcome = ultimatumOutcome({ offer, threshold })
+  const bestOffer = ultimatumBestOffer(threshold)
+  const bestShare = ultimatumBestProposerShare(threshold)
+  const overpaying = outcome.accepted && offer > bestOffer + 0.01
+  const tone: Tone = !outcome.accepted ? 'bad' : overpaying ? 'warn' : 'good'
+
+  return (
+    <div className="gt-scene">
+      <ScenarioHead meta={meta} players="مکس (پیشنهاددهنده) و طرف مقابل (پذیرنده)">
+        <p>
+          مکس کیسهٔ طلا را روی میز می‌گذارد و به یک نفر پیشنهاد می‌دهد: این سهم تو، بقیه مال
+          من. طرف مقابل می‌تواند بپذیرد یا رد کند؛ اگر رد کند، هیچ‌کس چیزی نمی‌برد و کیسه بسته
+          می‌ماند. مکس فکر می‌کند چون او کیف را دارد، اهرم دستِ اوست — اما تصمیم آخر با کسی
+          است که حاضر نیست سهم تحقیرآمیز را بپذیرد.
+        </p>
+        <p>
+          این بازی اولتیماتوم است. اگر پذیرنده فقط پول را بسنجد، هر مقدار مثبتی را قبول می‌کند و
+          پیشنهاددهنده می‌تواند تقریباً همهٔ کیسه را برای خودش نگه دارد. اما وقتی «کف کرامت»
+          بالاتر از صفر است، ارزان‌ترین پیشنهادِ قابل‌قبول هم بالا می‌رود؛ حتی اگر رد کردن برای
+          پذیرنده صفر باشد.
+        </p>
+      </ScenarioHead>
+
+      <div className="gt-scene__body">
+        <div className="gt-controls">
+          <h4 className="gt-block__title">اهرم‌های بازی</h4>
+          <Slider
+            id="goldbag-offer"
+            label="پیشنهاد مکس (سهم طرف مقابل)"
+            value={offer}
+            min={0}
+            max={0.9}
+            step={0.05}
+            display={faPercent(offer)}
+            hint="مکس از کیسه چقدر به طرف مقابل می‌دهد؟"
+            onChange={setOffer}
+          />
+          <Slider
+            id="goldbag-threshold"
+            label="کف پذیرش طرف مقابل"
+            value={threshold}
+            min={0}
+            max={0.8}
+            step={0.05}
+            display={faPercent(threshold)}
+            hint="زیر این مقدار، پیشنهاد را تحقیرآمیز می‌بیند و رد می‌کند."
+            onChange={setThreshold}
+          />
+          <ThresholdMeter
+            value={offer}
+            max={1}
+            threshold={threshold}
+            valueLabel={`پیشنهاد مکس: ${faPercent(offer)}`}
+            thresholdLabel={`کف پذیرش: ${faPercent(threshold)}`}
+            tone={tone}
+          />
+          <Verdict
+            tone={tone}
+            title={
+              !outcome.accepted
+                ? 'پیشنهاد رد می‌شود'
+                : overpaying
+                  ? 'قبول می‌شود، ولی بیش از لازم می‌دهد'
+                  : 'پیشنهاد قبول می‌شود'
+            }
+          >
+            {!outcome.accepted
+              ? `طرف مقابل پیشنهاد ${faPercent(offer)} را کمتر از کف کرامتش (${faPercent(threshold)}) می‌داند و ترجیح می‌دهد صفر بگیرد تا آن را بپذیرد. در نتیجه مکس هم صفر می‌برد؛ کیف طلا وقتی به تحقیر برسد، دست‌خالی می‌شود.`
+              : `قبول می‌شود: مکس ${faPercent(outcome.proposer)} و طرف مقابل ${faPercent(outcome.responder)} از کیسه را می‌گیرند. ارزان‌ترین پیشنهادِ قابل‌قبول ${faPercent(bestOffer)} است؛ هر سکه بیشتر از آن فقط سود مکس را کم می‌کند، بدون اینکه چیزی بخرد.`}
+          </Verdict>
+        </div>
+
+        <div className="gt-results">
+          <div className="gt-stats">
+            <Stat
+              label="پیشنهاد مکس"
+              value={faPercent(offer)}
+              note={`کف پذیرش: ${faPercent(threshold)}`}
+            />
+            <Stat
+              label="سهم مکس"
+              value={faPercent(outcome.proposer)}
+              tone={tone}
+              note="اگر پیشنهاد قبول شود"
+            />
+            <Stat
+              label="سهم طرف مقابل"
+              value={faPercent(outcome.responder)}
+              note="اگر پیشنهاد قبول شود"
+            />
+          </div>
+
+          <div className="gt-stats gt-stats--compact">
+            <Stat
+              label="بهترین پیشنهاد برای مکس"
+              value={faPercent(bestOffer)}
+              note="ارزان‌ترین پیشنهاد قابل‌قبول"
+            />
+            <Stat
+              label="سهم مکس در آن پیشنهاد"
+              value={faPercent(bestShare)}
+              note="۱ − کف پذیرش"
+            />
+            <Stat
+              label="وضعیت"
+              value={outcome.accepted ? 'قبول' : 'رد'}
+              tone={tone}
+              note={overpaying ? 'می‌شد کمتر داد' : undefined}
+            />
+          </div>
+        </div>
+      </div>
+
+      <Rule>
+        پیشنهاد فقط وقتی پذیرفته می‌شود که به کف کرامت طرف مقابل برسد، نه فقط وقتی از صفر
+        بیشتر باشد. کسی که کیف طلا را دارد به‌ظاهر قدرت را در دست دارد، اما کف پذیرشِ طرف
+        مقابل سقف سود او را تعیین می‌کند. پیش از آزمودن آدم‌ها با کیسهٔ طلا، بدانید که رد شدن
+        پیشنهاد برای شما هم صفر می‌سازد.
+      </Rule>
+    </div>
+  )
+}
+
 /* ── Lab shell ─────────────────────────────────────────────────── */
 
 function renderScenario(meta: CharterGameMeta) {
@@ -1442,6 +1751,10 @@ function renderScenario(meta: CharterGameMeta) {
       return <EntourageScenario meta={meta} />
     case 'bargain':
       return <BargainScenario meta={meta} />
+    case 'stranger':
+      return <StrangerScenario meta={meta} />
+    case 'goldbag':
+      return <GoldbagScenario meta={meta} />
   }
 }
 
@@ -1472,7 +1785,7 @@ export function CharterGames() {
       <header className="gt-head">
         <span className="eyebrow">آزمایشگاه تعادل · نظریهٔ بازی‌ها</span>
         <h2 id="games-title" className="gt-head__title">
-          هفت بازی از دنیای راما
+          {faDigits(charterGames.length)} بازی از دنیای راما
         </h2>
         <p className="gt-head__lede">
           هر سناریو یک بازی کلاسیک را به یک تصمیم واقعی شرکا وصل می‌کند. اهرم‌ها را جابه‌جا
@@ -1556,8 +1869,9 @@ export function CharterGames() {
             <p>
               هر سناریو یک اهرم مشخص دارد: تکرار و سابقه (لیموزین)، آستانهٔ باور (گنبد)، هزینهٔ
               تصادف و جریمهٔ عقب‌نشینی (خیابان)، هزینهٔ افتراقی سیگنال (پلاک)، بازرسی و جریمه
-              (باغچه)، مهلت خروج (فرش قرمز)، گزینهٔ بیرونی (ماه). تغییر نیت بدون تغییر این
-              اهرم‌ها معمولاً به همان تعادل برمی‌گردد.
+              (باغچه)، مهلت خروج (فرش قرمز)، گزینهٔ بیرونی (ماه)، مسئولیت مشخص و کم‌هزینهٔ هشدار
+              (رهگذر) و کف کرامت طرف مقابل (کیسهٔ طلا). تغییر نیت بدون تغییر این اهرم‌ها معمولاً
+              به همان تعادل برمی‌گردد.
             </p>
           </article>
           <article className="gt-synthesis__card">

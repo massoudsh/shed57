@@ -228,10 +228,14 @@ The visual language is documented in the "شیشه، نور، عمق" post. In s
 - one light direction: shadows fall down-right, highlights sit up-left
 - depth through layered `translateZ` and slow float
 - colour only in the ambient field, never in body text
-- the current skin is "Ramaland": deep violet night, acid lime, electric cyan, hot
-  magenta and amber, with SVG scene art in `components/RamaArt.tsx`, drifting spores
-  and a ringworld arc in `components/RamaAmbient.tsx`; `components/RamaArt` powers the
-  `/rama` chapters, while the home hero orbits planets in `components/OrbitalField.tsx`
+- the base skin is "Ramaland" (deep violet night, acid lime, electric cyan, hot
+  magenta and amber); the last layer of `app/globals.css` is the «قاب کارتونی»
+  theme pulled from the cartoon backpack illustration — grass green, navy mat,
+  charcoal, lavender and cream with orange/red sparks — recolouring every glass
+  frame, chip, button, hero wash and the ambient sky. SVG scene art lives in
+  `components/RamaArt.tsx`; drifting spores and the ringworld arc in
+  `components/RamaAmbient.tsx`; `components/RamaArt` powers the `/rama`
+  chapters, while the home hero orbits planets in `components/OrbitalField.tsx`
 - produced frames live in `public/rama/` (`lunar-life.jpg`, `mycelium-neural.jpg`)
   and appear as full-width chapter plates on `/rama` and the `/rama` Open Graph images
 - four accent tones — `violet`, `orchid`, `mint`, `peach` — exposed as `--tone`
@@ -239,7 +243,7 @@ The visual language is documented in the "شیشه، نور، عمق" post. In s
 - shared building blocks: `PostCard`, `CollectionCard`/`CollectionExplorer`
   (experiences, concepts, life notebooks, architecture), `ArticleHead` for every article-style page,
   and the glass `Nav` with its mobile sheet
-- dark-first palette (`#09060f`) with a matching light theme (`#f5f1fb`)
+- dark-first palette (`#10151a`) with a matching light theme (`#f6f1e3`)
 - honours `prefers-reduced-motion` and `prefers-color-scheme`
 
 ## License

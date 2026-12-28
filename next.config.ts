@@ -10,11 +10,6 @@ const nextConfig: NextConfig = {
         source: '/playbook/chaharchoob-shurka',
         destination: '/playbook/chaharchoob-shoraka',
         permanent: true
-      },
-      {
-        source: '/blog/to-ra-khaham-did',
-        destination: '/rama',
-        permanent: true
       }
     ]
   }

@@ -3,6 +3,7 @@ import { getConcept, getConceptSlugs } from '@/lib/concepts'
 import { getExperience, getExperienceSlugs } from '@/lib/experiences'
 import { getPlaybook, getPlaybookSlugs } from '@/lib/playbooks'
 import { getPost, getPostSlugs } from '@/lib/posts'
+import { getObservation, getObservationSlugs } from '@/lib/observers'
 import { normalizePersian } from '@/lib/persian'
 import {
   searchKinds,
@@ -35,7 +36,7 @@ export interface SearchOutcome {
 }
 
 function emptyCounts(): SearchCounts {
-  return { post: 0, experience: 0, concept: 0, playbook: 0, architecture: 0 }
+  return { post: 0, experience: 0, concept: 0, playbook: 0, architecture: 0, observer: 0 }
 }
 
 /** Strips the most common Markdown syntax to get readable body text. */
@@ -145,6 +146,21 @@ function buildIndex(): IndexedItem[] {
       snippet: '',
       date: architecture.date.getTime(),
       plain: toPlainText(`${galleryText}\n${architecture.content}`)
+    })
+  }
+
+  for (const slug of getObservationSlugs()) {
+    const observation = getObservation(slug)
+    if (!observation) continue
+    items.push({
+      kind: 'observer',
+      title: observation.title,
+      summary: observation.summary,
+      href: `/observers/${observation.slug}`,
+      tags: observation.tags,
+      snippet: '',
+      date: observation.date.getTime(),
+      plain: toPlainText([observation.observer, observation.system ?? '', observation.quote ?? '', ...observation.body].join('\n\n'))
     })
   }
 

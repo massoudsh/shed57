@@ -23,7 +23,8 @@ const QUICK_LINKS: Array<{ href: string; label: string; hint: string }> = [
   { href: '/concepts', label: 'مفاهیم', hint: 'واژه‌نامهٔ زنده' },
   { href: '/fekrgah', label: 'فکرگاه', hint: 'مغزِ جمعیِ فکرها و هم‌فکر' },
   { href: '/playbook', label: 'دفترچهٔ زندگی', hint: 'چارچوب‌ها و دستورالعمل‌ها' },
-  { href: '/architecture', label: 'معماری', hint: 'سلیقه و فضا؛ بروتالیسم و ژاپندی' }
+  { href: '/architecture', label: 'معماری', hint: 'سلیقه و فضا؛ بروتالیسم و ژاپندی' },
+  { href: '/observers', label: 'ناظرها', hint: 'مشاهدات سردِ انحرافِ خطِ زمان' }
 ]
 
 const EMPTY_COUNTS: SearchCounts = {
@@ -31,7 +32,8 @@ const EMPTY_COUNTS: SearchCounts = {
   experience: 0,
   concept: 0,
   playbook: 0,
-  architecture: 0
+  architecture: 0,
+  observer: 0
 }
 
 interface SearchClientProps {

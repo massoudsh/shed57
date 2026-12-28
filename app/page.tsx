@@ -8,6 +8,7 @@ import { getAllConcepts } from '@/lib/concepts'
 import { getAllExperiences } from '@/lib/experiences'
 import { formatDate, formatReadingTime } from '@/lib/format'
 import { faDigits } from '@/lib/persian'
+import { getAllObservations } from '@/lib/observers'
 import { getAllPlaybooks } from '@/lib/playbooks'
 import { getAllPosts } from '@/lib/posts'
 import { ramaChapterMeta, ramaShowcase } from '@/lib/rama'
@@ -70,6 +71,7 @@ export default function HomePage() {
   const concepts = getAllConcepts()
   const playbooks = getAllPlaybooks()
   const architectures = getAllArchitectures()
+  const observations = getAllObservations()
   const principleCount = charterCategories.reduce(
     (total, category) => total + category.principles.length,
     0
@@ -90,6 +92,7 @@ export default function HomePage() {
     concepts: `${faDigits(concepts.length)} مفهوم`,
     playbook: `${faDigits(playbooks.length)} دفترچه`,
     architecture: `${faDigits(architectures.length)} معماری`,
+    observers: `${faDigits(observations.length)} مشاهده`,
     charter: `${faDigits(principleCount)} اصل در ${faDigits(charterCategories.length)} حوزه`,
     rhythm: `${faDigits(practices.length)} تکرار روزانه`,
     fekrgah: 'مغزِ نورون‌ها و فکرها'

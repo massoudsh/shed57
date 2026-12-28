@@ -3,6 +3,7 @@ import { getAllArchitectures } from '@/lib/architectures'
 import { charterCategories } from '@/lib/charter'
 import { getAllConcepts } from '@/lib/concepts'
 import { getAllExperiences } from '@/lib/experiences'
+import { getAllObservations } from '@/lib/observers'
 import { getAllPlaybooks } from '@/lib/playbooks'
 import { getAllPosts } from '@/lib/posts'
 import { practices } from '@/lib/rhythm'
@@ -18,8 +19,9 @@ export async function GET() {
   const experiences = getAllExperiences()
   const playbooks = getAllPlaybooks()
   const architectures = getAllArchitectures()
+  const observations = getAllObservations()
 
-  const latest = [...posts, ...experiences, ...concepts, ...playbooks, ...architectures]
+  const latest = [...posts, ...experiences, ...concepts, ...playbooks, ...architectures, ...observations]
     .map((item) => item.date)
     .filter((date) => date instanceof Date && !Number.isNaN(date.getTime()))
     .sort((a, b) => b.getTime() - a.getTime())[0]
@@ -39,11 +41,12 @@ export async function GET() {
         experiences: experiences.length,
         playbooks: playbooks.length,
         architectures: architectures.length,
+        observers: observations.length,
         principles: charterCategories.reduce((sum, item) => sum + item.principles.length, 0),
         practices: practices.length
       },
       endpoints: {
-        search: '/api/search?q={query}&kind={all|post|experience|concept|playbook|architecture}',
+        search: '/api/search?q={query}&kind={all|post|experience|concept|playbook|architecture|observer}',
         fekrgah: '/fekrgah',
         feed: '/feed.xml',
         sitemap: '/sitemap.xml'

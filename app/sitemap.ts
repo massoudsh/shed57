@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { getAllArchitectures } from '@/lib/architectures'
 import { getAllConcepts } from '@/lib/concepts'
 import { getAllExperiences } from '@/lib/experiences'
+import { getAllObservations } from '@/lib/observers'
 import { getAllPlaybooks } from '@/lib/playbooks'
 import { getAllPosts } from '@/lib/posts'
 import { site } from '@/lib/site'
@@ -38,6 +39,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const architectures = getAllArchitectures().map((architecture) => ({
     url: `${site.url}/architecture/${architecture.slug}`,
     lastModified: architecture.date,
+    changeFrequency: 'monthly' as const,
+    priority: 0.6
+  }))
+
+  const observations = getAllObservations().map((observation) => ({
+    url: `${site.url}/observers/${observation.slug}`,
+    lastModified: observation.date,
     changeFrequency: 'monthly' as const,
     priority: 0.6
   }))
@@ -96,6 +104,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8
     },
     {
+      url: `${site.url}/observers`,
+      lastModified: today,
+      changeFrequency: 'monthly',
+      priority: 0.7
+    },
+    {
       url: `${site.url}/search`,
       lastModified: today,
       changeFrequency: 'monthly',
@@ -106,6 +120,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...experiences,
     ...concepts,
     ...playbooks,
-    ...architectures
+    ...architectures,
+    ...observations
   ]
 }

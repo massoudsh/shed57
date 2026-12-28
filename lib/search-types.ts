@@ -1,7 +1,7 @@
 // Client-safe search vocabulary — no Node imports, so browser components can
 // use these without pulling `fs` into the bundle.
 
-export type SearchKind = 'post' | 'experience' | 'concept' | 'playbook' | 'architecture'
+export type SearchKind = 'post' | 'experience' | 'concept' | 'playbook' | 'architecture' | 'observer'
 
 /** Accent tone shared by badges, cards and section markers. */
 export type Tone = 'violet' | 'orchid' | 'mint' | 'peach'
@@ -11,7 +11,8 @@ export const searchKinds: SearchKind[] = [
   'experience',
   'concept',
   'playbook',
-  'architecture'
+  'architecture',
+  'observer'
 ]
 
 export const searchKindLabels: Record<SearchKind, string> = {
@@ -19,7 +20,8 @@ export const searchKindLabels: Record<SearchKind, string> = {
   concept: 'مفهوم',
   experience: 'تجربه',
   playbook: 'دفترچه',
-  architecture: 'معماری'
+  architecture: 'معماری',
+  observer: 'ناظر'
 }
 
 export const searchKindTones: Record<SearchKind, Tone> = {
@@ -27,7 +29,8 @@ export const searchKindTones: Record<SearchKind, Tone> = {
   concept: 'orchid',
   experience: 'peach',
   playbook: 'mint',
-  architecture: 'peach'
+  architecture: 'peach',
+  observer: 'mint'
 }
 
 export interface SearchResult {

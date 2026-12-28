@@ -177,4 +177,4 @@ steps:
 - Alex Soojung-Kim Pang, *Rest: Why You Get More Done When You Work Less*, 2016 — استراحتِ برنامه‌ریزی‌شده به‌عنوان بخشی از کارِ جدی.
 - Cal Newport, *Deep Work*, 2016 — کار عمیق، توجهِ بی‌وقفه و هزینهٔ جابه‌جاییِ ذهنی.
 - [Energy — Wikipedia](https://en.wikipedia.org/wiki/Energy) — تعریف انرژی و صورت‌بندی قانون پایستگی.
-- [سوله ۵۷](/blog/soleh-57) — کتابِ منتشرشده در همین سایت؛ روایتی دیگر از ساختن، ذهن و محدودیت.
+- [سوله ۵۷](/observers/soleh-57) — کتابِ منتشرشده در همین سایت؛ روایتی دیگر از ساختن، ذهن و محدودیت.

@@ -12,6 +12,8 @@ export interface PostMeta {
   tags: string[]
   readingMinutes: number
   draft: boolean
+  /** Optional display typeface for the article itself, e.g. 'nastaliq' for poetry. */
+  displayFont?: string
 }
 
 export interface Post extends PostMeta {
@@ -39,6 +41,10 @@ function readPostFile(filename: string): Post | null {
   const date = data.date ? new Date(data.date) : new Date(0)
   const tags = Array.isArray(data.tags) ? data.tags.map(String) : []
   const draft = data.draft === true
+  const displayFont =
+    typeof data.displayFont === 'string' && data.displayFont.trim()
+      ? data.displayFont.trim()
+      : undefined
 
   return {
     slug,
@@ -48,6 +54,7 @@ function readPostFile(filename: string): Post | null {
     tags,
     readingMinutes: readingTime(content),
     draft,
+    displayFont,
     content
   }
 }

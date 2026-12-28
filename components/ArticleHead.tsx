@@ -6,13 +6,23 @@ interface ArticleHeadProps {
   backLabel: string
   /** Badges, media labels, or other small markers above the title. */
   kicker?: ReactNode
+  /** Extra class for the title, e.g. a display typeface. */
+  titleClassName?: string
   title: string
   lede?: ReactNode
   meta?: ReactNode
 }
 
 /** Shared header for every article-style page (posts, experiences, concepts, playbooks, architecture). */
-export function ArticleHead({ backHref, backLabel, kicker, title, lede, meta }: ArticleHeadProps) {
+export function ArticleHead({
+  backHref,
+  backLabel,
+  kicker,
+  titleClassName,
+  title,
+  lede,
+  meta
+}: ArticleHeadProps) {
   return (
     <header className="article__head glass">
       <Link className="article__back" href={backHref}>
@@ -22,7 +32,7 @@ export function ArticleHead({ backHref, backLabel, kicker, title, lede, meta }: 
 
       {kicker ? <div className="article__kicker">{kicker}</div> : null}
 
-      <h1 className="article__title">{title}</h1>
+      <h1 className={`article__title${titleClassName ? ` ${titleClassName}` : ''}`}>{title}</h1>
       {lede ? <p className="article__lede">{lede}</p> : null}
 
       {meta ? <div className="article__meta">{meta}</div> : null}

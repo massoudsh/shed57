@@ -65,6 +65,9 @@ export default async function PostPage({ params }: PostPageProps) {
             </span>
           }
           title={post.title}
+          titleClassName={
+            post.displayFont === 'nastaliq' ? 'article__title--nastaliq' : undefined
+          }
           lede={post.description || undefined}
           meta={
             <>
@@ -81,7 +84,9 @@ export default async function PostPage({ params }: PostPageProps) {
           }
         />
 
-        <div className="article__body glass">
+        <div
+          className={`article__body glass${post.displayFont ? ` article__body--${post.displayFont}` : ''}`}
+        >
           <Prose content={post.content} />
 
           <ShareActions title={post.title} path={`/blog/${post.slug}`} />

@@ -10,6 +10,9 @@ export const mediaLabels: Record<ConceptMedia, string> = {
   mixed: 'تصویر و صدا'
 }
 
+/** The quoted one-line hook shown instead of badges/tags in the page header. */
+export type ConceptHookText = string
+
 /** One beat of a concept's short narrative, shown as a stepped story. */
 export interface ConceptStoryBeat {
   title: string

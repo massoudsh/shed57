@@ -7,7 +7,7 @@ interface ArticleHeadProps {
   /** Badges, media labels, or other small markers above the title. */
   kicker?: ReactNode
   title: string
-  lede?: string
+  lede?: ReactNode
   meta?: ReactNode
 }
 

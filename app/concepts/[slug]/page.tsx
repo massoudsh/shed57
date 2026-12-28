@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArticleHead, MetaDot, TagList } from '@/components/ArticleHead'
+import { ArticleHead } from '@/components/ArticleHead'
+import { ConceptHook } from '@/components/ConceptHook'
 import { ArchitectureGallery } from '@/components/ArchitectureGallery'
 import { ConceptStory } from '@/components/ConceptStory'
 import { Prose } from '@/components/Prose'
@@ -12,7 +13,7 @@ import {
   getPostsMentioningConcept,
   mediaLabels
 } from '@/lib/concepts'
-import { faDigits, formatDate, formatReadingTime } from '@/lib/format'
+import { formatDate, formatReadingTime } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
 
 interface ConceptPageProps {
@@ -55,29 +56,11 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
       <ArticleHead
         backHref="/concepts"
         backLabel="همهٔ مفاهیم"
-        kicker={
-          <span className="badge" data-tone="orchid">
-            {mediaLabels[concept.media]}
-          </span>
-        }
         title={concept.title}
-        lede={concept.summary || undefined}
-        meta={
-          <>
-            <time dateTime={concept.date.toISOString()}>{formatDate(concept.date)}</time>
-            {concept.galleryCount > 0 ? (
-              <>
-                <MetaDot />
-                <span>{faDigits(concept.galleryCount)} قاب</span>
-              </>
-            ) : null}
-            {concept.tags.length > 0 ? (
-              <>
-                <MetaDot />
-                <TagList tags={concept.tags} />
-              </>
-            ) : null}
-          </>
+        lede={
+          <ConceptHook>
+            {concept.hook ?? concept.summary ?? `تعریف مفهوم ${concept.title}`}
+          </ConceptHook>
         }
       />
 

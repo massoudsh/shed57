@@ -22,6 +22,8 @@ export interface ConceptMeta {
   slug: string
   title: string
   summary: string
+  /** Quoted one-line hook; falls back to `summary` in the page header. */
+  hook?: string
   date: Date
   tags: string[]
   image?: string
@@ -112,6 +114,7 @@ function readConceptFile(filename: string): Concept {
     slug,
     title,
     summary: typeof data.summary === 'string' ? data.summary : '',
+    hook: str(data.hook),
     date: data.date ? new Date(data.date) : new Date(0),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     image,

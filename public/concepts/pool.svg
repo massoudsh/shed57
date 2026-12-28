@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="سکه‌ای شیشه‌ای بر خط دفتر با عددی که از سویی می‌رود و به سوی دیگر می‌نشیند و حباب‌های کم و زیاد؛ تصویری از پول به‌عنوان انتظار و اکسیژن">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080d07"/>
+      <stop offset="0.55" stop-color="#111a0d"/>
+      <stop offset="1" stop-color="#050903"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#d9c36a" stop-opacity="0.26"/>
+      <stop offset="0.55" stop-color="#84974a" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coin" x1="0.1" y1="0.05" x2="0.9" y2="0.95">
+      <stop offset="0" stop-color="#fbf6df" stop-opacity="0.95"/>
+      <stop offset="0.42" stop-color="#d9c36a" stop-opacity="0.8"/>
+      <stop offset="0.72" stop-color="#84974a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#2a3518" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbe8" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#d9c36a" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="ledger" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#eef3d8" stop-opacity="0"/>
+      <stop offset="0.28" stop-color="#eef3d8" stop-opacity="0.85"/>
+      <stop offset="0.72" stop-color="#eef3d8" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#eef3d8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="bub" cx="38%" cy="34%" r="62%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#c2d08c" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#6c7e39" stop-opacity="0.08"/>
+    </radialGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="210" r="330" fill="url(#glow)"/>
+
+  <!-- خط دفتر: از یک سو کم، به سوی دیگر اضافه -->
+  <g fill="none" stroke="#b8c681" stroke-opacity="0.28" stroke-width="1">
+    <path d="M40 330 H760"/>
+    <path d="M40 340 H300" stroke-dasharray="2 9"/>
+    <path d="M500 340 H760" stroke-dasharray="2 9"/>
+  </g>
+  <text x="86" y="356" font-family="Georgia, serif" font-size="30" fill="#eef3d8" fill-opacity="0.55">−</text>
+  <text x="698" y="356" font-family="Georgia, serif" font-size="30" fill="#f3e2a6" fill-opacity="0.85">+</text>
+  <g stroke="url(#ledger)" stroke-width="1.2" fill="none">
+    <path d="M210 330 C 300 300, 360 360, 420 330 S 520 300, 600 330"/>
+  </g>
+
+  <!-- سکهٔ بزرگ شیشه‌ای -->
+  <g transform="translate(400 205)">
+    <circle r="118" fill="url(#coin)" opacity="0.22"/>
+    <circle r="118" fill="none" stroke="url(#rim)" stroke-width="1.6"/>
+    <circle r="100" fill="none" stroke="url(#rim)" stroke-width="0.8" stroke-opacity="0.55" stroke-dasharray="2 8"/>
+    <circle r="82" fill="none" stroke="#f4f8e2" stroke-opacity="0.32" stroke-width="1"/>
+    <path d="M-118 0 A 118 118 0 0 1 118 0" fill="none" stroke="#fffbe8" stroke-opacity="0.55" stroke-width="2"/>
+    <ellipse cx="0" cy="-52" rx="62" ry="20" fill="#fffbe8" opacity="0.12" filter="url(#soft)"/>
+    <!-- عددی که «نیست» و «هست» را جابه‌جا می‌کند -->
+    <g fill="none" stroke="#f4f8e2" stroke-width="3" stroke-linecap="round">
+      <path d="M-36 -18 v-14 h78 v14" stroke-opacity="0.9"/>
+      <path d="M0 -32 v64" stroke-opacity="0.9"/>
+      <path d="M-34 32 h68" stroke-opacity="0.65"/>
+    </g>
+    <circle r="132" fill="none" stroke="#d9c36a" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="1 10" stroke-linecap="round"/>
+  </g>
+
+  <!-- دو کفهم ترازو: انتظار کم و انتظار زیاد -->
+  <g fill="none" stroke="#b8c681" stroke-opacity="0.45" stroke-width="1.1">
+    <path d="M150 180 h70 M640 180 h-70"/>
+  </g>
+  <g stroke="#eef3d8" stroke-width="2" fill="none" opacity="0.6">
+    <path d="M185 96 v150 M175 246 h20"/>
+    <path d="M605 96 v150 M595 246 h20"/>
+  </g>
+  <circle cx="185" cy="92" r="30" fill="url(#bub)" opacity="0.35"/>
+  <circle cx="605" cy="92" r="30" fill="url(#bub)" opacity="0.35"/>
+
+  <!-- حباب‌های اکسیژن: کم در پایین، زیاد در بالا -->
+  <g stroke="#fffbe8" stroke-opacity="0.35" stroke-width="0.9">
+    <circle cx="98" cy="120" r="5" fill="url(#bub)" opacity="0.85"/>
+    <circle cx="112" cy="72" r="3" fill="url(#bub)" opacity="0.7"/>
+    <circle cx="76" cy="180" r="3.5" fill="url(#bub)" opacity="0.55"/>
+    <circle cx="702" cy="120" r="5" fill="url(#bub)" opacity="0.85"/>
+    <circle cx="688" cy="72" r="3" fill="url(#bub)" opacity="0.7"/>
+    <circle cx="726" cy="180" r="3.5" fill="url(#bub)" opacity="0.55"/>
+  </g>
+
+  <!-- ذرات در جریان میان دو سو -->
+  <g fill="#f3e2a6">
+    <circle cx="270" cy="286" r="2" opacity="0.8"/>
+    <circle cx="318" cy="250" r="1.4" opacity="0.6"/>
+    <circle cx="486" cy="258" r="2.2" opacity="0.85"/>
+    <circle cx="532" cy="232" r="1.4" opacity="0.55"/>
+    <circle cx="452" cy="118" r="1.2" opacity="0.5"/>
+    <circle cx="356" cy="108" r="1.2" opacity="0.5"/>
+  </g>
+</svg>

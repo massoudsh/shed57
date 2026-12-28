@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="باران کج‌باران بر فراز جنگل و دریا در شمال؛ تصویری از وارش">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070c08"/>
+      <stop offset="0.55" stop-color="#0f1a12"/>
+      <stop offset="1" stop-color="#060a05"/>
+    </linearGradient>
+    <radialGradient id="cloud" cx="50%" cy="18%" r="60%">
+      <stop offset="0" stop-color="#b8c681" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#6f8a5a" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#eef3d8" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#eef3d8" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#eef3d8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3d8"/>
+      <stop offset="0.55" stop-color="#b8c681"/>
+      <stop offset="1" stop-color="#6c7e39"/>
+    </linearGradient>
+    <linearGradient id="rain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3d8" stop-opacity="0.05"/>
+      <stop offset="0.5" stop-color="#eef3d8" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#b8c681" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2a16"/>
+      <stop offset="1" stop-color="#080f07"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="70" rx="460" ry="220" fill="url(#cloud)"/>
+
+  <!-- far sea horizon -->
+  <line x1="0" y1="272" x2="800" y2="272" stroke="url(#sea)" stroke-width="1.6" opacity="0.6"/>
+  <g fill="none" stroke="#b8c681" stroke-opacity="0.24" stroke-width="1">
+    <path d="M60 300 C 130 292, 190 306, 260 298"/>
+    <path d="M300 312 C 370 304, 430 318, 500 310"/>
+    <path d="M540 300 C 610 292, 670 306, 740 298"/>
+    <path d="M180 330 C 250 322, 310 336, 380 328" stroke-opacity="0.16"/>
+    <path d="M430 336 C 500 328, 560 342, 630 334" stroke-opacity="0.16"/>
+  </g>
+
+  <!-- rain: long slanted streaks (ولاوارش) -->
+  <g stroke="url(#rain)" stroke-width="1.6" stroke-linecap="round" opacity="0.8">
+    <path d="M96 0 L58 150"/><path d="M168 0 L130 150"/><path d="M240 0 L202 150"/>
+    <path d="M312 0 L274 150"/><path d="M384 0 L346 150"/><path d="M456 0 L418 150"/>
+    <path d="M528 0 L490 150"/><path d="M600 0 L562 150"/><path d="M672 0 L634 150"/>
+    <path d="M744 0 L706 150"/>
+  </g>
+  <g stroke="url(#rain)" stroke-width="1.3" stroke-linecap="round" opacity="0.65">
+    <path d="M60 90 L30 220"/><path d="M132 100 L102 230"/><path d="M204 96 L174 226"/>
+    <path d="M276 104 L246 234"/><path d="M348 92 L318 222"/><path d="M420 100 L390 230"/>
+    <path d="M492 96 L462 226"/><path d="M564 104 L534 234"/><path d="M636 92 L606 222"/>
+    <path d="M708 100 L678 230"/><path d="M780 96 L750 226"/>
+  </g>
+  <g stroke="#eef3d8" stroke-width="0.9" stroke-linecap="round" opacity="0.35">
+    <path d="M40 140 L18 240"/><path d="M112 150 L90 250"/><path d="M184 144 L162 244"/>
+    <path d="M256 152 L234 252"/><path d="M328 142 L306 242"/><path d="M400 150 L378 250"/>
+    <path d="M472 144 L450 244"/><path d="M544 152 L522 252"/><path d="M616 142 L594 242"/>
+    <path d="M688 150 L666 250"/><path d="M760 144 L738 244"/>
+  </g>
+
+  <!-- near forest hills -->
+  <path d="M0 360 C 80 330 140 344 200 332 C 260 320 300 344 360 340 C 420 336 470 318 530 334 C 600 352 660 330 720 340 C 760 346 784 356 800 356 V450 H0 Z" fill="url(#hill)"/>
+  <path d="M0 388 C 110 368 210 382 310 374 C 420 364 520 382 620 372 C 700 364 760 376 800 372 V450 H0 Z" fill="#060b05" opacity="0.9"/>
+
+  <!-- puddle rings -->
+  <g fill="none" stroke="url(#ink)" stroke-width="1.4">
+    <ellipse cx="240" cy="410" rx="26" ry="6" opacity="0.75"/>
+    <ellipse cx="240" cy="410" rx="52" ry="12" opacity="0.4"/>
+    <ellipse cx="560" cy="420" rx="34" ry="8" opacity="0.65"/>
+    <ellipse cx="560" cy="420" rx="66" ry="15" opacity="0.32"/>
+  </g>
+
+  <!-- distant cypress-suggestive strokes on ridge -->
+  <g stroke="#eef3d8" stroke-opacity="0.28" stroke-width="1.4" stroke-linecap="round">
+    <path d="M116 356 V326"/><path d="M126 358 V334"/><path d="M136 356 V322"/>
+    <path d="M652 350 V318"/><path d="M662 352 V328"/><path d="M674 350 V314"/>
+  </g>
+  <g fill="#e9eed3" opacity="0.5">
+    <circle cx="150" cy="100" r="1.4"/><circle cx="650" cy="84" r="1.4"/><circle cx="712" cy="190" r="1.2"/><circle cx="88" cy="186" r="1.2"/>
+  </g>
+</svg>

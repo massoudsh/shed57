@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="صحنه‌ای با پرده‌های باز و نور گرم از بالا؛ تصویری از تئاتر رویا">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080d07"/>
+      <stop offset="0.55" stop-color="#101a0e"/>
+      <stop offset="1" stop-color="#050903"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="58%" r="52%">
+      <stop offset="0" stop-color="#d9c36a" stop-opacity="0.34"/>
+      <stop offset="0.5" stop-color="#84974a" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbe8" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#fffbe8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d2a12"/>
+      <stop offset="0.5" stop-color="#3f5522"/>
+      <stop offset="1" stop-color="#141d0b"/>
+    </linearGradient>
+    <linearGradient id="curtainR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#1d2a12"/>
+      <stop offset="0.5" stop-color="#3f5522"/>
+      <stop offset="1" stop-color="#141d0b"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3d8"/>
+      <stop offset="0.55" stop-color="#b8c681"/>
+      <stop offset="1" stop-color="#6c7e39"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#fffbe8" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#d9c36a" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="280" r="320" fill="url(#glow)"/>
+
+  <!-- stage floor -->
+  <line x1="0" y1="352" x2="800" y2="352" stroke="url(#ink)" stroke-width="1.2" opacity="0.35"/>
+  <g fill="none" stroke="#b8c681" stroke-opacity="0.22" stroke-width="1">
+    <ellipse cx="400" cy="376" rx="180" ry="26"/>
+    <ellipse cx="400" cy="376" rx="260" ry="42"/>
+  </g>
+
+  <!-- light beam -->
+  <path d="M400 40 L286 352 H514 Z" fill="url(#beam)" filter="url(#soft)"/>
+  <circle cx="400" cy="40" r="9" fill="#fffbe8" opacity="0.95"/>
+  <circle cx="400" cy="40" r="24" fill="url(#moon)" opacity="0.8"/>
+
+  <!-- left curtain -->
+  <path d="M0 0 H238 C228 70 190 86 172 150 C150 226 198 264 164 352 H0 Z" fill="url(#curtain)"/>
+  <g fill="none" stroke="#0b1206" stroke-opacity="0.55" stroke-width="2">
+    <path d="M48 0 C56 120 34 240 54 352"/>
+    <path d="M98 0 C112 110 82 250 104 352"/>
+    <path d="M146 0 C164 90 140 250 160 352"/>
+    <path d="M192 0 C204 70 178 120 166 200"/>
+  </g>
+  <g fill="none" stroke="#b8c681" stroke-opacity="0.3" stroke-width="1">
+    <path d="M60 0 C68 120 46 240 66 352"/>
+    <path d="M118 0 C132 110 102 250 124 352"/>
+  </g>
+
+  <!-- right curtain -->
+  <path d="M800 0 H562 C572 70 610 86 628 150 C650 226 602 264 636 352 H800 Z" fill="url(#curtainR)"/>
+  <g fill="none" stroke="#0b1206" stroke-opacity="0.55" stroke-width="2">
+    <path d="M752 0 C744 120 766 240 746 352"/>
+    <path d="M702 0 C688 110 718 250 696 352"/>
+    <path d="M654 0 C636 90 660 250 640 352"/>
+    <path d="M608 0 C596 70 622 120 634 200"/>
+  </g>
+  <g fill="none" stroke="#b8c681" stroke-opacity="0.3" stroke-width="1">
+    <path d="M740 0 C732 120 754 240 734 352"/>
+    <path d="M682 0 C668 110 698 250 676 352"/>
+  </g>
+
+  <!-- top valance -->
+  <path d="M0 0 H800 V34 C700 62 640 44 560 58 C480 72 430 50 400 50 C370 50 320 72 240 58 C160 44 100 62 0 34 Z" fill="#253516"/>
+  <path d="M0 34 C100 62 160 44 240 58 C320 72 370 50 400 50 C430 50 480 72 560 58 C640 44 700 62 800 34" fill="none" stroke="#b8c681" stroke-opacity="0.55" stroke-width="1.4"/>
+  <path d="M0 34 C100 62 160 44 240 58 C320 72 370 50 400 50 C430 50 480 72 560 58 C640 44 700 62 800 34" fill="none" stroke="#d9c36a" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"/>
+
+  <!-- dream shapes on stage -->
+  <circle cx="400" cy="232" r="46" fill="url(#moon)" opacity="0.85"/>
+  <circle cx="400" cy="232" r="26" fill="#fffbe8" fill-opacity="0.9"/>
+  <circle cx="400" cy="232" r="66" fill="none" stroke="#eef3d8" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2 8"/>
+  <g fill="none" stroke="url(#ink)" stroke-width="1.5" opacity="0.75">
+    <path d="M318 268 C 344 252, 362 282, 388 266"/>
+    <path d="M412 266 C 438 282, 456 252, 482 268"/>
+    <path d="M342 292 C 366 280, 380 302, 402 290" stroke-opacity="0.5"/>
+    <path d="M398 290 C 420 302, 434 280, 458 292" stroke-opacity="0.5"/>
+  </g>
+  <g fill="#e9eed3">
+    <circle cx="300" cy="152" r="2.2" opacity="0.7"/>
+    <circle cx="502" cy="128" r="1.8" opacity="0.6"/>
+    <circle cx="476" cy="196" r="1.6" opacity="0.5"/>
+    <circle cx="326" cy="204" r="1.6" opacity="0.5"/>
+    <circle cx="400" cy="112" r="1.8" opacity="0.65"/>
+    <circle cx="548" cy="230" r="1.4" opacity="0.45"/>
+    <circle cx="248" cy="230" r="1.4" opacity="0.45"/>
+  </g>
+</svg>

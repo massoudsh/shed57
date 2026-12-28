@@ -1,8 +1,8 @@
-// Shared metadata for the Ramaland section: the six chapter titles used on
+// Shared metadata for the Ramaland section: the seven chapter titles used on
 // `/rama` and the captionless home showcase plates.
 
 export interface RamaChapterMeta {
-  id: 'cylinder' | 'neural' | 'bio' | 'robots' | 'space' | 'joy'
+  id: 'cylinder' | 'neural' | 'bio' | 'robots' | 'space' | 'joy' | 'passerby'
   kicker: string
   title: string
 }
@@ -34,6 +34,16 @@ export const ramaPhotoMycelium: RamaPhoto = {
   chip: 'شبِ میسلیوم',
   caption:
     'کلاهک‌ها طرح‌های رنگین‌کمانی دارند و رشته‌های میسلیومی زیرِ خاک مثل نورون‌ها و مدارها به هم گره خورده‌اند؛ حباب‌های شبنم نور را می‌شکنند و آسمان پر از هاگ و ستاره است.'
+}
+
+export const ramaPhotoPasserby: RamaPhoto = {
+  src: '/rama/passerby-village.jpg',
+  width: 1024,
+  height: 1024,
+  alt: 'رهگذر با چفیهٔ شطرنجی، عینک آفتابی و پیراهن زیتونی کنار گربه‌ای سیاه با کلاه و کراوات قرمز روی تپه‌ای مشرف به دهکده نشسته؛ دهکده با خانه‌های کاشی‌سرخ، چادرهای رنگارنگ، قلعه‌ای بر تپه و رودخانه‌ای در دوردست زیر نور غروب پیداست.',
+  chip: 'رهگذر · دهکده',
+  caption:
+    'رهگذر با چفیهٔ شطرنجی و عینک آفتابی و گربهٔ سیاهِ کلاه‌به‌سر و کراوات‌قرمز روی تپه‌ای نشسته‌اند؛ پایین‌تر، دهکده با خانه‌های کاشی‌سرخ، چادرهای رنگارنگ، قلعه‌ای بر تپه و رودخانه‌ای زیر نور غروب است و «تو را خواهم دید» در افق روشن انتظار می‌کشد.'
 }
 
 export interface RamaArtwork {
@@ -90,5 +100,6 @@ export const ramaChapterMeta: RamaChapterMeta[] = [
   { id: 'bio', kicker: 'فصل سوم · بیولوژی مصنوعی', title: 'بدنی که خودش را از نو می‌سازد' },
   { id: 'robots', kicker: 'فصل چهارم · ربات‌ها', title: 'همسایه‌های مهربان' },
   { id: 'space', kicker: 'فصل پنجم · ماه و مریخ', title: 'خانه‌های بالا و دور' },
-  { id: 'joy', kicker: 'فصل ششم · شادی', title: 'رقص زیرِ قارچ‌های نورانی' }
+  { id: 'joy', kicker: 'فصل ششم · شادی', title: 'رقص زیرِ قارچ‌های نورانی' },
+  { id: 'passerby', kicker: 'فصل هفتم · رهگذر', title: 'تو را خواهم دید' }
 ]

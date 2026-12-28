@@ -1165,3 +1165,85 @@ export function RamaFestivalArt() {
     </SceneBase>
   )
 }
+
+/* ── Chapter: the passerby on the hill above the village ── */
+
+export function RamaPasserbyArt() {
+  return (
+    <SceneBase id="rp">
+      <ellipse cx="300" cy="120" rx="180" ry="110" fill="#ffb347" opacity="0.28" filter="url(#rp-blur)" />
+      <ellipse cx="80" cy="220" rx="150" ry="90" fill="#43f7ff" opacity="0.16" filter="url(#rp-blur)" />
+      <Stars points={SCENE_STARS} />
+
+      {/* Setting sun */}
+      <circle cx="292" cy="128" r="34" fill="url(#rp-sun)" className="rama-pulse" />
+      <linearGradient id="rp-sun" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="#fff7cc" />
+        <stop offset="55%" stopColor="#ffb347" />
+        <stop offset="100%" stopColor="#ff5fd8" />
+      </linearGradient>
+
+      {/* Distant hills and castle */}
+      <path d="M0 190 C 60 150 120 168 180 184 C 240 200 300 168 400 176 L400 280 L0 280 Z" fill="#1a0f3d" />
+      <path d="M0 210 C 80 186 160 204 230 216 C 300 228 350 212 400 214 L400 280 L0 280 Z" fill="#120a2b" />
+      <g transform="translate(318 138)">
+        <rect x="0" y="18" width="46" height="28" rx="3" fill="#2a1c57" />
+        <rect x="8" y="6" width="10" height="16" fill="#2a1c57" />
+        <rect x="24" y="4" width="10" height="18" fill="#2a1c57" />
+        <path d="M8 6 L13 -4 L18 6 Z" fill="#ff5fd8" />
+        <path d="M24 4 L29 -6 L34 4 Z" fill="#ff5fd8" />
+        <rect x="18" y="28" width="6" height="10" rx="2" fill="#fff7cc" />
+      </g>
+
+      {/* Village houses on the slope */}
+      {[
+        [40, 196, 20],
+        [68, 206, 16],
+        [96, 200, 18],
+        [126, 214, 15],
+        [160, 208, 17]
+      ].map(([x, y, w], index) => (
+        <g key={index} transform={`translate(${x} ${y})`}>
+          <rect width={w} height={(w as number) * 0.7} rx="2" fill="#e8dcff" opacity="0.82" />
+          <path d={`M-3 0 L${(w as number) / 2} -${(w as number) * 0.45} L${(w as number) + 3} 0 Z`} fill="#ff8a5b" />
+          <rect x={(w as number) * 0.4} y={(w as number) * 0.28} width="4" height="4" fill="#ffb347" />
+        </g>
+      ))}
+
+      {/* Tents */}
+      <path d="M18 244 L40 214 L62 244 Z" fill="#ff5fd8" opacity="0.9" />
+      <path d="M14 244 L40 222 L66 244 Z" fill="#fff7cc" opacity="0.24" />
+      <path d="M338 250 L362 220 L386 250 Z" fill="#43f7ff" opacity="0.85" />
+
+      {/* The passerby with the scarf, looking back over the valley */}
+      <g transform="translate(120 158)" className="rama-bob rama-bob--slow">
+        <ellipse cx="42" cy="104" rx="52" ry="10" fill="#05020d" opacity="0.6" />
+        <path d="M14 100 C 14 66 26 44 42 40 C 58 44 70 66 70 100 Z" fill="#7d8c4a" />
+        <circle cx="42" cy="26" r="16" fill="#ffd9c2" />
+        <path d="M26 24 C 28 6 56 4 60 22 C 52 16 34 16 26 24 Z" fill="#f4ffe0" />
+        <path d="M25 22 C 16 30 12 42 10 54 C 16 52 22 42 28 30 Z" fill="#f4ffe0" />
+        <path d="M24 12 C 34 4 52 4 60 14" fill="none" stroke="#c9b37a" strokeWidth="3" />
+        <rect x="30" y="22" width="22" height="8" rx="4" fill="#12082b" />
+        <circle cx="35" cy="26" r="2.2" fill="#43f7ff" />
+        <circle cx="47" cy="26" r="2.2" fill="#43f7ff" />
+        <path d="M36 36 C 40 39 44 39 48 36" fill="none" stroke="#7a3b2e" strokeWidth="2" strokeLinecap="round" />
+      </g>
+
+      {/* The black cat with a red tie */}
+      <g transform="translate(196 180)" className="rama-bob rama-bob--late">
+        <ellipse cx="22" cy="72" rx="26" ry="6" fill="#05020d" opacity="0.6" />
+        <path d="M8 72 C 4 44 10 26 22 24 C 34 26 40 44 36 72 Z" fill="#140a24" />
+        <circle cx="22" cy="16" r="13" fill="#140a24" />
+        <path d="M10 8 L14 -2 L19 8 Z" fill="#140a24" />
+        <path d="M25 8 L30 -2 L34 8 Z" fill="#140a24" />
+        <circle cx="17" cy="15" r="2.6" fill="#fff7cc" className="rama-twinkle" />
+        <circle cx="28" cy="15" r="2.6" fill="#fff7cc" className="rama-twinkle" />
+        <path d="M22 40 L32 44 L22 54 Z" fill="#ff3b3b" />
+        <path d="M36 60 C 50 56 54 40 48 28" fill="none" stroke="#140a24" strokeWidth="6" strokeLinecap="round" />
+      </g>
+
+      {/* Dotted path down to the valley */}
+      <path d="M270 256 C 236 240 210 236 160 240" fill="none" stroke="#c6ff3d" strokeOpacity="0.5" strokeWidth="1.4" strokeDasharray="3 8" />
+    </SceneBase>
+  )
+}

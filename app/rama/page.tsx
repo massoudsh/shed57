@@ -11,6 +11,7 @@ import {
   RamaRobotsArt,
   RamaSpaceArt
 } from '@/components/RamaArt'
+import { ChessLesson } from '@/components/ChessLesson'
 import { ReadingProgress } from '@/components/ReadingProgress'
 import { faDigits } from '@/lib/persian'
 import {
@@ -193,6 +194,8 @@ export default function RamaPage() {
           </section>
         )
       })}
+
+      <ChessLesson />
 
       <section className="rama-closing glass" aria-labelledby="rama-closing-title">
         <span className="rama-closing__halo" aria-hidden="true" />

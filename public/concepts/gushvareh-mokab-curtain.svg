@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="گوشوارهٔ مکعب پرده‌دار؛ مکعبی آویزان که دیواره‌هایش پردهٔ آبی مخمل است و درِ کوچک قرمزی در پشت آن دیده می‌شود">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080d07"/>
+      <stop offset="0.55" stop-color="#101a0e"/>
+      <stop offset="1" stop-color="#050903"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="58%" r="52%">
+      <stop offset="0" stop-color="#d9c36a" stop-opacity="0.26"/>
+      <stop offset="0.5" stop-color="#31508c" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6cf"/>
+      <stop offset="0.45" stop-color="#d9c36a"/>
+      <stop offset="1" stop-color="#84974a"/>
+    </linearGradient>
+    <linearGradient id="velvet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#16244a"/>
+      <stop offset="0.5" stop-color="#3a5c9e"/>
+      <stop offset="1" stop-color="#0d1730"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d2c55"/>
+      <stop offset="1" stop-color="#070c18"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c0392b"/>
+      <stop offset="1" stop-color="#6b1710"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="340" rx="270" ry="240" fill="url(#glow)"/>
+
+  <!-- ear wire -->
+  <path d="M404 84 C 404 52 356 52 356 84 C 356 110 404 114 404 140" fill="none" stroke="url(#gold)" stroke-width="5.5" stroke-linecap="round"/>
+  <line x1="404" y1="140" x2="404" y2="176" stroke="url(#gold)" stroke-width="3.5"/>
+  <circle cx="404" cy="188" r="11" fill="none" stroke="url(#gold)" stroke-width="3.5"/>
+  <line x1="404" y1="199" x2="404" y2="228" stroke="url(#gold)" stroke-width="3.5"/>
+  <circle cx="404" cy="236" r="4" fill="url(#gold)"/>
+
+  <!-- cube solid faces -->
+  <polygon points="404,252 476,290 404,328 332,290" fill="#161a2c" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="332,290 404,328 404,440 332,402" fill="url(#velvet)" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="404,328 476,290 476,402 404,440" fill="url(#side)" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- velvet folds on left face -->
+  <g stroke="#8fb3f2" stroke-opacity="0.42" stroke-width="2.4" fill="none">
+    <path d="M346 300 L346 412"/>
+    <path d="M362 310 L362 422"/>
+    <path d="M378 319 L378 431"/>
+    <path d="M394 327 L394 439"/>
+  </g>
+  <g stroke="#050a16" stroke-opacity="0.6" stroke-width="2.4" fill="none">
+    <path d="M354 305 L354 417"/>
+    <path d="M370 314 L370 426"/>
+    <path d="M386 323 L386 435"/>
+  </g>
+
+  <!-- folds on top face -->
+  <g stroke="#8fb3f2" stroke-opacity="0.25" stroke-width="1.8" fill="none">
+    <path d="M362 292 L416 264"/>
+    <path d="M384 304 L438 276"/>
+    <path d="M406 316 L460 288"/>
+  </g>
+
+  <!-- tiny red door on right face -->
+  <polygon points="424,352 452,338 452,398 424,412" fill="url(#door)" stroke="#3a0d08" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M436 350 L436 402" stroke="#2f0a06" stroke-opacity="0.65" stroke-width="1.4" stroke-dasharray="4 5"/>
+  <path d="M430 368 L444 361" stroke="#2f0a06" stroke-opacity="0.55" stroke-width="1.4"/>
+  <circle cx="446" cy="374" r="2.6" fill="url(#gold)"/>
+
+  <!-- warm light leaking from door gap -->
+  <ellipse cx="438" cy="404" rx="26" ry="8" fill="#ffd98a" opacity="0.3" filter="url(#soft)"/>
+
+  <!-- sparks -->
+  <g fill="#eef3d8" opacity="0.5">
+    <circle cx="212" cy="172" r="2.2"/>
+    <circle cx="606" cy="158" r="2.4"/>
+    <circle cx="156" cy="430" r="2"/>
+    <circle cx="650" cy="456" r="2"/>
+  </g>
+</svg>

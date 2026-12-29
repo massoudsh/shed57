@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="جفت گوشوارهٔ مکعبی آویزان با نور زیتونی و بنفش؛ مکعبی سیم‌فریمی و مکعبی با پردهٔ آبی مخمل">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0c16"/>
+      <stop offset="0.55" stop-color="#17112b"/>
+      <stop offset="1" stop-color="#080a07"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="52%" r="58%">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#84974a" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3c4"/>
+      <stop offset="0.5" stop-color="#d9c36a"/>
+      <stop offset="1" stop-color="#84974a"/>
+    </linearGradient>
+    <linearGradient id="velvet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#16244a"/>
+      <stop offset="0.5" stop-color="#31508c"/>
+      <stop offset="1" stop-color="#0d1730"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c0392b"/>
+      <stop offset="1" stop-color="#6b1710"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="250" rx="300" ry="200" fill="url(#glow)"/>
+
+  <!-- left earring: wireframe cube -->
+  <g>
+    <path d="M262 66 C 262 44 226 44 226 66 C 226 86 262 90 262 108" fill="none" stroke="url(#gold)" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="262" y1="108" x2="262" y2="136" stroke="url(#gold)" stroke-width="3"/>
+    <circle cx="262" cy="146" r="9" fill="none" stroke="url(#gold)" stroke-width="3"/>
+    <line x1="262" y1="155" x2="262" y2="184" stroke="url(#gold)" stroke-width="3"/>
+
+    <g stroke="url(#gold)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <path d="M262 204 L330 240 L262 276 L194 240 Z" opacity="0.95"/>
+      <path d="M262 204 L262 316" opacity="0.55"/>
+      <path d="M330 240 L330 352" opacity="0.95"/>
+      <path d="M262 276 L262 388" opacity="0.95"/>
+      <path d="M194 240 L194 352" opacity="0.95"/>
+      <path d="M262 316 L330 352 L262 388 L194 352 Z" opacity="0.7"/>
+      <path d="M262 204 L194 240 M262 316 L194 352 M330 352 L262 388" opacity="0.35" stroke-dasharray="2 8"/>
+    </g>
+    <circle cx="262" cy="296" r="14" fill="#f0abfc" opacity="0.35" filter="url(#soft)"/>
+    <circle cx="262" cy="296" r="4.5" fill="#fff3c4"/>
+  </g>
+
+  <!-- right earring: velvet curtain cube -->
+  <g>
+    <path d="M538 58 C 538 36 502 36 502 58 C 502 78 538 82 538 100" fill="none" stroke="url(#gold)" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="538" y1="100" x2="538" y2="128" stroke="url(#gold)" stroke-width="3"/>
+    <circle cx="538" cy="138" r="9" fill="none" stroke="url(#gold)" stroke-width="3"/>
+    <line x1="538" y1="147" x2="538" y2="176" stroke="url(#gold)" stroke-width="3"/>
+
+    <polygon points="538,196 606,232 538,268 470,232" fill="#1b1d2e" stroke="url(#gold)" stroke-width="3.5"/>
+    <polygon points="470,232 538,268 538,380 470,344" fill="url(#velvet)" stroke="url(#gold)" stroke-width="3.5"/>
+    <polygon points="538,268 606,232 606,344 538,380" fill="#0e1730" stroke="url(#gold)" stroke-width="3.5"/>
+
+    <!-- curtain folds -->
+    <g stroke="#7ea2e6" stroke-opacity="0.4" stroke-width="2">
+      <line x1="484" y1="243" x2="484" y2="355"/>
+      <line x1="500" y1="252" x2="500" y2="364"/>
+      <line x1="516" y1="261" x2="516" y2="373"/>
+    </g>
+    <g stroke="#060b18" stroke-opacity="0.55" stroke-width="2">
+      <line x1="492" y1="247" x2="492" y2="359"/>
+      <line x1="508" y1="256" x2="508" y2="368"/>
+      <line x1="524" y1="265" x2="524" y2="377"/>
+    </g>
+    <!-- tiny red door on right face -->
+    <polygon points="560,296 590,281 590,343 560,358" fill="url(#door)" stroke="#3a0d08" stroke-width="2"/>
+    <line x1="570" y1="300" x2="570" y2="348" stroke="#2f0a06" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="3 4"/>
+    <circle cx="583" cy="318" r="2.6" fill="url(#gold)"/>
+  </g>
+
+  <g fill="#eef3d8" opacity="0.5">
+    <circle cx="120" cy="120" r="2"/>
+    <circle cx="690" cy="96" r="2.4"/>
+    <circle cx="146" cy="356" r="1.8"/>
+    <circle cx="676" cy="388" r="2"/>
+    <circle cx="400" cy="64" r="1.6"/>
+  </g>
+</svg>

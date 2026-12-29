@@ -35,7 +35,9 @@ export default function AboutPage() {
         <div className="about-hero__copy">
           <span className="eyebrow">دربارهٔ من</span>
           <h1 id="about-title" className="page-head__title">
-            من آنچه را که می‌بینم، می‌نویسم
+            آنچه می‌بینم،
+            <br />
+            می‌نویسم.
           </h1>
           <p className="page-head__lede">
             <strong>اسمم مسعود است.</strong> سال‌هاست که نوشتن برایم راهی است برای فهمیدن، نه

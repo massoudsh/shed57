@@ -551,48 +551,78 @@ export function RhythmBoard() {
 
         <div
           className="rhythm-bar"
-          dir="ltr"
+          dir="rtl"
           role="group"
           aria-label={`نوار روز از ${formatMinutes(dayStart)} تا ${formatMinutes(dayEnd)}`}
         >
+          <div className="rhythm-bar__track">
+            {blocks.map((block) => {
+              const offset = ((block.start - dayStart) / dayRange) * 100
+              const width = ((block.end - block.start) / dayRange) * 100
+              const active = current?.id === block.id
+              return (
+                <button
+                  key={block.id}
+                  type="button"
+                  className="rhythm-bar__seg"
+                  data-kind={block.kind}
+                  data-active={active}
+                  style={{ insetInlineStart: `${offset}%`, width: `${width}%` }}
+                  onClick={() => jumpTo(block.id)}
+                  aria-label={`${block.title}، ${formatMinutes(block.start)} تا ${formatMinutes(block.end)}`}
+                  title={`${block.title} · ${formatMinutes(block.start)}–${formatMinutes(block.end)}`}
+                >
+                  {width >= 12 ? <span className="rhythm-bar__label">{block.title}</span> : null}
+                </button>
+              )
+            })}
+            {nowLeft != null ? (
+              <span
+                className="rhythm-bar__now"
+                style={{ insetInlineStart: `${nowLeft}%` }}
+                aria-hidden="true"
+              />
+            ) : null}
+          </div>
+        </div>
+
+        <div className="rhythm-bar__axis" dir="rtl" aria-hidden="true">
+          {[5, 8, 11, 14, 17, 20, 22].map((hour, index, ticks) => (
+            <span
+              key={hour}
+              data-edge={
+                index === 0 ? 'start' : index === ticks.length - 1 ? 'end' : undefined
+              }
+              style={{
+                insetInlineStart: `${(((hour * 60 - dayStart) / dayRange) * 100).toFixed(2)}%`
+              }}
+            >
+              <span dir="ltr">{formatMinutes(hour * 60)}</span>
+            </span>
+          ))}
+        </div>
+
+        <div className="rhythm-bar__legend" role="group" aria-label="بلوک‌های قوس روز">
           {blocks.map((block) => {
-            const left = ((block.start - dayStart) / dayRange) * 100
-            const width = ((block.end - block.start) / dayRange) * 100
             const active = current?.id === block.id
             return (
               <button
                 key={block.id}
                 type="button"
-                className="rhythm-bar__seg"
+                className="rhythm-bar__chip"
                 data-kind={block.kind}
                 data-active={active}
-                style={{ left: `${left}%`, width: `${width}%` }}
                 onClick={() => jumpTo(block.id)}
-                aria-label={`${block.title}، ${formatMinutes(block.start)} تا ${formatMinutes(block.end)}`}
                 title={`${block.title} · ${formatMinutes(block.start)}–${formatMinutes(block.end)}`}
               >
-                {width > 5 ? <span className="rhythm-bar__label">{block.title}</span> : null}
+                <span className="rhythm-bar__chip-dot" aria-hidden="true" />
+                <span className="rhythm-bar__chip-title">{block.title}</span>
+                <span className="rhythm-bar__chip-time" dir="ltr">
+                  {formatMinutes(block.start)}–{formatMinutes(block.end)}
+                </span>
               </button>
             )
           })}
-          {nowLeft != null ? (
-            <span
-              className="rhythm-bar__now"
-              style={{ left: `${nowLeft}%` }}
-              aria-hidden="true"
-            />
-          ) : null}
-        </div>
-
-        <div className="rhythm-bar__axis" dir="ltr" aria-hidden="true">
-          {[5, 8, 11, 14, 17, 20, 22].map((hour) => (
-            <span
-              key={hour}
-              style={{ left: `${(((hour * 60 - dayStart) / dayRange) * 100).toFixed(2)}%` }}
-            >
-              {formatMinutes(hour * 60)}
-            </span>
-          ))}
         </div>
       </section>
 

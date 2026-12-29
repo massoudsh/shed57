@@ -8699,6 +8699,13 @@ svg {
 .rhythm-daybar {
   padding: clamp(18px, 2.6vw, 26px);
   border-radius: var(--radius-xl);
+  background:
+    radial-gradient(
+      120% 140% at 100% 0%,
+      color-mix(in srgb, var(--olive-accent) 14%, transparent),
+      transparent 46%
+    ),
+    var(--glass-bg);
 }
 
 .rhythm-section-head {
@@ -8719,17 +8726,32 @@ svg {
 
 .rhythm-section-note {
   font-size: 0.76rem;
-  color: var(--text-faint);
+  color: var(--text-dim);
   font-variant-numeric: tabular-nums;
 }
 
 .rhythm-bar {
   position: relative;
-  height: 54px;
-  border-radius: 16px;
-  background: var(--surface-1);
+  padding: 6px;
+  border-radius: 22px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.07),
+      rgba(255, 255, 255, 0.015)
+    ),
+    color-mix(in srgb, var(--bg-0) 26%, transparent);
   border: 1px solid var(--olive-soft-border);
+  box-shadow:
+    inset 0 1px 0 var(--olive-frame-highlight),
+    inset 0 0 0 1px var(--surface-1);
   overflow: hidden;
+}
+
+.rhythm-bar__track {
+  position: relative;
+  height: 58px;
+  border-radius: 16px;
 }
 
 .rhythm-bar__seg {
@@ -8739,16 +8761,27 @@ svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 6px;
-  border: 0;
-  border-inline-end: 1px solid rgba(0, 0, 0, 0.22);
-  background: color-mix(in srgb, var(--rt-seg, var(--olive-400)) 26%, transparent);
+  padding: 0 10px;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--rt-seg, var(--olive-400)) 48%, transparent),
+      color-mix(in srgb, var(--rt-seg, var(--olive-400)) 20%, transparent)
+    )
+    padding-box;
   color: var(--text);
   font-family: inherit;
   font-size: 0.72rem;
   cursor: pointer;
   overflow: hidden;
-  transition: background 0.2s var(--ease);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+  transition:
+    background 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    filter 0.25s var(--ease);
 }
 
 .rhythm-bar__seg[data-kind='practice'] { --rt-seg: var(--rt-practice); }
@@ -8759,25 +8792,44 @@ svg {
 .rhythm-bar__seg:hover,
 .rhythm-bar__seg:focus-visible {
   z-index: 2;
-  background: color-mix(in srgb, var(--rt-seg) 44%, transparent);
+  background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--rt-seg) 70%, transparent),
+      color-mix(in srgb, var(--rt-seg) 34%, transparent)
+    )
+    padding-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 0 0 1px var(--olive-frame-border-strong);
   outline: none;
 }
 
 .rhythm-bar__seg:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--olive-frame-border-strong);
+  box-shadow:
+    inset 0 0 0 2px var(--olive-frame-border-strong),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
 .rhythm-bar__seg[data-active='true'] {
   z-index: 1;
-  background: color-mix(in srgb, var(--rt-seg) 58%, transparent);
-  box-shadow: inset 0 0 0 1px var(--olive-frame-border-strong);
+  background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--rt-seg) 78%, transparent),
+      color-mix(in srgb, var(--rt-seg) 42%, transparent)
+    )
+    padding-box;
+  box-shadow:
+    inset 0 0 0 1.5px var(--olive-frame-border-strong),
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    inset 0 0 20px color-mix(in srgb, var(--rt-seg) 46%, transparent);
 }
 
 .rhythm-bar__label {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.005em;
 }
 
 .rhythm-bar__now {
@@ -8786,30 +8838,114 @@ svg {
   bottom: -2px;
   z-index: 3;
   width: 2px;
-  margin-left: -1px;
-  background: var(--text);
-  box-shadow: 0 0 0 1px var(--bg-0), 0 0 12px var(--olive-accent);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f4f8de, var(--olive-accent));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--bg-0) 55%, transparent),
+    0 0 16px var(--olive-accent);
+  transform: translateX(50%);
   pointer-events: none;
 }
 
 .rhythm-bar__axis {
   position: relative;
-  height: 22px;
-  margin-top: 6px;
+  height: 24px;
+  margin-top: 10px;
 }
 
-.rhythm-bar__axis span {
+.rhythm-bar__axis > span {
   position: absolute;
   top: 4px;
-  transform: translateX(-50%);
-  font-size: 0.68rem;
-  color: var(--text-faint);
+  transform: translateX(50%);
+  font-size: 0.72rem;
+  color: var(--text-dim);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.rhythm-bar__axis span:first-child { transform: none; }
-.rhythm-bar__axis span:last-child { transform: translateX(-100%); }
+.rhythm-bar__axis > span[data-edge='start'] { transform: none; }
+.rhythm-bar__axis > span[data-edge='end'] { transform: translateX(100%); }
+
+.rhythm-bar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+}
+
+.rhythm-bar__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--olive-soft-border);
+  background: color-mix(in srgb, var(--rt-seg, var(--olive-400)) 12%, var(--surface-1));
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.rhythm-bar__chip[data-kind='practice'] { --rt-seg: var(--rt-practice); }
+.rhythm-bar__chip[data-kind='work'] { --rt-seg: var(--rt-work); }
+.rhythm-bar__chip[data-kind='meal'] { --rt-seg: var(--rt-meal); }
+.rhythm-bar__chip[data-kind='rest'] { --rt-seg: var(--rt-rest); }
+
+.rhythm-bar__chip:hover {
+  border-color: var(--olive-frame-border-strong);
+  background: color-mix(in srgb, var(--rt-seg) 22%, var(--surface-2));
+  box-shadow: inset 0 1px 0 var(--olive-frame-highlight);
+}
+
+.rhythm-bar__chip:active {
+  transform: translateY(1px);
+}
+
+.rhythm-bar__chip:focus-visible {
+  outline: 2px solid var(--olive-accent);
+  outline-offset: 2px;
+}
+
+.rhythm-bar__chip[data-active='true'] {
+  border-color: var(--olive-frame-border-strong);
+  background: color-mix(in srgb, var(--rt-seg) 26%, var(--surface-2));
+  box-shadow:
+    0 0 0 1px var(--olive-frame-border-strong),
+    0 0 18px color-mix(in srgb, var(--rt-seg) 36%, transparent);
+}
+
+.rhythm-bar__chip-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rt-seg, var(--olive-accent));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--rt-seg) 65%, transparent);
+}
+
+.rhythm-bar__chip-title {
+  min-width: 0;
+  font-weight: 600;
+}
+
+.rhythm-bar__chip-time {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 
 .rhythm-columns {
   display: grid;
@@ -9292,6 +9428,10 @@ svg {
     grid-template-columns: 1fr;
   }
 
+  .rhythm-bar__label {
+    display: none;
+  }
+
   .rhythm-edit-row {
     grid-template-columns: minmax(0, 1fr) 84px 34px;
   }
@@ -9340,7 +9480,9 @@ svg {
   .rhythm-card__bar > span,
   .rhythm-item__progress > span,
   .rhythm-history__fill,
-  .rhythm-evening__rule {
+  .rhythm-evening__rule,
+  .rhythm-bar__seg,
+  .rhythm-bar__chip {
     transition: none;
   }
 

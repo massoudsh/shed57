@@ -6,6 +6,7 @@ import { ConceptHook } from '@/components/ConceptHook'
 import { ArchitectureGallery } from '@/components/ArchitectureGallery'
 import { ConceptStory } from '@/components/ConceptStory'
 import { ChamberField } from '@/components/ChamberField'
+import { BackpackField } from '@/components/BackpackField'
 import { Prose } from '@/components/Prose'
 import { ShareActions } from '@/components/ShareActions'
 import {
@@ -107,6 +108,7 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
         )}
 
         {concept.slug === 'otagh-mokab' ? <ChamberField /> : null}
+        {concept.slug === 'backpack' ? <BackpackField /> : null}
 
         <ShareActions title={concept.title} path={`/concepts/${concept.slug}`} />
 

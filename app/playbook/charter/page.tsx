@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CharterGames } from '@/components/CharterGames'
+import { CharterVote } from '@/components/CharterVote'
 import { ReadingProgress } from '@/components/ReadingProgress'
-import { actionSteps, charterCategories } from '@/lib/charter'
+import { actionSteps, annualVote, charterCategories } from '@/lib/charter'
 import { charterGames } from '@/lib/charter-games'
 import { faDigits } from '@/lib/persian'
 import { pageMetadata } from '@/lib/seo'
@@ -35,6 +36,8 @@ export default function CharterPage() {
           <span aria-hidden="true">·</span>
           <span>{faDigits(charterCategories.length)} حوزه</span>
           <span aria-hidden="true">·</span>
+          <span>حق رأی سالانه</span>
+          <span aria-hidden="true">·</span>
           <span>بازبینی هر ۶ ماه</span>
           <span aria-hidden="true">·</span>
           <span>{faDigits(charterGames.length)} بازی استراتژیک</span>
@@ -48,6 +51,10 @@ export default function CharterPage() {
             {category.label}
           </a>
         ))}
+        <a href={`#${annualVote.id}`} className="charter-toc__item">
+          <span aria-hidden>{annualVote.emoji}</span>
+          {annualVote.label}
+        </a>
         <a href="#games" className="charter-toc__item">
           <span aria-hidden>♟</span>
           بازی‌های استراتژیک
@@ -155,6 +162,61 @@ export default function CharterPage() {
           </div>
         </section>
       ))}
+
+      <section
+        id={annualVote.id}
+        className="charter-section charter-vote"
+        aria-labelledby="vote-title"
+      >
+        <header className="charter-section__head">
+          <span className="charter-section__emoji" aria-hidden>
+            {annualVote.emoji}
+          </span>
+          <h2 id="vote-title" className="charter-section__title">
+            {annualVote.title}
+          </h2>
+        </header>
+
+        <p className="charter-vote__lede">{annualVote.lede}</p>
+
+        <ol className="charter-vote__rules">
+          {annualVote.rules.map((rule, index) => (
+            <li key={rule.label} className="charter-vote__rule glass">
+              <span className="charter-vote__rule-num" aria-hidden>
+                {faDigits(index + 1)}
+              </span>
+              <div>
+                <h3 className="charter-vote__rule-label">{rule.label}</h3>
+                <p className="charter-vote__rule-desc">{rule.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div className="charter-vote__extras">
+          <div className="charter-vote__uses glass">
+            <h3 className="charter-vote__uses-title">کجا به کار می‌آید</h3>
+            <ul className="charter-vote__uses-list">
+              {annualVote.uses.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="charter-vote__limits">
+            <p className="principle__rule" data-kind="required">
+              <span className="principle__rule-label">الزامی</span>
+              {annualVote.required}
+            </p>
+            <p className="principle__rule" data-kind="forbidden">
+              <span className="principle__rule-label">ممنوع</span>
+              {annualVote.forbidden}
+            </p>
+            <p className="principle__note">{annualVote.note}</p>
+          </div>
+        </div>
+
+        <CharterVote />
+      </section>
 
       <CharterGames />
 

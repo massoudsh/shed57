@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CollectionExplorer } from '@/components/CollectionExplorer'
 import type { CollectionItem } from '@/components/CollectionCard'
-import { charterCategories } from '@/lib/charter'
+import { annualVote, charterCategories } from '@/lib/charter'
 import { charterGames } from '@/lib/charter-games'
 import { faDigits, formatDate } from '@/lib/format'
 import { getAllPlaybooks } from '@/lib/playbooks'
@@ -66,6 +66,8 @@ export default function PlaybookPage() {
             <span>{faDigits(principleCount)} اصل</span>
             <span aria-hidden="true">·</span>
             <span>{faDigits(charterCategories.length)} حوزه</span>
+            <span aria-hidden="true">·</span>
+            <span>{annualVote.label}</span>
             <span aria-hidden="true">·</span>
             <span>بازبینی هر ۶ ماه</span>
             <span aria-hidden="true">·</span>

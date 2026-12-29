@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="عدسیِ شیشه‌ایِ زیتونی که پرتوهای پراکنده را روی یک نقطهٔ روشن در کتاب جمع می‌کند؛ دور تادور آن مدارها و نقطه‌های محوِ حواس‌پرتی و در مرکز، قابِ یک کار">
+  <title>جایی که نور جمع می‌شود — تصویری از توجه</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080d07"/>
+      <stop offset="0.55" stop-color="#101a0d"/>
+      <stop offset="1" stop-color="#050903"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#d9c36a" stop-opacity="0.24"/>
+      <stop offset="0.5" stop-color="#84974a" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spark" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fffbe8" stop-opacity="0.98"/>
+      <stop offset="0.22" stop-color="#e6c46a" stop-opacity="0.72"/>
+      <stop offset="0.6" stop-color="#84974a" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3d8" stop-opacity="0.2"/>
+      <stop offset="0.45" stop-color="#b8c681" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#2a3518" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbe8" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#b8c681" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#d9c36a" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef3d8" stop-opacity="0"/>
+      <stop offset="0.4" stop-color="#eef3d8" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#fffbe8" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbe8" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#d9c36a" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="horizon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#eef3d8" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#eef3d8" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#eef3d8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="page" cx="50%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#fffbe8" stop-opacity="0.38"/>
+      <stop offset="0.55" stop-color="#d9c36a" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0.04"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8f3c4" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#6c7e39" stop-opacity="0.6"/>
+    </linearGradient>
+    <filter id="soft" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="tiny" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.4"/></filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="205" rx="340" ry="225" fill="url(#glow)"/>
+
+  <!-- مدارهای توجه: مسیرهایی که مدام از یک نقطه به نقطهٔ دیگر می‌روند -->
+  <g fill="none" stroke="#b8c681" stroke-width="1">
+    <ellipse cx="400" cy="215" rx="250" ry="94" stroke-opacity="0.13" stroke-dasharray="2 10"/>
+    <ellipse cx="400" cy="215" rx="318" ry="126" stroke-opacity="0.08" stroke-dasharray="1 14"/>
+    <ellipse cx="400" cy="215" rx="170" ry="150" stroke-opacity="0.06"/>
+  </g>
+
+  <!-- نقطه‌های حواس‌پرتی بیرون از قاب، با موج‌های کوچکِ تازگی -->
+  <g>
+    <path d="M 322 188 C 262 168, 212 146, 158 138" fill="none" stroke="#e6c46a" stroke-width="1.1" stroke-opacity="0.38" stroke-dasharray="3 8"/>
+    <path d="M 478 184 C 540 162, 594 130, 652 120" fill="none" stroke="#e6c46a" stroke-width="1.1" stroke-opacity="0.32" stroke-dasharray="3 8"/>
+    <path d="M 480 244 C 544 258, 596 278, 648 296" fill="none" stroke="#e6c46a" stroke-width="1.1" stroke-opacity="0.26" stroke-dasharray="3 8"/>
+    <path d="M 320 246 C 256 264, 204 292, 154 314" fill="none" stroke="#e6c46a" stroke-width="1.1" stroke-opacity="0.2" stroke-dasharray="3 8"/>
+
+    <g>
+      <circle cx="150" cy="136" r="26" fill="none" stroke="#e6c46a" stroke-opacity="0.12"/>
+      <circle cx="150" cy="136" r="15" fill="none" stroke="#e6c46a" stroke-opacity="0.28"/>
+      <circle cx="150" cy="136" r="4.6" fill="#f1d58a" opacity="0.8"/>
+      <circle cx="150" cy="136" r="15" fill="#e6c46a" opacity="0.14" filter="url(#soft)"/>
+    </g>
+    <g>
+      <circle cx="658" cy="118" r="24" fill="none" stroke="#e6c46a" stroke-opacity="0.1"/>
+      <circle cx="658" cy="118" r="13" fill="none" stroke="#e6c46a" stroke-opacity="0.24"/>
+      <circle cx="658" cy="118" r="4" fill="#f1d58a" opacity="0.72"/>
+      <circle cx="658" cy="118" r="14" fill="#e6c46a" opacity="0.12" filter="url(#soft)"/>
+    </g>
+    <g>
+      <circle cx="654" cy="300" r="20" fill="none" stroke="#c2d08c" stroke-opacity="0.1"/>
+      <circle cx="654" cy="300" r="11" fill="none" stroke="#c2d08c" stroke-opacity="0.22"/>
+      <circle cx="654" cy="300" r="3.4" fill="#dbe6b5" opacity="0.6"/>
+    </g>
+    <g>
+      <circle cx="148" cy="318" r="18" fill="none" stroke="#c2d08c" stroke-opacity="0.09"/>
+      <circle cx="148" cy="318" r="10" fill="none" stroke="#c2d08c" stroke-opacity="0.18"/>
+      <circle cx="148" cy="318" r="3" fill="#dbe6b5" opacity="0.5"/>
+    </g>
+
+    <!-- بازماندهٔ توجه: نقطه‌های محو و حلقه‌های پس‌تصویر نزدیک قاب -->
+    <g opacity="0.5">
+      <circle cx="262" cy="280" r="7" fill="none" stroke="#e6c46a" stroke-opacity="0.4" stroke-dasharray="2 4"/>
+      <circle cx="262" cy="280" r="2.4" fill="#e6c46a" opacity="0.55"/>
+      <circle cx="540" cy="272" r="6" fill="none" stroke="#e6c46a" stroke-opacity="0.35" stroke-dasharray="2 4"/>
+      <circle cx="540" cy="272" r="2" fill="#e6c46a" opacity="0.45"/>
+    </g>
+  </g>
+
+  <!-- قابِ یک کار: گوشه‌های نشانه‌گذاری‌شده -->
+  <g fill="none" stroke="url(#frame)" stroke-width="1.5" stroke-linecap="round" opacity="0.72">
+    <path d="M 276 108 V 82 H 306"/>
+    <path d="M 494 82 H 524 V 108"/>
+    <path d="M 276 322 V 352 H 306"/>
+    <path d="M 494 352 H 524 V 322"/>
+  </g>
+
+  <!-- پرتوهای موازیِ بالای عدسی -->
+  <g fill="none" stroke="url(#ray)" stroke-linecap="round">
+    <line x1="348" y1="16" x2="348" y2="132" stroke-width="1" stroke-opacity="0.55"/>
+    <line x1="365" y1="8" x2="365" y2="117" stroke-width="1.1" stroke-opacity="0.65"/>
+    <line x1="383" y1="2" x2="383" y2="110" stroke-width="1.2" stroke-opacity="0.7"/>
+    <line x1="400" y1="0" x2="400" y2="108" stroke-width="1.8" stroke-opacity="0.9"/>
+    <line x1="417" y1="2" x2="417" y2="110" stroke-width="1.2" stroke-opacity="0.7"/>
+    <line x1="435" y1="8" x2="435" y2="117" stroke-width="1.1" stroke-opacity="0.65"/>
+    <line x1="452" y1="16" x2="452" y2="132" stroke-width="1" stroke-opacity="0.55"/>
+  </g>
+
+  <!-- عدسی شیشه‌ای -->
+  <g>
+    <circle cx="400" cy="190" r="110" fill="#84974a" opacity="0.08" filter="url(#soft)"/>
+    <circle cx="400" cy="190" r="82" fill="url(#glass)"/>
+    <circle cx="400" cy="190" r="82" fill="none" stroke="url(#rim)" stroke-width="4.5"/>
+    <circle cx="400" cy="190" r="70" fill="none" stroke="#eef3d8" stroke-opacity="0.14" stroke-width="1"/>
+    <path d="M 336 142 A 82 82 0 0 1 414 109" fill="none" stroke="#fffbe8" stroke-opacity="0.55" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 464 238 A 82 82 0 0 1 447 253" fill="none" stroke="#d9c36a" stroke-opacity="0.42" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="366" cy="153" rx="13" ry="6" fill="#ffffff" opacity="0.22" transform="rotate(-32 366 153)"/>
+    <!-- شکستِ نور در عدسی و همگرایی روی یک نقطه -->
+    <g fill="none" stroke="url(#ray)" stroke-linecap="round">
+      <line x1="348" y1="132" x2="400" y2="346" stroke-width="1" stroke-opacity="0.42"/>
+      <line x1="365" y1="117" x2="400" y2="346" stroke-width="1.15" stroke-opacity="0.55"/>
+      <line x1="383" y1="110" x2="400" y2="346" stroke-width="1.3" stroke-opacity="0.68"/>
+      <line x1="400" y1="108" x2="400" y2="346" stroke-width="1.9" stroke-opacity="0.95"/>
+      <line x1="417" y1="110" x2="400" y2="346" stroke-width="1.3" stroke-opacity="0.68"/>
+      <line x1="435" y1="117" x2="400" y2="346" stroke-width="1.15" stroke-opacity="0.55"/>
+      <line x1="452" y1="132" x2="400" y2="346" stroke-width="1" stroke-opacity="0.42"/>
+    </g>
+  </g>
+
+  <!-- کتابِ باز، جایی که نور روی یک نقطه جمع شده است -->
+  <g>
+    <ellipse cx="400" cy="374" rx="150" ry="13" fill="#84974a" opacity="0.2"/>
+    <line x1="40" y1="380" x2="760" y2="380" stroke="url(#horizon)" stroke-width="1.2" opacity="0.65"/>
+    <path d="M 286 354 Q 344 336 400 349 L 400 369 Q 344 357 286 373 Z" fill="url(#page)" stroke="#d9c36a" stroke-opacity="0.55" stroke-width="1.3"/>
+    <path d="M 514 354 Q 456 336 400 349 L 400 369 Q 456 357 514 373 Z" fill="url(#page)" stroke="#d9c36a" stroke-opacity="0.55" stroke-width="1.3"/>
+    <line x1="400" y1="349" x2="400" y2="369" stroke="#fffbe8" stroke-opacity="0.4" stroke-width="1.2"/>
+    <!-- خطوط کمرنگِ صفحه‌ها -->
+    <g fill="none" stroke="#eef3d8" stroke-opacity="0.2" stroke-width="1" stroke-linecap="round">
+      <path d="M 310 357 Q 350 348 384 355"/>
+      <path d="M 312 365 Q 350 356 382 362"/>
+      <path d="M 490 357 Q 450 348 416 355"/>
+      <path d="M 488 365 Q 450 356 418 362"/>
+    </g>
+    <!-- نقطهٔ روشنِ تمرکز -->
+    <circle cx="400" cy="346" r="58" fill="url(#spark)"/>
+    <circle cx="400" cy="346" r="27" fill="#fffbe8" opacity="0.32" filter="url(#soft)"/>
+    <circle cx="400" cy="346" r="16" fill="none" stroke="#fffbe8" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="400" cy="346" r="8.5" fill="none" stroke="#e6c46a" stroke-opacity="0.55" stroke-width="1"/>
+    <circle cx="400" cy="346" r="5" fill="#fffbe8"/>
+    <circle cx="400" cy="346" r="5" fill="#fffbe8" opacity="0.8" filter="url(#tiny)"/>
+    <!-- جوانه‌ای که از همان نقطه سر برمی‌آورد -->
+    <g>
+      <path d="M 400 340 C 400 329 399 322 397 315" fill="none" stroke="#c2d08c" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+      <path d="M 398 322 C 389 319 383 312 383 304 C 392 305 398 311 398 322 Z" fill="url(#leaf)" opacity="0.9"/>
+      <path d="M 398 318 C 405 313 410 305 409 298 C 402 301 398 308 398 318 Z" fill="url(#leaf)" opacity="0.78"/>
+    </g>
+  </g>
+
+  <!-- غبارِ ریزِ معلق -->
+  <g fill="#eef3d8">
+    <circle cx="318" cy="88" r="1.4" opacity="0.4"/>
+    <circle cx="486" cy="76" r="1.1" opacity="0.32"/>
+    <circle cx="292" cy="224" r="1.2" opacity="0.3"/>
+    <circle cx="520" cy="210" r="1.3" opacity="0.28"/>
+    <circle cx="408" cy="286" r="1" opacity="0.35"/>
+  </g>
+</svg>

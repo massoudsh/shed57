@@ -15371,3 +15371,689 @@ svg {
     transform: scale(1.02);
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   توجه — attention field
+   Switching-cost circuit + single-task lock and thought parking.
+   ══════════════════════════════════════════════════════════════ */
+
+.attention {
+  position: relative;
+  margin: 0 0 28px;
+  padding: clamp(18px, 3vw, 26px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--olive-soft-border);
+  background: linear-gradient(
+    150deg,
+    rgba(132, 151, 74, 0.2),
+    rgba(84, 99, 44, 0.1) 48%,
+    rgba(10, 14, 5, 0.28)
+  );
+  scroll-margin-top: 96px;
+}
+
+.attention__head {
+  margin-bottom: 16px;
+}
+
+.attention__head .eyebrow {
+  margin-bottom: 8px;
+}
+
+.attention__title {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.4vw, 1.42rem);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.attention__lede {
+  max-width: 44rem;
+  margin: 8px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: var(--text-dim);
+}
+
+.attention__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(14px, 2.4vw, 20px);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface-1);
+}
+
+.attention__panel + .attention__panel {
+  margin-top: 16px;
+}
+
+.attention__panel-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.attention-circuit__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));
+  gap: 10px;
+}
+
+.attention-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface-1);
+}
+
+.attention-stat__label {
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--text-faint);
+}
+
+.attention-stat__value {
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.attention-circuit__meter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.attention-circuit__meter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.attention-circuit__bar,
+.attention-timer__bar {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+}
+
+.attention-circuit__bar > span,
+.attention-timer__bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-2), var(--olive-accent, var(--accent-2)));
+  transition: width 0.35s var(--ease);
+}
+
+.attention-circuit__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 196px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 58%),
+    var(--surface-1);
+}
+
+.attention-circuit__halo {
+  position: absolute;
+  width: min(230px, 72%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 46%, transparent), transparent 68%);
+  filter: blur(14px);
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease);
+}
+
+.attention-circuit__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--accent-2) 30%, transparent);
+  pointer-events: none;
+}
+
+.attention-circuit__ring--outer {
+  width: min(268px, 82%);
+  aspect-ratio: 1;
+  animation: attention-orbit 36s linear infinite;
+}
+
+.attention-circuit__ring--inner {
+  width: min(196px, 62%);
+  aspect-ratio: 1;
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--accent-2) 18%, transparent);
+  animation: attention-orbit 24s linear infinite reverse;
+}
+
+@keyframes attention-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.attention-circuit__frame {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: min(184px, 62%);
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 34%, var(--hairline));
+  background: color-mix(in srgb, var(--surface-1) 86%, transparent);
+  text-align: center;
+}
+
+.attention-circuit__kicker,
+.attention-timer__kicker,
+.attention-parking__kicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-2);
+}
+
+.attention-circuit__task {
+  font-size: clamp(1.1rem, 2.6vw, 1.32rem);
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.attention-circuit__hint {
+  font-size: 0.76rem;
+  color: var(--text-faint);
+}
+
+.attention-tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.attention-task {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface-1);
+  color: var(--text);
+  font: inherit;
+  text-align: right;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.attention-task:hover {
+  border-color: color-mix(in srgb, var(--accent-2) 40%, var(--hairline));
+  transform: translateY(-1px);
+}
+
+.attention-task[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--accent-2) 55%, transparent);
+  background: color-mix(in srgb, var(--accent-2) 12%, transparent);
+}
+
+.attention-task__kicker {
+  font-size: 0.68rem;
+  color: var(--text-faint);
+}
+
+.attention-task__label {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.attention-task__hint {
+  font-size: 0.74rem;
+  line-height: 1.65;
+  color: var(--text-dim);
+}
+
+.attention-circuit__help {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.9;
+  color: var(--text-faint);
+}
+
+.attention-circuit__ghosts-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.attention-circuit__ghosts-label {
+  font-size: 0.74rem;
+  color: var(--text-faint);
+}
+
+.attention-circuit__ghosts-empty {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.attention-circuit__ghosts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attention-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline);
+  background: var(--surface-1);
+  font-size: 0.76rem;
+  color: var(--text-dim);
+}
+
+.attention-ghost em {
+  font-style: normal;
+  font-size: 0.68rem;
+  color: var(--text-faint);
+}
+
+.attention__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.attention__button {
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 40%, transparent);
+  background: color-mix(in srgb, var(--accent-2) 14%, transparent);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.attention__button:hover {
+  background: color-mix(in srgb, var(--accent-2) 22%, transparent);
+}
+
+.attention__button:active {
+  transform: translateY(1px);
+}
+
+.attention__button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+
+.attention__button--ghost {
+  border-color: var(--hairline);
+  background: var(--surface-1);
+}
+
+.attention__status {
+  flex: 1 1 14rem;
+  min-width: 12rem;
+  font-size: 0.77rem;
+  line-height: 1.8;
+  color: var(--text-dim);
+}
+
+.attention-lock__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.attention-lock__main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.attention-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.attention-field__label {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.attention-field__input {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface-1);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.attention-field__input::placeholder {
+  color: var(--text-faint);
+}
+
+.attention-field__input:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+.attention-durations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.attention-duration {
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline);
+  background: var(--surface-1);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.attention-duration:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent-2) 38%, var(--hairline));
+}
+
+.attention-duration[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--accent-2) 55%, transparent);
+  background: color-mix(in srgb, var(--accent-2) 14%, transparent);
+  color: var(--text);
+}
+
+.attention-lock__note {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.9;
+  color: var(--text-faint);
+}
+
+.attention-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface-1);
+  text-align: center;
+}
+
+.attention-timer__task {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.86rem;
+  color: var(--text-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attention-timer__clock {
+  font-size: clamp(2.1rem, 5.4vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.attention-timer__bar {
+  width: 100%;
+}
+
+.attention-timer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.attention-timer__status {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  color: var(--text-faint);
+}
+
+.attention-parking {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 4px;
+  border-top: 1px solid var(--hairline);
+}
+
+.attention-parking__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.attention-parking__kicker {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.attention-parking__lede {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.85;
+  color: var(--text-dim);
+}
+
+.attention-parking__count {
+  flex: none;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline);
+  background: var(--surface-1);
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.attention-parking__form {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.attention-parking__form .attention-field__input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.attention-parking__form .attention__button {
+  flex: none;
+}
+
+.attention-parking__empty {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+.attention-parking__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attention-parking__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface-1);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+
+.attention-parking__remove {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--text-faint);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.attention-parking__remove:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent-2) 40%, var(--hairline));
+}
+
+.attention__note {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-inline-start: 2px solid color-mix(in srgb, var(--accent-2) 45%, transparent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: 0.74rem;
+  line-height: 1.85;
+  color: var(--text-faint);
+  background: var(--surface-1);
+}
+
+:root[data-theme='light'] .attention {
+  background: linear-gradient(
+    150deg,
+    rgba(132, 151, 74, 0.14),
+    rgba(255, 255, 255, 0.5) 52%,
+    rgba(255, 255, 255, 0.75)
+  );
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .attention {
+    background: linear-gradient(
+      150deg,
+      rgba(132, 151, 74, 0.14),
+      rgba(255, 255, 255, 0.5) 52%,
+      rgba(255, 255, 255, 0.75)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attention-circuit__ring {
+    animation: none;
+  }
+
+  .attention-circuit__bar > span,
+  .attention-timer__bar > span,
+  .attention-circuit__halo,
+  .attention-task,
+  .attention-duration,
+  .attention__button,
+  .attention-parking__remove {
+    transition: none;
+  }
+
+  .attention-task:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .attention-lock__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .attention__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .attention__status {
+    flex: none;
+    min-width: 0;
+  }
+
+  .attention-parking__form {
+    flex-direction: column;
+  }
+
+  .attention-parking__form .attention__button {
+    width: 100%;
+  }
+
+  .attention-circuit__stage {
+    min-height: 168px;
+  }
+}

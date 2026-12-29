@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   analyze2x2,
   attritionDeadlineDissipation,
@@ -55,6 +55,99 @@ import type {
 type Tone = 'good' | 'warn' | 'bad' | 'neutral'
 
 const EPS = 1e-9
+
+type TablePhase = 'lobby' | 'playing' | 'result'
+
+interface GameShowcase {
+  suit: string
+  blurb: string
+  resultTitle: string
+  result: string
+  lever: string
+}
+
+const gameShowcases: Record<string, GameShowcase> = {
+  limo: {
+    suit: '♠',
+    blurb: 'دو شریک، یک لیموزین شیشه‌دودی و تصمیمی که هر ماه تکرار می‌شود.',
+    resultTitle: 'تکرار، پنهان‌کاری را گران می‌کند',
+    result:
+      'به‌جای تکیه بر نیت خوب، تکرارِ باورپذیر بسازید: افق نامعلوم، سابقهٔ قابل‌مشاهده و واکنشِ پیش‌اعلام‌شده. هر چه رابطه کوتاه‌تر و قابل‌قطع‌تر باشد، پنهان‌کاری سود بیشتری دارد. شفافیت رادیکال وقتی پایدار است که شفاف نبودن، در دورهای بعد هزینهٔ واقعی داشته باشد.',
+    lever: 'افق تکرار و ضریب تخفیف (δ)'
+  },
+  'lunar-farm': {
+    suit: '♦',
+    blurb: 'روی ماه، دو گنبد فقط وقتی ساخته می‌شوند که هر دو طرف مطمئن باشند دیگری می‌آید.',
+    resultTitle: 'تعهد، آستانهٔ اعتماد را پایین می‌آورد',
+    result:
+      'آستانهٔ اعتماد را پایین بیاورید و تعهد را عمومی کنید: سرمایه‌گذاری مرحله‌ای، شرط توقف روشن و سابقهٔ مشترک. در شکار گوزن، انتظارِ «او قطعاً می‌آید» بخشی از نتیجه است؛ پس آن را با اطلاع و تعهد بسازید، نه با حدس.',
+    lever: 'باور به سرمایه‌گذاری طرف مقابل'
+  },
+  ladder: {
+    suit: '♣',
+    blurb: 'شب خیابان شلوغ است؛ یا عقب می‌کشی و آبرو می‌دهی، یا هر دو می‌سوزید.',
+    resultTitle: 'عقب‌نشینی باید ارزان و شرافتمندانه باشد',
+    result:
+      'عقب‌نشینی را ارزان و شرافتمندانه کنید، نه تحقیرآمیز؛ و هزینهٔ تصادف را جدی بگیرید. اگر جریمهٔ عقب‌کشیدن (f) از هزینهٔ تصادف (c) بزرگ‌تر شود، بازی به سمت تشدید همیشگی می‌رود. پیش از جلسهٔ داغ، شرط توقف و میانجی را روی کاغذ بیاورید.',
+    lever: 'هزینهٔ تصادف (c) و جریمهٔ عقب‌نشینی (f)'
+  },
+  nameplate: {
+    suit: '♥',
+    blurb: 'پلاک طلایی مکس فقط وقتی معنا دارد که به دست آوردنش برای دیگران گران باشد.',
+    resultTitle: 'نشانه‌ای که رایگان است، خبری ندارد',
+    result:
+      'سیگنال را ارزان برای متعهد و گران برای مردد نگه دارید. اگر پلاک را به همه بدهید یا هزینه‌اش را برای مردد پایین بیاورید، بازی به حالت «شلوغ» می‌رود و اعتبار پلاک صفر می‌شود. هر نشانه‌ای که قرار است خبر بیاورد، باید چیزی را برای صاحبش گران تمام کند.',
+    lever: 'هزینهٔ افتراقی سیگنال'
+  },
+  mycelium: {
+    suit: '♣',
+    blurb: 'باغچه‌ای زیر خاک که سه شریک باید نگهش دارند؛ مگر کسی ترجیح بدهد مجانی سوار شود.',
+    resultTitle: 'بازرسی نمایشی، سواری مجانی را نمی‌بندد',
+    result:
+      'اقتصاد رابطه فقط مهربانی نیست: باید بازرسیِ باورپذیر و هزینهٔ واقعیِ تخلف داشته باشد. رابطه‌ای که فقط به نیت خوب تکیه کند، در تعادل به سواری مجانی می‌افتد. q و F را با هم تنظیم کنید — بازرسی نمایشی یا جریمهٔ نمادین بازی را عوض نمی‌کند.',
+    lever: 'احتمال بازرسی (q) و جریمه (F)'
+  },
+  entourage: {
+    suit: '♦',
+    blurb: 'روی فرش قرمز، هر کس منتظر است دیگری اول بلند شود؛ اما انتظار بی‌سقف گران است.',
+    resultTitle: 'خروج شفاف، شکست نیست',
+    result:
+      'مهلت بازبینی را قبل از شروع ماجرا بنویسید و همان‌جا بگویید اگر تا آن روز تمام نشد، چه اتفاقی می‌افتد. خروج، شکست نیست؛ ادامهٔ بی‌سقف است که فرسایشی است. تاریخ خروج و معیارش را شفاف کنید تا رفتن، تصمیمِ از پیش‌گرفته‌شده باشد نه شکستِ ناگهانی.',
+    lever: 'مهلت خروج و هزینهٔ فرسایش'
+  },
+  bargain: {
+    suit: '♠',
+    blurb: 'دو گربه، یک لیموزین و یک کیک؛ سهم واقعی را گزینهٔ بیرونی تعیین می‌کند.',
+    resultTitle: 'گزینهٔ بیرونی، سهم را تعیین می‌کند',
+    result:
+      'قبل از مذاکره، گزینهٔ بیرونی هر دو طرف را روی کاغذ بیاورید. سهم نش هر کس برابر است با نصف کیک به‌علاوهٔ نصف اختلاف دو گزینهٔ بیرونی — یعنی هرچه گزینهٔ بیرونی‌ات بهتر باشد، سهمت بیشتر است. اگر می‌خواهی سهم بهتری بگیری، گزینهٔ بیرونی‌ات را قوی‌تر کن، نه صدایت را بلندتر.',
+    lever: 'گزینهٔ بیرونی هر دو طرف'
+  },
+  stranger: {
+    suit: '♥',
+    blurb: 'همه می‌بینند، اما هیچ‌کس مسئول نیست؛ هشدار زودهنگام به یک نفر مشخص نیاز دارد.',
+    resultTitle: 'مسئولیتِ مبهم، سکوت می‌سازد',
+    result:
+      'هشدار را به «همه» نسپارید؛ به یک نفر مشخص با کانال روشن و کم‌هزینه بسپارید تا گفتنش گران نباشد. هرچه تعداد ناظران بیشتر و مسئولیت مبهم‌تر شود، احتمال اینکه کسی حرف بزند کمتر می‌شود. نشانه‌های زودهنگام را عمومی کنید تا «توهم پیرزن» به هزینهٔ شخصی یک نفر تبدیل نشود.',
+    lever: 'تعداد ناظران و وضوح مسئولیت'
+  },
+  goldbag: {
+    suit: '♦',
+    blurb: 'مکس کیسهٔ طلا را دارد، اما کف پذیرشِ طرف مقابل است که سقف سود را می‌سازد.',
+    resultTitle: 'کف کرامت، سقف سود است',
+    result:
+      'پیشنهاد فقط وقتی پذیرفته می‌شود که به کف کرامت طرف مقابل برسد، نه فقط وقتی از صفر بیشتر باشد. کسی که کیف طلا را دارد به‌ظاهر قدرت را در دست دارد، اما کف پذیرشِ طرف مقابل سقف سود او را تعیین می‌کند. پیش از آزمودن آدم‌ها با کیسهٔ طلا، بدانید که رد شدن پیشنهاد برای شما هم صفر می‌سازد.',
+    lever: 'کف پذیرش طرف مقابل'
+  }
+}
+
+const fallbackShowcase: GameShowcase = {
+  suit: '♠',
+  blurb: 'یک تصمیم واقعی شرکا، روی میز نظریهٔ بازی.',
+  resultTitle: 'ساختار بازی را ببین',
+  result: 'قاعده‌ای که بازی را عوض می‌کند، از نیت آدم‌ها مهم‌تر است.',
+  lever: 'قاعدهٔ بازی'
+}
 
 /* ── Small building blocks ─────────────────────────────────────── */
 
@@ -1759,86 +1852,324 @@ function renderScenario(meta: CharterGameMeta) {
 }
 
 export function CharterGames() {
-  const [active, setActive] = useState(charterGames[0].id)
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const [active, setActive] = useState<string | null>(null)
+  const [phase, setPhase] = useState<TablePhase>('lobby')
+  const [session, setSession] = useState(0)
+  const [interacted, setInteracted] = useState(false)
+  const stageRef = useRef<HTMLDivElement | null>(null)
+  const stageTitleRef = useRef<HTMLHeadingElement | null>(null)
+  const lobbyRef = useRef<HTMLDivElement | null>(null)
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    const last = charterGames.length - 1
-    let next = -1
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
-      next = index === last ? 0 : index + 1
-    } else if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
-      next = index === 0 ? last : index - 1
-    } else if (event.key === 'Home') {
-      next = 0
-    } else if (event.key === 'End') {
-      next = last
+  const activeMeta = charterGames.find((meta) => meta.id === active) ?? null
+  const showcase = activeMeta
+    ? (gameShowcases[activeMeta.id] ?? fallbackShowcase)
+    : fallbackShowcase
+
+  const prefersReducedMotion = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  useEffect(() => {
+    if (!active) return
+    const frame = window.requestAnimationFrame(() => {
+      stageRef.current?.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start'
+      })
+      stageTitleRef.current?.focus({ preventScroll: true })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [active, session])
+
+  const chooseGame = (id: string) => {
+    if (id === active && phase === 'playing') {
+      stageRef.current?.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start'
+      })
+      stageTitleRef.current?.focus({ preventScroll: true })
+      return
     }
-    if (next < 0) return
-    event.preventDefault()
-    setActive(charterGames[next].id)
-    tabRefs.current[next]?.focus()
+    setActive(id)
+    setPhase('playing')
+    setInteracted(false)
+    setSession((value) => value + 1)
   }
 
+  const finishRound = () => {
+    setPhase('result')
+    setSession((value) => value + 1)
+  }
+
+  const replayRound = () => {
+    setPhase('playing')
+    setInteracted(false)
+    setSession((value) => value + 1)
+  }
+
+  const playNext = () => {
+    if (!activeMeta) return
+    const index = charterGames.findIndex((meta) => meta.id === activeMeta.id)
+    const next = charterGames[(index + 1) % charterGames.length]
+    setActive(next.id)
+    setPhase('playing')
+    setInteracted(false)
+    setSession((value) => value + 1)
+  }
+
+  const backToLobby = () => {
+    setActive(null)
+    setPhase('lobby')
+    setInteracted(false)
+    window.setTimeout(() => {
+      lobbyRef.current?.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start'
+      })
+      lobbyRef.current?.focus({ preventScroll: true })
+    }, 0)
+  }
+
+  const pickRandom = () => {
+    const pool = charterGames.filter((meta) => meta.id !== active)
+    const options = pool.length > 0 ? pool : charterGames
+    const pick = options[Math.floor(Math.random() * options.length)]
+    chooseGame(pick.id)
+  }
+
+  useEffect(() => {
+    const handleEscape = (event: globalThis.KeyboardEvent) => {
+      if (event.key === 'Escape' && active) backToLobby()
+    }
+    window.addEventListener('keydown', handleEscape)
+    return () => window.removeEventListener('keydown', handleEscape)
+  }, [active])
+
   return (
-    <section id="games" className="charter-games" aria-labelledby="games-title">
-      <header className="gt-head">
-        <span className="eyebrow">آزمایشگاه تعادل · نظریهٔ بازی‌ها</span>
-        <h2 id="games-title" className="gt-head__title">
-          {faDigits(charterGames.length)} بازی از دنیای راما
-        </h2>
-        <p className="gt-head__lede">
-          هر سناریو یک بازی کلاسیک را به یک تصمیم واقعی شرکا وصل می‌کند. اهرم‌ها را جابه‌جا
-          کنید، تعادل‌ها را ببینید و بپرسید کدام قاعده — نه کدام نیت — بازی را عوض می‌کند.
-          این ابزار تشخیص است، نه پیش‌بینی؛ تعادل هم پیش‌بینی است، نه توصیهٔ اخلاقی.
-        </p>
+    <section
+      id="games"
+      className="charter-games gt-casino"
+      aria-labelledby="games-title"
+    >
+      <header className="gt-head gt-casino__head">
+        <div>
+          <span className="gt-house">
+            <span className="gt-house__suits" aria-hidden="true">
+              ♠ ♥ ♦ ♣
+            </span>
+            میز راما · سالن بازی‌های استراتژیک
+          </span>
+          <h2 id="games-title" className="gt-head__title">
+            {faDigits(charterGames.length)} بازی از دنیای راما
+          </h2>
+          <p className="gt-head__lede">
+            یک کارت را انتخاب کنید تا میزش از بالا بیاید پایین. اهرم‌ها را جابه‌جا کنید،
+            تعادل‌ها را ببینید و وقتی دست تمام شد، نتیجه را بخوانید. این ابزار تشخیص است، نه
+            پیش‌بینی؛ تعادل هم پیش‌بینی است، نه توصیهٔ اخلاقی.
+          </p>
+        </div>
+        <div className="gt-head__deco" aria-hidden="true">
+          <span>♠</span>
+          <span className="gt-head__deco-divider" />
+          <span>♦</span>
+        </div>
       </header>
 
-      <div className="gt-tabs" role="tablist" aria-label="سناریوهای بازی">
-        {charterGames.map((meta, index) => {
-          const selected = active === meta.id
-          return (
-            <button
-              key={meta.id}
-              type="button"
-              role="tab"
-              id={`gt-tab-${meta.id}`}
-              aria-controls={`gt-panel-${meta.id}`}
-              aria-selected={selected}
-              tabIndex={selected ? 0 : -1}
-              className="gt-tab"
-              data-active={selected ? 'true' : undefined}
-              ref={(element) => {
-                tabRefs.current[index] = element
-              }}
-              onClick={() => setActive(meta.id)}
-              onKeyDown={(event) => handleKeyDown(event, index)}
-            >
-              <span className="gt-tab__index" aria-hidden="true">
-                {meta.index}
-              </span>
-              <span className="gt-tab__text">
-                <span className="gt-tab__title">{meta.title}</span>
-                <span className="gt-tab__family">{meta.family}</span>
-              </span>
-            </button>
-          )
-        })}
+      <div className="gt-lobby" id="gt-lobby" ref={lobbyRef} tabIndex={-1}>
+        <div className="gt-lobby__bar">
+          <div>
+            <h3 className="gt-lobby__title">لابی میزها</h3>
+            <p className="gt-lobby__sub">یکی را انتخاب کن؛ میز همان‌جا پایین باز می‌شود.</p>
+          </div>
+          <button type="button" className="gt-shuffle" onClick={pickRandom}>
+            <span aria-hidden="true">♣</span>
+            میز شانس
+          </button>
+        </div>
+
+        <div className="gt-cards" aria-label="بازی‌های قابل انتخاب">
+          {charterGames.map((meta) => {
+            const selected = active === meta.id
+            const game = gameShowcases[meta.id] ?? fallbackShowcase
+            return (
+              <button
+                key={meta.id}
+                type="button"
+                className="gt-card"
+                data-active={selected ? 'true' : undefined}
+                aria-pressed={selected}
+                aria-controls={selected ? 'gt-stage' : undefined}
+                onClick={() => chooseGame(meta.id)}
+              >
+                <span className="gt-card__media" aria-hidden="true">
+                  <img src={meta.image.src} alt="" loading="lazy" decoding="async" />
+                </span>
+                <span className="gt-card__shade" aria-hidden="true" />
+                <span className="gt-card__top">
+                  <span className="gt-card__chip" aria-hidden="true">
+                    {meta.index}
+                  </span>
+                  <span className="gt-card__suit" aria-hidden="true">
+                    {game.suit}
+                  </span>
+                </span>
+                <span className="gt-card__body">
+                  <span className="gt-card__family">{meta.family}</span>
+                  <span className="gt-card__title">{meta.title}</span>
+                  <span className="gt-card__blurb">{game.blurb}</span>
+                  <span className="gt-card__cta">
+                    {selected && phase === 'playing'
+                      ? 'روی میز است'
+                      : selected && phase === 'result'
+                        ? 'دست تمام شد'
+                        : 'بیاورش روی میز'}
+                    <span aria-hidden="true">←</span>
+                  </span>
+                </span>
+              </button>
+            )
+          })}
+        </div>
       </div>
 
-      {charterGames.map((meta) => (
+      {activeMeta ? (
         <div
-          key={meta.id}
-          role="tabpanel"
-          id={`gt-panel-${meta.id}`}
-          aria-labelledby={`gt-tab-${meta.id}`}
-          className="gt-panel glass"
-          hidden={active !== meta.id}
-          tabIndex={0}
+          id="gt-stage"
+          ref={stageRef}
+          className="gt-stage"
+          data-phase={phase}
+          role="region"
+          aria-labelledby="gt-stage-title"
         >
-          {renderScenario(meta)}
+          <div className="gt-stage__bar">
+            <div className="gt-stage__id">
+              <span className="gt-stage__chip" aria-hidden="true">
+                {activeMeta.index}
+              </span>
+              <div className="gt-stage__titles">
+                <span className="gt-stage__kicker">{activeMeta.kicker}</span>
+                <h3 id="gt-stage-title" ref={stageTitleRef} tabIndex={-1}>
+                  {activeMeta.title}
+                </h3>
+              </div>
+            </div>
+
+            <ol className="gt-steps" aria-label="مراحل بازی">
+              <li data-state="done">
+                <span aria-hidden="true">۱</span>
+                انتخاب
+              </li>
+              <li data-state={phase === 'playing' ? 'active' : 'done'}>
+                <span aria-hidden="true">۲</span>
+                بازی
+              </li>
+              <li data-state={phase === 'result' ? 'active' : 'idle'}>
+                <span aria-hidden="true">۳</span>
+                نتیجه
+              </li>
+            </ol>
+
+            <div className="gt-stage__tools">
+              {phase === 'playing' ? (
+                <button type="button" className="gt-finish gt-finish--top" onClick={finishRound}>
+                  پایان دست
+                </button>
+              ) : null}
+              <button
+                type="button"
+                className="gt-close"
+                onClick={backToLobby}
+                aria-label="بازگشت به لابی و بستن میز"
+                title="بازگشت به لابی"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            key={`${activeMeta.id}-${session}`}
+            className="gt-stage__felt"
+            data-phase={phase}
+          >
+            {phase === 'result' ? (
+              <div className="gt-outcome" role="region" aria-labelledby="gt-outcome-title">
+                <p className="sr-only" role="status" aria-live="polite">
+                  دست تمام شد. {showcase.resultTitle}
+                </p>
+                <span className="gt-outcome__suit" aria-hidden="true">
+                  {showcase.suit}
+                </span>
+                <span className="gt-outcome__kicker">نتیجهٔ دست · {activeMeta.family}</span>
+                <h3 id="gt-outcome-title" className="gt-outcome__title">
+                  {showcase.resultTitle}
+                </h3>
+                <p className="gt-outcome__text">{showcase.result}</p>
+                <div className="gt-outcome__lever">
+                  <span>اهرم کلیدی این میز</span>
+                  <strong>{showcase.lever}</strong>
+                </div>
+                <a className="gt-outcome__principle" href={activeMeta.principle.href}>
+                  <span>اصل مرام‌نامه</span>
+                  اصل {activeMeta.principle.num} · {activeMeta.principle.title}
+                </a>
+                <div className="gt-outcome__actions">
+                  <button type="button" className="gt-btn gt-btn--gold" onClick={replayRound}>
+                    یک دست دیگر
+                  </button>
+                  <button type="button" className="gt-btn gt-btn--gold" onClick={playNext}>
+                    بازی بعدی
+                    <span aria-hidden="true">←</span>
+                  </button>
+                  <button type="button" className="gt-btn gt-btn--ghost" onClick={backToLobby}>
+                    انتخاب از لابی
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <p className="gt-playhint">
+                  <span className="gt-playhint__dot" aria-hidden="true" />
+                  اهرم‌ها را جابه‌جا کن و تعادل را روی میز ببین؛ هر وقت آماده بودی «پایان دست» را
+                  بزن.
+                </p>
+                <div
+                  className="gt-panel glass"
+                  role="group"
+                  aria-label={`میز بازی ${activeMeta.title}`}
+                  onPointerDown={() => setInteracted(true)}
+                  onChange={() => setInteracted(true)}
+                  onKeyDown={() => setInteracted(true)}
+                >
+                  {renderScenario(activeMeta)}
+                </div>
+                <div className="gt-finishbar" data-ready={interacted ? 'true' : undefined}>
+                  <div className="gt-finishbar__text">
+                    <strong>
+                      {interacted ? 'میز آمادهٔ جمع‌بندی است' : 'نوبت توست؛ اهرم‌ها را امتحان کن'}
+                    </strong>
+                    <span>
+                      {interacted
+                        ? 'با دکمهٔ روبه‌رو دست را تمام کن و جمع‌بندی این بازی را ببین.'
+                        : 'یکی از کنترل‌ها را تغییر بده تا اثرش را روی تعادل ببینی.'}
+                    </span>
+                  </div>
+                  <button type="button" className="gt-finish" onClick={finishRound}>
+                    پایان دست و دیدن نتیجه
+                    <span aria-hidden="true">←</span>
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
         </div>
-      ))}
+      ) : (
+        <p className="gt-lobby__hint">
+          <span aria-hidden="true">♠</span>
+          یک کارت را انتخاب کن؛ میز بازی همان‌جا از بالا پایین می‌آید.
+          <span aria-hidden="true">♠</span>
+        </p>
+      )}
 
       <aside className="gt-synthesis glass" aria-labelledby="gt-synthesis-title">
         <h3 id="gt-synthesis-title" className="gt-synthesis__title">

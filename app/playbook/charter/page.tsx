@@ -44,23 +44,6 @@ export default function CharterPage() {
         </p>
       </header>
 
-      <nav className="charter-toc" aria-label="فهرست مرام‌نامه">
-        {charterCategories.map((category) => (
-          <a key={category.id} href={`#${category.id}`} className="charter-toc__item">
-            <span aria-hidden>{category.emoji}</span>
-            {category.label}
-          </a>
-        ))}
-        <a href={`#${annualVote.id}`} className="charter-toc__item">
-          <span aria-hidden>{annualVote.emoji}</span>
-          {annualVote.label}
-        </a>
-        <a href="#games" className="charter-toc__item">
-          <span aria-hidden>♟</span>
-          بازی‌های استراتژیک
-        </a>
-      </nav>
-
       {charterCategories.map((category) => (
         <section
           key={category.id}

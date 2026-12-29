@@ -1685,34 +1685,6 @@ svg {
   color: var(--text-faint);
 }
 
-.charter-toc {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 30px;
-  padding: 14px;
-  border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.charter-toc__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border-radius: var(--radius-pill);
-  font-size: 0.84rem;
-  color: var(--text-dim);
-  text-decoration: none;
-  transition: color 0.2s var(--ease), background 0.2s var(--ease);
-}
-
-.charter-toc__item:hover {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.08);
-}
-
 .charter-section {
   margin-top: clamp(48px, 7vw, 76px);
   scroll-margin-top: 96px;
@@ -5235,12 +5207,6 @@ svg {
   color: var(--accent-2);
 }
 
-.charter-toc__item:hover,
-.charter-toc__item[aria-current='true'] {
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  color: var(--accent);
-}
-
 .visit-card__glow {
   background: radial-gradient(
     ellipse 62% 58% at 50% 50%,
@@ -6550,7 +6516,6 @@ svg {
 .playbook-status,
 .practice__window,
 .charter-kicker,
-.charter-toc__item,
 .charter-section__emoji,
 .principle__num,
 .rama-chapter__num,
@@ -6594,7 +6559,6 @@ svg {
 /* ── Flat frames (lists, steps, audio wells, gallery, timeline) ─ */
 .about-list li,
 .about-facts li,
-.charter-toc,
 .concept-audio,
 .concept-audio audio,
 .concept-related__list li,
@@ -6643,8 +6607,6 @@ svg {
 .search-result:hover,
 .post-nav__item:hover,
 .related-list__items li:hover,
-.charter-toc__item:hover,
-.charter-toc__item[aria-current='true'],
 .article-concepts a:hover {
   border-color: var(--olive-frame-border-strong);
   background: color-mix(in srgb, var(--olive-500) 22%, transparent);

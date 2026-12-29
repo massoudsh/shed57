@@ -236,7 +236,7 @@ The visual language is documented in the "شیشه، نور، عمق" post. In s
   `components/RamaArt.tsx`; drifting spores and the ringworld arc in
   `components/RamaAmbient.tsx`; `components/RamaArt` powers the `/rama`
   chapters, while the home hero orbits planets in `components/OrbitalField.tsx`
-- produced frames live in `public/rama/` (`lunar-life.jpg`, `mycelium-neural.jpg`)
+- produced frames live in `public/rama/` (`lunar-life.jpg`, `mycelium-neural.jpg`, `moss-giant.jpg`)
   and appear as full-width chapter plates on `/rama` and the `/rama` Open Graph images
 - four accent tones — `violet`, `orchid`, `mint`, `peach` — exposed as `--tone`
   and chosen with `data-tone` on badges, bento cards and search results

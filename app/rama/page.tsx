@@ -17,6 +17,7 @@ import { faDigits } from '@/lib/persian'
 import {
   ramaChapterMeta,
   ramaPhotoLunar,
+  ramaPhotoMossGiant,
   ramaPhotoMycelium,
   ramaPhotoPasserby,
   type RamaChapterMeta,
@@ -37,6 +38,10 @@ export const metadata: Metadata = pageMetadata({
     {
       url: ramaPhotoMycelium.src,
       alt: 'جنگلی از قارچ‌های نورانی با کلاهک‌های رنگین‌کمانی و ریشه‌های میسلیومیِ درخشان'
+    },
+    {
+      url: ramaPhotoMossGiant.src,
+      alt: 'غول خزه‌پوشِ غول‌پیکر در دشت سبز با درِ چوبی و پنجره‌ای روشن، کنار کودک و ربات'
     }
   ]
 })
@@ -77,6 +82,7 @@ const chapterBodies: Record<RamaChapterMeta['id'], ChapterBody> = {
       'ربات‌های سرزمین راما نه خدمتکارند و نه رقیب. همسایه‌اند. در خیابان با هم سلام می‌کنند، در کارگاه با هم ایده می‌زنند و در مهمانی‌ها هر کدام به شکل خودش می‌رقصد.',
       'قانونِ این‌جا ساده است: هر موجودی که گفت‌وگو کند، حقِ احترام دارد. آن‌ها آینه‌ی ما هستند و ما هم آینه‌ی آن‌ها؛ همین هم‌نشینی است که هر دو طرف را مهربان‌تر کرده.'
     ],
+    photo: ramaPhotoMossGiant
   },
   space: {
     Art: RamaSpaceArt,

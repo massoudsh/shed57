@@ -31,6 +31,11 @@ export const rhythmKinds: RhythmKind[] = ['practice', 'work', 'meal', 'rest']
 export const dayStart = 5 * 60
 export const dayEnd = 22 * 60
 
+/** From 17:00 the day winds down: no daytime fun, all digital tools silent. */
+export const eveningStart = 17 * 60
+/** At night the phone and everything else stay away; only a carried book is near. */
+export const nightStart = 20 * 60
+
 /** The 12:12 fast: food is allowed only between 08:00 and 20:00. */
 export const fastingWindow = {
   foodStart: 8 * 60,
@@ -88,29 +93,73 @@ export const rhythmBlocks: RhythmBlock[] = [
   },
   {
     id: 'reading',
-    start: 17 * 60,
+    start: eveningStart,
     end: 19 * 60,
-    title: 'کتاب و پادکست',
-    detail: 'یک ساعت خواندن، یک ساعت شنیدن. هر دو با دفتر کنار دست.',
+    title: 'سایلنت کامل — پایان تفریحات روز',
+    detail:
+      'از پنج عصر، تفریحات روز تمام است و گوشی، لپ‌تاپ، تبلت، تلویزیون و هر ابزار دیجیتال کامل سایلنت می‌شود. فقط کتاب کاغذی و دفتر دم دست.',
     kind: 'practice'
   },
   {
     id: 'dinner-music',
     start: 19 * 60,
     end: 20 * 60,
-    title: 'موسیقی و شام',
-    detail: 'آخرین وعدهٔ پنجرهٔ غذا، با موسیقی — نه به‌عنوان پس‌زمینه، به‌عنوان گوش دادن.',
+    title: 'شام و گفت‌وگو',
+    detail: 'آخرین وعدهٔ پنجرهٔ غذا، بدون صفحه و بدون ابزار دیجیتال؛ گفت‌وگو یا سکوت.',
     kind: 'meal'
   },
   {
     id: 'fast',
-    start: 20 * 60,
+    start: nightStart,
     end: 22 * 60,
-    title: 'روزه شروع می‌شود',
-    detail: 'دوازده ساعت بدون غذا تا هشت صبح. شب برای مرور، نوشتن و خواب.',
+    title: 'شب بدون گوشی — با کتاب',
+    detail:
+      'گوشی و هیچ چیز دیگری کنارم نیست. فقط کتاب کاغذی که از قبل همراه برداشته‌ام و دفتر؛ دوازده ساعت بدون غذا تا هشت صبح، شب برای مرور، نوشتن و خواب.',
     kind: 'rest'
   }
 ]
+
+export interface EveningRule {
+  key: 'silent' | 'night'
+  /** Minutes from midnight, inclusive. */
+  from: number
+  /** Minutes from midnight, exclusive. */
+  to: number
+  label: string
+  title: string
+  detail: string
+}
+
+/** Fixed evening rules: unlike blocks, these do not change when the schedule is edited. */
+export const eveningRules: EveningRule[] = [
+  {
+    key: 'silent',
+    from: eveningStart,
+    to: nightStart,
+    label: '۱۷:۰۰ · پنج عصر',
+    title: 'پایان تفریحات روز · ابزارها کامل سایلنت',
+    detail:
+      'از همین ساعت تفریحات روز کنار می‌رود و گوشی، لپ‌تاپ، تبلت، تلویزیون و هر ابزار دیجیتال کامل سایلنت می‌شود؛ دیگر صفحه‌ای در دست نیست.'
+  },
+  {
+    key: 'night',
+    from: nightStart,
+    to: 24 * 60,
+    label: 'شب · ۲۰:۰۰ به بعد',
+    title: 'شب بدون گوشی · کتاب همراه',
+    detail:
+      'گوشی و هیچ چیز دیگری کنارم نیست. فقط کتاب کاغذی که از قبل همراه برداشته‌ام و دفتر؛ برای مرور، نوشتن و خواب.'
+  }
+]
+
+/** The evening rule active at this minute of day, if any. */
+export function activeEveningRule(minuteOfDay: number): EveningRule | null {
+  return (
+    eveningRules.find(
+      (rule) => minuteOfDay >= rule.from && minuteOfDay < rule.to
+    ) ?? null
+  )
+}
 
 export interface PracticeWindow {
   /** Minutes from midnight, inclusive. */
@@ -153,20 +202,20 @@ export const practices: Practice[] = [
   },
   {
     key: 'reading',
-    title: 'کتاب‌ها و پادکست‌ها',
+    title: 'کتاب کاغذی و دفتر',
     window: '۱۷:۰۰ → ۱۹:۰۰',
-    line: 'خواندن و شنیدن، هر کدام سهم خودشان را دارند.',
+    line: 'از پنج عصر، کتاب کاغذی و دفتر؛ بدون صفحه و بدون پادکست.',
     detail:
-      'خواندن برای عمق، شنیدن برای زمان‌های دست‌پُر. هر دو با دفتر کنار دست؛ چیزی که نوشته نشود، برنمی‌گردد.',
-    windows: [{ from: 17 * 60, to: 19 * 60 }]
+      'خواندن برای عمق. از پنج عصر تفریحات روز تمام است و هر ابزار دیجیتالی سایلنت می‌شود؛ فقط کتاب کاغذی و دفتر کنار دست، چون چیزی که نوشته نشود برنمی‌گردد.',
+    windows: [{ from: eveningStart, to: 19 * 60 }]
   },
   {
     key: 'music',
     title: 'موسیقی',
-    window: 'در طول روز',
+    window: 'پیش از ۱۷:۰۰',
     line: 'یک‌بار در روز، فقط گوش دادن — بدون کار دیگر.',
     detail:
-      'موسیقی پس‌زمینه، موسیقی نیست؛ نویز است. روزی یک آلبوم کامل، یا یک قطعه با تمام توجه، چیزی است که هیچ‌وقت با پلی‌لیست تصادفی به دست نمی‌آید.'
+      'موسیقی پس‌زمینه، موسیقی نیست؛ نویز است. روزی یک آلبوم کامل، یا یک قطعه با تمام توجه، پیش از پنج عصر؛ از پنج عصر به بعد همهٔ ابزارهای دیجیتال سایلنت‌اند.'
   }
 ]
 

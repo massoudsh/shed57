@@ -3,10 +3,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { faDigits } from '@/lib/persian'
 import {
+  activeEveningRule,
   activePracticeWindow,
   dateKey,
   dayEnd,
   dayStart,
+  eveningRules,
+  eveningStart,
   fastingWindow,
   formatDuration,
   formatDurationShort,
@@ -205,6 +208,15 @@ export function RhythmBoard() {
     minute == null ? null : blocks.find((block) => block.start > minute) ?? null
 
   const fasting = minute == null ? null : getFastingStatus(minute)
+  const eveningRule = minute == null ? null : activeEveningRule(minute)
+  const eveningNote =
+    minute == null
+      ? '…'
+      : eveningRule
+        ? `الان: ${eveningRule.label}`
+        : minute < eveningStart
+          ? `شروع ${formatMinutes(eveningStart)} · ${formatDuration(eveningStart - minute)} دیگر`
+          : `از ${formatMinutes(eveningStart)} فعال`
 
   const doneIds = useMemo(() => {
     if (!todayKey) return new Set<string>()
@@ -490,6 +502,43 @@ export function RhythmBoard() {
         </p>
       ) : null}
 
+      <section
+        className="rhythm-evening glass"
+        aria-labelledby="rhythm-evening-title"
+        data-active={eveningRule?.key ?? 'off'}
+      >
+        <div className="rhythm-section-head">
+          <h2 id="rhythm-evening-title" className="rhythm-section-title">
+            از پنج عصر · قواعد ثابت
+          </h2>
+          <span className="rhythm-section-note">{eveningNote}</span>
+        </div>
+
+        <div className="rhythm-evening__rules">
+          {eveningRules.map((rule) => {
+            const active = eveningRule?.key === rule.key
+            const passed = minute != null && minute >= rule.to
+            return (
+              <article
+                key={rule.key}
+                className="rhythm-evening__rule"
+                data-active={active}
+                data-passed={passed}
+              >
+                <span className="rhythm-evening__time">{rule.label}</span>
+                <h3 className="rhythm-evening__title">{rule.title}</h3>
+                <p className="rhythm-evening__detail">{rule.detail}</p>
+              </article>
+            )
+          })}
+        </div>
+
+        <p className="rhythm-evening__hint">
+          این دو قاعده ثابت‌اند و با ویرایش بلوک‌های برنامه عوض نمی‌شوند: از پنج عصر به بعد هر
+          ابزار دیجیتالی سایلنت است و شب فقط کتاب همراه، کنار تو می‌ماند.
+        </p>
+      </section>
+
       <section className="rhythm-daybar glass" aria-labelledby="rhythm-daybar-title">
         <div className="rhythm-section-head">
           <h2 id="rhythm-daybar-title" className="rhythm-section-title">
@@ -577,7 +626,8 @@ export function RhythmBoard() {
               <p className="rhythm-editor__hint">
                 عنوان، نوع و زمان هر بلوک را عوض کن. هر بلوک باید بین {formatMinutes(dayStart)} و{' '}
                 {formatMinutes(dayEnd)} باشد و دست‌کم {faDigits(minBlockMinutes)} دقیقه طول
-                بکشد. تغییرات فقط روی همین مرورگر ذخیره می‌شود.
+                بکشد. تغییرات فقط روی همین مرورگر ذخیره می‌شود؛ قواعد ثابت «از پنج عصر» و
+                «شب» با این ویرایش عوض نمی‌شوند.
               </p>
 
               <ul className="rhythm-edit-list">

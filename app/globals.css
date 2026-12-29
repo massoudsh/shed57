@@ -8626,6 +8626,76 @@ svg {
   color: var(--text-faint);
 }
 
+.rhythm-evening {
+  padding: 18px 20px 16px;
+  border-radius: var(--radius-lg);
+}
+
+.rhythm-evening__rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.rhythm-evening__rule {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-inline-start: 3px solid
+    color-mix(in srgb, var(--olive-accent) 55%, transparent);
+  transition:
+    border-color 0.3s var(--ease),
+    background 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+.rhythm-evening__rule[data-active='true'] {
+  background: var(--olive-soft);
+  border-color: var(--olive-soft-border);
+  border-inline-start-color: var(--olive-accent);
+  box-shadow:
+    0 0 0 1px var(--olive-soft-border),
+    inset 0 1px 0 var(--olive-frame-highlight);
+}
+
+.rhythm-evening__rule[data-passed='true'] {
+  opacity: 0.72;
+}
+
+.rhythm-evening__time {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--olive-accent);
+}
+
+.rhythm-evening__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.rhythm-evening__detail {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.85;
+  color: var(--text-dim);
+}
+
+.rhythm-evening__hint {
+  margin: 12px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.75;
+  color: var(--text-dim);
+}
+
 .rhythm-daybar {
   padding: clamp(18px, 2.6vw, 26px);
   border-radius: var(--radius-xl);
@@ -9218,6 +9288,10 @@ svg {
 }
 
 @media (max-width: 720px) {
+  .rhythm-evening__rules {
+    grid-template-columns: 1fr;
+  }
+
   .rhythm-edit-row {
     grid-template-columns: minmax(0, 1fr) 84px 34px;
   }
@@ -9265,7 +9339,8 @@ svg {
 @media (prefers-reduced-motion: reduce) {
   .rhythm-card__bar > span,
   .rhythm-item__progress > span,
-  .rhythm-history__fill {
+  .rhythm-history__fill,
+  .rhythm-evening__rule {
     transition: none;
   }
 

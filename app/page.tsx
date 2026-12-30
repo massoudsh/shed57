@@ -98,54 +98,41 @@ export default function HomePage() {
     fekrgah: 'مغزِ نورون‌ها و فکرها'
   }
 
+  const essay = posts.find(({ slug }) => slug === 'masir')
+  const concept = concepts.find(({ slug }) => slug === 'attention')
+  const experience = experiences.find(({ slug }) => slug === 'dast-ha')
   const sampleCandidates: Array<HomeSample | null> = [
-    concepts[0]
+    essay
+      ? {
+          key: 'blog',
+          label: 'نوشته',
+          href: `/blog/${essay.slug}`,
+          title: essay.title,
+          summary: essay.description,
+          date: essay.date,
+          extra: formatReadingTime(essay.readingMinutes)
+        }
+      : null,
+    concept
       ? {
           key: 'concepts',
-          label: 'مفاهیم',
-          href: `/concepts/${concepts[0].slug}`,
-          title: concepts[0].title,
-          summary: concepts[0].summary,
-          date: concepts[0].date
+          label: 'مفهوم تعاملی',
+          href: `/concepts/${concept.slug}`,
+          title: concept.title,
+          summary: concept.summary,
+          date: concept.date
         }
       : null,
-    experiences[0]
+    experience
       ? {
           key: 'experiences',
-          label: 'تجربه‌ها',
-          href: `/experiences/${experiences[0].slug}`,
-          title: experiences[0].title,
-          summary: experiences[0].summary,
-          date: experiences[0].date,
+          label: 'تجربهٔ تصویری',
+          href: `/experiences/${experience.slug}`,
+          title: experience.title,
+          summary: experience.summary,
+          date: experience.date,
           extra:
-            experiences[0].galleryCount > 0
-              ? `${faDigits(experiences[0].galleryCount)} قاب`
-              : experiences[0].kind
-        }
-      : null,
-    playbooks[0]
-      ? {
-          key: 'playbook',
-          label: 'دفترچهٔ زندگی',
-          href: `/playbook/${playbooks[0].slug}`,
-          title: playbooks[0].title,
-          summary: playbooks[0].summary,
-          date: playbooks[0].date,
-          extra: `${faDigits(playbooks[0].stepCount)} ${playbooks[0].stepLabel}`
-        }
-      : null,
-    architectures[0]
-      ? {
-          key: 'architecture',
-          label: 'معماری',
-          href: `/architecture/${architectures[0].slug}`,
-          title: architectures[0].title,
-          summary: architectures[0].summary,
-          date: architectures[0].date,
-          extra:
-            architectures[0].galleryCount > 0
-              ? `${faDigits(architectures[0].galleryCount)} تصویر`
-              : undefined
+            experience.galleryCount > 0 ? `${faDigits(experience.galleryCount)} قاب` : undefined
         }
       : null
   ]
@@ -174,17 +161,17 @@ export default function HomePage() {
           </h1>
 
           <p className="mystic-hero__lede">
-            جایی میانِ نور و سکوت، برای نوشتن، ساختن و تماشای ستاره‌ها؛ هر چه از دلِ تجربه بیرون
-            آمده، این‌جا نفس می‌کشد.
+            کارگاه شخصیِ مسعود شمیرانی؛ اینجا دربارهٔ ذهن و زندگی روزمره می‌نویسم، تجربه‌ها را
+            ثبت می‌کنم و دنیاهای تصویری و ابزارهای کوچک می‌سازم.
           </p>
 
           <div className="mystic-hero__actions">
-            <Link className="btn btn--primary" href="/rama">
-              ورود به راما
+            <a className="btn btn--primary" href={samples.length ? '#start' : '#world-title'}>
+              از اینجا شروع کن
               <span aria-hidden="true">←</span>
-            </Link>
-            <Link className="btn btn--glass" href="/blog">
-              خواندن نوشته‌ها
+            </a>
+            <Link className="btn btn--glass" href="/rama">
+              کشف سرزمین راما
             </Link>
           </div>
 
@@ -202,6 +189,31 @@ export default function HomePage() {
           <OrbitalField />
         </div>
       </section>
+
+      {samples.length > 0 ? (
+        <section id="start" className="section" aria-labelledby="samples-title" tabIndex={-1}>
+          <SectionHead
+            id="samples-title"
+            kicker="سه گزیده"
+            title="از اینجا شروع کن"
+            lede="یک خواندنی، یک مفهوم برای آزمودن و یک تجربهٔ تصویری؛ هر کدام دری به سوله است."
+          />
+          <div className="samples">
+            {samples.map((sample) => (
+              <Link key={sample.key} href={sample.href} className="sample-card glass">
+                <span className="sample-card__label">{sample.label}</span>
+                <h3 className="sample-card__title">{sample.title}</h3>
+                <p className="sample-card__summary">{sample.summary}</p>
+                <span className="sample-card__meta">
+                  <time dateTime={sample.date.toISOString()}>{formatDate(sample.date)}</time>
+                  {sample.extra ? <span> · {sample.extra}</span> : null}
+                  <span className="sample-card__go" aria-hidden="true">←</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="section" aria-labelledby="world-title">
         <SectionHead
@@ -282,39 +294,6 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
-      {samples.length > 0 ? (
-        <section className="section" aria-labelledby="samples-title">
-          <SectionHead
-            id="samples-title"
-            kicker="نمونه‌ها"
-            title="از هر بخش، یک تازه"
-            lede="یک نمونه از مفاهیم، تجربه‌ها، دفترچه و معماری؛ تا ببینی این‌جا چه جور چیزهایی هست."
-          />
-
-          <div className="samples">
-            {samples.map((sample) => (
-              <Link key={sample.key} href={sample.href} className="sample-card glass">
-                <span className="sample-card__label">{sample.label}</span>
-                <h3 className="sample-card__title">{sample.title}</h3>
-                <p className="sample-card__summary">{sample.summary}</p>
-                <span className="sample-card__meta">
-                  <time dateTime={sample.date.toISOString()}>{formatDate(sample.date)}</time>
-                  {sample.extra ? (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span>{sample.extra}</span>
-                    </>
-                  ) : null}
-                  <span className="sample-card__go" aria-hidden="true">
-                    ←
-                  </span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
 
       <section className="section" aria-labelledby="latest-title">
         <SectionHead
@@ -420,7 +399,7 @@ export default function HomePage() {
           </h2>
           <p className="home-outro__text">
             این‌جا کارگاهِ شخصیِ فکر، تصویر و صداست؛ هر چه از دلِ تجربه بیرون آمده، همین‌جا نفس
-            می‌کشد. اگر تازه آمده‌ای، از نقشهٔ بالا شروع کن یا از «دربارهٔ من» با من آشنا شو.
+            می‌کشد. اگر تازه آمده‌ای، یکی از گزیده‌های بالا را بخوان یا از «دربارهٔ من» با من آشنا شو.
           </p>
         </div>
         <div className="home-outro__actions">

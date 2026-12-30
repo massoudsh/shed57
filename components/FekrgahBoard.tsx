@@ -16,15 +16,14 @@ import {
   getStats,
   getThreadThoughts,
   getThreads,
-  loadState,
   moveLabel,
   reflectOnLast,
-  saveState,
   starters,
   thinkingLines,
   type FekrgahState
 } from '@/lib/fekrgah'
-import { importSharedLocation, shareDisclosure } from '@/lib/fekrgah-share'
+import { shareDisclosure } from '@/lib/fekrgah-share'
+import { useFekrgahState } from '@/components/hooks/useFekrgahState'
 import { faDigits } from '@/lib/persian'
 
 const THINK_MS = 1900
@@ -62,16 +61,13 @@ function roleLabel(role: 'seed' | 'you' | 'other', move?: string): string {
 }
 
 export function FekrgahBoard() {
-  const [state, setState] = useState<FekrgahState>(emptyState)
-  const [hydrated, setHydrated] = useState(false)
+  const { state, setState, hydrated, arrived, setArrived } = useFekrgahState(makeId)
   const [draft, setDraft] = useState('')
   const [reply, setReply] = useState('')
   const [pendingThread, setPendingThread] = useState<string | null>(null)
   const [lineIndex, setLineIndex] = useState(0)
   const [notice, setNotice] = useState<{ tone: 'ok' | 'warn'; text: string } | null>(null)
-  const [arrived, setArrived] = useState<{ text: string; threadId: string } | null>(null)
   const [confirmId, setConfirmId] = useState<string | null>(null)
-  const bootedRef = useRef(false)
   const noticeTimer = useRef<number | null>(null)
   const threadPanelRef = useRef<HTMLElement | null>(null)
   const replyRef = useRef<HTMLTextAreaElement | null>(null)
@@ -84,31 +80,6 @@ export function FekrgahBoard() {
     const ttl = tone === 'warn' && /https?:\/\//.test(text) ? 20000 : 4800
     noticeTimer.current = window.setTimeout(() => setNotice(null), ttl)
   }, [])
-
-  // Wake the brain: read the local store and, if the visitor arrived through a
-  // shared link, let the arrived thought settle in as a guest thread.
-  useEffect(() => {
-    // Strict Mode runs mount effects twice in development; boot must happen
-    // once or the second pass (with `?f=` already stripped) would overwrite the
-    // arrived thought with the pre-import store.
-    if (bootedRef.current) return
-    bootedRef.current = true
-    let loaded = loadState()
-    try {
-      const imported = importSharedLocation(loaded, window.location, { now: Date.now(), makeId })
-      loaded = imported.state
-      if (imported.arrived) setArrived(imported.arrived)
-      if (imported.cleanHref) window.history.replaceState(window.history.state, '', imported.cleanHref)
-    } catch {
-      // A malformed token must never block the board from opening.
-    }
-    setState(loaded)
-    setHydrated(true)
-  }, [])
-
-  useEffect(() => {
-    if (hydrated) saveState(state)
-  }, [state, hydrated])
 
   useEffect(() => {
     return () => {

@@ -27,7 +27,7 @@ import {
   type RhythmKind
 } from '@/lib/rhythm'
 
-import { emptyRhythmState, loadRhythmState, saveRhythmState, type RhythmState } from '@/lib/rhythm-storage'
+import { useRhythmState } from '@/components/hooks/useRhythmState'
 
 const HISTORY_DAYS = 14
 
@@ -75,23 +75,12 @@ function CheckIcon() {
 
 export function RhythmBoard() {
   const [now, setNow] = useState<Date | null>(null)
-  const [state, setState] = useState<RhythmState>(emptyRhythmState)
-  const [loaded, setLoaded] = useState(false)
+  const { state, setState, loaded } = useRhythmState()
 
   const [editing, setEditing] = useState(false)
   const [drafts, setDrafts] = useState<RhythmBlock[]>([])
   const [gapError, setGapError] = useState<string | null>(null)
   const [justSaved, setJustSaved] = useState(false)
-
-  useEffect(() => {
-    try { setState(loadRhythmState(window.localStorage)) } catch { /* Storage is disabled. */ }
-    setLoaded(true)
-  }, [])
-
-  useEffect(() => {
-    if (!loaded) return
-    try { saveRhythmState(window.localStorage, state) } catch { /* Storage is disabled. */ }
-  }, [state, loaded])
 
   useEffect(() => {
     const tick = () => setNow(new Date())

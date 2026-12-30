@@ -27,16 +27,9 @@ import {
   type RhythmKind
 } from '@/lib/rhythm'
 
-const STORAGE_KEY = 'shed57.rhythm.v1'
+import { emptyRhythmState, loadRhythmState, saveRhythmState, type RhythmState } from '@/lib/rhythm-storage'
+
 const HISTORY_DAYS = 14
-
-interface RhythmState {
-  blocks: RhythmBlock[]
-  checks: Record<string, string[]>
-  notes: Record<string, string>
-}
-
-const emptyState: RhythmState = { blocks: defaultBlocks, checks: {}, notes: {} }
 
 const weekdayInitials = ['ی', 'د', 'س', 'چ', 'پ', 'ج', 'ش']
 
@@ -72,83 +65,6 @@ function needForDay(total: number): number {
   return Math.max(1, Math.ceil(total / 2))
 }
 
-function normalizeBlocks(value: unknown): RhythmBlock[] | null {
-  if (!Array.isArray(value) || value.length === 0) return null
-
-  const blocks: RhythmBlock[] = []
-  for (const raw of value) {
-    if (!raw || typeof raw !== 'object') return null
-    const entry = raw as Record<string, unknown>
-    const id = typeof entry.id === 'string' && entry.id ? entry.id : null
-    const title = typeof entry.title === 'string' ? entry.title.trim() : ''
-    const start = typeof entry.start === 'number' ? Math.round(entry.start) : NaN
-    const end = typeof entry.end === 'number' ? Math.round(entry.end) : NaN
-    const kind = rhythmKinds.includes(entry.kind as RhythmKind)
-      ? (entry.kind as RhythmKind)
-      : null
-    if (!id || !title || !Number.isFinite(start) || !Number.isFinite(end) || !kind) {
-      return null
-    }
-    if (start < dayStart || end > dayEnd || end - start < minBlockMinutes) {
-      return null
-    }
-    blocks.push({
-      id,
-      title,
-      start,
-      end,
-      kind,
-      detail:
-        typeof entry.detail === 'string' && entry.detail.trim()
-          ? entry.detail.trim()
-          : undefined
-    })
-  }
-
-  const sorted = blocks.sort((a, b) => a.start - b.start)
-  for (let index = 1; index < sorted.length; index += 1) {
-    if (sorted[index].start < sorted[index - 1].end) return null
-  }
-  return sorted
-}
-
-function sanitizeChecks(value: unknown): Record<string, string[]> {
-  if (!value || typeof value !== 'object') return {}
-  const result: Record<string, string[]> = {}
-  for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || !Array.isArray(entry)) continue
-    const ids = entry.filter((item): item is string => typeof item === 'string')
-    if (ids.length) result[key] = Array.from(new Set(ids))
-  }
-  return result
-}
-
-function sanitizeNotes(value: unknown): Record<string, string> {
-  if (!value || typeof value !== 'object') return {}
-  const result: Record<string, string> = {}
-  for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
-    if (/^\d{4}-\d{2}-\d{2}$/.test(key) && typeof entry === 'string' && entry.trim()) {
-      result[key] = entry.slice(0, 600)
-    }
-  }
-  return result
-}
-
-function loadState(): RhythmState {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (!raw) return emptyState
-    const parsed = JSON.parse(raw) as Partial<RhythmState>
-    return {
-      blocks: normalizeBlocks(parsed.blocks) ?? defaultBlocks,
-      checks: sanitizeChecks(parsed.checks),
-      notes: sanitizeNotes(parsed.notes)
-    }
-  } catch {
-    return emptyState
-  }
-}
-
 function CheckIcon() {
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
@@ -159,7 +75,7 @@ function CheckIcon() {
 
 export function RhythmBoard() {
   const [now, setNow] = useState<Date | null>(null)
-  const [state, setState] = useState<RhythmState>(emptyState)
+  const [state, setState] = useState<RhythmState>(emptyRhythmState)
   const [loaded, setLoaded] = useState(false)
 
   const [editing, setEditing] = useState(false)
@@ -168,17 +84,13 @@ export function RhythmBoard() {
   const [justSaved, setJustSaved] = useState(false)
 
   useEffect(() => {
-    setState(loadState())
+    try { setState(loadRhythmState(window.localStorage)) } catch { /* Storage is disabled. */ }
     setLoaded(true)
   }, [])
 
   useEffect(() => {
     if (!loaded) return
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
-    } catch {
-      // Private mode or full storage: the board still works for this visit.
-    }
+    try { saveRhythmState(window.localStorage, state) } catch { /* Storage is disabled. */ }
   }, [state, loaded])
 
   useEffect(() => {

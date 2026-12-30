@@ -60,6 +60,10 @@ interface HomeSample {
   extra?: string
 }
 
+function homePlatePath(src: string, width: 480 | 960) {
+  return src.replace(/^\/rama\/(.+)\.jpg$/, `/home/$1-${width}.webp`)
+}
+
 export default function HomePage() {
   const collections = loadPublicationCollections()
   const { posts, experiences, concepts, playbooks, architectures, observations } = collections
@@ -220,27 +224,27 @@ export default function HomePage() {
             <h3 id={group.id} tabIndex={-1}>{group.label}</h3>
             <div className="bento">
               {group.items.map((section, index) => (
-            <Link
-              key={section.key}
-              href={section.href}
-              className="bento__card glass"
-              data-tone={section.tone}
-            >
-              <span className="bento__top">
-                <span className="bento__index" aria-hidden="true">
-                  {faDigits(index + 1)}
-                </span>
-                <span className="bento__kicker">{section.kicker}</span>
-              </span>
-              <h4 className="bento__title">{section.label}</h4>
-              <p className="bento__desc">{section.description}</p>
-              <span className="bento__foot">
-                <span className="bento__meta">{sectionMeta[section.key]}</span>
-                <span className="bento__arrow" aria-hidden="true">
-                  ←
-                </span>
-              </span>
-            </Link>
+                <Link
+                  key={section.key}
+                  href={section.href}
+                  className="bento__card glass"
+                  data-tone={section.tone}
+                >
+                  <span className="bento__top">
+                    <span className="bento__index" aria-hidden="true">
+                      {faDigits(index + 1)}
+                    </span>
+                    <span className="bento__kicker">{section.kicker}</span>
+                  </span>
+                  <h4 className="bento__title">{section.label}</h4>
+                  <p className="bento__desc">{section.description}</p>
+                  <span className="bento__foot">
+                    <span className="bento__meta">{sectionMeta[section.key]}</span>
+                    <span className="bento__arrow" aria-hidden="true">
+                      ←
+                    </span>
+                  </span>
+                </Link>
               ))}
             </div>
           </div>
@@ -280,7 +284,9 @@ export default function HomePage() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={plate.src}
+                src={homePlatePath(plate.src, 480)}
+                srcSet={`${homePlatePath(plate.src, 480)} 480w, ${homePlatePath(plate.src, 960)} 960w`}
+                sizes={`(max-width: 640px) calc(100vw - 76px), (max-width: 1040px) calc(50vw - 50px), ${plate.feature ? '680px' : '340px'}`}
                 alt={plate.alt}
                 width={plate.width}
                 height={plate.height}
@@ -383,8 +389,10 @@ export default function HomePage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="home-outro__portrait"
-          src="/images/portrait.jpg"
+          src="/home/portrait-192.webp"
           alt="پرترهٔ مسعود شمیرانی"
+          width={192}
+          height={192}
           loading="lazy"
           decoding="async"
         />

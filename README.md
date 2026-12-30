@@ -45,7 +45,7 @@ home bento and the footer).
 
 | Route | What it returns |
 | --- | --- |
-| `GET /api/search?q=<query>&kind=<all\|post\|experience\|concept\|playbook\|architecture>&limit=<n>` | `{ query, kind, total, counts, results }` — `counts` holds per-kind matches for the query; `total` matches the active `kind` |
+| `GET /api/search?q=<query>&kind=<all\|post\|experience\|concept\|playbook\|architecture\|observer\|page\|tool>&limit=<n>` | `{ query, kind, total, counts, results }` — `counts` holds per-kind matches for the query; `total` matches the active `kind` |
 | `GET /api/health` | service status, content counts (posts, experiences, concepts, life notebooks, architectures, principles, practices) and the latest content date |
 | `GET /feed.xml` | RSS 2.0 feed across all sections |
 

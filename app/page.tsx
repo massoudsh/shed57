@@ -6,6 +6,7 @@ import { getAllArchitectures } from '@/lib/architectures'
 import { charterCategories } from '@/lib/charter'
 import { getAllConcepts } from '@/lib/concepts'
 import { getAllExperiences } from '@/lib/experiences'
+import { collectFeedItems } from '@/lib/feed'
 import { formatDate, formatReadingTime } from '@/lib/format'
 import { faDigits } from '@/lib/persian'
 import { getAllObservations } from '@/lib/observers'
@@ -66,7 +67,7 @@ interface HomeSample {
 
 export default function HomePage() {
   const posts = getAllPosts()
-  const latest = posts.slice(0, 3)
+  const latest = collectFeedItems().slice(0, 5)
   const experiences = getAllExperiences()
   const concepts = getAllConcepts()
   const playbooks = getAllPlaybooks()
@@ -304,29 +305,28 @@ export default function HomePage() {
         <SectionHead
           id="latest-title"
           kicker="تازه‌ها"
-          title="آخرین نوشته‌ها"
-          href={posts.length > latest.length ? '/blog' : undefined}
-          linkLabel="همهٔ نوشته‌ها"
+          title="تازه‌های سوله"
+          lede="آخرین آثار تاریخ‌دار از همهٔ مجموعه‌ها، به ترتیب انتشار."
         />
 
         {latest.length > 0 ? (
           <div className="home-list">
-            {latest.map((post, index) => (
-              <Link key={post.slug} href={`/blog/${post.slug}`} className="home-row glass">
+            {latest.map((item, index) => (
+              <Link key={item.url} href={item.url.slice(site.url.length)} className="home-row glass">
                 <span className="home-row__index" aria-hidden="true">
                   {faDigits(index + 1)}
                 </span>
                 <div className="home-row__body">
                   <div className="home-row__top">
-                    <time className="home-row__date" dateTime={post.date.toISOString()}>
-                      {formatDate(post.date)}
+                    <time className="home-row__date" dateTime={item.date.toISOString()}>
+                      {formatDate(item.date)}
                     </time>
                     <span className="home-row__time">
-                      {formatReadingTime(post.readingMinutes)}
+                      {item.kind}
                     </span>
                   </div>
-                  <h3 className="home-row__title">{post.title}</h3>
-                  {post.description ? <p className="home-row__desc">{post.description}</p> : null}
+                  <h3 className="home-row__title">{item.title}</h3>
+                  {item.summary ? <p className="home-row__desc">{item.summary}</p> : null}
                 </div>
                 <span className="home-row__go" aria-hidden="true">
                   ←
@@ -335,7 +335,7 @@ export default function HomePage() {
             ))}
           </div>
         ) : (
-          <p className="empty">هنوز نوشته‌ای منتشر نشده است.</p>
+          <p className="empty">هنوز اثری منتشر نشده است.</p>
         )}
       </section>
 

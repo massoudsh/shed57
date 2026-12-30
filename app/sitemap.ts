@@ -5,6 +5,7 @@ import { getAllExperiences } from '@/lib/experiences'
 import { getAllObservations } from '@/lib/observers'
 import { getAllPlaybooks } from '@/lib/playbooks'
 import { getAllPosts } from '@/lib/posts'
+import { discoveryPages } from '@/lib/discovery'
 import { site } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -50,72 +51,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6
   }))
 
-  const today = new Date()
-
   return [
-    { url: site.url, lastModified: today, changeFrequency: 'weekly', priority: 1 },
-    {
-      url: `${site.url}/rama`,
-      lastModified: today,
-      changeFrequency: 'monthly',
-      priority: 0.9
-    },
-    { url: `${site.url}/blog`, lastModified: today, changeFrequency: 'weekly', priority: 0.9 },
-    {
-      url: `${site.url}/experiences`,
-      lastModified: today,
-      changeFrequency: 'weekly',
-      priority: 0.8
-    },
-    {
-      url: `${site.url}/concepts`,
-      lastModified: today,
-      changeFrequency: 'weekly',
-      priority: 0.8
-    },
-    {
-      url: `${site.url}/playbook/charter`,
-      lastModified: today,
-      changeFrequency: 'monthly',
-      priority: 0.8
-    },
-    {
-      url: `${site.url}/rhythm`,
-      lastModified: today,
-      changeFrequency: 'monthly',
-      priority: 0.7
-    },
-    {
-      url: `${site.url}/fekrgah`,
-      lastModified: today,
-      changeFrequency: 'monthly',
-      priority: 0.8
-    },
-    {
-      url: `${site.url}/playbook`,
-      lastModified: today,
-      changeFrequency: 'weekly',
-      priority: 0.8
-    },
-    {
-      url: `${site.url}/architecture`,
-      lastModified: today,
-      changeFrequency: 'weekly',
-      priority: 0.8
-    },
-    {
-      url: `${site.url}/observers`,
-      lastModified: today,
-      changeFrequency: 'monthly',
-      priority: 0.7
-    },
-    {
-      url: `${site.url}/search`,
-      lastModified: today,
-      changeFrequency: 'monthly',
-      priority: 0.4
-    },
-    { url: `${site.url}/about`, lastModified: today, changeFrequency: 'yearly', priority: 0.5 },
+    ...discoveryPages.filter((page) => page.sitemap).map(({ href }) => ({
+      url: href === '/' ? site.url : `${site.url}${href}`
+    })),
     ...posts,
     ...experiences,
     ...concepts,

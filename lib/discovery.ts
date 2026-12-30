@@ -1,0 +1,16 @@
+import { sections } from '@/lib/sections'
+
+// Landing pages can be discovered without pretending to be dated publications.
+export const discoveryPages = [
+  { href: '/', search: false, sitemap: true },
+  ...sections.map((section) => ({
+    href: section.href,
+    title: section.label,
+    summary: section.description,
+    kind: section.key === 'rhythm' || section.key === 'fekrgah' ? 'tool' as const : 'page' as const,
+    search: section.key === 'rama' || section.key === 'charter' || section.key === 'rhythm' || section.key === 'fekrgah',
+    sitemap: true
+  })),
+  { href: '/about', search: false, sitemap: true },
+  { href: '/search', search: false, sitemap: false }
+]

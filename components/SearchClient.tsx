@@ -33,7 +33,9 @@ const EMPTY_COUNTS: SearchCounts = {
   concept: 0,
   playbook: 0,
   architecture: 0,
-  observer: 0
+  observer: 0,
+  page: 0,
+  tool: 0
 }
 
 interface SearchClientProps {

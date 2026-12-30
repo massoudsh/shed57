@@ -1,3 +1,4 @@
+import { discoveryPages } from '@/lib/discovery'
 import { getArchitecture, getArchitectureSlugs } from '@/lib/architectures'
 import { getConcept, getConceptSlugs } from '@/lib/concepts'
 import { getExperience, getExperienceSlugs } from '@/lib/experiences'
@@ -36,7 +37,7 @@ export interface SearchOutcome {
 }
 
 function emptyCounts(): SearchCounts {
-  return { post: 0, experience: 0, concept: 0, playbook: 0, architecture: 0, observer: 0 }
+  return { post: 0, experience: 0, concept: 0, playbook: 0, architecture: 0, observer: 0, page: 0, tool: 0 }
 }
 
 /** Strips the most common Markdown syntax to get readable body text. */
@@ -161,6 +162,14 @@ function buildIndex(): IndexedItem[] {
       snippet: '',
       date: observation.date.getTime(),
       plain: toPlainText([observation.observer, observation.system ?? '', observation.quote ?? '', ...observation.body].join('\n\n'))
+    })
+  }
+
+  for (const page of discoveryPages) {
+    if (!page.search || !('kind' in page) || !page.kind) continue
+    items.push({
+      kind: page.kind, title: page.title, summary: page.summary, href: page.href,
+      tags: [], snippet: '', date: 0, plain: ''
     })
   }
 

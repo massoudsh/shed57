@@ -7,6 +7,7 @@ import { getAllObservations } from '@/lib/observers'
 import { getAllPlaybooks } from '@/lib/playbooks'
 import { getAllPosts } from '@/lib/posts'
 import { practices } from '@/lib/rhythm'
+import { searchKinds } from '@/lib/search-types'
 import { site } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
@@ -46,7 +47,7 @@ export async function GET() {
         practices: practices.length
       },
       endpoints: {
-        search: '/api/search?q={query}&kind={all|post|experience|concept|playbook|architecture|observer}',
+        search: `/api/search?q={query}&kind={${['all', ...searchKinds].join('|')}}`,
         fekrgah: '/fekrgah',
         feed: '/feed.xml',
         sitemap: '/sitemap.xml'

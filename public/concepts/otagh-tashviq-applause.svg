@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="موج‌های طلایی تشویق از لبهٔ پردهٔ آبیِ بی‌صحنه به سمت پایین و ردیف صندلی‌های سبز خالی می‌روند؛ میان راه، جرقه‌های ریز طلایی پراکنده‌اند">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08090f"/>
+      <stop offset="0.5" stop-color="#12101f"/>
+      <stop offset="1" stop-color="#07060c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#d9c36a" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#84974a" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6cf"/>
+      <stop offset="0.45" stop-color="#d9c36a"/>
+      <stop offset="1" stop-color="#84974a"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6cf" stop-opacity="0.95"/>
+      <stop offset="0.6" stop-color="#d9c36a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="chair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f7a35"/>
+      <stop offset="1" stop-color="#173a14"/>
+    </linearGradient>
+    <linearGradient id="velvet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0c162e"/>
+      <stop offset="0.35" stop-color="#26437c"/>
+      <stop offset="0.55" stop-color="#3a5da3"/>
+      <stop offset="0.8" stop-color="#1b315f"/>
+      <stop offset="1" stop-color="#0c162e"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1510"/>
+      <stop offset="1" stop-color="#090705"/>
+    </linearGradient>
+    <radialGradient id="hem" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#ffe08a" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffe08a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <clipPath id="curtainClip">
+      <path d="M0 0 H800 V62 q -40 18 -80 0 q -40 18 -80 0 q -40 18 -80 0 q -40 18 -80 0 q -40 18 -80 0 q -40 18 -80 0 q -40 18 -80 0 q -40 18 -80 0 q -40 18 -80 0 q -40 18 -80 0 V0 Z"/>
+    </clipPath>
+    <g id="seat">
+      <rect x="-18" y="-62" width="36" height="46" rx="13" fill="url(#chair)" stroke="url(#gold)" stroke-width="2.2"/>
+      <line x1="-24" y1="-56" x2="-24" y2="-12" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="-24" cy="-59" r="3.2" fill="url(#gold)"/>
+      <line x1="24" y1="-56" x2="24" y2="-12" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="24" cy="-59" r="3.2" fill="url(#gold)"/>
+      <rect x="-27" y="-18" width="54" height="10" rx="5" fill="url(#chair)" stroke="url(#gold)" stroke-width="1.8"/>
+      <line x1="-20" y1="-8" x2="-20" y2="0" stroke="url(#gold)" stroke-width="2.4"/>
+      <line x1="20" y1="-8" x2="20" y2="0" stroke="url(#gold)" stroke-width="2.4"/>
+    </g>
+    <path id="spark" d="M0 -7 L1.9 -1.9 L7 0 L1.9 1.9 L0 7 L-1.9 1.9 L-7 0 L-1.9 -1.9 Z"/>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="270" rx="380" ry="290" fill="url(#glow)"/>
+
+  <!-- floor -->
+  <rect x="0" y="498" width="800" height="102" fill="url(#floor)"/>
+  <line x1="0" y1="498" x2="800" y2="498" stroke="#d9c36a" stroke-width="1.4" opacity="0.25"/>
+  <g stroke="#2a2116" stroke-width="1.4" opacity="0.6">
+    <line x1="400" y1="498" x2="400" y2="600"/>
+    <line x1="220" y1="498" x2="140" y2="600"/>
+    <line x1="580" y1="498" x2="660" y2="600"/>
+  </g>
+
+  <!-- velvet curtain hem at the top, no stage -->
+  <g clip-path="url(#curtainClip)">
+    <rect x="0" y="0" width="800" height="90" fill="url(#velvet)"/>
+    <g stroke="#050914" stroke-width="5" opacity="0.5">
+      <line x1="40" y1="0" x2="40" y2="90"/>
+      <line x1="120" y1="0" x2="120" y2="90"/>
+      <line x1="200" y1="0" x2="200" y2="90"/>
+      <line x1="280" y1="0" x2="280" y2="90"/>
+      <line x1="360" y1="0" x2="360" y2="90"/>
+      <line x1="440" y1="0" x2="440" y2="90"/>
+      <line x1="520" y1="0" x2="520" y2="90"/>
+      <line x1="600" y1="0" x2="600" y2="90"/>
+      <line x1="680" y1="0" x2="680" y2="90"/>
+      <line x1="760" y1="0" x2="760" y2="90"/>
+    </g>
+    <g stroke="#93b3ee" stroke-width="3" opacity="0.28">
+      <line x1="80" y1="0" x2="80" y2="82"/>
+      <line x1="160" y1="0" x2="160" y2="82"/>
+      <line x1="240" y1="0" x2="240" y2="82"/>
+      <line x1="320" y1="0" x2="320" y2="82"/>
+      <line x1="400" y1="0" x2="400" y2="82"/>
+      <line x1="480" y1="0" x2="480" y2="82"/>
+      <line x1="560" y1="0" x2="560" y2="82"/>
+      <line x1="640" y1="0" x2="640" y2="82"/>
+      <line x1="720" y1="0" x2="720" y2="82"/>
+    </g>
+  </g>
+  <path d="M0 62 q 40 18 80 0 q 40 -18 80 0 q 40 18 80 0 q 40 -18 80 0 q 40 18 80 0 q 40 -18 80 0 q 40 18 80 0 q 40 -18 80 0 q 40 18 80 0 q 40 -18 80 0" fill="none" stroke="#d9c36a" stroke-width="1.6" opacity="0.35" transform="translate(0 12)"/>
+
+  <!-- light from the closed hem where the applause comes from -->
+  <ellipse cx="400" cy="68" rx="170" ry="70" fill="url(#hem)"/>
+  <circle cx="400" cy="70" r="5" fill="#fff3c4"/>
+
+  <!-- applause wave fronts, bulging down toward the seats -->
+  <g fill="none" stroke="url(#wave)">
+    <path d="M 312 118 Q 400 158 488 118" stroke-width="3" opacity="0.9"/>
+    <path d="M 250 152 Q 400 214 550 152" stroke-width="2.6" opacity="0.72"/>
+    <path d="M 186 196 Q 400 286 614 196" stroke-width="2.3" opacity="0.52"/>
+    <path d="M 118 250 Q 400 372 682 250" stroke-width="2" opacity="0.36" stroke-dasharray="8 10"/>
+    <path d="M 62 316 Q 400 462 738 316" stroke-width="1.7" opacity="0.24" stroke-dasharray="5 12"/>
+  </g>
+
+  <!-- tiny clap bursts along the wave -->
+  <g stroke="#fff3c4" stroke-width="2" stroke-linecap="round" opacity="0.55">
+    <g transform="translate(262 140)"><line y1="-8" y2="-14"/><line x1="7" y1="-3" x2="12" y2="-6"/><line x1="-7" y1="-3" x2="-12" y2="-6"/></g>
+    <g transform="translate(548 176)"><line y1="-8" y2="-14"/><line x1="7" y1="-3" x2="12" y2="-6"/><line x1="-7" y1="-3" x2="-12" y2="-6"/></g>
+    <g transform="translate(206 262)"><line y1="-8" y2="-14"/><line x1="7" y1="-3" x2="12" y2="-6"/><line x1="-7" y1="-3" x2="-12" y2="-6"/></g>
+    <g transform="translate(604 286)"><line y1="-8" y2="-14"/><line x1="7" y1="-3" x2="12" y2="-6"/><line x1="-7" y1="-3" x2="-12" y2="-6"/></g>
+  </g>
+
+  <!-- gold sparkles drifting down -->
+  <g fill="url(#gold)">
+    <use href="#spark" transform="translate(338 190) scale(1.3)" opacity="0.8"/>
+    <use href="#spark" transform="translate(472 214) scale(0.9)" opacity="0.6"/>
+    <use href="#spark" transform="translate(292 314) scale(1.1)" opacity="0.7"/>
+    <use href="#spark" transform="translate(520 340) scale(1.4)" opacity="0.65"/>
+    <use href="#spark" transform="translate(150 362) scale(0.8)" opacity="0.45"/>
+    <use href="#spark" transform="translate(660 388) scale(1)" opacity="0.5"/>
+    <use href="#spark" transform="translate(404 274) scale(0.8)" opacity="0.9"/>
+    <use href="#spark" transform="translate(242 430) scale(0.9)" opacity="0.5"/>
+    <use href="#spark" transform="translate(566 452) scale(0.7)" opacity="0.45"/>
+  </g>
+  <g fill="#fff3c4" opacity="0.45">
+    <circle cx="360" cy="240" r="2"/>
+    <circle cx="452" cy="312" r="2.2"/>
+    <circle cx="320" cy="386" r="1.8"/>
+    <circle cx="492" cy="400" r="2"/>
+    <circle cx="612" cy="236" r="1.6"/>
+    <circle cx="190" cy="220" r="1.6"/>
+    <circle cx="396" cy="342" r="1.8"/>
+  </g>
+
+  <!-- empty green seats in the front row, seen from behind -->
+  <ellipse cx="400" cy="572" rx="380" ry="28" fill="#d9c36a" opacity="0.07" filter="url(#soft)"/>
+  <g>
+    <use href="#seat" transform="translate(120 572) scale(1.4)"/>
+    <use href="#seat" transform="translate(260 572) scale(1.4)"/>
+    <use href="#seat" transform="translate(400 572) scale(1.4)"/>
+    <use href="#seat" transform="translate(540 572) scale(1.4)"/>
+    <use href="#seat" transform="translate(680 572) scale(1.4)"/>
+  </g>
+</svg>

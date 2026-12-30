@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="درِ قرمزِ ریش‌ریش در دیواری از پردهٔ آبی مخمل؛ از لای چارچوب در نوری طلایی بیرون می‌زند و غبارِ طلایی در هوا شناور است">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a1224"/>
+      <stop offset="0.3" stop-color="#1d3566"/>
+      <stop offset="0.52" stop-color="#31508c"/>
+      <stop offset="0.74" stop-color="#1b315f"/>
+      <stop offset="1" stop-color="#0a1224"/>
+    </linearGradient>
+    <linearGradient id="wallShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05070f" stop-opacity="0.62"/>
+      <stop offset="0.35" stop-color="#05070f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#05070f" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cf4333"/>
+      <stop offset="0.45" stop-color="#a02c1f"/>
+      <stop offset="1" stop-color="#5c130d"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#694a2c"/>
+      <stop offset="1" stop-color="#2a1a0e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6cf"/>
+      <stop offset="0.45" stop-color="#d9c36a"/>
+      <stop offset="1" stop-color="#84974a"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1610"/>
+      <stop offset="1" stop-color="#080604"/>
+    </linearGradient>
+    <linearGradient id="leak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffe9a8" stop-opacity="0.15"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.3"/>
+      <stop offset="0.55" stop-color="#d9c36a" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#d9c36a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="soft2" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <clipPath id="doorClip">
+      <rect x="272" y="120" width="256" height="400" rx="2"/>
+    </clipPath>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#wall)"/>
+
+  <!-- velvet folds -->
+  <g stroke="#050914" stroke-width="6" opacity="0.5">
+    <line x1="28" y1="0" x2="28" y2="600"/>
+    <line x1="88" y1="0" x2="88" y2="600"/>
+    <line x1="148" y1="0" x2="148" y2="600"/>
+    <line x1="208" y1="0" x2="208" y2="600"/>
+    <line x1="592" y1="0" x2="592" y2="600"/>
+    <line x1="652" y1="0" x2="652" y2="600"/>
+    <line x1="712" y1="0" x2="712" y2="600"/>
+    <line x1="772" y1="0" x2="772" y2="600"/>
+  </g>
+  <g stroke="#9ab7ee" stroke-width="3" opacity="0.22">
+    <line x1="58" y1="0" x2="58" y2="600"/>
+    <line x1="118" y1="0" x2="118" y2="600"/>
+    <line x1="178" y1="0" x2="178" y2="600"/>
+    <line x1="238" y1="0" x2="238" y2="600"/>
+    <line x1="562" y1="0" x2="562" y2="600"/>
+    <line x1="622" y1="0" x2="622" y2="600"/>
+    <line x1="682" y1="0" x2="682" y2="600"/>
+    <line x1="742" y1="0" x2="742" y2="600"/>
+  </g>
+  <rect width="800" height="600" fill="url(#wallShade)"/>
+
+  <!-- floor -->
+  <rect x="0" y="520" width="800" height="80" fill="url(#floor)"/>
+  <line x1="0" y1="520" x2="800" y2="520" stroke="#d9c36a" stroke-width="1.4" opacity="0.3"/>
+  <g stroke="#2a2116" stroke-width="1.3" opacity="0.6">
+    <line x1="250" y1="520" x2="190" y2="600"/>
+    <line x1="330" y1="520" x2="310" y2="600"/>
+    <line x1="400" y1="520" x2="400" y2="600"/>
+    <line x1="470" y1="520" x2="490" y2="600"/>
+    <line x1="550" y1="520" x2="610" y2="600"/>
+  </g>
+
+  <!-- warm halo coming from behind the frame -->
+  <ellipse cx="400" cy="318" rx="330" ry="290" fill="url(#halo)"/>
+
+  <!-- frame -->
+  <rect x="252" y="100" width="296" height="420" rx="3" fill="url(#wood)" stroke="#d9c36a" stroke-width="1.8" opacity="0.95"/>
+  <rect x="262" y="110" width="276" height="410" rx="2" fill="#120c09" stroke="#d9c36a" stroke-width="1" opacity="0.6"/>
+
+  <!-- light leaking around the door leaf -->
+  <rect x="272" y="120" width="256" height="400" rx="2" fill="#ffe9a8" filter="url(#soft)" opacity="0.55"/>
+  <line x1="273.5" y1="124" x2="273.5" y2="518" stroke="url(#leak)" stroke-width="3.2" filter="url(#soft2)"/>
+  <line x1="273.5" y1="124" x2="273.5" y2="518" stroke="#fff6cf" stroke-width="1.4" opacity="0.85"/>
+  <line x1="274" y1="121" x2="526" y2="121" stroke="#fff6cf" stroke-width="1.8" opacity="0.7"/>
+  <line x1="274" y1="521" x2="526" y2="521" stroke="#fff6cf" stroke-width="2.2" opacity="0.75"/>
+
+  <!-- door leaf -->
+  <rect x="272" y="120" width="256" height="400" rx="2" fill="url(#door)" stroke="#2a0d09" stroke-width="2.6"/>
+
+  <!-- wood grain inside the leaf -->
+  <g clip-path="url(#doorClip)">
+    <g stroke="#8f251b" stroke-width="2" opacity="0.5">
+      <line x1="292" y1="120" x2="292" y2="520"/>
+      <line x1="324" y1="120" x2="324" y2="520"/>
+      <line x1="358" y1="120" x2="358" y2="520"/>
+      <line x1="394" y1="120" x2="394" y2="520"/>
+      <line x1="430" y1="120" x2="430" y2="520"/>
+      <line x1="466" y1="120" x2="466" y2="520"/>
+      <line x1="500" y1="120" x2="500" y2="520"/>
+    </g>
+    <g stroke="#e0684f" stroke-width="1.6" opacity="0.2">
+      <line x1="308" y1="120" x2="308" y2="520"/>
+      <line x1="341" y1="120" x2="341" y2="520"/>
+      <line x1="412" y1="120" x2="412" y2="520"/>
+      <line x1="448" y1="120" x2="448" y2="520"/>
+      <line x1="483" y1="120" x2="483" y2="520"/>
+    </g>
+    <!-- warm light wash on the left edge next to the gap -->
+    <rect x="272" y="120" width="26" height="400" fill="#ffe9a8" opacity="0.22"/>
+    <rect x="272" y="120" width="10" height="400" fill="#fff6cf" opacity="0.3"/>
+  </g>
+
+  <!-- recessed panels -->
+  <g fill="#6e1a12" opacity="0.55" stroke="#7a231a" stroke-width="2.4">
+    <rect x="300" y="150" width="200" height="128" rx="3"/>
+    <rect x="300" y="308" width="200" height="182" rx="3"/>
+  </g>
+  <g fill="none" stroke="#e0684f" stroke-width="1.6" opacity="0.35">
+    <rect x="307" y="157" width="186" height="114" rx="2"/>
+    <rect x="307" y="315" width="186" height="168" rx="2"/>
+  </g>
+  <g fill="none" stroke="#3a110c" stroke-width="1.5" opacity="0.65">
+    <rect x="300" y="150" width="200" height="128" rx="3"/>
+    <rect x="300" y="308" width="200" height="182" rx="3"/>
+  </g>
+
+  <!-- worn scratches and nicks -->
+  <g fill="none" stroke="#f3b49a" stroke-linecap="round" opacity="0.4">
+    <path d="M338 178 L356 192" stroke-width="1.4"/>
+    <path d="M428 258 L452 249" stroke-width="1.3"/>
+    <path d="M446 388 L462 410" stroke-width="1.5"/>
+    <path d="M330 436 L344 452" stroke-width="1.2"/>
+    <path d="M488 160 L496 184" stroke-width="1.2"/>
+    <path d="M384 454 L398 442" stroke-width="1.1"/>
+    <path d="M474 342 L486 334" stroke-width="1.2"/>
+  </g>
+  <g fill="none" stroke="#3a110c" stroke-linecap="round" opacity="0.7">
+    <path d="M336 180 L354 193" stroke-width="1.2"/>
+    <path d="M448 390 L463 411" stroke-width="1.2"/>
+    <path d="M318 196 L326 206" stroke-width="1.2"/>
+    <path d="M470 150 L472 164" stroke-width="1.1"/>
+    <path d="M506 470 L512 478" stroke-width="1.3"/>
+  </g>
+  <!-- chipped corner -->
+  <polygon points="272,120 291,120 272,142" fill="#2a0d09" opacity="0.8"/>
+  <polygon points="528,498 528,520 506,520" fill="#2a0d09" opacity="0.45"/>
+
+  <!-- gold knob and backplate -->
+  <circle cx="308" cy="328" r="17" fill="#1a120b" stroke="url(#gold)" stroke-width="2"/>
+  <circle cx="308" cy="328" r="11.5" fill="#2b1e0f" stroke="#d9c36a" stroke-width="1.2" opacity="0.9"/>
+  <circle cx="306" cy="328" r="7.5" fill="url(#gold)" stroke="#3a1a05" stroke-width="1.4"/>
+  <circle cx="303.5" cy="325.5" r="2.2" fill="#fffbe6" opacity="0.85"/>
+  <circle cx="308" cy="370" r="3.2" fill="#1a120b" stroke="#d9c36a" stroke-width="1.2"/>
+
+  <!-- threshold and light spilling onto the floor -->
+  <rect x="250" y="518" width="300" height="10" rx="2" fill="#2a1d14" stroke="#d9c36a" stroke-width="1.2" opacity="0.8"/>
+  <polygon points="274,528 526,528 610,600 190,600" fill="#ffe9a8" opacity="0.08"/>
+
+  <!-- gold dust drifting out of the gap -->
+  <g fill="#ffe9a8">
+    <circle cx="262" cy="300" r="2.1" opacity="0.75"/>
+    <circle cx="238" cy="236" r="1.6" opacity="0.6"/>
+    <circle cx="250" cy="396" r="1.9" opacity="0.6"/>
+    <circle cx="204" cy="336" r="1.4" opacity="0.45"/>
+    <circle cx="226" cy="466" r="1.6" opacity="0.5"/>
+    <circle cx="176" cy="272" r="1.3" opacity="0.4"/>
+    <circle cx="150" cy="392" r="1.5" opacity="0.35"/>
+    <circle cx="280" cy="180" r="1.5" opacity="0.6"/>
+    <circle cx="246" cy="160" r="1.2" opacity="0.45"/>
+    <circle cx="312" cy="104" r="1.5" opacity="0.55"/>
+    <circle cx="352" cy="84" r="1.2" opacity="0.4"/>
+    <circle cx="196" cy="188" r="1.2" opacity="0.4"/>
+    <circle cx="300" cy="552" r="1.7" opacity="0.5"/>
+    <circle cx="210" cy="560" r="1.4" opacity="0.35"/>
+    <circle cx="360" cy="570" r="1.2" opacity="0.3"/>
+  </g>
+  <g fill="#fff6cf" opacity="0.5">
+    <circle cx="258" cy="342" r="1.1"/>
+    <circle cx="232" cy="424" r="1"/>
+    <circle cx="270" cy="250" r="1.1"/>
+    <circle cx="322" cy="112" r="1"/>
+  </g>
+</svg>

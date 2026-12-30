@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="تالاری با ردیف صندلی‌های سبز درباری روبه‌روی پردهٔ آبی مخملِ بی‌صحنه؛ نور گرم سقف روی ردیف اول، حلقه‌های طلایی تشویق روی زمین و درِ قرمزِ ریش‌ریش در دیوار راست">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0c16"/>
+      <stop offset="0.55" stop-color="#141026"/>
+      <stop offset="1" stop-color="#08070f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="62%" r="58%">
+      <stop offset="0" stop-color="#d9c36a" stop-opacity="0.24"/>
+      <stop offset="0.5" stop-color="#84974a" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#84974a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6cf"/>
+      <stop offset="0.45" stop-color="#d9c36a"/>
+      <stop offset="1" stop-color="#84974a"/>
+    </linearGradient>
+    <linearGradient id="chair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f7a35"/>
+      <stop offset="1" stop-color="#173a14"/>
+    </linearGradient>
+    <linearGradient id="velvet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d1730"/>
+      <stop offset="0.5" stop-color="#31508c"/>
+      <stop offset="1" stop-color="#101d3c"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c0392b"/>
+      <stop offset="1" stop-color="#6b1710"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1510"/>
+      <stop offset="1" stop-color="#0a0806"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <g id="seat">
+      <rect x="-18" y="-62" width="36" height="46" rx="13" fill="url(#chair)" stroke="url(#gold)" stroke-width="2.2"/>
+      <line x1="-24" y1="-56" x2="-24" y2="-12" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="-24" cy="-59" r="3.2" fill="url(#gold)"/>
+      <line x1="24" y1="-56" x2="24" y2="-12" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="24" cy="-59" r="3.2" fill="url(#gold)"/>
+      <rect x="-27" y="-18" width="54" height="10" rx="5" fill="url(#chair)" stroke="url(#gold)" stroke-width="1.8"/>
+      <line x1="-20" y1="-8" x2="-20" y2="0" stroke="url(#gold)" stroke-width="2.4"/>
+      <line x1="20" y1="-8" x2="20" y2="0" stroke="url(#gold)" stroke-width="2.4"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="300" rx="330" ry="220" fill="url(#glow)"/>
+
+  <!-- ceiling -->
+  <polygon points="0,0 800,0 578,78 222,78" fill="#07070e"/>
+  <!-- left wall -->
+  <polygon points="0,0 222,78 222,292 0,450" fill="url(#velvet)" opacity="0.8"/>
+  <g stroke="#04060d" stroke-width="3" opacity="0.5">
+    <line x1="40" y1="14" x2="40" y2="421"/>
+    <line x1="90" y1="32" x2="90" y2="386"/>
+    <line x1="140" y1="49" x2="140" y2="350"/>
+    <line x1="190" y1="67" x2="190" y2="315"/>
+  </g>
+  <g stroke="#6d8ecb" stroke-width="2" opacity="0.2">
+    <line x1="55" y1="20" x2="55" y2="410"/>
+    <line x1="105" y1="37" x2="105" y2="375"/>
+    <line x1="155" y1="54" x2="155" y2="338"/>
+    <line x1="205" y1="71" x2="205" y2="303"/>
+  </g>
+  <!-- right wall -->
+  <polygon points="800,0 578,78 578,292 800,450" fill="url(#velvet)" opacity="0.68"/>
+  <g stroke="#04060d" stroke-width="3" opacity="0.5">
+    <line x1="760" y1="14" x2="760" y2="421"/>
+    <line x1="710" y1="32" x2="710" y2="386"/>
+    <line x1="660" y1="49" x2="660" y2="350"/>
+    <line x1="610" y1="67" x2="610" y2="315"/>
+  </g>
+  <g stroke="#6d8ecb" stroke-width="2" opacity="0.16">
+    <line x1="745" y1="20" x2="745" y2="410"/>
+    <line x1="695" y1="37" x2="695" y2="375"/>
+    <line x1="645" y1="54" x2="645" y2="338"/>
+  </g>
+
+  <!-- back curtain wall, no stage -->
+  <rect x="222" y="78" width="356" height="214" fill="url(#velvet)"/>
+  <g stroke="#060a16" stroke-width="4" opacity="0.55">
+    <line x1="250" y1="78" x2="250" y2="292"/>
+    <line x1="278" y1="78" x2="278" y2="292"/>
+    <line x1="306" y1="78" x2="306" y2="292"/>
+    <line x1="334" y1="78" x2="334" y2="292"/>
+    <line x1="362" y1="78" x2="362" y2="292"/>
+    <line x1="390" y1="78" x2="390" y2="292"/>
+    <line x1="418" y1="78" x2="418" y2="292"/>
+    <line x1="446" y1="78" x2="446" y2="292"/>
+    <line x1="474" y1="78" x2="474" y2="292"/>
+    <line x1="502" y1="78" x2="502" y2="292"/>
+    <line x1="530" y1="78" x2="530" y2="292"/>
+    <line x1="558" y1="78" x2="558" y2="292"/>
+  </g>
+  <g stroke="#8fb0ea" stroke-width="2.4" opacity="0.22">
+    <line x1="236" y1="78" x2="236" y2="292"/>
+    <line x1="264" y1="78" x2="264" y2="292"/>
+    <line x1="292" y1="78" x2="292" y2="292"/>
+    <line x1="320" y1="78" x2="320" y2="292"/>
+    <line x1="348" y1="78" x2="348" y2="292"/>
+    <line x1="376" y1="78" x2="376" y2="292"/>
+    <line x1="404" y1="78" x2="404" y2="292"/>
+    <line x1="432" y1="78" x2="432" y2="292"/>
+    <line x1="460" y1="78" x2="460" y2="292"/>
+    <line x1="488" y1="78" x2="488" y2="292"/>
+    <line x1="516" y1="78" x2="516" y2="292"/>
+    <line x1="544" y1="78" x2="544" y2="292"/>
+  </g>
+  <rect x="222" y="78" width="356" height="16" fill="#0a1226"/>
+  <line x1="222" y1="96" x2="578" y2="96" stroke="#d9c36a" stroke-width="1.4" opacity="0.4"/>
+  <line x1="222" y1="292" x2="578" y2="292" stroke="#d9c36a" stroke-width="1.4" opacity="0.28"/>
+
+  <!-- floor -->
+  <polygon points="0,450 222,292 578,292 800,450" fill="url(#floor)"/>
+  <g stroke="#2a2116" stroke-width="1.4" opacity="0.7">
+    <line x1="400" y1="292" x2="110" y2="450"/>
+    <line x1="400" y1="292" x2="255" y2="450"/>
+    <line x1="400" y1="292" x2="372" y2="450"/>
+    <line x1="400" y1="292" x2="428" y2="450"/>
+    <line x1="400" y1="292" x2="545" y2="450"/>
+    <line x1="400" y1="292" x2="690" y2="450"/>
+    <line x1="176" y1="330" x2="624" y2="330"/>
+    <line x1="110" y1="375" x2="690" y2="375"/>
+    <line x1="42" y1="425" x2="758" y2="425"/>
+  </g>
+
+  <!-- ceiling lamp and soft beam -->
+  <polygon points="386,64 414,64 470,292 330,292" fill="url(#beam)"/>
+  <polygon points="330,292 470,292 520,384 280,384" fill="#fff3c4" opacity="0.05"/>
+  <ellipse cx="400" cy="58" rx="22" ry="8" fill="#0a0a12" stroke="#d9c36a" stroke-width="1.6" opacity="0.9"/>
+  <ellipse cx="400" cy="62" rx="12" ry="4" fill="#fff3c4" opacity="0.75"/>
+  <ellipse cx="400" cy="305" rx="96" ry="15" fill="#d9c36a" opacity="0.2" filter="url(#soft)"/>
+  <ellipse cx="400" cy="356" rx="60" ry="9" fill="#d9c36a" opacity="0.12" filter="url(#soft)"/>
+
+  <!-- applause ripple rings on the floor -->
+  <g fill="none" stroke="url(#gold)">
+    <ellipse cx="400" cy="322" rx="86" ry="14" stroke-width="2.2" opacity="0.55" stroke-dasharray="7 7"/>
+    <ellipse cx="400" cy="322" rx="132" ry="21" stroke-width="1.8" opacity="0.36" stroke-dasharray="5 10"/>
+    <ellipse cx="400" cy="322" rx="180" ry="29" stroke-width="1.6" opacity="0.22" stroke-dasharray="3 12"/>
+  </g>
+  <g fill="none" stroke="#fff3c4" stroke-width="1.8" opacity="0.4">
+    <path d="M 322 264 Q 400 216 478 264"/>
+    <path d="M 300 250 Q 400 190 500 250" opacity="0.6"/>
+  </g>
+
+  <!-- red worn door on the right wall -->
+  <polygon points="592,142 640,120 640,316 592,298" fill="url(#door)" stroke="#2a0d09" stroke-width="2.4" stroke-linejoin="round"/>
+  <polygon points="592,142 598,139.5 598,297.8 592,298" fill="#fff3c4" opacity="0.6"/>
+  <g stroke="#3a110c" stroke-width="2" opacity="0.6">
+    <line x1="608" y1="133" x2="608" y2="303"/>
+    <line x1="624" y1="126" x2="624" y2="310"/>
+  </g>
+  <polygon points="604,158 634,145 634,186 604,196" fill="none" stroke="#7a231a" stroke-width="1.6" opacity="0.8"/>
+  <polygon points="604,212 634,201 634,246 604,252" fill="none" stroke="#7a231a" stroke-width="1.6" opacity="0.8"/>
+  <circle cx="601" cy="230" r="4.2" fill="url(#gold)" stroke="#3a1a05" stroke-width="1"/>
+  <circle cx="601" cy="230" r="8" fill="none" stroke="url(#gold)" stroke-width="1.4" opacity="0.5"/>
+
+  <!-- rows of green court chairs, seen from behind -->
+  <g>
+    <use href="#seat" transform="translate(280 322) scale(0.42)"/>
+    <use href="#seat" transform="translate(310 322) scale(0.42)"/>
+    <use href="#seat" transform="translate(340 322) scale(0.42)"/>
+    <use href="#seat" transform="translate(370 322) scale(0.42)"/>
+    <use href="#seat" transform="translate(400 322) scale(0.42)"/>
+    <use href="#seat" transform="translate(430 322) scale(0.42)"/>
+    <use href="#seat" transform="translate(460 322) scale(0.42)"/>
+    <use href="#seat" transform="translate(490 322) scale(0.42)"/>
+    <use href="#seat" transform="translate(520 322) scale(0.42)"/>
+  </g>
+  <g>
+    <use href="#seat" transform="translate(262 357) scale(0.62)"/>
+    <use href="#seat" transform="translate(308 357) scale(0.62)"/>
+    <use href="#seat" transform="translate(354 357) scale(0.62)"/>
+    <use href="#seat" transform="translate(400 357) scale(0.62)"/>
+    <use href="#seat" transform="translate(446 357) scale(0.62)"/>
+    <use href="#seat" transform="translate(492 357) scale(0.62)"/>
+    <use href="#seat" transform="translate(538 357) scale(0.62)"/>
+  </g>
+  <g>
+    <use href="#seat" transform="translate(166 404) scale(0.95)"/>
+    <use href="#seat" transform="translate(244 404) scale(0.95)"/>
+    <use href="#seat" transform="translate(322 404) scale(0.95)"/>
+    <use href="#seat" transform="translate(400 404) scale(0.95)"/>
+    <use href="#seat" transform="translate(478 404) scale(0.95)"/>
+    <use href="#seat" transform="translate(556 404) scale(0.95)"/>
+    <use href="#seat" transform="translate(634 404) scale(0.95)"/>
+  </g>
+
+  <!-- Max in the aisle, tuxedo and bow tie -->
+  <g transform="translate(178 356) scale(1.05)">
+    <ellipse cx="0" cy="-16" rx="10" ry="16" fill="#0a0a11" stroke="#2b2b3a" stroke-width="1.2"/>
+    <circle cx="0" cy="-36" r="8" fill="#0a0a11" stroke="#2b2b3a" stroke-width="1.2"/>
+    <polygon points="-8,-41 -5,-52 0,-42" fill="#0a0a11" stroke="#2b2b3a" stroke-width="1"/>
+    <polygon points="8,-41 5,-52 0,-42" fill="#0a0a11" stroke="#2b2b3a" stroke-width="1"/>
+    <circle cx="-3.4" cy="-37" r="1.6" fill="#c7e879"/>
+    <circle cx="3.4" cy="-37" r="1.6" fill="#c7e879"/>
+    <polygon points="-6,-27 0,-24 -6,-21" fill="#d9c36a"/>
+    <polygon points="6,-27 0,-24 6,-21" fill="#d9c36a"/>
+    <path d="M 10 -8 C 18 -10 20 -18 16 -22" fill="none" stroke="#0a0a11" stroke-width="3.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- gold dust -->
+  <g fill="#fff3c4">
+    <circle cx="330" cy="232" r="2" opacity="0.7"/>
+    <circle cx="470" cy="198" r="1.6" opacity="0.6"/>
+    <circle cx="520" cy="246" r="2.2" opacity="0.55"/>
+    <circle cx="286" cy="284" r="1.5" opacity="0.55"/>
+    <circle cx="424" cy="238" r="1.4" opacity="0.7"/>
+    <circle cx="356" cy="178" r="1.5" opacity="0.5"/>
+    <circle cx="452" cy="276" r="1.8" opacity="0.5"/>
+    <circle cx="600" cy="268" r="1.6" opacity="0.5"/>
+  </g>
+</svg>

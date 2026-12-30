@@ -1,5 +1,6 @@
 'use client'
 
+import { reducedMotionQuery } from '@/components/hooks/useReducedMotion'
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react'
 import { faDigits } from '@/lib/persian'
@@ -153,7 +154,7 @@ export function OrbitalField() {
 
   // Track the reduced-motion preference (and restart the loop if it changes).
   useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const query = window.matchMedia(reducedMotionQuery)
     reduceRef.current = query.matches
     const onChange = () => {
       reduceRef.current = query.matches

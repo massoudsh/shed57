@@ -1,5 +1,6 @@
 'use client'
 
+import { scrollMotion, useReducedMotion } from '@/components/hooks/useReducedMotion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { FekrgahBrain } from '@/components/FekrgahBrain'
 import { copyText } from '@/lib/clipboard'
@@ -9,7 +10,6 @@ import {
   canAddThought,
   clip,
   createThread,
-  emptyState,
   encodePayload,
   explainThread,
   formatThoughtTime,
@@ -19,8 +19,7 @@ import {
   moveLabel,
   reflectOnLast,
   starters,
-  thinkingLines,
-  type FekrgahState
+  thinkingLines
 } from '@/lib/fekrgah'
 import { shareDisclosure } from '@/lib/fekrgah-share'
 import { useFekrgahState } from '@/components/hooks/useFekrgahState'
@@ -46,13 +45,6 @@ function makeId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
 }
 
-function prefersReduced(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-}
 
 function roleLabel(role: 'seed' | 'you' | 'other', move?: string): string {
   if (role === 'seed') return 'تو · فکرِ اول'
@@ -65,6 +57,7 @@ export function FekrgahBoard() {
   const [draft, setDraft] = useState('')
   const [reply, setReply] = useState('')
   const [pendingThread, setPendingThread] = useState<string | null>(null)
+  const reducedMotion = useReducedMotion()
   const [lineIndex, setLineIndex] = useState(0)
   const [notice, setNotice] = useState<{ tone: 'ok' | 'warn'; text: string } | null>(null)
   const [confirmId, setConfirmId] = useState<string | null>(null)
@@ -109,12 +102,16 @@ export function FekrgahBoard() {
       setPendingThread(null)
       setLineIndex(0)
     }, THINK_MS)
-    const rotator = window.setInterval(() => setLineIndex((value) => value + 1), 1500)
     return () => {
       window.clearTimeout(timer)
-      window.clearInterval(rotator)
     }
   }, [pendingThread])
+
+  useEffect(() => {
+    if (!pendingThread || reducedMotion) return
+    const timer = window.setInterval(() => setLineIndex((value) => value + 1), 1500)
+    return () => window.clearInterval(timer)
+  }, [pendingThread, reducedMotion])
 
   const threads = useMemo(() => getThreads(state.thoughts), [state.thoughts])
   const activeTurns = useMemo(
@@ -128,13 +125,13 @@ export function FekrgahBoard() {
   const full = !canAddThought(state)
   const lastRole = activeTurns[activeTurns.length - 1]?.role
   const thinkingHere = Boolean(activeThread && pendingThread === activeThread.id)
-  const thinkingLine = thinkingLines[lineIndex % thinkingLines.length] ?? thinkingLines[0] ?? ''
+  const thinkingLine = thinkingLines[(reducedMotion ? 0 : lineIndex) % thinkingLines.length] ?? thinkingLines[0] ?? ''
   const hasLetter = Boolean(explanation && activeTurns.some((turn) => turn.role === 'other'))
 
   const scrollToThread = useCallback(() => {
     const panel = threadPanelRef.current
     if (!panel) return
-    panel.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' })
+    panel.scrollIntoView({ behavior: scrollMotion(), block: 'start' })
   }, [])
 
   const selectThread = (threadId: string, thoughtId?: string) => {

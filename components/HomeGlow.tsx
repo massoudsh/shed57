@@ -1,5 +1,6 @@
 'use client'
 
+import { useReducedMotion } from '@/components/hooks/useReducedMotion'
 import { useEffect, useRef } from 'react'
 
 /**
@@ -8,10 +9,14 @@ import { useEffect, useRef } from 'react'
  * events, and stays still when the visitor prefers reduced motion.
  */
 export function HomeGlow() {
+  const reduced = useReducedMotion()
   const ref = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (reduced) {
+      ref.current?.style.removeProperty('opacity')
+      return
+    }
     const glow = ref.current
     const host = glow?.parentElement
     if (!glow || !host) return
@@ -40,7 +45,7 @@ export function HomeGlow() {
       window.removeEventListener('pointermove', onMove)
       cancelAnimationFrame(raf)
     }
-  }, [])
+  }, [reduced])
 
   return <span ref={ref} className="home-glow" aria-hidden="true" />
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import { useReducedMotion } from '@/components/hooks/useReducedMotion'
 import { useEffect, useMemo, useRef } from 'react'
 import { faDigits, normalizePersian } from '@/lib/persian'
 import { keywords, type Thought } from '@/lib/fekrgah'
@@ -236,13 +237,6 @@ function buildGraph(
   return { nodes, byId, edges, hit }
 }
 
-function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-}
 
 export function FekrgahBrain({
   thoughts,
@@ -272,6 +266,8 @@ export function FekrgahBrain({
     [thoughts, activeThreadId, activeThoughtId]
   )
 
+  const reduced = useReducedMotion()
+
   useEffect(() => {
     const wrap = wrapRef.current
     const canvas = canvasRef.current
@@ -280,7 +276,6 @@ export function FekrgahBrain({
     if (!context) return
     const ctx = context
 
-    const reduced = prefersReducedMotion()
     const ambientRand = mulberry32(5757)
     const ambient = Array.from({ length: 56 }, (_, index) => ({
       angle: ambientRand() * Math.PI * 2,
@@ -709,7 +704,7 @@ export function FekrgahBrain({
     }
     // The signature captures every input that affects the graph.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [signature])
+  }, [signature, reduced])
 
   return (
     <div className="fekrgah-brain" ref={wrapRef}>

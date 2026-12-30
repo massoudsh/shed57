@@ -1,5 +1,6 @@
 'use client'
 
+import { scrollMotion } from '@/components/hooks/useReducedMotion'
 import { useEffect, useRef, useState } from 'react'
 import {
   analyze2x2,
@@ -1537,15 +1538,11 @@ export function CharterGames() {
     ? { kind: 'limo', delta, partner }
     : active === 'goldbag' ? { kind: 'goldbag', threshold } : null
 
-  const prefersReducedMotion = () =>
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
   useEffect(() => {
     if (!active) return
     const frame = window.requestAnimationFrame(() => {
       stageRef.current?.scrollIntoView({
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        behavior: scrollMotion(),
         block: 'start'
       })
       stageTitleRef.current?.focus({ preventScroll: true })
@@ -1566,7 +1563,7 @@ export function CharterGames() {
   const chooseGame = (id: string) => {
     if (id === active && phase === 'playing') {
       stageRef.current?.scrollIntoView({
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        behavior: scrollMotion(),
         block: 'start'
       })
       stageTitleRef.current?.focus({ preventScroll: true })
@@ -1597,7 +1594,7 @@ export function CharterGames() {
     setInteracted(false)
     window.setTimeout(() => {
       lobbyRef.current?.scrollIntoView({
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        behavior: scrollMotion(),
         block: 'start'
       })
       lobbyRef.current?.focus({ preventScroll: true })

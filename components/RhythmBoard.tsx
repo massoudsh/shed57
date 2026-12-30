@@ -1,5 +1,6 @@
 'use client'
 
+import { scrollMotion } from '@/components/hooks/useReducedMotion'
 import { useEffect, useMemo, useState } from 'react'
 import { faDigits } from '@/lib/persian'
 import {
@@ -199,8 +200,7 @@ export function RhythmBoard() {
   const jumpTo = (id: string) => {
     const target = document.getElementById(`rhythm-block-${id}`)
     if (!target) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
+    target.scrollIntoView({ behavior: scrollMotion(), block: 'center' })
   }
 
   const openEditor = () => {

@@ -31,6 +31,8 @@ import {
   pdFiniteTotal,
   pdGrimSustained,
   pdThreshold,
+  ramaGoldbagHands,
+  ramaLimoHands,
   signalPayoff,
   signalPosterior,
   signalRegime,
@@ -49,7 +51,9 @@ import { faDigits } from '@/lib/persian'
 import type {
   Analysis2x2,
   CharterGameMeta,
-  Matrix2x2
+  LimoPartner,
+  Matrix2x2,
+  RamaPlayer
 } from '@/lib/charter-games'
 
 type Tone = 'good' | 'warn' | 'bad' | 'neutral'
@@ -69,7 +73,7 @@ interface GameShowcase {
 const gameShowcases: Record<string, GameShowcase> = {
   limo: {
     suit: '♠',
-    blurb: 'دو شریک، یک لیموزین شیشه‌دودی و تصمیمی که هر ماه تکرار می‌شود.',
+    blurb: 'سه شخصیت، یک لیموزین شیشه‌دودی؛ چه کسی دفترش را باز می‌کند و چرا؟',
     resultTitle: 'تکرار، پنهان‌کاری را گران می‌کند',
     result:
       'به‌جای تکیه بر نیت خوب، تکرارِ باورپذیر بسازید: افق نامعلوم، سابقهٔ قابل‌مشاهده و واکنشِ پیش‌اعلام‌شده. هر چه رابطه کوتاه‌تر و قابل‌قطع‌تر باشد، پنهان‌کاری سود بیشتری دارد. شفافیت رادیکال وقتی پایدار است که شفاف نبودن، در دورهای بعد هزینهٔ واقعی داشته باشد.',
@@ -133,7 +137,7 @@ const gameShowcases: Record<string, GameShowcase> = {
   },
   goldbag: {
     suit: '♦',
-    blurb: 'مکس کیسهٔ طلا را دارد، اما کف پذیرشِ طرف مقابل است که سقف سود را می‌سازد.',
+    blurb: 'یک کیسه، سه پیشنهاد؛ کمترین سهمِ قابل‌قبول، تقسیم برابر یا تمام طلا؟',
     resultTitle: 'کف کرامت، سقف سود است',
     result:
       'پیشنهاد فقط وقتی پذیرفته می‌شود که به کف کرامت طرف مقابل برسد، نه فقط وقتی از صفر بیشتر باشد. کسی که کیف طلا را دارد به‌ظاهر قدرت را در دست دارد، اما کف پذیرشِ طرف مقابل سقف سود او را تعیین می‌کند. پیش از آزمودن آدم‌ها با کیسهٔ طلا، بدانید که رد شدن پیشنهاد برای شما هم صفر می‌سازد.',
@@ -498,8 +502,103 @@ function MatrixBoard({
 
 /* ── 1. لیموزین — دوراهی زندانی تکرارشونده ───────────────────── */
 
-function LimoScenario({ meta }: { meta: CharterGameMeta }) {
-  const [delta, setDelta] = useState(0.6)
+const ramaCast = {
+  max: { name: 'مکس', goal: 'بیشترین جایزه برای خودش', image: '/rama/cast-max.jpg' },
+  boy: { name: 'پسر برتر', goal: 'تبادل دوطرفهٔ نِرد', image: '/rama/chess-boy.jpg' },
+  passerby: { name: 'رهگذر', goal: 'بیشترین نفع برای طرف مقابل', image: '/rama/cast-passerby.jpg' }
+} satisfies Record<RamaPlayer, { name: string; goal: string; image: string }>
+const ramaPlayers = ['max', 'boy', 'passerby'] as const
+
+type CastTable =
+  | { kind: 'limo'; delta: number; partner: LimoPartner; onPartnerChange?: (partner: LimoPartner) => void }
+  | { kind: 'goldbag'; threshold: number }
+
+function RamaComparison(table: CastTable) {
+  const limo = table.kind === 'limo' ? ramaLimoHands(table.delta, table.partner) : null
+  const gold = table.kind === 'goldbag' ? ramaGoldbagHands(table.threshold) : null
+  const responsive = table.kind === 'limo' && table.partner === 'responsive'
+  const moveLabel = ['باز', 'پنهان']
+
+  return (
+    <section className="gt-rama" aria-label="مقایسهٔ بازی شخصیت‌های راما">
+      <h4>یک میز، سه جور بازی</h4>
+      {table.kind === 'limo' ? (
+        <>
+          <p>سه دست جدا با یک نوع هم‌بازی. در هر دور اول حرکت و امتیاز شخصیت می‌آید، بعد هم‌بازی. امتیاز نهایی هر نفر: امتیاز دور اول + δ × امتیاز دور دوم (δ = {faNum(table.delta)}). این اجرای دو‌دوره‌ایِ داستانی، تعادل نش نیست.</p>
+          {table.onPartnerChange && (
+            <label className="gt-rama__control">
+              رفتار هم‌بازی
+              <select value={table.partner} onChange={(event) => table.onPartnerChange?.(event.target.value === 'closed' ? 'closed' : 'responsive')}>
+                <option value="responsive">اول باز می‌کند؛ بعد حرکت قبلی تو را تکرار می‌کند</option>
+                <option value="closed">در هر دو دور پنهان می‌کند</option>
+              </select>
+            </label>
+          )}
+          <p>{responsive ? 'هم‌بازی اول دفترش را باز می‌کند؛ در دور دوم همان کاری را می‌کند که شخصیت در دور اول کرد.' : 'هم‌بازی در هر دو دور دفترش را بسته نگه می‌دارد.'}</p>
+        </>
+      ) : (
+        <p>هر شخصیت جداگانه با همان کف پذیرش ({faPercent(table.threshold)}) پیشنهاد می‌دهد. در این میزِ پولی، تقسیم برابر نمایندهٔ تبادل دوطرفه است.</p>
+      )}
+      <div className="gt-rama__grid">
+        {ramaPlayers.map((id) => {
+          const cast = ramaCast[id]
+          const hand = limo?.[id]
+          const split = gold?.[id]
+          return (
+            <article key={id} className="gt-rama__seat" data-player={id}>
+              <header>
+                <img src={cast.image} alt="" width={44} height={44} loading="lazy" />
+                <div><h5>{cast.name}</h5><p>{cast.goal}</p></div>
+              </header>
+              {hand && limo && (
+                <>
+                  <ol className="gt-rama__rounds">
+                    {hand.rounds.map(({ move, reply, payoff }, index) => (
+                      <li key={index}>
+                        <span>دور {faNum(index + 1, 0)}</span>
+                        <strong>{moveLabel[move]} / {moveLabel[reply]}</strong>
+                        <span>{faNum(payoff[0], 0)} / {faNum(payoff[1], 0)}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="gt-rama__score">
+                    <span>خودش <strong>{faNum(hand.payoff[0])}</strong></span>
+                    <span>هم‌بازی <strong>{faNum(hand.payoff[1])}</strong></span>
+                  </div>
+                  <p>{id === 'max'
+                    ? `${hand.rounds[0].move === 0
+                      ? 'دور اول کمتر می‌برد تا هم‌بازی دور بعد هم باز بماند؛ آن‌وقت خودش پنهان می‌کند.'
+                      : 'از همان دور اول پنهان می‌کند؛ باز کردن، جایزهٔ بیشتری برایش نمی‌سازد.'} اگر دور اول برعکس بازی می‌کرد، سودش ${faNum(limo.maxAlternative.payoff[0])} می‌شد.`
+                    : id === 'boy'
+                      ? responsive ? 'دفترش را باز می‌کند تا هر دو چیزی برای گفتن و شنیدن داشته باشند.' : 'وقتی چیزی از آن طرف ردوبدل نمی‌شود، دفترش را یک‌طرفه باز نمی‌کند.'
+                      : 'دفترش را باز می‌گذارد تا هم‌بازی هم نفع ببرد، حتی اگر خودش چیزی نگیرد.'}</p>
+                </>
+              )}
+              {split && (
+                <>
+                  <p>پیشنهاد به طرف مقابل: <strong>{faPercent(split.offer)}</strong> · {split.accepted ? 'پذیرفته شد' : 'رد شد'}</p>
+                  <div className="gt-rama__score">
+                    <span>خودش <strong>{faPercent(split.proposer)}</strong></span>
+                    <span>طرف مقابل <strong>{faPercent(split.responder)}</strong></span>
+                  </div>
+                  <p>{id === 'max'
+                    ? 'فقط به اندازه‌ای می‌دهد که طرف مقابل رد نکند؛ باقی کیسه برای خودش می‌ماند.'
+                    : id === 'boy'
+                      ? 'تقسیم برابر پیشنهاد می‌دهد؛ اگر طرف مقابل نپذیرد، این دست به مبادله نمی‌رسد.'
+                      : 'تمام کیسه را به طرف مقابل می‌دهد؛ سهم خودش را شرط نمی‌کند.'}</p>
+                </>
+              )}
+            </article>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+type LimoSettings = { delta: number; setDelta: (delta: number) => void; partner: LimoPartner; setPartner: (partner: LimoPartner) => void }
+
+function LimoScenario({ meta, delta, setDelta, partner, setPartner }: { meta: CharterGameMeta } & LimoSettings) {
   const [rounds, setRounds] = useState(6)
 
   const game = transparencyGame()
@@ -519,7 +618,7 @@ function LimoScenario({ meta }: { meta: CharterGameMeta }) {
           در لیموزین شیشه‌دودی، دو شریک هر ماه دور هم جمع می‌شوند و هر کدام می‌تواند دفترش را
           باز کند یا پشت شیشهٔ دودی پنهانش کند. اگر هر دو باز کنند، اعتماد و سرعت تصمیم سود
           می‌دهد؛ اگر یکی پنهان کند و دیگری باز باشد، پنهان‌کار سود می‌برد. اگر هر دو پنهان
-          کنند، هر دو به کمترین سود می‌رسند.
+          کنند، سود مشترکشان از همهٔ حالت‌ها کمتر می‌شود.
         </p>
         <p>
           نکته این است که بازی تکرار می‌شود. هر ماه یک دور تازه است و سابقهٔ ماه‌های قبل دیده
@@ -624,6 +723,8 @@ function LimoScenario({ meta }: { meta: CharterGameMeta }) {
           </MatrixBoard>
         </div>
       </div>
+
+      <RamaComparison kind="limo" delta={delta} partner={partner} onPartnerChange={setPartner} />
 
       <Rule>
         به‌جای تکیه بر نیت خوب، تکرارِ باورپذیر بسازید: افق نامعلوم، سابقهٔ قابل‌مشاهده و
@@ -1699,9 +1800,10 @@ function StrangerScenario({ meta }: { meta: CharterGameMeta }) {
 
 /* ── 9. کیسهٔ طلا — بازی اولتیماتوم ───────────────────────────── */
 
-function GoldbagScenario({ meta }: { meta: CharterGameMeta }) {
+type GoldSettings = { threshold: number; setThreshold: (threshold: number) => void }
+
+function GoldbagScenario({ meta, threshold, setThreshold }: { meta: CharterGameMeta } & GoldSettings) {
   const [offer, setOffer] = useState(0.3)
-  const [threshold, setThreshold] = useState(0.4)
 
   const outcome = ultimatumOutcome({ offer, threshold })
   const bestOffer = ultimatumBestOffer(threshold)
@@ -1711,7 +1813,7 @@ function GoldbagScenario({ meta }: { meta: CharterGameMeta }) {
 
   return (
     <div className="gt-scene">
-      <ScenarioHead meta={meta} players="مکس (پیشنهاددهنده) و طرف مقابل (پذیرنده)">
+      <ScenarioHead meta={meta} players="پیشنهاددهنده و طرف مقابل (پذیرنده)">
         <p>
           مکس کیسهٔ طلا را روی میز می‌گذارد و به یک نفر پیشنهاد می‌دهد: این سهم تو، بقیه مال
           من. طرف مقابل می‌تواند بپذیرد یا رد کند؛ اگر رد کند، هیچ‌کس چیزی نمی‌برد و کیسه بسته
@@ -1731,13 +1833,13 @@ function GoldbagScenario({ meta }: { meta: CharterGameMeta }) {
           <h4 className="gt-block__title">اهرم‌های بازی</h4>
           <Slider
             id="goldbag-offer"
-            label="پیشنهاد مکس (سهم طرف مقابل)"
+            label="پیشنهاد آزمایشی (سهم طرف مقابل)"
             value={offer}
             min={0}
             max={0.9}
             step={0.05}
             display={faPercent(offer)}
-            hint="مکس از کیسه چقدر به طرف مقابل می‌دهد؟"
+            hint="خودت یک پیشنهاد را امتحان کن؛ پایین‌تر، سه شخصیت مستقل از این لغزنده بازی می‌کنند."
             onChange={setOffer}
           />
           <Slider
@@ -1755,7 +1857,7 @@ function GoldbagScenario({ meta }: { meta: CharterGameMeta }) {
             value={offer}
             max={1}
             threshold={threshold}
-            valueLabel={`پیشنهاد مکس: ${faPercent(offer)}`}
+            valueLabel={`پیشنهاد آزمایشی: ${faPercent(offer)}`}
             thresholdLabel={`کف پذیرش: ${faPercent(threshold)}`}
             tone={tone}
           />
@@ -1770,28 +1872,26 @@ function GoldbagScenario({ meta }: { meta: CharterGameMeta }) {
             }
           >
             {!outcome.accepted
-              ? `طرف مقابل پیشنهاد ${faPercent(offer)} را کمتر از کف کرامتش (${faPercent(threshold)}) می‌داند و ترجیح می‌دهد صفر بگیرد تا آن را بپذیرد. در نتیجه مکس هم صفر می‌برد؛ کیف طلا وقتی به تحقیر برسد، دست‌خالی می‌شود.`
-              : `قبول می‌شود: مکس ${faPercent(outcome.proposer)} و طرف مقابل ${faPercent(outcome.responder)} از کیسه را می‌گیرند. ارزان‌ترین پیشنهادِ قابل‌قبول ${faPercent(bestOffer)} است؛ هر سکه بیشتر از آن فقط سود مکس را کم می‌کند، بدون اینکه چیزی بخرد.`}
+              ? `طرف مقابل پیشنهاد ${faPercent(offer)} را کمتر از کف کرامتش (${faPercent(threshold)}) می‌داند و رد می‌کند. در نتیجه پیشنهاددهنده هم دست‌خالی می‌ماند.`
+              : `قبول می‌شود: پیشنهاددهنده ${faPercent(outcome.proposer)} و طرف مقابل ${faPercent(outcome.responder)} از کیسه را می‌گیرند. ارزان‌ترین پیشنهادِ قابل‌قبول ${faPercent(bestOffer)} است.`}
           </Verdict>
         </div>
 
         <div className="gt-results">
           <div className="gt-stats">
             <Stat
-              label="پیشنهاد مکس"
+              label="پیشنهاد آزمایشی"
               value={faPercent(offer)}
               note={`کف پذیرش: ${faPercent(threshold)}`}
             />
             <Stat
-              label="سهم مکس"
+              label="سهم پیشنهاددهنده"
               value={faPercent(outcome.proposer)}
               tone={tone}
-              note="اگر پیشنهاد قبول شود"
             />
             <Stat
               label="سهم طرف مقابل"
               value={faPercent(outcome.responder)}
-              note="اگر پیشنهاد قبول شود"
             />
           </div>
 
@@ -1816,6 +1916,8 @@ function GoldbagScenario({ meta }: { meta: CharterGameMeta }) {
         </div>
       </div>
 
+      <RamaComparison kind="goldbag" threshold={threshold} />
+
       <Rule>
         پیشنهاد فقط وقتی پذیرفته می‌شود که به کف کرامت طرف مقابل برسد، نه فقط وقتی از صفر
         بیشتر باشد. کسی که کیف طلا را دارد به‌ظاهر قدرت را در دست دارد، اما کف پذیرشِ طرف
@@ -1828,10 +1930,10 @@ function GoldbagScenario({ meta }: { meta: CharterGameMeta }) {
 
 /* ── Lab shell ─────────────────────────────────────────────────── */
 
-function renderScenario(meta: CharterGameMeta) {
+function renderScenario(meta: CharterGameMeta, limo: LimoSettings, gold: GoldSettings) {
   switch (meta.id) {
     case 'limo':
-      return <LimoScenario meta={meta} />
+      return <LimoScenario meta={meta} {...limo} />
     case 'lunar-farm':
       return <LunarFarmScenario meta={meta} />
     case 'ladder':
@@ -1847,7 +1949,7 @@ function renderScenario(meta: CharterGameMeta) {
     case 'stranger':
       return <StrangerScenario meta={meta} />
     case 'goldbag':
-      return <GoldbagScenario meta={meta} />
+      return <GoldbagScenario meta={meta} {...gold} />
   }
 }
 
@@ -1856,6 +1958,9 @@ export function CharterGames() {
   const [phase, setPhase] = useState<TablePhase>('lobby')
   const [session, setSession] = useState(0)
   const [interacted, setInteracted] = useState(false)
+  const [delta, setDelta] = useState(0.6)
+  const [partner, setPartner] = useState<LimoPartner>('responsive')
+  const [threshold, setThreshold] = useState(0.4)
   const stageRef = useRef<HTMLDivElement | null>(null)
   const stageTitleRef = useRef<HTMLHeadingElement | null>(null)
   const lobbyRef = useRef<HTMLDivElement | null>(null)
@@ -1864,6 +1969,9 @@ export function CharterGames() {
   const showcase = activeMeta
     ? (gameShowcases[activeMeta.id] ?? fallbackShowcase)
     : fallbackShowcase
+  const castTable: CastTable | null = active === 'limo'
+    ? { kind: 'limo', delta, partner }
+    : active === 'goldbag' ? { kind: 'goldbag', threshold } : null
 
   const prefersReducedMotion = () =>
     typeof window !== 'undefined' &&
@@ -1881,6 +1989,16 @@ export function CharterGames() {
     return () => window.cancelAnimationFrame(frame)
   }, [active, session])
 
+  const startRound = (id: string) => {
+    setActive(id)
+    setPhase('playing')
+    setInteracted(false)
+    setDelta(0.6)
+    setPartner('responsive')
+    setThreshold(0.4)
+    setSession((value) => value + 1)
+  }
+
   const chooseGame = (id: string) => {
     if (id === active && phase === 'playing') {
       stageRef.current?.scrollIntoView({
@@ -1890,10 +2008,7 @@ export function CharterGames() {
       stageTitleRef.current?.focus({ preventScroll: true })
       return
     }
-    setActive(id)
-    setPhase('playing')
-    setInteracted(false)
-    setSession((value) => value + 1)
+    startRound(id)
   }
 
   const finishRound = () => {
@@ -1902,19 +2017,14 @@ export function CharterGames() {
   }
 
   const replayRound = () => {
-    setPhase('playing')
-    setInteracted(false)
-    setSession((value) => value + 1)
+    if (activeMeta) startRound(activeMeta.id)
   }
 
   const playNext = () => {
     if (!activeMeta) return
     const index = charterGames.findIndex((meta) => meta.id === activeMeta.id)
     const next = charterGames[(index + 1) % charterGames.length]
-    setActive(next.id)
-    setPhase('playing')
-    setInteracted(false)
-    setSession((value) => value + 1)
+    startRound(next.id)
   }
 
   const backToLobby = () => {
@@ -2105,6 +2215,7 @@ export function CharterGames() {
                   {showcase.resultTitle}
                 </h3>
                 <p className="gt-outcome__text">{showcase.result}</p>
+                {castTable && <RamaComparison {...castTable} />}
                 <div className="gt-outcome__lever">
                   <span>اهرم کلیدی این میز</span>
                   <strong>{showcase.lever}</strong>
@@ -2130,8 +2241,9 @@ export function CharterGames() {
               <>
                 <p className="gt-playhint">
                   <span className="gt-playhint__dot" aria-hidden="true" />
-                  اهرم‌ها را جابه‌جا کن و تعادل را روی میز ببین؛ هر وقت آماده بودی «پایان دست» را
-                  بزن.
+                  {castTable
+                    ? 'اهرم‌ها را جابه‌جا کن و پایین میز ببین مکس، پسر برتر و رهگذر چه انتخابی می‌کنند.'
+                    : 'اهرم‌ها را جابه‌جا کن و تعادل را روی میز ببین؛ هر وقت آماده بودی «پایان دست» را بزن.'}
                 </p>
                 <div
                   className="gt-panel glass"
@@ -2141,7 +2253,7 @@ export function CharterGames() {
                   onChange={() => setInteracted(true)}
                   onKeyDown={() => setInteracted(true)}
                 >
-                  {renderScenario(activeMeta)}
+                  {renderScenario(activeMeta, { delta, setDelta, partner, setPartner }, { threshold, setThreshold })}
                 </div>
                 <div className="gt-finishbar" data-ready={interacted ? 'true' : undefined}>
                   <div className="gt-finishbar__text">

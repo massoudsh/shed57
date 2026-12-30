@@ -666,6 +666,49 @@ export function ultimatumBestProposerShare(threshold: number): number {
   return 1 - ultimatumBestOffer(threshold)
 }
 
+export type RamaPlayer = 'max' | 'boy' | 'passerby'
+export type LimoMove = 0 | 1 // Open, hide — indices in transparencyGame().
+export type LimoPartner = 'responsive' | 'closed'
+
+/** A scripted two-round comparison, not a Nash prediction. */
+export function ramaLimoHands(delta: number, partner: LimoPartner) {
+  const { payoffs } = transparencyGame()
+  const play = (first: LimoMove, second: LimoMove) => {
+    const replies: [LimoMove, LimoMove] = partner === 'responsive' ? [0, first] : [1, 1]
+    const rounds = [first, second].map((move, i) => ({
+      move,
+      reply: replies[i],
+      payoff: payoffs[move][replies[i]]
+    }))
+    const [now, later] = rounds
+    const payoff: Payoffs = [now.payoff[0] + delta * later.payoff[0], now.payoff[1] + delta * later.payoff[1]]
+    return { rounds, payoff }
+  }
+
+  // Hiding always pays Max more in the final round. Compare both opening moves.
+  const bait = play(0, 1)
+  const takeNow = play(1, 1)
+  const baits = bait.payoff[0] > takeNow.payoff[0] + EPS
+  const reciprocate: LimoMove = partner === 'responsive' ? 0 : 1
+
+  return {
+    max: baits ? bait : takeNow,
+    maxAlternative: baits ? takeNow : bait,
+    boy: play(reciprocate, reciprocate),
+    passerby: play(0, 0)
+  }
+}
+
+/** Gold divides the resource; an even split stands in for a reciprocal exchange. */
+export function ramaGoldbagHands(threshold: number) {
+  const split = (offer: number) => ({ offer, ...ultimatumOutcome({ offer, threshold }) })
+  return {
+    max: split(ultimatumBestOffer(threshold)),
+    boy: split(0.5),
+    passerby: split(1)
+  }
+}
+
 /* ────────────────────────────────────────────────────────────────
    Scenario index — shared by the charter lab and the playbook card
    ──────────────────────────────────────────────────────────────── */

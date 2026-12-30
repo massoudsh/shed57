@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   output: 'standalone',
+  async headers() {
+    return [{ source: '/fekrgah', headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }] }]
+  },
   async redirects() {
     return [
       {

@@ -862,7 +862,7 @@ export function encodePayload(texts: string[]): string | null {
   }
 }
 
-/** Decodes a `?f=` token back into root + reply texts. */
+/** Decodes a shared URL token back into root + reply texts. */
 export function decodePayload(token: string): string[] | null {
   if (!token || token.length > 4096) return null
   try {

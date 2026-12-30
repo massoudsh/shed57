@@ -9,7 +9,6 @@ import {
   canAddThought,
   clip,
   createThread,
-  decodePayload,
   emptyState,
   encodePayload,
   explainThread,
@@ -17,7 +16,6 @@ import {
   getStats,
   getThreadThoughts,
   getThreads,
-  importTexts,
   loadState,
   moveLabel,
   reflectOnLast,
@@ -26,6 +24,7 @@ import {
   thinkingLines,
   type FekrgahState
 } from '@/lib/fekrgah'
+import { importSharedLocation, shareDisclosure } from '@/lib/fekrgah-share'
 import { faDigits } from '@/lib/persian'
 
 const THINK_MS = 1900
@@ -96,28 +95,10 @@ export function FekrgahBoard() {
     bootedRef.current = true
     let loaded = loadState()
     try {
-      const params = new URLSearchParams(window.location.search)
-      const token = params.get('f')
-      if (token) {
-        const texts = decodePayload(token)
-        if (texts && texts.length) {
-          const now = Date.now()
-          const next = importTexts(loaded, texts, { now, makeId })
-          const arrivedThread = next.activeThreadId
-          if (arrivedThread && next !== loaded) {
-            loaded = next
-            setArrived({ text: texts[0] ?? '', threadId: arrivedThread })
-          }
-        }
-        // Clean the address bar so a refresh is not treated as a new arrival.
-        params.delete('f')
-        const query = params.toString()
-        window.history.replaceState(
-          {},
-          '',
-          `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`
-        )
-      }
+      const imported = importSharedLocation(loaded, window.location, { now: Date.now(), makeId })
+      loaded = imported.state
+      if (imported.arrived) setArrived(imported.arrived)
+      if (imported.cleanHref) window.history.replaceState(window.history.state, '', imported.cleanHref)
     } catch {
       // A malformed token must never block the board from opening.
     }
@@ -265,7 +246,8 @@ export function FekrgahBoard() {
       notify('چیزی برای فرستادن نیست.', 'warn')
       return
     }
-    const url = `${window.location.origin}/fekrgah?f=${token}`
+    if (!window.confirm(`${shareDisclosure}\n\nلینک کپی شود؟`)) return
+    const url = `${window.location.origin}/fekrgah#f=${token}`
     const ok = await copyText(url)
     if (ok) {
       notify(
@@ -590,7 +572,7 @@ export function FekrgahBoard() {
                     فرستادن این فکر برای کسی
                   </button>
                   <span className="fekrgah-hint">
-                    کسی که لینک را باز کند، هم‌فکرِ خودش را دارد و می‌تواند جوابش را برایت پس بفرستد.
+                    {shareDisclosure}
                   </span>
                 </div>
               </>

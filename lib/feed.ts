@@ -1,89 +1,6 @@
-import { getAllArchitectures } from '@/lib/architectures'
-import { getAllConcepts } from '@/lib/concepts'
-import { getAllExperiences } from '@/lib/experiences'
-import { getAllObservations } from '@/lib/observers'
-import { getAllPlaybooks } from '@/lib/playbooks'
-import { getAllPosts } from '@/lib/posts'
+import { collectPublications, type Publication } from '@/lib/publications'
+import { searchKindLabels } from '@/lib/search-types'
 import { site } from '@/lib/site'
-
-export type FeedKind = 'نوشته' | 'تجربه' | 'مفهوم' | 'دفترچه' | 'معماری' | 'ناظر'
-
-export interface FeedItem {
-  title: string
-  url: string
-  date: Date
-  summary: string
-  tags: string[]
-  kind: FeedKind
-}
-
-/** Every published item across all sections, newest first. */
-export function collectFeedItems(): FeedItem[] {
-  const posts: FeedItem[] = getAllPosts().map((post) => ({
-    title: post.title,
-    url: `${site.url}/blog/${post.slug}`,
-    date: post.date,
-    summary: post.description,
-    tags: post.tags,
-    kind: 'نوشته'
-  }))
-
-  const experiences: FeedItem[] = getAllExperiences().map((experience) => ({
-    title: experience.title,
-    url: `${site.url}/experiences/${experience.slug}`,
-    date: experience.date,
-    summary: experience.summary,
-    tags: experience.tags,
-    kind: 'تجربه'
-  }))
-
-  const concepts: FeedItem[] = getAllConcepts().map((concept) => ({
-    title: concept.title,
-    url: `${site.url}/concepts/${concept.slug}`,
-    date: concept.date,
-    summary: concept.summary,
-    tags: concept.tags,
-    kind: 'مفهوم'
-  }))
-
-  const playbooks: FeedItem[] = getAllPlaybooks().map((playbook) => ({
-    title: playbook.title,
-    url: `${site.url}/playbook/${playbook.slug}`,
-    date: playbook.date,
-    summary: playbook.summary,
-    tags: playbook.tags,
-    kind: 'دفترچه'
-  }))
-
-  const architectures: FeedItem[] = getAllArchitectures().map((architecture) => ({
-    title: architecture.title,
-    url: `${site.url}/architecture/${architecture.slug}`,
-    date: architecture.date,
-    summary: architecture.summary,
-    tags: architecture.tags,
-    kind: 'معماری'
-  }))
-
-  const observations: FeedItem[] = getAllObservations().map((observation) => ({
-    title: observation.title,
-    url: `${site.url}/observers/${observation.slug}`,
-    date: observation.date,
-    summary: observation.summary,
-    tags: observation.tags,
-    kind: 'ناظر'
-  }))
-
-  return [
-    ...posts,
-    ...experiences,
-    ...concepts,
-    ...playbooks,
-    ...architectures,
-    ...observations
-  ].sort(
-    (a, b) => b.date.getTime() - a.date.getTime()
-  )
-}
 
 export function escapeXml(value: string): string {
   return value
@@ -94,17 +11,18 @@ export function escapeXml(value: string): string {
     .replace(/'/g, '&apos;')
 }
 
-function renderItem(item: FeedItem): string {
+function renderItem(item: Publication): string {
+  const url = `${site.url}${item.href}`
   const categories = [
-    `      <category>${escapeXml(item.kind)}</category>`,
+    `      <category>${escapeXml(searchKindLabels[item.kind])}</category>`,
     ...item.tags.map((tag) => `      <category>${escapeXml(tag)}</category>`)
   ].join('\n')
 
   return [
     '    <item>',
     `      <title>${escapeXml(item.title)}</title>`,
-    `      <link>${escapeXml(item.url)}</link>`,
-    `      <guid isPermaLink="true">${escapeXml(item.url)}</guid>`,
+    `      <link>${escapeXml(url)}</link>`,
+    `      <guid isPermaLink="true">${escapeXml(url)}</guid>`,
     `      <pubDate>${item.date.toUTCString()}</pubDate>`,
     `      <description>${escapeXml(item.summary)}</description>`,
     categories,
@@ -114,7 +32,7 @@ function renderItem(item: FeedItem): string {
 
 /** Renders the complete RSS 2.0 document for the site. */
 export function renderFeed(): string {
-  const items = collectFeedItems()
+  const items = collectPublications().filter((item) => item.discovery.feed)
   const lastBuild = items[0]?.date ?? new Date()
 
   return [

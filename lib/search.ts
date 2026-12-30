@@ -1,10 +1,5 @@
 import { discoveryPages } from '@/lib/discovery'
-import { getArchitecture, getArchitectureSlugs } from '@/lib/architectures'
-import { getConcept, getConceptSlugs } from '@/lib/concepts'
-import { getExperience, getExperienceSlugs } from '@/lib/experiences'
-import { getPlaybook, getPlaybookSlugs } from '@/lib/playbooks'
-import { getPost, getPostSlugs } from '@/lib/posts'
-import { getObservation, getObservationSlugs } from '@/lib/observers'
+import { collectPublications } from '@/lib/publications'
 import { normalizePersian } from '@/lib/persian'
 import {
   searchKinds,
@@ -60,109 +55,11 @@ export function toPlainText(markdown: string): string {
 function buildIndex(): IndexedItem[] {
   const items: Array<Omit<IndexedItem, 'titleNorm' | 'summaryNorm' | 'tagsNorm' | 'plainNorm'>> = []
 
-  for (const slug of getPostSlugs()) {
-    const post = getPost(slug)
-    if (!post) continue
-    items.push({
-      kind: 'post',
-      title: post.title,
-      summary: post.description,
-      href: `/blog/${post.slug}`,
-      tags: post.tags,
-      snippet: '',
-      date: post.date.getTime(),
-      plain: toPlainText(post.content)
-    })
-  }
-
-  for (const slug of getExperienceSlugs()) {
-    const experience = getExperience(slug)
-    if (!experience) continue
-    const galleryText = experience.gallery
-      .map((image) => [image.title, image.meta, image.caption].filter(Boolean).join(' — '))
-      .join('\n')
-    items.push({
-      kind: 'experience',
-      title: experience.title,
-      summary: experience.summary,
-      href: `/experiences/${experience.slug}`,
-      tags: experience.tags,
-      snippet: '',
-      date: experience.date.getTime(),
-      plain: toPlainText(`${galleryText}\n${experience.content}`)
-    })
-  }
-
-  for (const slug of getConceptSlugs()) {
-    const concept = getConcept(slug)
-    if (!concept) continue
-    const galleryText = concept.gallery
-      .map((image) => [image.title, image.meta, image.caption].filter(Boolean).join(' — '))
-      .join('\n')
-    items.push({
-      kind: 'concept',
-      title: concept.title,
-      summary: concept.summary,
-      href: `/concepts/${concept.slug}`,
-      tags: concept.tags,
-      snippet: '',
-      date: concept.date.getTime(),
-      plain: toPlainText(`${galleryText}\n${concept.content}`)
-    })
-  }
-
-  for (const slug of getPlaybookSlugs()) {
-    const playbook = getPlaybook(slug)
-    if (!playbook) continue
-    const steps = playbook.steps
-      .map((step) => [step.title, step.detail].filter(Boolean).join(' — '))
-      .join('\n')
-    const galleryText = playbook.gallery
-      .map((image) => [image.title, image.meta, image.caption].filter(Boolean).join(' — '))
-      .join('\n')
-    items.push({
-      kind: 'playbook',
-      title: playbook.title,
-      summary: playbook.summary,
-      href: `/playbook/${playbook.slug}`,
-      tags: playbook.tags,
-      snippet: '',
-      date: playbook.date.getTime(),
-      plain: toPlainText(`${steps}\n${galleryText}\n${playbook.content}`)
-    })
-  }
-
-  for (const slug of getArchitectureSlugs()) {
-    const architecture = getArchitecture(slug)
-    if (!architecture) continue
-    const galleryText = architecture.gallery
-      .map((image) => [image.title, image.meta, image.caption].filter(Boolean).join(' — '))
-      .join('\n')
-    items.push({
-      kind: 'architecture',
-      title: architecture.title,
-      summary: architecture.summary,
-      href: `/architecture/${architecture.slug}`,
-      tags: architecture.tags,
-      snippet: '',
-      date: architecture.date.getTime(),
-      plain: toPlainText(`${galleryText}\n${architecture.content}`)
-    })
-  }
-
-  for (const slug of getObservationSlugs()) {
-    const observation = getObservation(slug)
-    if (!observation) continue
-    items.push({
-      kind: 'observer',
-      title: observation.title,
-      summary: observation.summary,
-      href: `/observers/${observation.slug}`,
-      tags: observation.tags,
-      snippet: '',
-      date: observation.date.getTime(),
-      plain: toPlainText([observation.observer, observation.system ?? '', observation.quote ?? '', ...observation.body].join('\n\n'))
-    })
+  for (const item of collectPublications()) {
+    if (!item.discovery.search) continue
+    const { kind, title, summary, href, tags } = item
+    items.push({ kind, title, summary, href, tags, snippet: '', date: item.date.getTime(),
+      plain: toPlainText(item.readSearchBody()) })
   }
 
   for (const page of discoveryPages) {

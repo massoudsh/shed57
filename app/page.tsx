@@ -2,16 +2,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { HomeGlow } from '@/components/HomeGlow'
 import { OrbitalField } from '@/components/OrbitalField'
-import { getAllArchitectures } from '@/lib/architectures'
 import { charterCategories } from '@/lib/charter'
-import { getAllConcepts } from '@/lib/concepts'
-import { getAllExperiences } from '@/lib/experiences'
-import { collectFeedItems } from '@/lib/feed'
 import { formatDate, formatReadingTime } from '@/lib/format'
 import { faDigits } from '@/lib/persian'
-import { getAllObservations } from '@/lib/observers'
-import { getAllPlaybooks } from '@/lib/playbooks'
-import { getAllPosts } from '@/lib/posts'
+import { collectPublications, loadPublicationCollections } from '@/lib/publications'
+import { searchKindLabels } from '@/lib/search-types'
 import { ramaChapterMeta, ramaShowcase } from '@/lib/rama'
 import { practices } from '@/lib/rhythm'
 import { sectionGroups, sections } from '@/lib/sections'
@@ -66,13 +61,9 @@ interface HomeSample {
 }
 
 export default function HomePage() {
-  const posts = getAllPosts()
-  const latest = collectFeedItems().slice(0, 5)
-  const experiences = getAllExperiences()
-  const concepts = getAllConcepts()
-  const playbooks = getAllPlaybooks()
-  const architectures = getAllArchitectures()
-  const observations = getAllObservations()
+  const collections = loadPublicationCollections()
+  const { posts, experiences, concepts, playbooks, architectures, observations } = collections
+  const latest = collectPublications(collections).filter((item) => item.discovery.latest).slice(0, 5)
   const principleCount = charterCategories.reduce(
     (total, category) => total + category.principles.length,
     0
@@ -312,7 +303,7 @@ export default function HomePage() {
         {latest.length > 0 ? (
           <div className="home-list">
             {latest.map((item, index) => (
-              <Link key={item.url} href={item.url.slice(site.url.length)} className="home-row glass">
+              <Link key={item.href} href={item.href} className="home-row glass">
                 <span className="home-row__index" aria-hidden="true">
                   {faDigits(index + 1)}
                 </span>
@@ -322,7 +313,7 @@ export default function HomePage() {
                       {formatDate(item.date)}
                     </time>
                     <span className="home-row__time">
-                      {item.kind}
+                      {searchKindLabels[item.kind]}
                     </span>
                   </div>
                   <h3 className="home-row__title">{item.title}</h3>

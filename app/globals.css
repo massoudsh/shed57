@@ -2960,8 +2960,20 @@ svg {
 }
 
 .nav__search {
-  display: none;
+  display: inline-grid;
 }
+
+.nav__group-label {
+  margin: 8px 14px 0;
+  color: var(--text-dim);
+  font-weight: 700;
+}
+
+.footer__group + .footer__group { margin-top: 16px; }
+
+.home-section-group { margin-top: 24px; }
+.home-section-group > h3, #start { scroll-margin-top: 100px; }
+.home-section-group > h3 { margin: 0 0 12px; }
 
 .nav__scrim {
   position: fixed;

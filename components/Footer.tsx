@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { faDigits } from '@/lib/persian'
-import { sections } from '@/lib/sections'
+import { sectionGroups } from '@/lib/sections'
 import { site } from '@/lib/site'
 
 export function Footer() {
@@ -19,17 +19,17 @@ export function Footer() {
           <p className="footer__tagline">{site.description}</p>
         </div>
 
-        <nav className="footer__col" aria-labelledby="footer-sections">
-          <h2 id="footer-sections" className="footer__heading">
-            بخش‌ها
-          </h2>
-          <ul className="footer__list">
-            {sections.map((section) => (
-              <li key={section.key}>
-                <Link href={section.href}>{section.label}</Link>
-              </li>
-            ))}
-          </ul>
+        <nav className="footer__col" aria-label="بخش‌های سوله">
+          {sectionGroups.map((group) => (
+            <div key={group.id} className="footer__group">
+              <h2 className="footer__heading">{group.label}</h2>
+              <ul className="footer__list">
+                {group.items.map((section) => (
+                  <li key={section.key}><Link href={section.href}>{section.label}</Link></li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
 
         <div className="footer__col">

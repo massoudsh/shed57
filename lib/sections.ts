@@ -5,6 +5,7 @@ import type { Tone } from '@/lib/search-types'
 
 export interface SiteSection {
   key:
+    | 'charter'
     | 'rama'
     | 'blog'
     | 'experiences'
@@ -90,6 +91,14 @@ export const sections: SiteSection[] = [
     tone: 'mint'
   },
   {
+    key: 'charter',
+    href: '/playbook/charter',
+    label: 'مرام‌نامه',
+    kicker: 'اصول',
+    description: 'اصولی برای رابطه و همکاری، همراه با آزمایشگاه تعادل.',
+    tone: 'violet'
+  },
+  {
     key: 'architecture',
     href: '/architecture',
     label: 'معماری',
@@ -97,4 +106,18 @@ export const sections: SiteSection[] = [
     description: 'معماری‌هایی که دوست دارم؛ از بتنِ عریانِ بروتالیسم تا آرامشِ گرمِ ژاپندی.',
     tone: 'peach'
   }
+]
+
+function sectionGroup(id: string, label: string, keys: SiteSection['key'][]) {
+  return { id, label, items: keys.map((key) => {
+    const section = sections.find((item) => item.key === key)
+    if (!section) throw new Error(`Unknown section: ${key}`)
+    return section
+  }) }
+}
+
+export const sectionGroups = [
+  sectionGroup('read', 'خواندن', ['blog', 'concepts', 'experiences', 'playbook', 'charter']),
+  sectionGroup('world', 'کشف دنیا', ['rama', 'observers', 'architecture']),
+  sectionGroup('tools', 'ابزارها', ['fekrgah', 'rhythm'])
 ]

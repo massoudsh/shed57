@@ -13,7 +13,7 @@ import { getAllPlaybooks } from '@/lib/playbooks'
 import { getAllPosts } from '@/lib/posts'
 import { ramaChapterMeta, ramaShowcase } from '@/lib/rama'
 import { practices } from '@/lib/rhythm'
-import { sections } from '@/lib/sections'
+import { sectionGroups, sections } from '@/lib/sections'
 import { pageMetadata } from '@/lib/seo'
 import { site } from '@/lib/site'
 
@@ -223,8 +223,11 @@ export default function HomePage() {
           lede={`${faDigits(sections.length)} بخش، هر کدام از یک نیاز واقعی؛ از این‌جا وارد هر گوشه‌اش شو.`}
         />
 
-        <div className="bento">
-          {sections.map((section, index) => (
+        {sectionGroups.map((group) => (
+          <div className="home-section-group" key={group.id}>
+            <h3 id={group.id} tabIndex={-1}>{group.label}</h3>
+            <div className="bento">
+              {group.items.map((section, index) => (
             <Link
               key={section.key}
               href={section.href}
@@ -237,7 +240,7 @@ export default function HomePage() {
                 </span>
                 <span className="bento__kicker">{section.kicker}</span>
               </span>
-              <h3 className="bento__title">{section.label}</h3>
+              <h4 className="bento__title">{section.label}</h4>
               <p className="bento__desc">{section.description}</p>
               <span className="bento__foot">
                 <span className="bento__meta">{sectionMeta[section.key]}</span>
@@ -246,8 +249,10 @@ export default function HomePage() {
                 </span>
               </span>
             </Link>
-          ))}
-        </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
 
       <section className="section rama-teaser glass" aria-labelledby="rama-teaser-title">
@@ -405,9 +410,6 @@ export default function HomePage() {
         <div className="home-outro__actions">
           <Link className="btn btn--glass" href="/about">
             دربارهٔ من
-          </Link>
-          <Link className="btn btn--glass" href="/search">
-            جست‌وجو
           </Link>
         </div>
       </section>

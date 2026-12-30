@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { ThemeToggle } from '@/components/ThemeToggle'
-import { sectionGroups } from '@/lib/sections'
+import { faDigits } from '@/lib/persian'
 import { site } from '@/lib/site'
 
 function isActive(pathname: string, href: string): boolean {
@@ -45,14 +45,20 @@ export function Nav() {
         </Link>
 
         <nav aria-label="ناوبری اصلی" className="nav__links">
-          {sectionGroups.map((group) => (
-            <Link key={group.id} href={`/#${group.id}`} className="nav__link">
-              {group.label}
-            </Link>
-          ))}
-          <Link href="/about" className="nav__link" aria-current={pathname === '/about' ? 'page' : undefined}>
-            دربارهٔ من
-          </Link>
+          {site.nav.map((item) => {
+            const active = isActive(pathname, item.href)
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="nav__link"
+                data-active={active}
+                aria-current={active ? 'page' : undefined}
+              >
+                {item.label}
+              </Link>
+            )
+          })}
         </nav>
 
         <div className="nav__actions">
@@ -132,22 +138,24 @@ export function Nav() {
           />
           <div id="mobile-menu" className="nav__sheet glass">
             <nav aria-label="ناوبری موبایل" className="nav__sheet-links">
-              {sectionGroups.map((group) => (
-                <div key={group.id} role="group" aria-labelledby={`menu-${group.id}`}>
-                  <p id={`menu-${group.id}`} className="nav__group-label">{group.label}</p>
-                  {group.items.map((item) => (
-                    <Link key={item.href} href={item.href} className="nav__sheet-link"
-                      data-active={isActive(pathname, item.href) && !(item.key === 'playbook' && pathname === '/playbook/charter')}
-                      aria-current={pathname === item.href ? 'page' : undefined}
-                      onClick={() => setOpen(false)}>
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              ))}
-              <Link href="/about" className="nav__sheet-link" onClick={() => setOpen(false)}>
-                دربارهٔ من
-              </Link>
+              {site.nav.map((item, index) => {
+                const active = isActive(pathname, item.href)
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="nav__sheet-link"
+                    data-active={active}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    <span className="nav__sheet-index" aria-hidden="true">
+                      {faDigits(index + 1)}
+                    </span>
+                    {item.label}
+                  </Link>
+                )
+              })}
             </nav>
           </div>
         </>

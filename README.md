@@ -39,7 +39,7 @@ and a deliberately small set of sections.
 
 Sections are meant to be added one at a time. To add one, create a folder under
 `app/`, a link in `lib/site.ts`, and an entry in `lib/sections.ts` (used by the
-home bento and the footer).
+home world map and the footer).
 
 ## Endpoints
 
@@ -239,7 +239,7 @@ The visual language is documented in the "شیشه، نور، عمق" post. In s
 - produced frames live in `public/rama/` (`lunar-life.jpg`, `mycelium-neural.jpg`, `moss-giant.jpg`)
   and appear as full-width chapter plates on `/rama` and the `/rama` Open Graph images
 - four accent tones — `violet`, `orchid`, `mint`, `peach` — exposed as `--tone`
-  and chosen with `data-tone` on badges, bento cards and search results
+  and chosen with `data-tone` on badges, world-map tiles and search results
 - shared building blocks: `PostCard`, `CollectionCard`/`CollectionExplorer`
   (experiences, concepts, life notebooks, architecture), `ArticleHead` for every article-style page,
   and the glass `Nav` with its mobile sheet

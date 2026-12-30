@@ -1,5 +1,5 @@
 // Client-safe registry for the main sections of the site. Used by the home
-// bento, the footer, and anywhere a section needs a label + one-line pitch.
+// world map tiles, the footer, and anywhere a section needs a label + a pitch.
 
 import type { Tone } from '@/lib/search-types'
 
@@ -106,18 +106,4 @@ export const sections: SiteSection[] = [
     description: 'معماری‌هایی که دوست دارم؛ از بتنِ عریانِ بروتالیسم تا آرامشِ گرمِ ژاپندی.',
     tone: 'peach'
   }
-]
-
-function sectionGroup(id: string, label: string, keys: SiteSection['key'][]) {
-  return { id, label, items: keys.map((key) => {
-    const section = sections.find((item) => item.key === key)
-    if (!section) throw new Error(`Unknown section: ${key}`)
-    return section
-  }) }
-}
-
-export const sectionGroups = [
-  sectionGroup('read', 'خواندن', ['blog', 'concepts', 'experiences', 'playbook', 'charter']),
-  sectionGroup('world', 'کشف دنیا', ['rama', 'observers', 'architecture']),
-  sectionGroup('tools', 'ابزارها', ['fekrgah', 'rhythm'])
 ]

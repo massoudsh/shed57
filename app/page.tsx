@@ -1,15 +1,20 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import { HomeGlow } from '@/components/HomeGlow'
 import { OrbitalField } from '@/components/OrbitalField'
 import { charterCategories } from '@/lib/charter'
+import { CHESS_LESSON_COUNT } from '@/lib/chess'
 import { formatDate, formatReadingTime } from '@/lib/format'
 import { faDigits } from '@/lib/persian'
-import { collectPublications, loadPublicationCollections } from '@/lib/publications'
-import { searchKindLabels } from '@/lib/search-types'
+import {
+  collectPublications,
+  loadPublicationCollections,
+  type Publication
+} from '@/lib/publications'
 import { ramaChapterMeta, ramaShowcase } from '@/lib/rama'
 import { practices } from '@/lib/rhythm'
-import { sectionGroups, sections } from '@/lib/sections'
+import { sections, type SiteSection } from '@/lib/sections'
 import { pageMetadata } from '@/lib/seo'
 import { site } from '@/lib/site'
 
@@ -19,6 +24,20 @@ export const metadata: Metadata = pageMetadata({
   path: '/',
   absoluteTitle: true
 })
+
+/** Order of the world-map tiles; every section gets its own widget. */
+const worldOrder: SiteSection['key'][] = [
+  'concepts',
+  'observers',
+  'architecture',
+  'rama',
+  'fekrgah',
+  'experiences',
+  'blog',
+  'playbook',
+  'rhythm',
+  'charter'
+]
 
 interface SectionHeadProps {
   id: string
@@ -50,24 +69,47 @@ function SectionHead({ id, kicker, title, lede, href, linkLabel }: SectionHeadPr
   )
 }
 
-interface HomeSample {
-  key: string
-  label: string
-  href: string
-  title: string
-  summary: string
-  date: Date
-  extra?: string
+function sectionOf(key: SiteSection['key']): SiteSection {
+  const found = sections.find((section) => section.key === key)
+  if (!found) throw new Error(`Missing section registry entry: ${key}`)
+  return found
+}
+
+function newest<T extends { date: Date }>(items: T[]): T[] {
+  return [...items].sort((a, b) => b.date.getTime() - a.date.getTime())
 }
 
 function homePlatePath(src: string, width: 480 | 960) {
   return src.replace(/^\/rama\/(.+)\.jpg$/, `/home/$1-${width}.webp`)
 }
 
+interface WorldTileProps {
+  section: SiteSection
+  moreLabel: string
+  children: ReactNode
+}
+
+function WorldTile({ section, moreLabel, children }: WorldTileProps) {
+  return (
+    <article className={`world-tile world-tile--${section.key} glass`} data-tone={section.tone}>
+      <header className="world-tile__head">
+        <span className="world-tile__kicker">{section.kicker}</span>
+        <h3 className="world-tile__title">{section.label}</h3>
+        <p className="world-tile__desc">{section.description}</p>
+      </header>
+      {children}
+      <Link className="world-tile__more" href={section.href}>
+        {moreLabel}
+        <span aria-hidden="true">←</span>
+      </Link>
+    </article>
+  )
+}
+
 export default function HomePage() {
   const collections = loadPublicationCollections()
   const { posts, experiences, concepts, playbooks, architectures, observations } = collections
-  const latest = collectPublications(collections).filter((item) => item.discovery.latest).slice(0, 5)
+  const publications = collectPublications(collections)
   const principleCount = charterCategories.reduce(
     (total, category) => total + category.principles.length,
     0
@@ -81,58 +123,265 @@ export default function HomePage() {
     { value: architectures.length, label: 'معماری' }
   ]
 
-  const sectionMeta: Record<string, string> = {
-    rama: `${faDigits(ramaChapterMeta.length)} فصل تصویری`,
-    blog: `${faDigits(posts.length)} نوشته`,
-    experiences: `${faDigits(experiences.length)} تجربه`,
-    concepts: `${faDigits(concepts.length)} مفهوم`,
-    playbook: `${faDigits(playbooks.length)} دفترچه`,
-    architecture: `${faDigits(architectures.length)} معماری`,
-    observers: `${faDigits(observations.length)} مشاهده`,
-    charter: `${faDigits(principleCount)} اصل در ${faDigits(charterCategories.length)} حوزه`,
-    rhythm: `${faDigits(practices.length)} تکرار روزانه`,
-    fekrgah: 'مغزِ نورون‌ها و فکرها'
-  }
+  const newestConcepts = newest(concepts)
+  const featuredConcept =
+    newestConcepts.find((concept) => concept.cover && !concept.cover.endsWith('.svg')) ??
+    newestConcepts.find((concept) => concept.cover)
+  const experiencePicks = newest(experiences)
+    .filter((entry) => entry.cover)
+    .slice(0, 3)
+  const playbookPicks = newest(playbooks)
+    .filter((entry) => entry.image)
+    .slice(0, 3)
+  const architecturePicks = newest(architectures)
+    .filter((entry) => entry.image)
+    .slice(0, 3)
+  const observation = newest(observations).find((entry) => entry.quote)
+  const latest = posts.slice(0, 3)
 
-  const essay = posts.find(({ slug }) => slug === 'masir')
-  const concept = concepts.find(({ slug }) => slug === 'attention')
-  const experience = experiences.find(({ slug }) => slug === 'dast-ha')
-  const sampleCandidates: Array<HomeSample | null> = [
-    essay
-      ? {
-          key: 'blog',
-          label: 'نوشته',
-          href: `/blog/${essay.slug}`,
-          title: essay.title,
-          summary: essay.description,
-          date: essay.date,
-          extra: formatReadingTime(essay.readingMinutes)
-        }
-      : null,
-    concept
-      ? {
-          key: 'concepts',
-          label: 'مفهوم تعاملی',
-          href: `/concepts/${concept.slug}`,
-          title: concept.title,
-          summary: concept.summary,
-          date: concept.date
-        }
-      : null,
-    experience
-      ? {
-          key: 'experiences',
-          label: 'تجربهٔ تصویری',
-          href: `/experiences/${experience.slug}`,
-          title: experience.title,
-          summary: experience.summary,
-          date: experience.date,
-          extra:
-            experience.galleryCount > 0 ? `${faDigits(experience.galleryCount)} قاب` : undefined
-        }
-      : null
-  ]
-  const samples = sampleCandidates.filter((sample): sample is HomeSample => sample !== null)
+  const ramaFeature = ramaShowcase.find((plate) => plate.feature) ?? ramaShowcase[0]
+  const ramaSides = ramaShowcase.filter((plate) => plate !== ramaFeature).slice(0, 2)
+  const ramaPlates = ramaFeature ? [ramaFeature, ...ramaSides] : ramaSides
+
+  const sampleKinds = ['post', 'experience', 'concept', 'architecture'] as const
+  const samples = sampleKinds
+    .map((kind) => publications.find((item) => item.kind === kind))
+    .filter((item): item is Publication => item !== undefined)
+
+  const worldTiles: Record<SiteSection['key'], ReactNode> = {
+    concepts: (
+      <WorldTile key="concepts" section={sectionOf('concepts')} moreLabel="همهٔ مفاهیم">
+        {featuredConcept ? (
+          <Link className="w-concept" href={`/concepts/${featuredConcept.slug}`}>
+            <span className="w-concept__media">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={featuredConcept.cover}
+                alt={featuredConcept.coverAlt ?? featuredConcept.title}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span className="w-concept__body">
+              <span className="w-concept__kicker">مفهوم تازه</span>
+              <strong className="w-concept__title">{featuredConcept.title}</strong>
+              <span className="w-concept__hook">
+                {featuredConcept.hook ?? featuredConcept.summary}
+              </span>
+              {featuredConcept.storyCount > 0 ? (
+                <span className="w-concept__meta">
+                  {faDigits(featuredConcept.storyCount)} پردهٔ داستان
+                </span>
+              ) : null}
+            </span>
+          </Link>
+        ) : null}
+      </WorldTile>
+    ),
+    observers: (
+      <WorldTile key="observers" section={sectionOf('observers')} moreLabel="دفترچهٔ ناظر">
+        {observation ? (
+          <blockquote className="w-quote">
+            <p className="w-quote__text">«{observation.quote ?? observation.summary}»</p>
+            <footer className="w-quote__by">
+              <span className="w-quote__name">{observation.observer}</span>
+              {observation.system ? (
+                <span className="w-quote__system">{observation.system}</span>
+              ) : null}
+            </footer>
+          </blockquote>
+        ) : null}
+      </WorldTile>
+    ),
+    architecture: (
+      <WorldTile key="architecture" section={sectionOf('architecture')} moreLabel="همهٔ معماری‌ها">
+        <div className="w-arch">
+          {architecturePicks.map((entry) => (
+            <Link
+              key={entry.slug}
+              href={`/architecture/${entry.slug}`}
+              className="w-arch__card"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={entry.image}
+                alt={entry.imageAlt ?? entry.title}
+                loading="lazy"
+                decoding="async"
+              />
+              <span className="w-arch__caption">{entry.title}</span>
+            </Link>
+          ))}
+        </div>
+      </WorldTile>
+    ),
+    rama: (
+      <WorldTile key="rama" section={sectionOf('rama')} moreLabel="ورود به سرزمین راما">
+        <div className="w-rama">
+          {ramaPlates.map((plate, index) => (
+            <Link
+              key={plate.src}
+              href="/rama"
+              className={
+                index === 0 ? 'w-rama__plate w-rama__plate--main' : 'w-rama__plate'
+              }
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={homePlatePath(plate.src, 480)}
+                srcSet={`${homePlatePath(plate.src, 480)} 480w, ${homePlatePath(plate.src, 960)} 960w`}
+                sizes={
+                  index === 0
+                    ? '(max-width: 640px) calc(100vw - 76px), (max-width: 1040px) calc(100vw - 76px), 560px'
+                    : '(max-width: 640px) calc(50vw - 46px), (max-width: 1040px) calc(50vw - 46px), 260px'
+                }
+                alt={plate.alt}
+                width={plate.width}
+                height={plate.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </Link>
+          ))}
+        </div>
+        <p className="w-rama__meta">
+          <span>{faDigits(ramaChapterMeta.length)} فصل تصویری</span>
+          <span aria-hidden="true">·</span>
+          <Link href="/rama#chess">{faDigits(CHESS_LESSON_COUNT)} درس شطرنج</Link>
+        </p>
+      </WorldTile>
+    ),
+    fekrgah: (
+      <WorldTile key="fekrgah" section={sectionOf('fekrgah')} moreLabel="ورود به فکرگاه">
+        <div className="w-neuron" aria-hidden="true">
+          <svg viewBox="0 0 240 110" focusable="false">
+            <path d="M24 86 L74 56 L136 74 L206 30" />
+            <path d="M74 56 L112 22 L136 74" />
+            <path d="M52 30 L74 56" />
+            <path d="M136 74 L182 92" />
+            <circle cx="24" cy="86" r="5" />
+            <circle cx="74" cy="56" r="6" />
+            <circle cx="136" cy="74" r="6" />
+            <circle cx="206" cy="30" r="5" />
+            <circle cx="112" cy="22" r="4" />
+            <circle cx="52" cy="30" r="4" />
+            <circle cx="182" cy="92" r="4" />
+          </svg>
+        </div>
+        <p className="w-note">
+          فکرت را می‌گذاری، هم‌فکرها از زاویه‌های تازه نگاهش می‌کنند و حلقه جلو می‌رود.
+        </p>
+      </WorldTile>
+    ),
+    experiences: (
+      <WorldTile key="experiences" section={sectionOf('experiences')} moreLabel="همهٔ تجربه‌ها">
+        <div className="w-exp">
+          {experiencePicks.map((entry) => (
+            <Link
+              key={entry.slug}
+              href={`/experiences/${entry.slug}`}
+              className="w-exp__card"
+            >
+              <span className="w-exp__media">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={entry.cover}
+                  alt={entry.coverAlt ?? entry.title}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span className="w-exp__body">
+                <span className="w-exp__title">{entry.title}</span>
+                {entry.galleryCount > 0 ? (
+                  <span className="w-exp__count">{faDigits(entry.galleryCount)} قاب</span>
+                ) : null}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </WorldTile>
+    ),
+    blog: (
+      <WorldTile key="blog" section={sectionOf('blog')} moreLabel="همهٔ نوشته‌ها">
+        {latest.length > 0 ? (
+          <ul className="w-posts">
+            {latest.map((post) => (
+              <li key={post.slug}>
+                <Link href={`/blog/${post.slug}`} className="w-posts__row">
+                  <span className="w-posts__title">{post.title}</span>
+                  <span className="w-posts__meta">
+                    <time dateTime={post.date.toISOString()}>{formatDate(post.date)}</time>
+                    <span aria-hidden="true">·</span>
+                    <span>{formatReadingTime(post.readingMinutes)}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="w-note">هنوز نوشته‌ای منتشر نشده است.</p>
+        )}
+      </WorldTile>
+    ),
+    playbook: (
+      <WorldTile key="playbook" section={sectionOf('playbook')} moreLabel="همهٔ دفترچه‌ها">
+        <div className="w-shelf">
+          {playbookPicks.map((entry) => (
+            <Link key={entry.slug} href={`/playbook/${entry.slug}`} className="w-shelf__card">
+              <span className="w-shelf__cover">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={entry.image}
+                  alt={entry.imageAlt ?? entry.title}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span className="w-shelf__title">{entry.title}</span>
+              <span className="w-shelf__meta">
+                {entry.stepCount > 0
+                  ? `${faDigits(entry.stepCount)} ${entry.stepLabel}`
+                  : entry.category}
+                {entry.duration ? ` · ${entry.duration}` : ''}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </WorldTile>
+    ),
+    rhythm: (
+      <WorldTile key="rhythm" section={sectionOf('rhythm')} moreLabel="دیدن ریتم روز">
+        <ol className="w-rhythm">
+          {practices.map((practice) => (
+            <li key={practice.key} className="w-rhythm__row">
+              <span className="w-rhythm__title">{practice.title}</span>
+              <span className="w-rhythm__window" dir="ltr">
+                {practice.window}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </WorldTile>
+    ),
+    charter: (
+      <WorldTile key="charter" section={sectionOf('charter')} moreLabel="خواندن مرام‌نامه">
+        <ul className="w-charter">
+          {charterCategories.map((category) => (
+            <li key={category.id} data-tone={category.tone}>
+              <span className="w-charter__emoji" aria-hidden="true">
+                {category.emoji}
+              </span>
+              <span className="w-charter__label">{category.label}</span>
+              <span className="w-charter__count">
+                {faDigits(category.principles.length)} اصل
+              </span>
+            </li>
+          ))}
+        </ul>
+      </WorldTile>
+    )
+  }
 
   return (
     <div className="home-mystic">
@@ -162,7 +411,7 @@ export default function HomePage() {
           </p>
 
           <div className="mystic-hero__actions">
-            <a className="btn btn--primary" href={samples.length ? '#start' : '#world-title'}>
+            <a className="btn btn--primary" href="#world-title">
               از اینجا شروع کن
               <span aria-hidden="true">←</span>
             </a>
@@ -186,69 +435,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {samples.length > 0 ? (
-        <section id="start" className="section" aria-labelledby="samples-title" tabIndex={-1}>
-          <SectionHead
-            id="samples-title"
-            kicker="سه گزیده"
-            title="از اینجا شروع کن"
-            lede="یک خواندنی، یک مفهوم برای آزمودن و یک تجربهٔ تصویری؛ هر کدام دری به سوله است."
-          />
-          <div className="samples">
-            {samples.map((sample) => (
-              <Link key={sample.key} href={sample.href} className="sample-card glass">
-                <span className="sample-card__label">{sample.label}</span>
-                <h3 className="sample-card__title">{sample.title}</h3>
-                <p className="sample-card__summary">{sample.summary}</p>
-                <span className="sample-card__meta">
-                  <time dateTime={sample.date.toISOString()}>{formatDate(sample.date)}</time>
-                  {sample.extra ? <span> · {sample.extra}</span> : null}
-                  <span className="sample-card__go" aria-hidden="true">←</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
       <section className="section" aria-labelledby="world-title">
         <SectionHead
           id="world-title"
           kicker="نقشه"
           title="دنیای سوله ۵۷"
-          lede={`${faDigits(sections.length)} بخش، هر کدام از یک نیاز واقعی؛ از این‌جا وارد هر گوشه‌اش شو.`}
+          lede={`${faDigits(sections.length)} بخش، هر کدام از یک نیاز واقعی و با شکلِ خودش؛ از این‌جا وارد هر گوشه‌اش شو.`}
         />
 
-        {sectionGroups.map((group) => (
-          <div className="home-section-group" key={group.id}>
-            <h3 id={group.id} tabIndex={-1}>{group.label}</h3>
-            <div className="bento">
-              {group.items.map((section, index) => (
-                <Link
-                  key={section.key}
-                  href={section.href}
-                  className="bento__card glass"
-                  data-tone={section.tone}
-                >
-                  <span className="bento__top">
-                    <span className="bento__index" aria-hidden="true">
-                      {faDigits(index + 1)}
-                    </span>
-                    <span className="bento__kicker">{section.kicker}</span>
-                  </span>
-                  <h4 className="bento__title">{section.label}</h4>
-                  <p className="bento__desc">{section.description}</p>
-                  <span className="bento__foot">
-                    <span className="bento__meta">{sectionMeta[section.key]}</span>
-                    <span className="bento__arrow" aria-hidden="true">
-                      ←
-                    </span>
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        ))}
+        <div className="world-grid">{worldOrder.map((key) => worldTiles[key])}</div>
       </section>
 
       <section className="section rama-teaser glass" aria-labelledby="rama-teaser-title">
@@ -273,7 +468,7 @@ export default function HomePage() {
         </div>
 
         <div className="rama-teaser__plates">
-          {ramaShowcase.map((plate) => (
+          {ramaShowcase.slice(0, 6).map((plate) => (
             <figure
               key={plate.src}
               className={
@@ -298,32 +493,67 @@ export default function HomePage() {
         </div>
       </section>
 
+      {samples.length > 0 ? (
+        <section id="start" className="section" aria-labelledby="samples-title" tabIndex={-1}>
+          <SectionHead
+            id="samples-title"
+            kicker="گزیده‌ها"
+            title="از هر بخش، یک تازه"
+            lede="یک خواندنی، یک تجربهٔ تصویری، یک مفهوم برای آزمودن و یک معماری برای دیدن؛ هر کدام دری به سوله است."
+          />
+          <div className="samples">
+            {samples.map((sample) => (
+              <Link key={sample.href} href={sample.href} className="sample-card glass">
+                <span className="sample-card__label">
+                  {sample.kind === 'post'
+                    ? 'نوشته'
+                    : sample.kind === 'experience'
+                      ? 'تجربهٔ تصویری'
+                      : sample.kind === 'concept'
+                        ? 'مفهوم تعاملی'
+                        : 'معماری'}
+                </span>
+                <h3 className="sample-card__title">{sample.title}</h3>
+                <p className="sample-card__summary">{sample.summary}</p>
+                <span className="sample-card__meta">
+                  <time dateTime={sample.date.toISOString()}>{formatDate(sample.date)}</time>
+                  <span className="sample-card__go" aria-hidden="true">
+                    ←
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       <section className="section" aria-labelledby="latest-title">
         <SectionHead
           id="latest-title"
           kicker="تازه‌ها"
-          title="تازه‌های سوله"
-          lede="آخرین آثار تاریخ‌دار از همهٔ مجموعه‌ها، به ترتیب انتشار."
+          title="آخرین نوشته‌ها"
+          href={posts.length > latest.length ? '/blog' : undefined}
+          linkLabel="همهٔ نوشته‌ها"
         />
 
         {latest.length > 0 ? (
           <div className="home-list">
-            {latest.map((item, index) => (
-              <Link key={item.href} href={item.href} className="home-row glass">
+            {latest.map((post, index) => (
+              <Link key={post.slug} href={`/blog/${post.slug}`} className="home-row glass">
                 <span className="home-row__index" aria-hidden="true">
                   {faDigits(index + 1)}
                 </span>
                 <div className="home-row__body">
                   <div className="home-row__top">
-                    <time className="home-row__date" dateTime={item.date.toISOString()}>
-                      {formatDate(item.date)}
+                    <time className="home-row__date" dateTime={post.date.toISOString()}>
+                      {formatDate(post.date)}
                     </time>
                     <span className="home-row__time">
-                      {searchKindLabels[item.kind]}
+                      {formatReadingTime(post.readingMinutes)}
                     </span>
                   </div>
-                  <h3 className="home-row__title">{item.title}</h3>
-                  {item.summary ? <p className="home-row__desc">{item.summary}</p> : null}
+                  <h3 className="home-row__title">{post.title}</h3>
+                  {post.description ? <p className="home-row__desc">{post.description}</p> : null}
                 </div>
                 <span className="home-row__go" aria-hidden="true">
                   ←
@@ -332,7 +562,7 @@ export default function HomePage() {
             ))}
           </div>
         ) : (
-          <p className="empty">هنوز اثری منتشر نشده است.</p>
+          <p className="empty">هنوز نوشته‌ای منتشر نشده است.</p>
         )}
       </section>
 
@@ -409,6 +639,9 @@ export default function HomePage() {
         <div className="home-outro__actions">
           <Link className="btn btn--glass" href="/about">
             دربارهٔ من
+          </Link>
+          <Link className="btn btn--glass" href="/search">
+            جست‌وجو
           </Link>
         </div>
       </section>

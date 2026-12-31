@@ -17204,3 +17204,681 @@
     transition: none !important;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   Ramaland — full-bleed vertical storytelling.
+   The hero and every chapter run edge to edge of the viewport;
+   illustration first, then the text in a centred reading column,
+   then the produced photo as a full-width frame.
+   ══════════════════════════════════════════════════════════════ */
+.rama-hero.glass,
+.rama-chapter.glass {
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: hidden;
+}
+
+.rama-hero.glass::before,
+.rama-chapter.glass::before {
+  display: none;
+}
+
+.rama-hero.glass {
+  margin-top: clamp(16px, 3vw, 34px);
+}
+
+.rama-chapter.glass {
+  display: block;
+  margin-top: clamp(36px, 6vw, 84px);
+  scroll-margin-top: 96px;
+}
+
+.rama-hero__art,
+.rama-chapter__art {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #06030f;
+}
+
+.rama-hero__art::after {
+  background: linear-gradient(180deg, transparent 58%, rgba(6, 3, 15, 0.72));
+}
+
+.rama-chapter__art {
+  order: 0;
+  border-bottom: 1px solid var(--olive-frame-border);
+}
+
+.rama-chapter__art::after {
+  box-shadow: inset 0 -1px 0 rgba(217, 230, 170, 0.16);
+}
+
+.rama-chapter__art .rama-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rama-hero__copy {
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding: clamp(24px, 3.6vw, 48px) var(--gutter) clamp(28px, 4vw, 52px);
+}
+
+.rama-chapter__copy {
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding: clamp(26px, 3.8vw, 48px) var(--gutter) 0;
+}
+
+.rama-chapter[data-flip='true'] .rama-chapter__copy {
+  margin-inline: auto;
+}
+
+.rama-chapter__title {
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  line-height: 1.34;
+}
+
+.rama-chapter__text {
+  max-width: 58rem;
+  font-size: clamp(1rem, 1.2vw, 1.08rem);
+  line-height: 2.15;
+}
+
+.rama-chapter__art .rama-chapter__glow {
+  height: 46%;
+  opacity: 0.45;
+}
+
+/* ── Poem chapter («رهگذر»): one stanza per beat, lines kept as written ── */
+.rama-poem {
+  max-width: 58rem;
+  margin-top: 6px;
+}
+
+.rama-poem__stanza {
+  margin: 0;
+}
+
+.rama-poem__stanza + .rama-poem__stanza {
+  margin-top: clamp(16px, 2.2vw, 26px);
+}
+
+.rama-poem__line {
+  display: block;
+  white-space: pre-wrap;
+  font-size: clamp(1.02rem, 1.35vw, 1.15rem);
+  line-height: 2.12;
+  color: var(--text-dim);
+}
+
+.rama-poem__stanza--coda .rama-poem__line {
+  font-size: clamp(1.5rem, 3.4vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.rama-poem__stanza--coda .rama-poem__line:last-child {
+  color: var(--olive-accent, var(--accent));
+}
+
+/* ── Chapter photos: full-width frames with captions aligned to the column ── */
+.rama-chapter__photo {
+  width: 100%;
+  margin: clamp(24px, 3.6vw, 46px) 0 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.rama-chapter__photo-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--olive-night);
+}
+
+.rama-chapter__photo img {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 56vw, 760px);
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.rama-chapter__photo-chip {
+  inset-block-start: clamp(12px, 2vw, 24px);
+  inset-inline-start: max(var(--gutter), calc((100vw - var(--shell)) / 2 + var(--gutter)));
+}
+
+.rama-chapter__photo figcaption {
+  max-width: none;
+  padding: clamp(14px, 1.8vw, 20px) max(var(--gutter), calc((100vw - var(--shell)) / 2 + var(--gutter)))
+    clamp(16px, 2vw, 24px);
+  font-size: 0.92rem;
+  line-height: 2;
+  border-top: 1px solid var(--olive-soft-border);
+}
+
+@media (max-width: 720px) {
+  .rama-chapter__copy {
+    padding-top: 24px;
+  }
+
+  .rama-chapter__photo img {
+    height: clamp(240px, 64vw, 460px);
+  }
+
+  .rama-chapter__photo figcaption {
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rama-chapter__photo img {
+    transition: none;
+  }
+}
+
+/* Chess and closing also run edge to edge, content aligned to the reading column. */
+.rama-chess.glass,
+.rama-closing.glass {
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+  padding: clamp(22px, 3.6vw, 46px) max(var(--gutter), calc((100vw - var(--shell)) / 2 + var(--gutter)));
+  border-inline: 0;
+  border-radius: 0;
+}
+
+.rama-chess.glass {
+  margin-top: clamp(36px, 6vw, 84px);
+}
+
+.rama-chess.glass::before,
+.rama-closing.glass::before {
+  border-radius: 0;
+}
+
+.rama-closing.glass {
+  margin-top: clamp(36px, 6vw, 84px);
+  padding-block: clamp(36px, 6vw, 84px);
+}
+
+/* ==========================================================================
+   Magazine feature — «ماهیِ سردِ خام، به روایت سرآشپز مکس»
+   A cold, editorial plate: full-bleed hero art, glass ingredient tables,
+   numbered preparation steps and a closing note centred on the shell column.
+   ========================================================================== */
+
+.mag {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(30px, 5vw, 68px);
+  padding-bottom: clamp(40px, 7vw, 96px);
+}
+
+.mag-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Hero ------------------------------------------------------------------- */
+.mag-hero {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  display: flex;
+  flex-direction: column;
+}
+
+.mag-hero__inner {
+  width: 100%;
+  max-width: calc(var(--shell) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: clamp(26px, 5vw, 64px) var(--gutter) clamp(22px, 3.6vw, 40px);
+}
+
+.mag-hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-2);
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+}
+
+.mag-hero__kicker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 12px var(--accent-2);
+}
+
+.mag-hero__title {
+  margin: clamp(16px, 2.4vw, 26px) 0 0;
+  font-size: clamp(2.1rem, 6vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.mag-hero__title-sub {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: clamp(1.05rem, 2.2vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+.mag-hero__lede {
+  max-width: 68ch;
+  margin: clamp(14px, 2vw, 22px) 0 0;
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  line-height: 2.05;
+  color: var(--text-dim);
+}
+
+.mag-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: clamp(18px, 2.6vw, 28px) 0 0;
+}
+
+.mag-fact {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 14px;
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+}
+
+.mag-fact dt {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+}
+
+.mag-fact dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.mag-fact--alert dd {
+  color: var(--accent-2);
+}
+
+.mag-hero__figure {
+  margin: 0;
+  width: 100vw;
+}
+
+.mag-hero__figure .mag-svg {
+  max-height: min(78vh, 900px);
+  object-fit: cover;
+}
+
+.mag-hero__figure figcaption {
+  max-width: none;
+  padding: clamp(13px, 1.6vw, 18px) max(var(--gutter), calc((100vw - var(--shell)) / 2 + var(--gutter)))
+    clamp(15px, 2vw, 22px);
+  font-size: 0.88rem;
+  line-height: 2;
+  color: var(--text-dim);
+  border-top: 1px solid var(--hairline);
+}
+
+/* Intro ------------------------------------------------------------------ */
+.mag-intro {
+  display: grid;
+  gap: clamp(18px, 2.6vw, 30px);
+}
+
+@media (min-width: 860px) {
+  .mag-intro {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+    align-items: start;
+  }
+}
+
+.mag-intro__quote {
+  margin: 0;
+  padding-inline-start: clamp(16px, 1.8vw, 22px);
+  border-inline-start: 3px solid var(--accent-2);
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.95;
+  block-size: fit-content;
+}
+
+.mag-intro__copy p {
+  margin: 0 0 1.15em;
+  font-size: 0.98rem;
+  line-height: 2.05;
+  color: var(--text-dim);
+}
+
+.mag-intro__copy p:last-child {
+  margin-bottom: 0;
+}
+
+/* Section heads ---------------------------------------------------------- */
+.mag-section {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.4vw, 28px);
+}
+
+.mag-section__head {
+  max-width: 74ch;
+}
+
+.mag-section__num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding-inline: 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-1);
+  color: var(--accent-2);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.mag-section__title {
+  margin: 12px 0 0;
+  font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.mag-section__lede {
+  margin: 10px 0 0;
+  font-size: 0.97rem;
+  line-height: 2.05;
+  color: var(--text-dim);
+}
+
+/* Ingredient tables ------------------------------------------------------ */
+.mag-ingredients {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.mag-ing-group {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  overflow: hidden;
+}
+
+.mag-ing-group__title {
+  margin: 0;
+  padding: 13px clamp(14px, 2vw, 22px);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent-2) 14%, transparent),
+    transparent 65%
+  );
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mag-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.mag-ing-group {
+  overflow-x: auto;
+}
+
+.mag-table th,
+.mag-table td {
+  padding: 12px clamp(12px, 1.8vw, 20px);
+  text-align: start;
+  vertical-align: top;
+}
+
+.mag-table thead th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+
+.mag-table tbody tr {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mag-table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.mag-table tbody tr:hover {
+  background: var(--surface-1);
+}
+
+.mag-table__name {
+  width: 42%;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.9;
+}
+
+.mag-table__amount {
+  width: 24%;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.9;
+  color: color-mix(in srgb, var(--accent-2) 72%, var(--text));
+  font-variant-numeric: tabular-nums;
+}
+
+.mag-table__note {
+  font-size: 0.84rem;
+  line-height: 1.95;
+  color: var(--text-dim);
+}
+
+/* Steps ------------------------------------------------------------------ */
+.mag-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mag-step {
+  display: grid;
+  gap: clamp(16px, 2.4vw, 30px);
+  padding-block: clamp(22px, 3.4vw, 40px);
+  border-top: 1px solid var(--hairline);
+}
+
+.mag-step:first-child {
+  border-top: 0;
+  padding-top: 6px;
+}
+
+@media (min-width: 960px) {
+  .mag-step:has(.mag-step__figure) {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+  }
+}
+
+.mag-step__head {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(10px, 1.6vw, 18px);
+}
+
+.mag-step__num {
+  flex: none;
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1;
+  color: color-mix(in srgb, var(--accent-2) 65%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+.mag-step__title {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.mag-step__text {
+  margin: 12px 0 0;
+  font-size: 0.97rem;
+  line-height: 2.08;
+  color: var(--text-dim);
+}
+
+.mag-tip {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-inline-start: 3px solid var(--accent-2);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+}
+
+.mag-tip__label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent-2);
+}
+
+.mag-tip p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.95;
+}
+
+.mag-step__figure {
+  margin: 0;
+}
+
+.mag-step__figure .mag-svg {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--hairline);
+}
+
+.mag-step__figure figcaption {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  line-height: 1.9;
+  color: var(--text-faint);
+}
+
+/* Closing ---------------------------------------------------------------- */
+.mag-outro {
+  position: relative;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  margin-top: clamp(16px, 3vw, 44px);
+  padding: clamp(36px, 6vw, 84px) max(var(--gutter), calc((100vw - var(--shell)) / 2 + var(--gutter)));
+  border-block: 1px solid var(--hairline);
+  background: var(--surface-1);
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.mag-outro__halo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    60% 80% at 50% 0%,
+    color-mix(in srgb, var(--accent-2) 16%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.mag-outro__kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+.mag-outro__title {
+  margin: 12px auto 0;
+  max-width: 24ch;
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.mag-outro__text {
+  max-width: 62ch;
+  margin: 16px auto 0;
+  font-size: clamp(0.96rem, 1.3vw, 1.06rem);
+  line-height: 2.1;
+  color: var(--text-dim);
+}
+
+.mag-outro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: clamp(20px, 3vw, 32px);
+}
+
+@media (max-width: 720px) {
+  .mag-hero__figure figcaption {
+    font-size: 0.84rem;
+  }
+
+  .mag-table {
+    min-width: 560px;
+  }
+
+  .mag-step__text,
+  .mag-intro__copy p {
+    font-size: 0.93rem;
+    line-height: 2;
+  }
+}

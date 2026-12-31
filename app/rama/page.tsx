@@ -49,6 +49,8 @@ export const metadata: Metadata = pageMetadata({
 interface Chapter extends RamaChapterMeta {
   Art: ComponentType
   body: string[]
+  /** Stanza-by-stanza poem for chapters whose text is verse, kept verbatim. */
+  poem?: string[][]
   photo?: RamaPhoto
 }
 
@@ -102,13 +104,19 @@ const chapterBodies: Record<RamaChapterMeta['id'], ChapterBody> = {
   },
   passerby: {
     Art: RamaPasserbyArt,
-    body: [
-      'بی‌صدا(،)تر شد چشمان پلکان از انکار حضورت امکان وجودش، بوی مرداب پاکی خاکت، افتاد واژه از اندیشهٔ ماورایی نابت، رو بوم نقاش شد ارغوانی رنگین‌کمانش سر خورد روی کشیدگی خط‌الراس ناتمامت.',
-      'پروردگارا در سکوتت چه می‌گویی؟ رخ نشانمان ده کنیم رقص کالی کوله‌پشتیمان جایمان رفت به اتاق مکعبی جا.',
-      'بجا شدیم زیر ماتریس میرزاخانی تا که شاید یابیم روی هذلولی‌ها دروازه را، میان وادی‌گردانی‌ات شدیم طالب حیرت فنای عشق، محو بیراهه‌ها که از تتمهٔ جوهر امضای ذیل مرام‌نامهٔ کولیان با فوت آتشکارمان بود. نشستیم روی نیمکت تئاتر رویا پرده‌های آبی مخملش، درب قرمز، گم شدیم در سابات‌های مورچه‌های کارگر،',
-      'ساقیا! زنگ کاسه، بوی عود، کندی رز نور شمع، کو جاممان؟',
-      'ساختیم آدم‌برفی سرخی آتش گرفت لبخندش از زیر گلوله‌ها، شد پیدا، کشیدیم ریسمان را، کمی با دندان، شدیم رد میخ روی دیوار، شدیم صورتک، معلق، ستون‌هایت در پیچش میدان، تعادل در ارکانت دیدیم، شدیم حاده اضلاع نامنظم، پشت میز رولت با فکرت کمی فکر کردم پشت خوب و بد دس(ش)تی است آنجا.',
-      'تو را خواهم دید؛'
+    body: [],
+    poem: [
+      [
+        'بی صدا(،)تر شد چشمان پلکان از انکار حضورت امکان وجودش، بوی مرداب پاکی خاکت، افتاد واژه از اندیشه ماورایی نابت، رو بوم نقاش شد ارغوانی رنگین کمانش سر خورد روی کشیدگی خطالراس نا تمامت',
+        'پروردگارا در سکوتت چه میگویی؟ رخ نشانمان ده کنیم رقص کالی کوله پشتیمان جایمان رفت به اتاق مکعبی جا',
+        'بجا شدیم زیر ماتریس میرزاخانی تا که شاید یابیم روی هذلولی ها دروازه را، میان وادیگردانی ات شدیم طالب حیرت فنای عشق، محو بیراهه ها که از تتمه جوهر امضای ذیل مرام نامه کولیان با فوت آتشکارمان بود. نشستیم روی نیمکت تئاتر رویا پرده های آبی مخملش، درب قرمز، گم شدیم در سابات های مورچه های کارگر،'
+      ],
+      ['ساقیا!', 'زنگ کاسه، بوی عود،', 'کندی رز نور شمع،', 'کو جاممان؟'],
+      [
+        'ساختیم آدم برفی سرخی آتش گرفت لبخندش از زیر گلوله ها، شد پیدا،',
+        'کشیدیم ریسمان را، کمی با دندان، شدیم رد میخ روی دیوار، شدیم صورتک، معلق،  ستون هایت در پیچش میدان، تعادل در ارکانت دیدیم، شدیم حاده اضلاع نامنظم، پشت میز رولت با فکرت کمی فکر کردم پشت خوب و بد دس(ش)تی است آنجا'
+      ],
+      ['تو را', 'خواهم', 'دید', '؛']
     ],
     photo: ramaPhotoPasserby
   }
@@ -174,11 +182,33 @@ export default function RamaPage() {
               <h2 id={`${chapter.id}-title`} className="rama-chapter__title">
                 {chapter.title}
               </h2>
-              {chapter.body.map((paragraph) => (
-                <p key={paragraph.slice(0, 24)} className="rama-chapter__text">
-                  {paragraph}
-                </p>
-              ))}
+              {chapter.poem ? (
+                <div className="rama-poem">
+                  {chapter.poem.map((stanza, stanzaIndex) => {
+                    const isCoda = stanzaIndex === chapter.poem!.length - 1
+                    return (
+                      <p
+                        key={stanzaIndex}
+                        className={
+                          isCoda ? 'rama-poem__stanza rama-poem__stanza--coda' : 'rama-poem__stanza'
+                        }
+                      >
+                        {stanza.map((line, lineIndex) => (
+                          <span key={`${stanzaIndex}-${lineIndex}`} className="rama-poem__line">
+                            {line}
+                          </span>
+                        ))}
+                      </p>
+                    )
+                  })}
+                </div>
+              ) : (
+                chapter.body.map((paragraph) => (
+                  <p key={paragraph.slice(0, 24)} className="rama-chapter__text">
+                    {paragraph}
+                  </p>
+                ))
+              )}
             </div>
             {chapter.photo ? (
               <figure className="rama-chapter__photo">
@@ -221,6 +251,9 @@ export default function RamaPage() {
           </Link>
           <Link className="btn btn--glass" href="/about">
             دربارهٔ من
+          </Link>
+          <Link className="btn btn--glass" href="/magazine/raw-cold-seafood">
+            آشپزخانهٔ مکس
           </Link>
           <Link className="btn btn--glass" href="/">
             بازگشت به خانه

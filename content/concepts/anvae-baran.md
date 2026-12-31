@@ -8,8 +8,8 @@ tags:
   - باران
   - مازندران
   - گیلان
-image: '/concepts/anvae-baran.svg'
-imageAlt: 'باران کج‌باران از آسمانی تیره بر فراز جنگل و دریا در شمال؛ تصویری از وارش'
+image: '/concepts/anvae-baran-hero.jpg'
+imageAlt: 'کودکی با دست‌های باز و سرِ بالاگرفته زیر بارانِ تند ایستاده است؛ عکس سیاه‌وسفید'
 galleryTitle: 'قاب‌های باران در شمال'
 gallery:
   - src: '/uploads/dew-spider-web.jpg'

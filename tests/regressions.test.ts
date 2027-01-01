@@ -4,13 +4,10 @@ import { encodePayload, emptyState, getThreadThoughts } from '@/lib/fekrgah'
 import { importSharedLocation } from '@/lib/fekrgah-share'
 import { normalizePersian } from '@/lib/persian'
 import { emptyRhythmState, loadRhythmState, saveRhythmState } from '@/lib/rhythm-storage'
-import { searchContent } from '@/lib/search'
 
-test('Persian search folds Arabic letters, diacritics and half-spaces', () => {
+test('Persian text normalization folds Arabic letters, diacritics and half-spaces', () => {
   assert.equal(normalizePersian('  كَار\u200cكردن با دَست  '), 'کار کردن با دست')
-  const query = searchContent('كَار\u200cكردن دَست', { kind: 'experience' })
-  assert.ok(query.results.some(({ href }) => href === '/experiences/dast-ha'))
-  assert.deepEqual(searchContent('\u200c  ').results, [])
+  assert.equal(normalizePersian('\u200c  '), '')
 })
 
 test('shared thought imports Persian text as a guest and removes the fragment', () => {

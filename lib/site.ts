@@ -14,8 +14,6 @@ export const site = {
     { label: 'فکرگاه', href: '/fekrgah' },
     { label: 'دفترچهٔ زندگی', href: '/playbook' },
     { label: 'معماری', href: '/architecture' },
-    { label: 'ناظرها', href: '/observers' },
-    { label: 'جست‌وجو', href: '/search' },
     { label: 'دربارهٔ من', href: '/about' }
   ],
   social: [

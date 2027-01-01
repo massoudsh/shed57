@@ -62,29 +62,6 @@ export function Nav() {
         </nav>
 
         <div className="nav__actions">
-          <Link
-            href="/search"
-            className="nav__icon nav__search"
-            aria-label="جست‌وجو در سایت"
-            title="جست‌وجو"
-            data-active={pathname === '/search'}
-            aria-current={pathname === '/search' ? 'page' : undefined}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="18"
-              height="18"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <circle cx="11" cy="11" r="6.5" />
-              <path d="m16 16 4.2 4.2" />
-            </svg>
-          </Link>
-
           <ThemeToggle />
 
           <button

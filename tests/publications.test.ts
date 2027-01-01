@@ -5,7 +5,6 @@ import sitemap from '@/app/sitemap'
 import { renderFeed } from '@/lib/feed'
 import { collectPublications } from '@/lib/publications'
 import { ramaShowcase } from '@/lib/rama'
-import { searchContent } from '@/lib/search'
 import { site } from '@/lib/site'
 
 test('publications have unique canonical links and consistent discovery', () => {
@@ -24,9 +23,10 @@ test('publications have unique canonical links and consistent discovery', () => 
     assert.ok(paths.has(`${site.url}${href}`))
     assert.ok(!feed.includes(`<link>${site.url}${href}</link>`))
   }
-  assert.ok(!paths.has(`${site.url}/search`))
-  assert.ok(searchContent('مرام نامه', { kind: 'page' }).results.some(({ href }) => href === '/playbook/charter'))
-  assert.ok(searchContent('فکرگاه', { kind: 'tool' }).results.some(({ href }) => href === '/fekrgah'))
+  for (const removed of ['/search', '/observers']) {
+    assert.ok(!paths.has(`${site.url}${removed}`))
+    assert.ok(!feed.includes(`${site.url}${removed}`))
+  }
 })
 
 test('homepage artwork variants exist and are smaller than the source files', () => {

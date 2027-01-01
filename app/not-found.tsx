@@ -26,9 +26,6 @@ export default function NotFound() {
           بازگشت به خانه
           <span aria-hidden="true">←</span>
         </Link>
-        <Link className="btn btn--glass" href="/search">
-          جست‌وجو در سایت
-        </Link>
       </div>
 
       <nav className="not-found__links" aria-label="بخش‌های سایت">

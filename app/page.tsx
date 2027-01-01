@@ -6,6 +6,7 @@ import { OrbitalField } from '@/components/OrbitalField'
 import { charterCategories } from '@/lib/charter'
 import { CHESS_LESSON_COUNT } from '@/lib/chess'
 import { formatDate, formatReadingTime } from '@/lib/format'
+import { getAllObservations } from '@/lib/observers'
 import { faDigits } from '@/lib/persian'
 import {
   collectPublications,
@@ -28,7 +29,6 @@ export const metadata: Metadata = pageMetadata({
 /** Order of the world-map tiles; every section gets its own widget. */
 const worldOrder: SiteSection['key'][] = [
   'concepts',
-  'observers',
   'architecture',
   'rama',
   'fekrgah',
@@ -108,7 +108,8 @@ function WorldTile({ section, moreLabel, children }: WorldTileProps) {
 
 export default function HomePage() {
   const collections = loadPublicationCollections()
-  const { posts, experiences, concepts, playbooks, architectures, observations } = collections
+  const { posts, experiences, concepts, playbooks, architectures } = collections
+  const observations = getAllObservations()
   const publications = collectPublications(collections)
   const principleCount = charterCategories.reduce(
     (total, category) => total + category.principles.length,
@@ -175,21 +176,6 @@ export default function HomePage() {
               ) : null}
             </span>
           </Link>
-        ) : null}
-      </WorldTile>
-    ),
-    observers: (
-      <WorldTile key="observers" section={sectionOf('observers')} moreLabel="دفترچهٔ ناظر">
-        {observation ? (
-          <blockquote className="w-quote">
-            <p className="w-quote__text">«{observation.quote ?? observation.summary}»</p>
-            <footer className="w-quote__by">
-              <span className="w-quote__name">{observation.observer}</span>
-              {observation.system ? (
-                <span className="w-quote__system">{observation.system}</span>
-              ) : null}
-            </footer>
-          </blockquote>
         ) : null}
       </WorldTile>
     ),
@@ -271,6 +257,20 @@ export default function HomePage() {
         <p className="w-note">
           فکرت را می‌گذاری، هم‌فکرها از زاویه‌های تازه نگاهش می‌کنند و حلقه جلو می‌رود.
         </p>
+        {observation ? (
+          <blockquote className="w-quote">
+            <p className="w-quote__text">«{observation.quote ?? observation.summary}»</p>
+            <footer className="w-quote__by">
+              <span className="w-quote__name">{observation.observer}</span>
+              {observation.system ? (
+                <span className="w-quote__system">{observation.system}</span>
+              ) : null}
+              <Link href={`/fekrgah#${observation.slug}`} className="w-quote__link">
+                دفترچهٔ ناظر
+              </Link>
+            </footer>
+          </blockquote>
+        ) : null}
       </WorldTile>
     ),
     experiences: (
@@ -639,9 +639,6 @@ export default function HomePage() {
         <div className="home-outro__actions">
           <Link className="btn btn--glass" href="/about">
             دربارهٔ من
-          </Link>
-          <Link className="btn btn--glass" href="/search">
-            جست‌وجو
           </Link>
         </div>
       </section>

@@ -1,7 +1,7 @@
 // Client-safe registry for the main sections of the site. Used by the home
 // world map tiles, the footer, and anywhere a section needs a label + a pitch.
 
-import type { Tone } from '@/lib/search-types'
+import type { Tone } from '@/lib/taxonomy'
 
 export interface SiteSection {
   key:
@@ -14,7 +14,6 @@ export interface SiteSection {
     | 'architecture'
     | 'rhythm'
     | 'fekrgah'
-    | 'observers'
   href: string
   label: string
   kicker: string
@@ -79,15 +78,6 @@ export const sections: SiteSection[] = [
     label: 'دفترچهٔ زندگی',
     kicker: 'چارچوب',
     description: 'چارچوب‌های فکر کردن، دستورالعمل‌های اجرا و فرآیندهایی که خودکار شده‌اند.',
-    tone: 'mint'
-  },
-  {
-    key: 'observers',
-    href: '/observers',
-    label: 'ناظرها',
-    kicker: 'دفترچهٔ ناظر',
-    description:
-      'موجوداتی آرام و کچل که پشت شیشهٔ پنجره ایستاده‌اند و هر انحرافِ خطِ زمان را ثبت می‌کنند؛ سرد، بی‌حس و بی‌رمق.',
     tone: 'mint'
   },
   {

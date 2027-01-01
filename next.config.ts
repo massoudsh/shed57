@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/blog/soleh-57',
-        destination: '/observers/soleh-57',
+        destination: '/fekrgah#soleh-57',
         permanent: true
       }
     ]

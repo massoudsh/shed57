@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { FekrgahBoard } from '@/components/FekrgahBoard'
+import { FekrgahObservers } from '@/components/FekrgahObservers'
+import { getAllObservations } from '@/lib/observers'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
@@ -11,6 +13,8 @@ export const metadata: Metadata = pageMetadata({
 })
 
 export default function FekrgahPage() {
+  const observations = getAllObservations()
+
   return (
     <>
       <header className="page-head">
@@ -21,10 +25,13 @@ export default function FekrgahPage() {
           می‌کند. تو جواب می‌دهی، او دوباره می‌خواند و حلقه جلو می‌رود؛ هر دور یک نورون تازه
           روشن می‌شود، به نورون‌های هم‌خانواده‌اش وصل می‌ماند، و آخرش فکرگاه همان فکر را به شکل
           نامه‌ای به خودت برمی‌گرداند. فکرت را با یک لینک هم می‌توانی به مغز کسی دیگر بفرستی.
+          پایین‌تر، دفترچهٔ ناظران هم همین‌جا مانده است.
         </p>
       </header>
 
       <FekrgahBoard />
+
+      <FekrgahObservers entries={observations} />
     </>
   )
 }

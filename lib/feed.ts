@@ -1,5 +1,5 @@
 import { collectPublications, type Publication } from '@/lib/publications'
-import { searchKindLabels } from '@/lib/search-types'
+import { contentKindLabels } from '@/lib/taxonomy'
 import { site } from '@/lib/site'
 
 export function escapeXml(value: string): string {
@@ -14,7 +14,7 @@ export function escapeXml(value: string): string {
 function renderItem(item: Publication): string {
   const url = `${site.url}${item.href}`
   const categories = [
-    `      <category>${escapeXml(searchKindLabels[item.kind])}</category>`,
+    `      <category>${escapeXml(contentKindLabels[item.kind])}</category>`,
     ...item.tags.map((tag) => `      <category>${escapeXml(tag)}</category>`)
   ].join('\n')
 

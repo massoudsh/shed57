@@ -2253,7 +2253,7 @@
 }
 
 /* ══════════════════════════════════════════════════════════════
-   Reading progress, sharing, post navigation, site search
+   Reading progress, sharing and post navigation
    ══════════════════════════════════════════════════════════════ */
 
 /* Sits at the viewport top (rendered outside .glass, whose backdrop-filter
@@ -2374,104 +2374,10 @@
   line-height: 1.7;
 }
 
-.search-panel {
-  padding: clamp(20px, 3vw, 28px);
-  border-radius: var(--radius-lg);
-}
-
-.search-panel__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.search-panel__bar .search-field {
-  flex: 1 1 320px;
-}
-
-.search-panel__count {
-  margin: 16px 0 6px;
-}
-
-.search-quick {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.search-quick__label {
-  font-size: 0.82rem;
-  color: var(--text-faint);
-}
-
 .chip--link {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-}
-
-.search-results {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 16px 0 0;
-  padding: 0;
-}
-
-.search-result {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 15px 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--hairline);
-  background: var(--surface-1);
-  color: var(--text);
-  text-decoration: none;
-  transition: background 0.2s var(--ease), border-color 0.2s var(--ease),
-    transform 0.2s var(--ease);
-}
-
-.search-result:hover {
-  background: rgba(167, 139, 250, 0.12);
-  border-color: rgba(167, 139, 250, 0.4);
-  transform: translateY(-1px);
-}
-
-.search-result__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.search-result__title {
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.search-result__summary {
-  font-size: 0.85rem;
-  line-height: 1.8;
-  color: var(--text-dim);
-}
-
-.search-result__snippet {
-  font-size: 0.8rem;
-  line-height: 1.9;
-  color: var(--text-faint);
-}
-
-.search-result__index {
-  padding-top: 4px;
-  font-size: 0.72rem;
-  color: var(--text-faint);
 }
 
 @media (max-width: 640px) {
@@ -2479,9 +2385,6 @@
     grid-template-columns: 1fr;
   }
 
-  .search-result__index {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2492,7 +2395,7 @@
 
 /* ══════════════════════════════════════════════════════════════
    Redesign layer — tone tokens, glass nav, collections,
-   shared article header and the refreshed search experience.
+   shared article header and the site's reading tools.
    Kept at the end of the sheet so it can refine the older rules above.
    ══════════════════════════════════════════════════════════════ */
 
@@ -2729,10 +2632,6 @@
   display: none;
 }
 
-.nav__search {
-  display: inline-grid;
-}
-
 .nav__group-label {
   margin: 8px 14px 0;
   color: var(--text-dim);
@@ -2812,10 +2711,6 @@
 @media (max-width: 1040px) {
   .nav__links {
     display: none;
-  }
-
-  .nav__search {
-    display: inline-grid;
   }
 
   .nav__menu-btn {
@@ -3582,49 +3477,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ── Site search (redesigned panel) ──────────────────────────── */
-.search-field--lg {
-  flex: 1 1 360px;
-}
-
-.search-field--lg .search-input {
-  padding: 16px 54px;
-  border-radius: var(--radius-lg);
-  font-size: 1rem;
-}
-
-.search-field__kbd {
-  position: absolute;
-  inset-inline-end: 14px;
-  display: grid;
-  place-items: center;
-  min-width: 26px;
-  height: 26px;
-  padding: 0 7px;
-  border-radius: 8px;
-  border: 1px solid var(--hairline-strong);
-  background: var(--surface-1);
-  color: var(--text-faint);
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-  font-size: 0.78rem;
-  line-height: 1;
-  pointer-events: none;
-}
-
-.search-panel__status {
-  margin: 14px 0 0;
-  font-size: 0.84rem;
-  line-height: 1.8;
-  color: var(--text-faint);
-}
-
-.search-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-
+/* ── Chips ────────────────────────────────────────────────────── */
 .chip--ghost {
   background: transparent;
   border-style: dashed;
@@ -3658,81 +3511,6 @@
 .chip[aria-pressed='true'] .chip__count {
   color: var(--text);
   background: color-mix(in srgb, var(--accent) 26%, transparent);
-}
-
-.search-panel__more {
-  margin: 16px 0 0;
-  font-size: 0.8rem;
-  line-height: 1.85;
-  color: var(--text-faint);
-}
-
-.search-quick {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
-  margin-top: 18px;
-}
-
-.search-quick__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-  gap: 10px;
-}
-
-.search-quick__card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 16px 44px 16px 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--hairline);
-  background: var(--surface-1);
-  color: var(--text);
-  text-decoration: none;
-  transition: background 0.2s var(--ease), border-color 0.2s var(--ease),
-    transform 0.2s var(--ease);
-}
-
-[dir='ltr'] .search-quick__card {
-  padding: 16px 18px 16px 44px;
-}
-
-.search-quick__card strong {
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.search-quick__card > span:not(.search-quick__arrow) {
-  font-size: 0.8rem;
-  color: var(--text-faint);
-}
-
-.search-quick__arrow {
-  position: absolute;
-  inset-inline-end: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 0.95rem;
-  color: var(--text-faint);
-  transition: transform 0.25s var(--ease), color 0.2s var(--ease);
-}
-
-.search-quick__card:hover {
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
-  transform: translateY(-2px);
-}
-
-.search-quick__card:hover .search-quick__arrow {
-  color: var(--accent);
-  transform: translateY(-50%) translateX(-4px);
-}
-
-[dir='ltr'] .search-quick__card:hover .search-quick__arrow {
-  transform: translateY(-50%) translateX(4px);
 }
 
 /* ── 404 ─────────────────────────────────────────────────────── */
@@ -3837,11 +3615,6 @@
   .explorer__toolbar .search-field {
     max-width: none;
     flex-basis: 100%;
-  }
-
-  .search-field--lg .search-input {
-    padding: 14px 46px;
-    font-size: 0.95rem;
   }
 
   .footer__inner {
@@ -4383,7 +4156,6 @@
     inset 0 -2px 6px rgba(6, 3, 15, 0.28);
 }
 
-.nav__search:hover,
 .nav__icon:hover {
   color: var(--accent);
   border-color: color-mix(in srgb, var(--accent) 45%, transparent);
@@ -4911,7 +4683,6 @@
   color: var(--accent);
 }
 
-.search-input:focus-visible,
 .chip[aria-pressed='true'] {
   border-color: color-mix(in srgb, var(--accent) 50%, transparent);
 }
@@ -6180,7 +5951,6 @@
 .charter-section__emoji,
 .principle__num,
 .rama-chapter__num,
-.search-field__kbd,
 .article-concepts a,
 .nav__sheet-index,
 .visit-card__link,
@@ -6227,8 +5997,6 @@
 .experience-video,
 .article-video,
 .article-audio,
-.search-result,
-.search-quick__card,
 .related-list__items li,
 .architecture-gallery__item,
 .charter-actions {
@@ -6264,7 +6032,6 @@
 }
 
 .step:hover,
-.search-result:hover,
 .post-nav__item:hover,
 .related-list__items li:hover,
 .article-concepts a:hover {
@@ -6288,7 +6055,6 @@
   box-shadow: inset 0 1px 0 var(--glass-highlight), 0 0 0 4px var(--olive-focus-ring);
 }
 
-.nav__search:hover,
 .nav__icon:hover {
   color: var(--olive-accent);
   border-color: var(--olive-frame-border-strong);
@@ -7098,12 +6864,6 @@
 
 .pill-link:hover,
 .nav__icon[data-active='true'],
-.search-quick__card:hover {
-  color: var(--olive-ink);
-  background: color-mix(in srgb, var(--olive-400) 26%, transparent);
-  border-color: var(--olive-frame-border-strong);
-}
-
 .visit-card__rows a:hover {
   border-color: var(--olive-300);
 }
@@ -12428,6 +12188,53 @@
   margin: 26px 0 0;
 }
 
+/* Observers folded into /fekrgah as a readable notebook */
+.fekrgah-observers {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.fekrgah-observers__list {
+  display: grid;
+  gap: 22px;
+  margin-top: 26px;
+}
+
+.fekrgah-observer {
+  scroll-margin-top: 96px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--radius-lg);
+}
+
+.fekrgah-observer__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.fekrgah-observer__index {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.fekrgah-observer__title {
+  margin: 0 0 8px;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: -0.015em;
+}
+
+.fekrgah-observer__summary {
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+  line-height: 1.95;
+  color: var(--text-dim);
+}
+
 /* ══════════════════════════════════════════════════════════════
    Cube Chamber's 40 Hz field — interactive room panel on the
    «اتاق مکعب» concept page. Appended last so it layers on top of
@@ -16763,6 +16570,21 @@
 
 .w-quote__name {
   font-weight: 600;
+  color: var(--olive-accent);
+}
+
+.w-quote__system {
+  color: var(--text-faint);
+}
+
+.w-quote__link {
+  margin-inline-start: auto;
+  color: var(--text-dim);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.w-quote__link:hover {
   color: var(--olive-accent);
 }
 

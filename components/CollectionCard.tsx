@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { Tone } from '@/lib/search-types'
+import type { Tone } from '@/lib/taxonomy'
 
 export type BadgeTone = Tone
 

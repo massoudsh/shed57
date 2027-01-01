@@ -5,7 +5,7 @@ import { ConceptStoriesRail, type ConceptStoryItem } from '@/components/ConceptS
 import { getAllConcepts, mediaLabels, type ConceptMedia } from '@/lib/concepts'
 import { faDigits, formatDate } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
-import type { Tone } from '@/lib/search-types'
+import type { Tone } from '@/lib/taxonomy'
 
 export const metadata: Metadata = pageMetadata({
   title: 'مفاهیم',

@@ -23,6 +23,8 @@ export interface ArchitectureMeta {
   imageCreditUrl?: string
   galleryTitle?: string
   galleryCount: number
+  /** When true the page shows only images and infographics, without written content. */
+  mediaOnly: boolean
   draft: boolean
 }
 
@@ -85,10 +87,22 @@ function readArchitectureFile(filename: string): Architecture {
     imageCreditUrl: str(data.imageCreditUrl),
     galleryTitle: str(data.galleryTitle),
     galleryCount: gallery.length,
+    mediaOnly: data.mediaOnly === true,
     draft: data.draft === true,
     content,
     gallery
   }
+}
+
+/** Images embedded in a markdown body, in document order. */
+export function extractMarkdownImages(markdown: string): { src: string; alt: string }[] {
+  const images: { src: string; alt: string }[] = []
+  const pattern = /!\[([^\]]*)\]\(\s*(\S+?)(?:\s+["'][^"']*["'])?\s*\)/g
+  let match: RegExpExecArray | null
+  while ((match = pattern.exec(markdown)) !== null) {
+    images.push({ src: match[2], alt: match[1] })
+  }
+  return images
 }
 
 function listFiles(): string[] {

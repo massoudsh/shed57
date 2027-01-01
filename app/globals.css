@@ -3752,6 +3752,27 @@
   }
 }
 
+/* ── Media-only architecture page: images and infographics, no text ── */
+.article--media-only {
+  max-width: 72rem;
+  margin-top: 20px;
+}
+
+.article--media-only .article__body {
+  margin-top: 0;
+  padding: clamp(12px, 2vw, 22px);
+}
+
+.media-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vw, 26px);
+}
+
+.media-stack__item {
+  margin: 0;
+}
+
 /* ══════════════════════════════════════════════════════════════
    RAMALAND layer — a psychedelic-mushroom, cosmic-mycelium skin.
    Deep violet night + acid lime, electric cyan, hot magenta and amber.

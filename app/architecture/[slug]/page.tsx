@@ -6,7 +6,12 @@ import { ArticleHead, MetaDot, TagList } from '@/components/ArticleHead'
 import { Prose } from '@/components/Prose'
 import { ShareActions } from '@/components/ShareActions'
 import { architectureCategoryLabels } from '@/lib/architecture-types'
-import { GALLERY_MARKER, getArchitecture, getArchitectureSlugs } from '@/lib/architectures'
+import {
+  GALLERY_MARKER,
+  extractMarkdownImages,
+  getArchitecture,
+  getArchitectureSlugs
+} from '@/lib/architectures'
 import { getConceptsInText } from '@/lib/concepts'
 import { faDigits, formatDate } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
@@ -39,6 +44,29 @@ export default async function ArchitectureDetailPage({ params }: ArchitecturePag
   const { slug } = await params
   const architecture = getArchitecture(slug)
   if (!architecture) notFound()
+
+  if (architecture.mediaOnly) {
+    const media = [
+      ...(architecture.image
+        ? [{ src: architecture.image, alt: architecture.imageAlt ?? architecture.title }]
+        : []),
+      ...architecture.gallery.map((item) => ({ src: item.src, alt: item.title })),
+      ...extractMarkdownImages(architecture.content)
+    ]
+
+    return (
+      <article className="article article--media-only">
+        <div className="article__body glass media-stack">
+          {media.map((item, index) => (
+            <figure key={`${item.src}-${index}`} className="article-figure media-stack__item">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={item.src} alt={item.alt} loading={index === 0 ? undefined : 'lazy'} />
+            </figure>
+          ))}
+        </div>
+      </article>
+    )
+  }
 
   const mentioned = getConceptsInText(`${architecture.title}\n${architecture.content}`)
 

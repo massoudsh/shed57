@@ -12,6 +12,7 @@ tags:
   - پالت رنگ
   - سور پنجاه و هفت
 category: interior
+mediaOnly: true
 duration: 'حدود ۱۴ دقیقه'
 image: '/architecture/khane-man/cover.webp'
 imageAlt: 'کاور؛ پلانِ بازآرایی‌شدهٔ خانه با اتاق خواب مسترِ ۱۲۰ متر مربع در شرق، تراس سراسریِ ۴۱٫۶ متر مربع در جنوب و برد مرجعِ رنگ و متریال'
